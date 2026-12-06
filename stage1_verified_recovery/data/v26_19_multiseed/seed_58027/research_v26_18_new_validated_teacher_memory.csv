@@ -1,0 +1,27 @@
+front_min_clearance_m,front_blockage_fraction,lidar_best_heading_deg,lidar_heading_span_deg,lidar_best_margin_m,lidar_confidence,visibility_fraction,valid_depth_fraction,perception_confidence,estimated_shift_m_filled,shift_measurement_available,observed_base_error_m,ik_failed,no_progress_count,same_action_count,last_action_changed_state,state_change_magnitude,repeated_no_progress_flag,round,episode,failure_family,validated_action,physical_shift_m,teacher_latency_s,teacher_numeric_choice,teacher_reason,teacher_raw_response,validated_success
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.04800036929648158,1.0,0.0,0.0,0.0,0.0,1.0,0.04800036929648158,0.0,1,1,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.04800036929648158,102.68766429997049,7,,"ANSWER: 7
+
+The object was previously grasped but has been lost, so reacquiring the object is the appropriate recovery action.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.056808893709636134,1.0,0.0,0.0,0.0,0.0,1.0,0.056808893709636134,0.0,1,2,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.056808893709636134,70.82347679999657,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.05988530715980308,1.0,0.0,0.0,0.0,0.0,1.0,0.05988530715980308,0.0,1,3,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.05988530715980308,53.92463969998062,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06337474303329632,1.0,0.0,0.0,0.0,0.0,1.0,0.06337474303329632,0.0,1,4,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.06337474303329632,138.15852399996947,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07343124832961224,1.0,0.0,0.0,0.0,0.0,1.0,0.07343124832961224,0.0,1,5,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.07343124832961224,117.77127570006996,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.04090844242578124,1.0,0.0,0.0,0.0,0.0,1.0,0.04090844242578124,0.0,1,6,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.04090844242578124,266.6576938999351,7,,"ANSWER: 7
+Reacquire the object that was grasped but lost, as indicated by `object_was_grasped: 1` and `grasp_lost: 1`.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07696043893939575,1.0,0.0,0.0,0.0,0.0,1.0,0.07696043893939575,0.0,1,7,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.07696043893939575,204.50740670005325,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06789686522015709,1.0,0.0,0.0,0.0,0.0,1.0,0.06789686522015709,0.0,1,8,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.06789686522015709,190.24710909998976,7,,"ANSWER: 7
+
+The object was previously grasped but has been lost, so reacquiring the object is the appropriate recovery action.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06239434340613268,1.0,0.0,0.0,0.0,0.0,1.0,0.06239434340613268,0.0,1,9,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.06239434340613268,323.96616810001433,7,,"ANSWER: 7
+Reacquire the object that was grasped but lost, as indicated by `object_was_grasped: 1` and `grasp_lost: 1`.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.057593898333450265,1.0,0.0,0.0,0.0,0.0,1.0,0.057593898333450265,0.0,1,10,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.057593898333450265,240.1085286999587,7,,"ANSWER: 7
+Reacquire the object that was previously grasped but has been lost or dropped.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07327135266655072,1.0,0.0,0.0,0.0,0.0,1.0,0.07327135266655072,0.0,1,11,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.07327135266655072,247.9429744000081,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.04249029379904583,1.0,0.0,0.0,0.0,0.0,1.0,0.04249029379904583,0.0,1,12,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.04249029379904583,254.5349616999738,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1

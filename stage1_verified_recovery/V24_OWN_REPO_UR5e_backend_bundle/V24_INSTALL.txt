@@ -1,0 +1,13 @@
+V24 own-repository backend bundle
+
+Extract this ZIP directly into:
+C:\robot_research\pybullet_failure_recover_mir250_ur5
+
+It adds:
+  lab_ur5e\
+  experiments\research_v24_ur5e_workcell_transfer_OWN_REPO.py
+
+It does not overwrite your V6-V23 models or experiment files.
+
+Run from the repository root:
+py experiments\research_v24_ur5e_workcell_transfer_OWN_REPO.py --trials 10 --seed 32027

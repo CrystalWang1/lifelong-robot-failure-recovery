@@ -1,0 +1,42 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Temporary research artifacts
+_stage*/
+_experiment*/
+*_TEMP.py
+*.tmp
+*.log
+
+# Large raw runtime artifacts
+*_snapshots.jsonl
+*_decision_points.csv
+
+# Archives
+*.zip
+
+# Cloned experiment environments
+_experiment*clone/
+_stage*clone/
+**/_experiment*clone/
+**/_stage*clone/
+
+# Large captured console output
+*15L_stdout.txt
+*_stdout.txt
+
+# Intermediate Stage 2 models not part of final frozen architecture
+stage2_planner_induced_transition_exp15G.joblib
+stage2_rollout_adapted_transition_exp15B.joblib
+stage2_learned_transition_model_exp12.joblib
+stage2_joint_recovery_state_transition_exp15F.joblib
+stage2_variable_horizon_direct_outcome_exp15K.joblib

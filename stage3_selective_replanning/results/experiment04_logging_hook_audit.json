@@ -1,0 +1,511 @@
+{
+  "experiment": "Stage 3 Experiment 04 \u2014 Stage 2 Logging Hook Audit",
+  "timestamp_utc": "2026-10-19T18:01:10.588088+00:00",
+  "stage2_root": "C:\\robot_research\\robot_recovery_stage2_kb_value_search",
+  "parsed_files": [
+    "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15J_direct_sequence_outcome_model.py",
+    "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15K_v2_context_preserving_direct_outcome_replanning.py",
+    "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15L_final_multiseed_robustness_validation.py"
+  ],
+  "n_functions": 46,
+  "n_symbol_hits": 186,
+  "top_hook_functions": [
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "main",
+      "score": 108,
+      "decision_hits": 12,
+      "write_hits": 7,
+      "identity_hits": 6,
+      "top_lines": [
+        {
+          "line": 259,
+          "source": "meta.to_csv(RESULTS/\"experiment15K_v2_training_sequence_labels.csv\",index=False)",
+          "score": 11
+        },
+        {
+          "line": 273,
+          "source": "sdf.to_csv(RESULTS/\"experiment15K_v2_live_steps.csv\",index=False)",
+          "score": 11
+        },
+        {
+          "line": 268,
+          "source": "for s in steps: step_rows.append({\"seed\":seed,\"failure1\":triple[0],\"failure2\":triple[1],\"failure3\":triple[2],**s})",
+          "score": 10
+        },
+        {
+          "line": 272,
+          "source": "df.to_csv(RESULTS/\"experiment15K_v2_live_episodes.csv\",index=False)",
+          "score": 8
+        },
+        {
+          "line": 274,
+          "source": "errs.to_csv(RESULTS/\"experiment15K_v2_live_errors.csv\",index=False)",
+          "score": 8
+        },
+        {
+          "line": 289,
+          "source": "summary.to_csv(RESULTS/\"experiment15K_v2_live_summary.csv\",index=False)",
+          "score": 8
+        },
+        {
+          "line": 249,
+          "source": "print(\"=\"*150); print(\"STAGE 2 \u2014 EXPERIMENT 15K-v2: CONTEXT-PRESERVING DIRECT OUTCOME REPLANNING\"); print(\"=\"*150)",
+          "score": 7
+        },
+        {
+          "line": 299,
+          "source": "print(\"\\nInterpretation: Step1 should reproduce Exp15J. Any later gain/loss is attributable to H=2/H=1 context-preserving replanning.\")",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "file": "15L_final_multiseed_robustness_validation.py",
+      "function": "main",
+      "score": 79,
+      "decision_hits": 1,
+      "write_hits": 5,
+      "identity_hits": 18,
+      "top_lines": [
+        {
+          "line": 449,
+          "source": "per_seed.to_csv(per_seed_path, index=False)",
+          "score": 10
+        },
+        {
+          "line": 431,
+          "source": "df.to_csv(detail_path, index=False)",
+          "score": 8
+        },
+        {
+          "line": 432,
+          "source": "errors.to_csv(errors_path, index=False)",
+          "score": 8
+        },
+        {
+          "line": 450,
+          "source": "aggregate.to_csv(aggregate_path, index=False)",
+          "score": 8
+        },
+        {
+          "line": 451,
+          "source": "paired.to_csv(paired_path, index=False)",
+          "score": 8
+        },
+        {
+          "line": 473,
+          "source": "print(\"\\n4) STEP CLEAR RATES BY SEED SET\")",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "run_episode",
+      "score": 59,
+      "decision_hits": 7,
+      "write_hits": 4,
+      "identity_hits": 6,
+      "top_lines": [
+        {
+          "line": 206,
+          "source": "steps.append({\"step\":1,\"horizon\":3,\"selected_action\":a1,\"predicted_sequence\":\"|\".join(best3[\"sequence\"]),",
+          "score": 10
+        },
+        {
+          "line": 215,
+          "source": "steps.append({\"step\":2,\"horizon\":2,\"selected_action\":a2,\"predicted_sequence\":\"|\".join(best2[\"sequence\"]),",
+          "score": 10
+        },
+        {
+          "line": 223,
+          "source": "steps.append({\"step\":3,\"horizon\":1,\"selected_action\":a3,\"predicted_sequence\":\"|\".join(best1[\"sequence\"]),",
+          "score": 10
+        },
+        {
+          "line": 196,
+          "source": "ep=base.build_triple_episode(e07,e09,mod,args,M[\"features\"],triple,seed)",
+          "score": 5
+        },
+        {
+          "line": 217,
+          "source": "executed.append(a2)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15J_direct_sequence_outcome_model.py",
+      "function": "main",
+      "score": 51,
+      "decision_hits": 5,
+      "write_hits": 4,
+      "identity_hits": 2,
+      "top_lines": [
+        {
+          "line": 249,
+          "source": "train_path=RESULTS/\"experiment15J_training_sequence_labels.csv\"; meta.to_csv(train_path,index=False)",
+          "score": 11
+        },
+        {
+          "line": 252,
+          "source": "rd.to_csv(rdp,index=False); rs.to_csv(rsp,index=False); re.to_csv(rep,index=False)",
+          "score": 8
+        },
+        {
+          "line": 256,
+          "source": "ld.to_csv(lp,index=False); ls.to_csv(lsp,index=False); le.to_csv(lep,index=False)",
+          "score": 8
+        },
+        {
+          "line": 260,
+          "source": "comp=pd.concat([pg,ph,pi,cur],ignore_index=True,sort=False); cp=RESULTS/\"experiment15J_comparison_summary.csv\"; comp.to_csv(cp,index=False)",
+          "score": 8
+        },
+        {
+          "line": 246,
+          "source": "joblib.dump({\"experiment\":\"15J\",\"model\":model,\"horizon\":3,\"train_seed_base\":cli.train_seed_base,",
+          "score": 5
+        },
+        {
+          "line": 262,
+          "source": "print(f\"\\n1) TRAINING\\ntraining worlds = {len(triples)*cli.train_seeds_per_triple}\\nsequence rows = {len(meta)}\\npositive rows = {int(y.sum())}\\nnegative rows = {int((1-y).sum())}\")",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15L_final_multiseed_robustness_validation.py",
+      "function": "run_all",
+      "score": 42,
+      "decision_hits": 0,
+      "write_hits": 2,
+      "identity_hits": 16,
+      "top_lines": [
+        {
+          "line": 244,
+          "source": "errors.append(",
+          "score": 5
+        },
+        {
+          "line": 259,
+          "source": "rows.append(",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "build_h2_h1_training",
+      "score": 39,
+      "decision_hits": 3,
+      "write_hits": 4,
+      "identity_hits": 5,
+      "top_lines": [
+        {
+          "line": 149,
+          "source": "meta.append({\"horizon\":2,\"seed\":seed,\"candidate\":\"|\".join(seq),\"label\":label})",
+          "score": 10
+        },
+        {
+          "line": 155,
+          "source": "meta.append({\"horizon\":1,\"seed\":seed,\"candidate\":\"|\".join(seq),\"label\":label})",
+          "score": 10
+        },
+        {
+          "line": 142,
+          "source": "ep=base.build_triple_episode(e07,e09,mod,args,M[\"features\"],triple,seed)",
+          "score": 5
+        },
+        {
+          "line": 148,
+          "source": "X2.append(candidate_sample(bf2,seq,2)); y2.append(label)",
+          "score": 5
+        },
+        {
+          "line": 154,
+          "source": "X1.append(candidate_sample(bf1,seq,1)); y1.append(label)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15J_direct_sequence_outcome_model.py",
+      "function": "live_one",
+      "score": 29,
+      "decision_hits": 4,
+      "write_hits": 1,
+      "identity_hits": 5,
+      "top_lines": [
+        {
+          "line": 192,
+          "source": "clears.append(int(e07.execute_credited_action(mod,ep[\"ctx\"],ep[\"episode_state\"],a,args)[\"fault_cleared\"]))",
+          "score": 10
+        },
+        {
+          "line": 188,
+          "source": "ep=base.build_triple_episode(e07,e09,mod,args,M[\"features\"],triple,seed)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15J_direct_sequence_outcome_model.py",
+      "function": "eval_rank",
+      "score": 28,
+      "decision_hits": 2,
+      "write_hits": 2,
+      "identity_hits": 6,
+      "top_lines": [
+        {
+          "line": 165,
+          "source": "rows.append({\"selector\":\"direct_outcome_exp15J\",\"seed\":seed,\"failure1\":triple[0],\"failure2\":triple[1],\"failure3\":triple[2],",
+          "score": 7
+        },
+        {
+          "line": 170,
+          "source": "errs.append({\"seed\":seed,\"error\":f\"{type(ex).__name__}: {ex}\",\"traceback\":traceback.format_exc()})",
+          "score": 7
+        },
+        {
+          "line": 156,
+          "source": "actions=list(base.ACTIONS); rows=[]; errs=[]; total=len(triples)*trials; done=0",
+          "score": 5
+        },
+        {
+          "line": 162,
+          "source": "ep=base.build_triple_episode(e07,e09,mod,args,M[\"features\"],triple,seed)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15J_direct_sequence_outcome_model.py",
+      "function": "build_training_data",
+      "score": 27,
+      "decision_hits": 3,
+      "write_hits": 2,
+      "identity_hits": 4,
+      "top_lines": [
+        {
+          "line": 121,
+          "source": "X.append(sequence_sample(bf,seq)); y.append(label)",
+          "score": 8
+        },
+        {
+          "line": 122,
+          "source": "meta.append({\"seed\":seed,\"failure1\":triple[0],\"failure2\":triple[1],\"failure3\":triple[2],",
+          "score": 7
+        },
+        {
+          "line": 117,
+          "source": "ep=base.build_triple_episode(e07,e09,mod,args,M[\"features\"],triple,seed)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15L_final_multiseed_robustness_validation.py",
+      "function": "<module>",
+      "score": 27,
+      "decision_hits": 3,
+      "write_hits": 0,
+      "identity_hits": 7,
+      "top_lines": [
+        {
+          "line": 11,
+          "source": "Exp15K-v2: context-preserving direct outcome scoring + VERIFIED REPLANNING",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "score_sequences",
+      "score": 17,
+      "decision_hits": 5,
+      "write_hits": 0,
+      "identity_hits": 0,
+      "top_lines": [
+        {
+          "line": 117,
+          "source": "def score_sequences(model,bf,actions,horizon):",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15J_direct_sequence_outcome_model.py",
+      "function": "eval_live",
+      "score": 11,
+      "decision_hits": 0,
+      "write_hits": 1,
+      "identity_hits": 3,
+      "top_lines": [
+        {
+          "line": 210,
+          "source": "rows.append(live_one(model,base,e07,e09,v4,mod,args,M,triple,seed_base+ti*10000+k))",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "score_h3_exact_15j",
+      "score": 11,
+      "decision_hits": 2,
+      "write_hits": 1,
+      "identity_hits": 0,
+      "top_lines": [
+        {
+          "line": 186,
+          "source": "X.append(d)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "native_vec",
+      "score": 10,
+      "decision_hits": 2,
+      "write_hits": 0,
+      "identity_hits": 0,
+      "top_lines": [
+        {
+          "line": 61,
+          "source": "def native_vec(v4,state,fn):",
+          "score": 5
+        },
+        {
+          "line": 62,
+          "source": "return np.asarray([v4.get_feature(state,f,i,fn) for i,f in enumerate(fn)],dtype=float)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "load_15j_first_actions",
+      "score": 10,
+      "decision_hits": 2,
+      "write_hits": 0,
+      "identity_hits": 2,
+      "top_lines": [
+        {
+          "line": 174,
+          "source": "if not {\"seed\",\"selected_action1\"}.issubset(df.columns): return {}",
+          "score": 5
+        },
+        {
+          "line": 175,
+          "source": "return {int(r.seed):str(r.selected_action1) for r in df.itertuples()}",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15J_direct_sequence_outcome_model.py",
+      "function": "native_vec",
+      "score": 10,
+      "decision_hits": 2,
+      "write_hits": 0,
+      "identity_hits": 0,
+      "top_lines": [
+        {
+          "line": 62,
+          "source": "def native_vec(v4,state,fn):",
+          "score": 5
+        },
+        {
+          "line": 63,
+          "source": "return np.asarray([v4.get_feature(state,f,i,fn) for i,f in enumerate(fn)],dtype=float)",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "train_rf",
+      "score": 9,
+      "decision_hits": 1,
+      "write_hits": 0,
+      "identity_hits": 2,
+      "top_lines": [
+        {
+          "line": 129,
+          "source": "(\"rf\",RandomForestClassifier(n_estimators=n,random_state=seed,n_jobs=-1,",
+          "score": 7
+        }
+      ]
+    },
+    {
+      "file": "15L_final_multiseed_robustness_validation.py",
+      "function": "per_seed_summary",
+      "score": 9,
+      "decision_hits": 0,
+      "write_hits": 1,
+      "identity_hits": 2,
+      "top_lines": [
+        {
+          "line": 298,
+          "source": "out_rows.append(",
+          "score": 5
+        }
+      ]
+    },
+    {
+      "file": "15L_final_multiseed_robustness_validation.py",
+      "function": "exact_two_sided_binomial_pvalue",
+      "score": 8,
+      "decision_hits": 1,
+      "write_hits": 1,
+      "identity_hits": 0,
+      "top_lines": [
+        {
+          "line": 144,
+          "source": "probs.append(pi)",
+          "score": 8
+        }
+      ]
+    },
+    {
+      "file": "15K_v2_context_preserving_direct_outcome_replanning.py",
+      "function": "get_exact_next",
+      "score": 8,
+      "decision_hits": 2,
+      "write_hits": 0,
+      "identity_hits": 0,
+      "top_lines": [
+        {
+          "line": 161,
+          "source": "def get_exact_next(base,e07,v4,mod,args,M,episode_state,action):",
+          "score": 5
+        }
+      ]
+    }
+  ],
+  "likely_logging_fields_seen_in_source": [
+    "CONTEXT",
+    "PLAN",
+    "SEED",
+    "Seed",
+    "action",
+    "context",
+    "failure1",
+    "failure2",
+    "failure3",
+    "history",
+    "horizon",
+    "plan",
+    "prob",
+    "seed",
+    "seed_base",
+    "seed_set",
+    "sequence",
+    "state",
+    "trial"
+  ],
+  "recommended_next_step": "Create a Stage 3-only instrumented runner that imports or copies the frozen 15L/15K-v2 policy logic unchanged, and logs the verified post-action-1 state plus plan/confidence variables at the exact KEEP-vs-REPLAN decision point. Reproduce the 300-episode Stage 2 benchmark before using the new log for Stage 3 training."
+}

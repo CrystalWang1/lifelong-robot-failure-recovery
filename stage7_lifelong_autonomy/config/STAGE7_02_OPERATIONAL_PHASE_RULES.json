@@ -1,0 +1,76 @@
+{
+  "experiment": "Stage7-02 operational phase-rule freeze",
+  "status": "STAGE7_02_OPERATIONAL_PHASE_RULES_FROZEN",
+  "development_only": true,
+  "stage7_final_seeds_used": false,
+  "total_stream_episodes": 1200,
+  "episode_reuse": false,
+  "phase_rules": {
+    "phase1": "First 200 non-JAM-first and non-IK-first episodes.",
+    "phase2": "First 200 JAM-first episodes excluding the hard target and same-family inverse source composition.",
+    "phase3": "First 200 episodes belonging to either the frozen hard target JAM->OBJECT_LOSS->IK or inverse JAM->IK->OBJECT_LOSS composition.",
+    "phase4": "First 200 remaining unused episodes after reserving Phase5.",
+    "phase5": "First 200 unused IK-first episodes; reserved before Phase4.",
+    "phase6": "All 200 deterministic remaining unused episodes."
+  },
+  "hard_target": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "hard_source": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+  "development_phase_counts": [
+    {
+      "phase": "PHASE1_FAMILIAR_BASELINE",
+      "n": 200,
+      "jam_first_rate": 0.0,
+      "ik_first_rate": 0.0,
+      "hard_target_rate": 0.0,
+      "hard_source_rate": 0.0,
+      "unique_compositions": 4
+    },
+    {
+      "phase": "PHASE2_JAM_FREQUENCY_SHIFT",
+      "n": 200,
+      "jam_first_rate": 1.0,
+      "ik_first_rate": 0.0,
+      "hard_target_rate": 0.0,
+      "hard_source_rate": 0.0,
+      "unique_compositions": 2
+    },
+    {
+      "phase": "PHASE3_HARD_COMPOSITION_BURST",
+      "n": 200,
+      "jam_first_rate": 1.0,
+      "ik_first_rate": 0.0,
+      "hard_target_rate": 0.5,
+      "hard_source_rate": 0.5,
+      "unique_compositions": 2
+    },
+    {
+      "phase": "PHASE4_MIXED_OPEN_WORLD",
+      "n": 200,
+      "jam_first_rate": 0.0,
+      "ik_first_rate": 0.5,
+      "hard_target_rate": 0.0,
+      "hard_source_rate": 0.0,
+      "unique_compositions": 8
+    },
+    {
+      "phase": "PHASE5_SECOND_DISTRIBUTION_SHIFT",
+      "n": 200,
+      "jam_first_rate": 0.0,
+      "ik_first_rate": 1.0,
+      "hard_target_rate": 0.0,
+      "hard_source_rate": 0.0,
+      "unique_compositions": 4
+    },
+    {
+      "phase": "PHASE6_RECOVERY_AND_RETENTION",
+      "n": 200,
+      "jam_first_rate": 0.0,
+      "ik_first_rate": 0.5,
+      "hard_target_rate": 0.0,
+      "hard_source_rate": 0.0,
+      "unique_compositions": 8
+    }
+  ],
+  "prohibition": "Rules are frozen before Stage7 final data. No phase-selection rule may be changed after final-seed generation begins.",
+  "next": "STAGE7_03_FINAL_LONG_HORIZON_RUN"
+}

@@ -1,0 +1,57 @@
+{
+  "experiment": "5A-02",
+  "created_at": "2026-10-21T12:56:13",
+  "purpose": "Establish that Stage 5 requires a new deployment shift with measurable headroom, and reserve development-only seeds for calibration without touching the final Stage 5 stream.",
+  "stage4_final": {
+    "stage3_rate": 0.8866666666666667,
+    "stage4_rate": 0.97,
+    "oracle_rate": 0.97,
+    "no_headroom_if_stage4_equals_oracle": true
+  },
+  "reason_for_new_regime": "The Stage 4 observable-memory policy matched the oracle on its clean prospective test. Replaying the same 0.09-0.13 m OOD family cannot demonstrate continual improvement. Stage 5 therefore introduces a stronger deployment shift using development-only calibration.",
+  "generator": {
+    "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\experiments\\14G_true_ood_slip_frozen_gate_validation.py",
+    "sha256": "750e0fb28ab252eb125a3963edabfd818c51e6ae34bb418a2d2569b5a3f374ed",
+    "audited_new_seeds_line": "[2530027, 2630027, 2730027, 2830027, 2930027]",
+    "audited_ood_min": 0.09,
+    "audited_ood_max": 0.13
+  },
+  "development_only_seeds": [
+    5030027,
+    5130027,
+    5230027
+  ],
+  "final_stage5_seeds_reserved_untouched": [
+    4030027,
+    4130027,
+    4230027,
+    4330027,
+    4430027,
+    4530027,
+    4630027,
+    4730027,
+    4830027,
+    4930027
+  ],
+  "candidate_development_ranges": [
+    {
+      "name": "moderate_shift",
+      "min_slip": 0.13,
+      "max_slip": 0.17
+    },
+    {
+      "name": "strong_shift",
+      "min_slip": 0.17,
+      "max_slip": 0.21
+    }
+  ],
+  "selection_rule_for_5A03": [
+    "Use development seeds only.",
+    "Prefer the mildest range where the frozen Stage 4 policy has clear but non-catastrophic headroom.",
+    "Reject a range if oracle success collapses so far that neither KEEP nor REPLAN can usually recover.",
+    "Reject a range if frozen Stage 4 remains essentially at oracle, because continual learning has no meaningful room to improve.",
+    "Do not inspect or run the preregistered final Stage 5 seed stream during calibration."
+  ],
+  "status": "PASS_HEADROOM_AUDIT",
+  "next_experiment": "5A-03: development-only severity calibration using the reserved development seeds; choose one non-catastrophic shifted regime before developing the factual-only online update rule."
+}

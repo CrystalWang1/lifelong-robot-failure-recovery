@@ -1,0 +1,32 @@
+{
+  "status": "STAGE7_01_PROTOCOL_FROZEN",
+  "repo": "C:\\robot_research\\robot_recovery_stage7_lifelong_autonomy",
+  "total_episodes": 1200,
+  "phases": 6,
+  "final_seeds": [
+    11030027,
+    11130027,
+    11230027,
+    11330027,
+    11430027,
+    11530027,
+    11630027,
+    11730027,
+    11830027,
+    11930027,
+    12030027,
+    12130027,
+    12230027,
+    12330027,
+    12430027,
+    12530027,
+    12630027,
+    12730027,
+    12830027,
+    12930027
+  ],
+  "final_seeds_used": false,
+  "memory_budget": 100,
+  "teacher_rule": "POST_VERIFIED_FAILURE",
+  "next": "STAGE7_02_IMPLEMENT_LONG_HORIZON_GENERATOR_AND_EVALUATOR"
+}

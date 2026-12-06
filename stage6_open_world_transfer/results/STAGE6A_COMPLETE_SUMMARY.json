@@ -1,0 +1,12 @@
+{
+  "status": "STAGE6A_COMPLETE_QUALIFIED_NEGATIVE_TRANSFER",
+  "selected_context": "JAM_FIRST_X3",
+  "stage4_success": 0.8,
+  "cold_start_stage5_success": 0.93,
+  "direct_transfer_stage5_success": 0.9233333333333333,
+  "oracle_success": 0.95,
+  "selected_transfer_rule": "NONE",
+  "preferred_future_initialization": "COLD_START_NO_PRIOR_DEPLOYMENT_MEMORY",
+  "final_stage6_seeds_used": false,
+  "next_stage": "6B"
+}

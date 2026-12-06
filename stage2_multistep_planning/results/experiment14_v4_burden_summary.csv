@@ -1,0 +1,5 @@
+true_remaining,n,mean_predicted_burden,mean_abs_error,median_abs_error
+3,60,2.0,1.0,1.0
+2,60,1.9995333333333332,0.0004666666666666671,0.0
+1,60,1.0,0.0,0.0
+0,60,0.0,0.0,0.0

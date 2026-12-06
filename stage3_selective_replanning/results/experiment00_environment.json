@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-10-19T16:23:51.947732+00:00",
+  "python_executable": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\.venv\\Scripts\\python.exe",
+  "python_version": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "numpy": null,
+    "pandas": null,
+    "scikit-learn": null,
+    "xgboost": null,
+    "joblib": null,
+    "pybullet": null,
+    "scipy": null
+  }
+}

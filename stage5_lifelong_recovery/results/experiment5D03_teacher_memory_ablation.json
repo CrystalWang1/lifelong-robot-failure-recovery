@@ -1,0 +1,73 @@
+{
+  "experiment": "Stage5 5D-03 teacher-memory retention ablation",
+  "development_only": true,
+  "new_stage5D_prospective_seeds_used": false,
+  "retain_teacher_memory": {
+    "policy": "RETAIN_TEACHER_MEMORY",
+    "retain_teacher_outcome": true,
+    "first_action_success_rate": 0.8983333333333333,
+    "final_success_rate": 0.9166666666666666,
+    "teacher_calls": 61,
+    "teacher_call_rate": 0.10166666666666667,
+    "teacher_successes": 11,
+    "final_memory_rows": 100
+  },
+  "no_teacher_memory": {
+    "policy": "NO_TEACHER_MEMORY",
+    "retain_teacher_outcome": false,
+    "first_action_success_rate": 0.8883333333333333,
+    "final_success_rate": 0.9166666666666666,
+    "teacher_calls": 67,
+    "teacher_call_rate": 0.11166666666666666,
+    "teacher_successes": 17,
+    "final_memory_rows": 100
+  },
+  "teacher_calls_saved_by_retention": 6,
+  "teacher_call_rate_reduction_pp": 0.9999999999999996,
+  "first_action_success_gain_pp": 1.0000000000000009,
+  "segments": [
+    {
+      "policy": "RETAIN_TEACHER_MEMORY",
+      "segment": "early_1_200",
+      "teacher_call_rate": 0.1,
+      "first_action_success_rate": 0.9,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "RETAIN_TEACHER_MEMORY",
+      "segment": "middle_201_400",
+      "teacher_call_rate": 0.095,
+      "first_action_success_rate": 0.905,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "RETAIN_TEACHER_MEMORY",
+      "segment": "late_401_600",
+      "teacher_call_rate": 0.11,
+      "first_action_success_rate": 0.89,
+      "final_success_rate": 0.9
+    },
+    {
+      "policy": "NO_TEACHER_MEMORY",
+      "segment": "early_1_200",
+      "teacher_call_rate": 0.1,
+      "first_action_success_rate": 0.9,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "NO_TEACHER_MEMORY",
+      "segment": "middle_201_400",
+      "teacher_call_rate": 0.115,
+      "first_action_success_rate": 0.885,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "NO_TEACHER_MEMORY",
+      "segment": "late_401_600",
+      "teacher_call_rate": 0.12,
+      "first_action_success_rate": 0.88,
+      "final_success_rate": 0.9
+    }
+  ],
+  "status": "PASS_5D03_TEACHER_MEMORY_ABLATION"
+}

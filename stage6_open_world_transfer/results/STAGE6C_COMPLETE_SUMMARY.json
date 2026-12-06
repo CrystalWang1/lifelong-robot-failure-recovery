@@ -1,0 +1,16 @@
+{
+  "status": "STAGE6C_COMPLETE_NULL_TRANSFER_REPRESENTATION_BOUNDARY",
+  "source_composition": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+  "target_composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "stage4_success": 0.0,
+  "cold_start_stage5_success": 0.88,
+  "source_memory_transfer_success": 0.88,
+  "oracle_success": 1.0,
+  "transfer_minus_cold_pp": 0.0,
+  "target_visibility_rate": 0.0,
+  "nearest_source_distance_mean": 1.874564917784872,
+  "frozen_local_radius": 0.5,
+  "classification": "NO_OPERATIONAL_TRANSFER_DUE_TO_LOCAL_SUPPORT_SEPARATION",
+  "final_stage6_seeds_used": false,
+  "next_stage": "6D"
+}

@@ -1,0 +1,2542 @@
+file,line,failure,enclosing_function,function_start,function_end,context
+experiments\01_kb_retrieval_baseline.py,203,TRANSIENT_ACTUATOR_JAM,infer_failure_family,201,208,"00193:     # Direct canonical action.
+00194:     if s in ACTIONS:
+00195:         return s
+00196: 
+00197:     # Numeric strings / ints are not decoded here without an explicit mapping.
+00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",
+00207:     }
+00208:     return mapping.get(action, ""UNKNOWN"")
+00209: 
+00210: 
+00211: def row_is_validated_positive(row: pd.Series, success_cols: list[str]) -> bool:
+00212:     """"""
+00213:     V26.15+ memory-safe rule:"
+experiments\01_kb_retrieval_baseline.py,204,POST_PLAN_TARGET_DISPLACEMENT,infer_failure_family,201,208,"00194:     if s in ACTIONS:
+00195:         return s
+00196: 
+00197:     # Numeric strings / ints are not decoded here without an explicit mapping.
+00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",
+00207:     }
+00208:     return mapping.get(action, ""UNKNOWN"")
+00209: 
+00210: 
+00211: def row_is_validated_positive(row: pd.Series, success_cols: list[str]) -> bool:
+00212:     """"""
+00213:     V26.15+ memory-safe rule:
+00214:       - any explicit success == 1 -> keep"
+experiments\01_kb_retrieval_baseline.py,205,TRANSIENT_IK_FAILURE,infer_failure_family,201,208,"00195:         return s
+00196: 
+00197:     # Numeric strings / ints are not decoded here without an explicit mapping.
+00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",
+00207:     }
+00208:     return mapping.get(action, ""UNKNOWN"")
+00209: 
+00210: 
+00211: def row_is_validated_positive(row: pd.Series, success_cols: list[str]) -> bool:
+00212:     """"""
+00213:     V26.15+ memory-safe rule:
+00214:       - any explicit success == 1 -> keep
+00215:       - all recognized success fields missing -> keep legacy validated row"
+experiments\01_kb_retrieval_baseline.py,206,POST_GRASP_OBJECT_LOSS,infer_failure_family,201,208,"00196: 
+00197:     # Numeric strings / ints are not decoded here without an explicit mapping.
+00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",
+00207:     }
+00208:     return mapping.get(action, ""UNKNOWN"")
+00209: 
+00210: 
+00211: def row_is_validated_positive(row: pd.Series, success_cols: list[str]) -> bool:
+00212:     """"""
+00213:     V26.15+ memory-safe rule:
+00214:       - any explicit success == 1 -> keep
+00215:       - all recognized success fields missing -> keep legacy validated row
+00216:       - otherwise -> drop"
+experiments\02_execution_retrieval_vs_stage1_xgb.py,84,TRANSIENT_ACTUATOR_JAM,<module>,1,834,"00074:     ""REPLAN_BASE_PATH"",
+00075:     ""SEARCH_AND_REOBSERVE"",
+00076:     ""CORRECT_BASE_POSE"",
+00077:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""RETRY_ARM_IK"",
+00079:     ""RETRY_MOTION"",
+00080:     ""REACQUIRE_OBJECT"",
+00081: ]
+00082: 
+00083: FOUR_SKILLS = {
+00084:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00085:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00086:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00087:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00088: }
+00089: ACTION_TO_FAILURE = {v: k for k, v in FOUR_SKILLS.items()}
+00090: 
+00091: ACTION_COLUMNS = [
+00092:     ""recovery_skill"",
+00093:     ""validated_action"",
+00094:     ""teacher_action"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,85,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,834,"00075:     ""SEARCH_AND_REOBSERVE"",
+00076:     ""CORRECT_BASE_POSE"",
+00077:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""RETRY_ARM_IK"",
+00079:     ""RETRY_MOTION"",
+00080:     ""REACQUIRE_OBJECT"",
+00081: ]
+00082: 
+00083: FOUR_SKILLS = {
+00084:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00085:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00086:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00087:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00088: }
+00089: ACTION_TO_FAILURE = {v: k for k, v in FOUR_SKILLS.items()}
+00090: 
+00091: ACTION_COLUMNS = [
+00092:     ""recovery_skill"",
+00093:     ""validated_action"",
+00094:     ""teacher_action"",
+00095:     ""selected_action"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,86,TRANSIENT_IK_FAILURE,<module>,1,834,"00076:     ""CORRECT_BASE_POSE"",
+00077:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""RETRY_ARM_IK"",
+00079:     ""RETRY_MOTION"",
+00080:     ""REACQUIRE_OBJECT"",
+00081: ]
+00082: 
+00083: FOUR_SKILLS = {
+00084:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00085:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00086:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00087:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00088: }
+00089: ACTION_TO_FAILURE = {v: k for k, v in FOUR_SKILLS.items()}
+00090: 
+00091: ACTION_COLUMNS = [
+00092:     ""recovery_skill"",
+00093:     ""validated_action"",
+00094:     ""teacher_action"",
+00095:     ""selected_action"",
+00096:     ""correct_action"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,87,POST_GRASP_OBJECT_LOSS,<module>,1,834,"00077:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""RETRY_ARM_IK"",
+00079:     ""RETRY_MOTION"",
+00080:     ""REACQUIRE_OBJECT"",
+00081: ]
+00082: 
+00083: FOUR_SKILLS = {
+00084:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00085:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00086:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00087:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00088: }
+00089: ACTION_TO_FAILURE = {v: k for k, v in FOUR_SKILLS.items()}
+00090: 
+00091: ACTION_COLUMNS = [
+00092:     ""recovery_skill"",
+00093:     ""validated_action"",
+00094:     ""teacher_action"",
+00095:     ""selected_action"",
+00096:     ""correct_action"",
+00097:     ""target_action"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,193,POST_GRASP_OBJECT_LOSS,normalized_failure,189,207,"00183:     if value is None or pd.isna(value):
+00184:         return None
+00185:     s = str(value).strip()
+00186:     return s if s in ACTIONS else None
+00187: 
+00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00197:             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",
+00198:             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",
+00199:         }
+00200:         s = aliases.get(s, s)
+00201:         if s in FOUR_SKILLS:
+00202:             return s
+00203: "
+experiments\02_execution_retrieval_vs_stage1_xgb.py,194,POST_GRASP_OBJECT_LOSS,normalized_failure,189,207,"00184:         return None
+00185:     s = str(value).strip()
+00186:     return s if s in ACTIONS else None
+00187: 
+00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00197:             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",
+00198:             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",
+00199:         }
+00200:         s = aliases.get(s, s)
+00201:         if s in FOUR_SKILLS:
+00202:             return s
+00203: 
+00204:     if action is not None:"
+experiments\02_execution_retrieval_vs_stage1_xgb.py,195,POST_PLAN_TARGET_DISPLACEMENT,normalized_failure,189,207,"00185:     s = str(value).strip()
+00186:     return s if s in ACTIONS else None
+00187: 
+00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00197:             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",
+00198:             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",
+00199:         }
+00200:         s = aliases.get(s, s)
+00201:         if s in FOUR_SKILLS:
+00202:             return s
+00203: 
+00204:     if action is not None:
+00205:         return ACTION_TO_FAILURE.get(action, ""UNKNOWN"")"
+experiments\02_execution_retrieval_vs_stage1_xgb.py,196,POST_PLAN_TARGET_DISPLACEMENT,normalized_failure,189,207,"00186:     return s if s in ACTIONS else None
+00187: 
+00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00197:             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",
+00198:             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",
+00199:         }
+00200:         s = aliases.get(s, s)
+00201:         if s in FOUR_SKILLS:
+00202:             return s
+00203: 
+00204:     if action is not None:
+00205:         return ACTION_TO_FAILURE.get(action, ""UNKNOWN"")
+00206: "
+experiments\02_execution_retrieval_vs_stage1_xgb.py,197,TRANSIENT_IK_FAILURE,normalized_failure,189,207,"00187: 
+00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00197:             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",
+00198:             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",
+00199:         }
+00200:         s = aliases.get(s, s)
+00201:         if s in FOUR_SKILLS:
+00202:             return s
+00203: 
+00204:     if action is not None:
+00205:         return ACTION_TO_FAILURE.get(action, ""UNKNOWN"")
+00206: 
+00207:     return ""UNKNOWN"""
+experiments\02_execution_retrieval_vs_stage1_xgb.py,198,TRANSIENT_ACTUATOR_JAM,normalized_failure,189,207,"00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00197:             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",
+00198:             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",
+00199:         }
+00200:         s = aliases.get(s, s)
+00201:         if s in FOUR_SKILLS:
+00202:             return s
+00203: 
+00204:     if action is not None:
+00205:         return ACTION_TO_FAILURE.get(action, ""UNKNOWN"")
+00206: 
+00207:     return ""UNKNOWN""
+00208: "
+experiments\03_matched_new_execution_baseline.py,94,TRANSIENT_ACTUATOR_JAM,<module>,1,1091,"00084:     ""observed_base_error_m"",
+00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"","
+experiments\03_matched_new_execution_baseline.py,95,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1091,"00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }"
+experiments\03_matched_new_execution_baseline.py,96,TRANSIENT_IK_FAILURE,<module>,1,1091,"00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: "
+experiments\03_matched_new_execution_baseline.py,97,POST_GRASP_OBJECT_LOSS,<module>,1,1091,"00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: "
+experiments\03_matched_new_execution_baseline.py,101,TRANSIENT_ACTUATOR_JAM,<module>,1,1091,"00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)"
+experiments\03_matched_new_execution_baseline.py,102,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1091,"00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)"
+experiments\03_matched_new_execution_baseline.py,103,TRANSIENT_IK_FAILURE,<module>,1,1091,"00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\03_matched_new_execution_baseline.py,104,POST_GRASP_OBJECT_LOSS,<module>,1,1091,"00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")
+00114:     return p.parse_args()"
+experiments\03_matched_new_execution_baseline_LIVE.py,94,TRANSIENT_ACTUATOR_JAM,<module>,1,1091,"00084:     ""observed_base_error_m"",
+00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"","
+experiments\03_matched_new_execution_baseline_LIVE.py,95,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1091,"00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }"
+experiments\03_matched_new_execution_baseline_LIVE.py,96,TRANSIENT_IK_FAILURE,<module>,1,1091,"00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: "
+experiments\03_matched_new_execution_baseline_LIVE.py,97,POST_GRASP_OBJECT_LOSS,<module>,1,1091,"00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: "
+experiments\03_matched_new_execution_baseline_LIVE.py,101,TRANSIENT_ACTUATOR_JAM,<module>,1,1091,"00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)"
+experiments\03_matched_new_execution_baseline_LIVE.py,102,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1091,"00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)"
+experiments\03_matched_new_execution_baseline_LIVE.py,103,TRANSIENT_IK_FAILURE,<module>,1,1091,"00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\03_matched_new_execution_baseline_LIVE.py,104,POST_GRASP_OBJECT_LOSS,<module>,1,1091,"00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")
+00114:     return p.parse_args()"
+experiments\03_matched_new_execution_baseline_v3.py,94,TRANSIENT_ACTUATOR_JAM,<module>,1,1167,"00084:     ""observed_base_error_m"",
+00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"","
+experiments\03_matched_new_execution_baseline_v3.py,95,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1167,"00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }"
+experiments\03_matched_new_execution_baseline_v3.py,96,TRANSIENT_IK_FAILURE,<module>,1,1167,"00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: "
+experiments\03_matched_new_execution_baseline_v3.py,97,POST_GRASP_OBJECT_LOSS,<module>,1,1167,"00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: "
+experiments\03_matched_new_execution_baseline_v3.py,101,TRANSIENT_ACTUATOR_JAM,<module>,1,1167,"00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)"
+experiments\03_matched_new_execution_baseline_v3.py,102,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1167,"00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)"
+experiments\03_matched_new_execution_baseline_v3.py,103,TRANSIENT_IK_FAILURE,<module>,1,1167,"00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\03_matched_new_execution_baseline_v3.py,104,POST_GRASP_OBJECT_LOSS,<module>,1,1167,"00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")
+00114:     return p.parse_args()"
+experiments\03_matched_new_execution_baseline_v4.py,94,TRANSIENT_ACTUATOR_JAM,<module>,1,1300,"00084:     ""observed_base_error_m"",
+00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"","
+experiments\03_matched_new_execution_baseline_v4.py,95,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1300,"00085:     ""ik_failed"",
+00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }"
+experiments\03_matched_new_execution_baseline_v4.py,96,TRANSIENT_IK_FAILURE,<module>,1,1300,"00086:     ""no_progress_count"",
+00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: "
+experiments\03_matched_new_execution_baseline_v4.py,97,POST_GRASP_OBJECT_LOSS,<module>,1,1300,"00087:     ""same_action_count"",
+00088:     ""last_action_changed_state"",
+00089:     ""state_change_magnitude"",
+00090:     ""repeated_no_progress_flag"",
+00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: "
+experiments\03_matched_new_execution_baseline_v4.py,101,TRANSIENT_ACTUATOR_JAM,<module>,1,1300,"00091: ]
+00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)"
+experiments\03_matched_new_execution_baseline_v4.py,102,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1300,"00092: 
+00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)"
+experiments\03_matched_new_execution_baseline_v4.py,103,TRANSIENT_IK_FAILURE,<module>,1,1300,"00093: FAILURE_TO_ACTION = {
+00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\03_matched_new_execution_baseline_v4.py,104,POST_GRASP_OBJECT_LOSS,<module>,1,1300,"00094:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00095:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00096:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00097:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00098: }
+00099: 
+00100: FAILURE_TO_EPISODE_FUNCTION = {
+00101:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00102:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00103:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00104:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00105: }
+00106: 
+00107: 
+00108: def parse_args():
+00109:     p = argparse.ArgumentParser()
+00110:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00111:     p.add_argument(""--seed"", type=int, default=64027)
+00112:     p.add_argument(""--top-k"", type=int, default=5)
+00113:     p.add_argument(""--gui"", action=""store_true"")
+00114:     return p.parse_args()"
+experiments\03_matched_new_execution_baseline_v5.py,95,TRANSIENT_ACTUATOR_JAM,<module>,1,1332,"00085:     ""observed_base_error_m"",
+00086:     ""ik_failed"",
+00087:     ""no_progress_count"",
+00088:     ""same_action_count"",
+00089:     ""last_action_changed_state"",
+00090:     ""state_change_magnitude"",
+00091:     ""repeated_no_progress_flag"",
+00092: ]
+00093: 
+00094: FAILURE_TO_ACTION = {
+00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"","
+experiments\03_matched_new_execution_baseline_v5.py,96,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1332,"00086:     ""ik_failed"",
+00087:     ""no_progress_count"",
+00088:     ""same_action_count"",
+00089:     ""last_action_changed_state"",
+00090:     ""state_change_magnitude"",
+00091:     ""repeated_no_progress_flag"",
+00092: ]
+00093: 
+00094: FAILURE_TO_ACTION = {
+00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00106: }"
+experiments\03_matched_new_execution_baseline_v5.py,97,TRANSIENT_IK_FAILURE,<module>,1,1332,"00087:     ""no_progress_count"",
+00088:     ""same_action_count"",
+00089:     ""last_action_changed_state"",
+00090:     ""state_change_magnitude"",
+00091:     ""repeated_no_progress_flag"",
+00092: ]
+00093: 
+00094: FAILURE_TO_ACTION = {
+00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00106: }
+00107: "
+experiments\03_matched_new_execution_baseline_v5.py,98,POST_GRASP_OBJECT_LOSS,<module>,1,1332,"00088:     ""same_action_count"",
+00089:     ""last_action_changed_state"",
+00090:     ""state_change_magnitude"",
+00091:     ""repeated_no_progress_flag"",
+00092: ]
+00093: 
+00094: FAILURE_TO_ACTION = {
+00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00106: }
+00107: 
+00108: "
+experiments\03_matched_new_execution_baseline_v5.py,102,TRANSIENT_ACTUATOR_JAM,<module>,1,1332,"00092: ]
+00093: 
+00094: FAILURE_TO_ACTION = {
+00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00106: }
+00107: 
+00108: 
+00109: def parse_args():
+00110:     p = argparse.ArgumentParser()
+00111:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00112:     p.add_argument(""--seed"", type=int, default=64027)"
+experiments\03_matched_new_execution_baseline_v5.py,103,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1332,"00093: 
+00094: FAILURE_TO_ACTION = {
+00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00106: }
+00107: 
+00108: 
+00109: def parse_args():
+00110:     p = argparse.ArgumentParser()
+00111:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00112:     p.add_argument(""--seed"", type=int, default=64027)
+00113:     p.add_argument(""--top-k"", type=int, default=5)"
+experiments\03_matched_new_execution_baseline_v5.py,104,TRANSIENT_IK_FAILURE,<module>,1,1332,"00094: FAILURE_TO_ACTION = {
+00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00106: }
+00107: 
+00108: 
+00109: def parse_args():
+00110:     p = argparse.ArgumentParser()
+00111:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00112:     p.add_argument(""--seed"", type=int, default=64027)
+00113:     p.add_argument(""--top-k"", type=int, default=5)
+00114:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\03_matched_new_execution_baseline_v5.py,105,POST_GRASP_OBJECT_LOSS,<module>,1,1332,"00095:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00096:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00097:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00098:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00099: }
+00100: 
+00101: FAILURE_TO_EPISODE_FUNCTION = {
+00102:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00103:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00104:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00105:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00106: }
+00107: 
+00108: 
+00109: def parse_args():
+00110:     p = argparse.ArgumentParser()
+00111:     p.add_argument(""--trials-per-failure"", type=int, default=5)
+00112:     p.add_argument(""--seed"", type=int, default=64027)
+00113:     p.add_argument(""--top-k"", type=int, default=5)
+00114:     p.add_argument(""--gui"", action=""store_true"")
+00115:     return p.parse_args()"
+experiments\03b_diagnose_live_result_semantics.py,37,TRANSIENT_ACTUATOR_JAM,main,24,106,"00027: 
+00028:     df = pd.read_csv(CSV)
+00029: 
+00030:     print(""="" * 120)
+00031:     print(""EXPERIMENT 03 RESULT-SEMANTICS DIAGNOSTIC"")
+00032:     print(""="" * 120)
+00033:     print(f""Input: {CSV}"")
+00034:     print()
+00035: 
+00036:     jam = df.loc[
+00037:         df[""failure_family""].astype(str).eq(""TRANSIENT_ACTUATOR_JAM"")
+00038:     ].copy()
+00039: 
+00040:     if jam.empty:
+00041:         raise RuntimeError(""No TRANSIENT_ACTUATOR_JAM rows found."")
+00042: 
+00043:     for selector in [""stage1_xgb"", ""kb_nn1"", ""kb_weighted_topk""]:
+00044:         g = jam.loc[jam[""selector""].astype(str).eq(selector)]
+00045:         if g.empty:
+00046:             continue
+00047: "
+experiments\04_train_value_model.py,118,TRANSIENT_ACTUATOR_JAM,<module>,1,1248,"00108: VALUE_MODEL_PATH = (
+00109:     ROOT / ""models"" / ""stage2_value_model_exp04.joblib""
+00110: )
+00111: 
+00112: DATA_DIR = ROOT / ""data""
+00113: RESULTS_DIR = ROOT / ""results""
+00114: MODELS_DIR = ROOT / ""models""
+00115: 
+00116: 
+00117: FAILURE_TO_ACTION = {
+00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"","
+experiments\04_train_value_model.py,119,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1248,"00109:     ROOT / ""models"" / ""stage2_value_model_exp04.joblib""
+00110: )
+00111: 
+00112: DATA_DIR = ROOT / ""data""
+00113: RESULTS_DIR = ROOT / ""results""
+00114: MODELS_DIR = ROOT / ""models""
+00115: 
+00116: 
+00117: FAILURE_TO_ACTION = {
+00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00129: }"
+experiments\04_train_value_model.py,120,TRANSIENT_IK_FAILURE,<module>,1,1248,"00110: )
+00111: 
+00112: DATA_DIR = ROOT / ""data""
+00113: RESULTS_DIR = ROOT / ""results""
+00114: MODELS_DIR = ROOT / ""models""
+00115: 
+00116: 
+00117: FAILURE_TO_ACTION = {
+00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00129: }
+00130: "
+experiments\04_train_value_model.py,121,POST_GRASP_OBJECT_LOSS,<module>,1,1248,"00111: 
+00112: DATA_DIR = ROOT / ""data""
+00113: RESULTS_DIR = ROOT / ""results""
+00114: MODELS_DIR = ROOT / ""models""
+00115: 
+00116: 
+00117: FAILURE_TO_ACTION = {
+00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00129: }
+00130: 
+00131: CANDIDATE_ACTIONS = ["
+experiments\04_train_value_model.py,125,TRANSIENT_ACTUATOR_JAM,<module>,1,1248,"00115: 
+00116: 
+00117: FAILURE_TO_ACTION = {
+00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00129: }
+00130: 
+00131: CANDIDATE_ACTIONS = [
+00132:     ""RETRY_MOTION"",
+00133:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00134:     ""RETRY_ARM_IK"",
+00135:     ""REACQUIRE_OBJECT"","
+experiments\04_train_value_model.py,126,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1248,"00116: 
+00117: FAILURE_TO_ACTION = {
+00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00129: }
+00130: 
+00131: CANDIDATE_ACTIONS = [
+00132:     ""RETRY_MOTION"",
+00133:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00134:     ""RETRY_ARM_IK"",
+00135:     ""REACQUIRE_OBJECT"",
+00136: ]"
+experiments\04_train_value_model.py,127,TRANSIENT_IK_FAILURE,<module>,1,1248,"00117: FAILURE_TO_ACTION = {
+00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00129: }
+00130: 
+00131: CANDIDATE_ACTIONS = [
+00132:     ""RETRY_MOTION"",
+00133:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00134:     ""RETRY_ARM_IK"",
+00135:     ""REACQUIRE_OBJECT"",
+00136: ]
+00137: "
+experiments\04_train_value_model.py,128,POST_GRASP_OBJECT_LOSS,<module>,1,1248,"00118:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00119:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00120:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00121:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00122: }
+00123: 
+00124: FAILURE_TO_EPISODE_FUNCTION = {
+00125:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00126:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00127:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00128:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00129: }
+00130: 
+00131: CANDIDATE_ACTIONS = [
+00132:     ""RETRY_MOTION"",
+00133:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00134:     ""RETRY_ARM_IK"",
+00135:     ""REACQUIRE_OBJECT"",
+00136: ]
+00137: 
+00138: "
+experiments\04_train_value_model_v2.py,74,TRANSIENT_ACTUATOR_JAM,<module>,1,907,"00064: STAGE1_SCRIPT = STAGE1_ROOT / ""experiments"" / ""research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py""
+00065: STAGE1_MODEL = STAGE1_ROOT / ""models"" / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00066: STAGE2_KB = ROOT / ""data"" / ""validated_recovery_kb.csv""
+00067: 
+00068: DATA_DIR = ROOT / ""data""
+00069: RESULTS_DIR = ROOT / ""results""
+00070: MODELS_DIR = ROOT / ""models""
+00071: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00072: 
+00073: FAILURE_TO_ACTION = {
+00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"","
+experiments\04_train_value_model_v2.py,75,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,907,"00065: STAGE1_MODEL = STAGE1_ROOT / ""models"" / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00066: STAGE2_KB = ROOT / ""data"" / ""validated_recovery_kb.csv""
+00067: 
+00068: DATA_DIR = ROOT / ""data""
+00069: RESULTS_DIR = ROOT / ""results""
+00070: MODELS_DIR = ROOT / ""models""
+00071: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00072: 
+00073: FAILURE_TO_ACTION = {
+00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00085: }"
+experiments\04_train_value_model_v2.py,76,TRANSIENT_IK_FAILURE,<module>,1,907,"00066: STAGE2_KB = ROOT / ""data"" / ""validated_recovery_kb.csv""
+00067: 
+00068: DATA_DIR = ROOT / ""data""
+00069: RESULTS_DIR = ROOT / ""results""
+00070: MODELS_DIR = ROOT / ""models""
+00071: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00072: 
+00073: FAILURE_TO_ACTION = {
+00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00085: }
+00086: "
+experiments\04_train_value_model_v2.py,77,POST_GRASP_OBJECT_LOSS,<module>,1,907,"00067: 
+00068: DATA_DIR = ROOT / ""data""
+00069: RESULTS_DIR = ROOT / ""results""
+00070: MODELS_DIR = ROOT / ""models""
+00071: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00072: 
+00073: FAILURE_TO_ACTION = {
+00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = ["
+experiments\04_train_value_model_v2.py,81,TRANSIENT_ACTUATOR_JAM,<module>,1,907,"00071: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00072: 
+00073: FAILURE_TO_ACTION = {
+00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = [
+00088:     ""RETRY_MOTION"",
+00089:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00090:     ""RETRY_ARM_IK"",
+00091:     ""REACQUIRE_OBJECT"","
+experiments\04_train_value_model_v2.py,82,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,907,"00072: 
+00073: FAILURE_TO_ACTION = {
+00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = [
+00088:     ""RETRY_MOTION"",
+00089:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00090:     ""RETRY_ARM_IK"",
+00091:     ""REACQUIRE_OBJECT"",
+00092: ]"
+experiments\04_train_value_model_v2.py,83,TRANSIENT_IK_FAILURE,<module>,1,907,"00073: FAILURE_TO_ACTION = {
+00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = [
+00088:     ""RETRY_MOTION"",
+00089:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00090:     ""RETRY_ARM_IK"",
+00091:     ""REACQUIRE_OBJECT"",
+00092: ]
+00093: "
+experiments\04_train_value_model_v2.py,84,POST_GRASP_OBJECT_LOSS,<module>,1,907,"00074:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00075:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00076:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00077:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00078: }
+00079: 
+00080: FAILURE_TO_EPISODE_FUNCTION = {
+00081:     ""TRANSIENT_ACTUATOR_JAM"": ""actuator_jam_episode"",
+00082:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""target_displacement_episode"",
+00083:     ""TRANSIENT_IK_FAILURE"": ""transient_ik_failure_episode"",
+00084:     ""POST_GRASP_OBJECT_LOSS"": ""post_grasp_object_loss_episode"",
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = [
+00088:     ""RETRY_MOTION"",
+00089:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00090:     ""RETRY_ARM_IK"",
+00091:     ""REACQUIRE_OBJECT"",
+00092: ]
+00093: 
+00094: "
+experiments\05_value_guided_search.py,85,TRANSIENT_ACTUATOR_JAM,<module>,1,888,"00075: STAGE2_KB = DATA_DIR / ""validated_recovery_kb.csv""
+00076: 
+00077: STAGE1_ROOT = ROOT.parent / ""pybullet_failure_recover_mir250_ur5""
+00078: STAGE1_MODEL = (
+00079:     STAGE1_ROOT
+00080:     / ""models""
+00081:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00082: )
+00083: 
+00084: FAILURE_TO_ACTION = {
+00085:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00086:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00087:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00088:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00089: }
+00090: 
+00091: CANDIDATE_ACTIONS = [
+00092:     ""RETRY_MOTION"",
+00093:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00094:     ""RETRY_ARM_IK"",
+00095:     ""REACQUIRE_OBJECT"","
+experiments\05_value_guided_search.py,86,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,888,"00076: 
+00077: STAGE1_ROOT = ROOT.parent / ""pybullet_failure_recover_mir250_ur5""
+00078: STAGE1_MODEL = (
+00079:     STAGE1_ROOT
+00080:     / ""models""
+00081:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00082: )
+00083: 
+00084: FAILURE_TO_ACTION = {
+00085:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00086:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00087:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00088:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00089: }
+00090: 
+00091: CANDIDATE_ACTIONS = [
+00092:     ""RETRY_MOTION"",
+00093:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00094:     ""RETRY_ARM_IK"",
+00095:     ""REACQUIRE_OBJECT"",
+00096: ]"
+experiments\05_value_guided_search.py,87,TRANSIENT_IK_FAILURE,<module>,1,888,"00077: STAGE1_ROOT = ROOT.parent / ""pybullet_failure_recover_mir250_ur5""
+00078: STAGE1_MODEL = (
+00079:     STAGE1_ROOT
+00080:     / ""models""
+00081:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00082: )
+00083: 
+00084: FAILURE_TO_ACTION = {
+00085:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00086:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00087:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00088:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00089: }
+00090: 
+00091: CANDIDATE_ACTIONS = [
+00092:     ""RETRY_MOTION"",
+00093:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00094:     ""RETRY_ARM_IK"",
+00095:     ""REACQUIRE_OBJECT"",
+00096: ]
+00097: "
+experiments\05_value_guided_search.py,88,POST_GRASP_OBJECT_LOSS,<module>,1,888,"00078: STAGE1_MODEL = (
+00079:     STAGE1_ROOT
+00080:     / ""models""
+00081:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00082: )
+00083: 
+00084: FAILURE_TO_ACTION = {
+00085:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00086:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00087:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00088:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00089: }
+00090: 
+00091: CANDIDATE_ACTIONS = [
+00092:     ""RETRY_MOTION"",
+00093:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00094:     ""RETRY_ARM_IK"",
+00095:     ""REACQUIRE_OBJECT"",
+00096: ]
+00097: 
+00098: "
+experiments\06_transition_aware_search.py,76,TRANSIENT_ACTUATOR_JAM,<module>,1,833,"00066: STAGE2_KB = DATA_DIR / ""validated_recovery_kb.csv""
+00067: 
+00068: STAGE1_ROOT = ROOT.parent / ""pybullet_failure_recover_mir250_ur5""
+00069: STAGE1_MODEL = (
+00070:     STAGE1_ROOT
+00071:     / ""models""
+00072:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00073: )
+00074: 
+00075: FAILURE_TO_ACTION = {
+00076:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00077:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00079:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00080: }
+00081: 
+00082: ACTION_TO_FAILURE = {
+00083:     action: failure
+00084:     for failure, action in FAILURE_TO_ACTION.items()
+00085: }
+00086: "
+experiments\06_transition_aware_search.py,77,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,833,"00067: 
+00068: STAGE1_ROOT = ROOT.parent / ""pybullet_failure_recover_mir250_ur5""
+00069: STAGE1_MODEL = (
+00070:     STAGE1_ROOT
+00071:     / ""models""
+00072:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00073: )
+00074: 
+00075: FAILURE_TO_ACTION = {
+00076:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00077:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00079:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00080: }
+00081: 
+00082: ACTION_TO_FAILURE = {
+00083:     action: failure
+00084:     for failure, action in FAILURE_TO_ACTION.items()
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = list(ACTION_TO_FAILURE.keys())"
+experiments\06_transition_aware_search.py,78,TRANSIENT_IK_FAILURE,<module>,1,833,"00068: STAGE1_ROOT = ROOT.parent / ""pybullet_failure_recover_mir250_ur5""
+00069: STAGE1_MODEL = (
+00070:     STAGE1_ROOT
+00071:     / ""models""
+00072:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00073: )
+00074: 
+00075: FAILURE_TO_ACTION = {
+00076:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00077:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00079:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00080: }
+00081: 
+00082: ACTION_TO_FAILURE = {
+00083:     action: failure
+00084:     for failure, action in FAILURE_TO_ACTION.items()
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = list(ACTION_TO_FAILURE.keys())
+00088: "
+experiments\06_transition_aware_search.py,79,POST_GRASP_OBJECT_LOSS,<module>,1,833,"00069: STAGE1_MODEL = (
+00070:     STAGE1_ROOT
+00071:     / ""models""
+00072:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00073: )
+00074: 
+00075: FAILURE_TO_ACTION = {
+00076:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00077:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00078:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00079:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00080: }
+00081: 
+00082: ACTION_TO_FAILURE = {
+00083:     action: failure
+00084:     for failure, action in FAILURE_TO_ACTION.items()
+00085: }
+00086: 
+00087: CANDIDATE_ACTIONS = list(ACTION_TO_FAILURE.keys())
+00088: 
+00089: "
+experiments\07_live_compound_execution.py,97,TRANSIENT_ACTUATOR_JAM,<module>,1,1285,"00087: STAGE1_MODEL = (
+00088:     STAGE1_ROOT
+00089:     / ""models""
+00090:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00091: )
+00092: 
+00093: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00094: STAGE2_KB = DATA_DIR / ""validated_recovery_kb.csv""
+00095: 
+00096: FAILURE_TO_ACTION = {
+00097:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00098:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00099:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00100:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00101: }
+00102: 
+00103: CANDIDATE_ACTIONS = [
+00104:     ""RETRY_MOTION"",
+00105:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00106:     ""RETRY_ARM_IK"",
+00107:     ""REACQUIRE_OBJECT"","
+experiments\07_live_compound_execution.py,98,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1285,"00088:     STAGE1_ROOT
+00089:     / ""models""
+00090:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00091: )
+00092: 
+00093: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00094: STAGE2_KB = DATA_DIR / ""validated_recovery_kb.csv""
+00095: 
+00096: FAILURE_TO_ACTION = {
+00097:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00098:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00099:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00100:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00101: }
+00102: 
+00103: CANDIDATE_ACTIONS = [
+00104:     ""RETRY_MOTION"",
+00105:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00106:     ""RETRY_ARM_IK"",
+00107:     ""REACQUIRE_OBJECT"",
+00108: ]"
+experiments\07_live_compound_execution.py,99,TRANSIENT_IK_FAILURE,<module>,1,1285,"00089:     / ""models""
+00090:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00091: )
+00092: 
+00093: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00094: STAGE2_KB = DATA_DIR / ""validated_recovery_kb.csv""
+00095: 
+00096: FAILURE_TO_ACTION = {
+00097:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00098:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00099:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00100:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00101: }
+00102: 
+00103: CANDIDATE_ACTIONS = [
+00104:     ""RETRY_MOTION"",
+00105:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00106:     ""RETRY_ARM_IK"",
+00107:     ""REACQUIRE_OBJECT"",
+00108: ]
+00109: "
+experiments\07_live_compound_execution.py,100,POST_GRASP_OBJECT_LOSS,<module>,1,1285,"00090:     / ""open_world_v26_18_four_skill_adaptive_xgb.joblib""
+00091: )
+00092: 
+00093: VALUE_MODEL_PATH = MODELS_DIR / ""stage2_value_model_exp04.joblib""
+00094: STAGE2_KB = DATA_DIR / ""validated_recovery_kb.csv""
+00095: 
+00096: FAILURE_TO_ACTION = {
+00097:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00098:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00099:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00100:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00101: }
+00102: 
+00103: CANDIDATE_ACTIONS = [
+00104:     ""RETRY_MOTION"",
+00105:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00106:     ""RETRY_ARM_IK"",
+00107:     ""REACQUIRE_OBJECT"",
+00108: ]
+00109: 
+00110: INCOMPATIBLE_UNORDERED_PAIR = frozenset("
+experiments\07_live_compound_execution.py,112,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1285,"00102: 
+00103: CANDIDATE_ACTIONS = [
+00104:     ""RETRY_MOTION"",
+00105:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00106:     ""RETRY_ARM_IK"",
+00107:     ""REACQUIRE_OBJECT"",
+00108: ]
+00109: 
+00110: INCOMPATIBLE_UNORDERED_PAIR = frozenset(
+00111:     {
+00112:         ""POST_PLAN_TARGET_DISPLACEMENT"",
+00113:         ""POST_GRASP_OBJECT_LOSS"",
+00114:     }
+00115: )
+00116: 
+00117: 
+00118: def parse_args():
+00119:     p = argparse.ArgumentParser()
+00120:     p.add_argument(""--trials-per-pair"", type=int, default=1)
+00121:     p.add_argument(""--seed"", type=int, default=87027)
+00122:     p.add_argument(""--top-k"", type=int, default=5)"
+experiments\07_live_compound_execution.py,113,POST_GRASP_OBJECT_LOSS,<module>,1,1285,"00103: CANDIDATE_ACTIONS = [
+00104:     ""RETRY_MOTION"",
+00105:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00106:     ""RETRY_ARM_IK"",
+00107:     ""REACQUIRE_OBJECT"",
+00108: ]
+00109: 
+00110: INCOMPATIBLE_UNORDERED_PAIR = frozenset(
+00111:     {
+00112:         ""POST_PLAN_TARGET_DISPLACEMENT"",
+00113:         ""POST_GRASP_OBJECT_LOSS"",
+00114:     }
+00115: )
+00116: 
+00117: 
+00118: def parse_args():
+00119:     p = argparse.ArgumentParser()
+00120:     p.add_argument(""--trials-per-pair"", type=int, default=1)
+00121:     p.add_argument(""--seed"", type=int, default=87027)
+00122:     p.add_argument(""--top-k"", type=int, default=5)
+00123:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\07_live_compound_execution.py,338,POST_GRASP_OBJECT_LOSS,inject_compound_faults,326,390,"00328:     Create one live world containing the physical/history cues needed by the
+00329:     ordered compound fault.
+00330: 
+00331:     Returns a mutable episode-state dictionary.
+00332:     """"""
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx[""planned_hover""].copy()
+00336:     displacement_kind = None
+00337: 
+00338:     if ""POST_GRASP_OBJECT_LOSS"" in active:
+00339:         # Establish pre-loss acquisition exactly as V26.18 does.
+00340:         acquire = mod.v24.execute_cartesian(
+00341:             ctx[""robot""],
+00342:             ctx[""planner""],
+00343:             ctx[""planned_hover""],
+00344:             ctx[""quat""],
+00345:         )
+00346: 
+00347:         acquire_error = float(
+00348:             np.linalg.norm("
+experiments\07_live_compound_execution.py,370,POST_GRASP_OBJECT_LOSS,inject_compound_faults,326,390,"00360:         dropped_cell, shift_m = mod.sample_post_grasp_loss(
+00361:             ctx[""cell_id""],
+00362:             rng,
+00363:             args,
+00364:         )
+00365: 
+00366:         actual_hover = (
+00367:             np.asarray(dropped_cell, dtype=float)
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],
+00375:             rng,
+00376:             args,
+00377:         )
+00378: 
+00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)"
+experiments\07_live_compound_execution.py,372,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,326,390,"00362:             rng,
+00363:             args,
+00364:         )
+00365: 
+00366:         actual_hover = (
+00367:             np.asarray(dropped_cell, dtype=float)
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],
+00375:             rng,
+00376:             args,
+00377:         )
+00378: 
+00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)
+00381:             + np.array([0.0, 0.0, args.hover_height])
+00382:         )"
+experiments\07_live_compound_execution.py,383,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,326,390,"00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],
+00375:             rng,
+00376:             args,
+00377:         )
+00378: 
+00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)
+00381:             + np.array([0.0, 0.0, args.hover_height])
+00382:         )
+00383:         displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT""
+00384: 
+00385:     return {
+00386:         ""active_failures"": active,
+00387:         ""physical_shift_m"": float(shift_m),
+00388:         ""actual_hover"": np.asarray(actual_hover, dtype=float),
+00389:         ""displacement_kind"": displacement_kind,
+00390:     }
+00391: 
+00392: 
+00393: def observe_state(mod, ctx, episode_state, features, args):"
+experiments\07_live_compound_execution.py,408,TRANSIENT_ACTUATOR_JAM,observe_state,393,454,"00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state[""physical_shift_m""])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: 
+00406:     no_progress = (
+00407:         int(args.progress_patience)
+00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )
+00417: 
+00418:     if ""ik_failed"" in state:"
+experiments\07_live_compound_execution.py,587,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,572,628,"00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state[""physical_shift_m""])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: 
+00585:     no_progress = (
+00586:         int(args.progress_patience)
+00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )
+00596: 
+00597:     if ""ik_failed"" in state:"
+experiments\07_live_compound_execution.py,420,TRANSIENT_IK_FAILURE,observe_state,393,454,"00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )
+00417: 
+00418:     if ""ik_failed"" in state:
+00419:         state[""ik_failed""] = float(
+00420:             ""TRANSIENT_IK_FAILURE"" in active
+00421:         )
+00422: 
+00423:     if ""no_progress_count"" in state:
+00424:         state[""no_progress_count""] = float(no_progress)
+00425: 
+00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float("
+experiments\07_live_compound_execution.py,431,TRANSIENT_ACTUATOR_JAM,observe_state,393,454,"00421:         )
+00422: 
+00423:     if ""no_progress_count"" in state:
+00424:         state[""no_progress_count""] = float(no_progress)
+00425: 
+00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:
+00440:         state[""state_change_magnitude""] = (
+00441:             shift"
+experiments\07_live_compound_execution.py,436,POST_GRASP_OBJECT_LOSS,observe_state,393,454,"00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:
+00440:         state[""state_change_magnitude""] = (
+00441:             shift
+00442:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00443:             else 0.0
+00444:         )
+00445: 
+00446:     return {"
+experiments\07_live_compound_execution.py,442,POST_GRASP_OBJECT_LOSS,observe_state,393,454,"00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:
+00440:         state[""state_change_magnitude""] = (
+00441:             shift
+00442:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00443:             else 0.0
+00444:         )
+00445: 
+00446:     return {
+00447:         f: float(
+00448:             state.get(
+00449:                 f,
+00450:                 mod.v24.HISTORY_DEFAULTS.get(f, 0.0),
+00451:             )
+00452:         )"
+experiments\07_live_compound_execution.py,599,TRANSIENT_IK_FAILURE,observe_state_without_ctx,572,628,"00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )
+00596: 
+00597:     if ""ik_failed"" in state:
+00598:         state[""ik_failed""] = float(
+00599:             ""TRANSIENT_IK_FAILURE"" in active
+00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:"
+experiments\07_live_compound_execution.py,607,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,572,628,"00597:     if ""ik_failed"" in state:
+00598:         state[""ik_failed""] = float(
+00599:             ""TRANSIENT_IK_FAILURE"" in active
+00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = (
+00615:             shift
+00616:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00617:             else 0.0"
+experiments\07_live_compound_execution.py,611,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,572,628,"00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = (
+00615:             shift
+00616:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00617:             else 0.0
+00618:         )
+00619: 
+00620:     return {
+00621:         f: float("
+experiments\07_live_compound_execution.py,616,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,572,628,"00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = (
+00615:             shift
+00616:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00617:             else 0.0
+00618:         )
+00619: 
+00620:     return {
+00621:         f: float(
+00622:             state.get(
+00623:                 f,
+00624:                 mod.v24.HISTORY_DEFAULTS.get(f, 0.0),
+00625:             )
+00626:         )"
+experiments\07_live_compound_execution.py,828,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,718,844,"00818:     low_level_success = int(
+00819:         error <= args.verify_tolerance
+00820:     )
+00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: 
+00827:         if cleared_failure in {
+00828:             ""POST_PLAN_TARGET_DISPLACEMENT"",
+00829:             ""POST_GRASP_OBJECT_LOSS"",
+00830:         }:
+00831:             # The plan/reference is now aligned with the newly observed object.
+00832:             ctx[""planned_hover""] = np.asarray(
+00833:                 episode_state[""actual_hover""],
+00834:                 dtype=float,
+00835:             ).copy()
+00836: 
+00837:     return {
+00838:         ""action"": action,"
+experiments\07_live_compound_execution.py,829,POST_GRASP_OBJECT_LOSS,execute_credited_action,718,844,"00819:         error <= args.verify_tolerance
+00820:     )
+00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: 
+00827:         if cleared_failure in {
+00828:             ""POST_PLAN_TARGET_DISPLACEMENT"",
+00829:             ""POST_GRASP_OBJECT_LOSS"",
+00830:         }:
+00831:             # The plan/reference is now aligned with the newly observed object.
+00832:             ctx[""planned_hover""] = np.asarray(
+00833:                 episode_state[""actual_hover""],
+00834:                 dtype=float,
+00835:             ).copy()
+00836: 
+00837:     return {
+00838:         ""action"": action,
+00839:         ""expected_action"": expected,"
+experiments\09_history_aware_search.py,183,POST_GRASP_OBJECT_LOSS,inject_single_cue,178,244,"00173:         features,
+00174:         args,
+00175:     )
+00176: 
+00177: 
+00178: def inject_single_cue(exp07, mod, ctx, failure, rng, args):
+00179:     """"""
+00180:     Build a one-component observable cue in the same live world.
+00181:     This is used ONLY to generate history h1 before the full compound state h2.
+00182:     """"""
+00183:     if failure == ""POST_GRASP_OBJECT_LOSS"":
+00184:         acquire = mod.v24.execute_cartesian(
+00185:             ctx[""robot""],
+00186:             ctx[""planner""],
+00187:             ctx[""planned_hover""],
+00188:             ctx[""quat""],
+00189:         )
+00190: 
+00191:         acquire_error = float(
+00192:             np.linalg.norm(
+00193:                 np.asarray(acquire[""final_tcp""], dtype=float)"
+experiments\09_history_aware_search.py,219,POST_PLAN_TARGET_DISPLACEMENT,inject_single_cue,178,244,"00209:         return {
+00210:             ""active_failures"": [failure],
+00211:             ""physical_shift_m"": float(shift),
+00212:             ""actual_hover"": (
+00213:                 np.asarray(dropped, dtype=float)
+00214:                 + np.array([0.0, 0.0, args.hover_height])
+00215:             ),
+00216:             ""displacement_kind"": failure,
+00217:         }
+00218: 
+00219:     if failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00220:         actual_cell, shift = mod.sample_target_displacement(
+00221:             ctx[""cell_id""],
+00222:             rng,
+00223:             args,
+00224:         )
+00225: 
+00226:         return {
+00227:             ""active_failures"": [failure],
+00228:             ""physical_shift_m"": float(shift),
+00229:             ""actual_hover"": ("
+experiments\09_history_aware_search.py,273,POST_GRASP_OBJECT_LOSS,extend_to_compound,247,330,"00263:     result = {
+00264:         ""active_failures"": active,
+00265:         ""physical_shift_m"": float(first_state[""physical_shift_m""]),
+00266:         ""actual_hover"": np.asarray(
+00267:             first_state[""actual_hover""],
+00268:             dtype=float,
+00269:         ),
+00270:         ""displacement_kind"": first_state[""displacement_kind""],
+00271:     }
+00272: 
+00273:     if second_failure == ""POST_GRASP_OBJECT_LOSS"":
+00274:         if result[""displacement_kind""] is not None:
+00275:             raise RuntimeError(
+00276:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00277:             )
+00278: 
+00279:         acquire = mod.v24.execute_cartesian(
+00280:             ctx[""robot""],
+00281:             ctx[""planner""],
+00282:             ctx[""planned_hover""],
+00283:             ctx[""quat""],"
+experiments\09_history_aware_search.py,311,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,247,330,"00301:             args,
+00302:         )
+00303: 
+00304:         result[""physical_shift_m""] = float(shift)
+00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )
+00309:         result[""displacement_kind""] = second_failure
+00310: 
+00311:     elif second_failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00312:         if result[""displacement_kind""] is not None:
+00313:             raise RuntimeError(
+00314:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement(
+00318:             ctx[""cell_id""],
+00319:             rng,
+00320:             args,
+00321:         )"
+experiments\10_transition_value_adaptation.py,96,TRANSIENT_ACTUATOR_JAM,<module>,1,1413,"00086: STAGE1_ROOT = ROOT.parent / ""pybullet_failure_recover_mir250_ur5""
+00087: 
+00088: CANDIDATE_ACTIONS = [
+00089:     ""RETRY_MOTION"",
+00090:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00091:     ""RETRY_ARM_IK"",
+00092:     ""REACQUIRE_OBJECT"",
+00093: ]
+00094: 
+00095: FAILURE_TO_ACTION = {
+00096:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00097:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00098:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00099:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00100: }
+00101: 
+00102: 
+00103: def parse_args():
+00104:     p = argparse.ArgumentParser()
+00105:     p.add_argument(""--train-fraction"", type=float, default=0.70)
+00106:     p.add_argument(""--seed"", type=int, default=109027)"
+experiments\10_transition_value_adaptation.py,97,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1413,"00087: 
+00088: CANDIDATE_ACTIONS = [
+00089:     ""RETRY_MOTION"",
+00090:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00091:     ""RETRY_ARM_IK"",
+00092:     ""REACQUIRE_OBJECT"",
+00093: ]
+00094: 
+00095: FAILURE_TO_ACTION = {
+00096:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00097:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00098:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00099:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00100: }
+00101: 
+00102: 
+00103: def parse_args():
+00104:     p = argparse.ArgumentParser()
+00105:     p.add_argument(""--train-fraction"", type=float, default=0.70)
+00106:     p.add_argument(""--seed"", type=int, default=109027)
+00107:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\10_transition_value_adaptation.py,98,TRANSIENT_IK_FAILURE,<module>,1,1413,"00088: CANDIDATE_ACTIONS = [
+00089:     ""RETRY_MOTION"",
+00090:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00091:     ""RETRY_ARM_IK"",
+00092:     ""REACQUIRE_OBJECT"",
+00093: ]
+00094: 
+00095: FAILURE_TO_ACTION = {
+00096:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00097:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00098:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00099:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00100: }
+00101: 
+00102: 
+00103: def parse_args():
+00104:     p = argparse.ArgumentParser()
+00105:     p.add_argument(""--train-fraction"", type=float, default=0.70)
+00106:     p.add_argument(""--seed"", type=int, default=109027)
+00107:     p.add_argument(""--gui"", action=""store_true"")
+00108:     p.add_argument("
+experiments\10_transition_value_adaptation.py,99,POST_GRASP_OBJECT_LOSS,<module>,1,1413,"00089:     ""RETRY_MOTION"",
+00090:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00091:     ""RETRY_ARM_IK"",
+00092:     ""REACQUIRE_OBJECT"",
+00093: ]
+00094: 
+00095: FAILURE_TO_ACTION = {
+00096:     ""TRANSIENT_ACTUATOR_JAM"": ""RETRY_MOTION"",
+00097:     ""POST_PLAN_TARGET_DISPLACEMENT"": ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00098:     ""TRANSIENT_IK_FAILURE"": ""RETRY_ARM_IK"",
+00099:     ""POST_GRASP_OBJECT_LOSS"": ""REACQUIRE_OBJECT"",
+00100: }
+00101: 
+00102: 
+00103: def parse_args():
+00104:     p = argparse.ArgumentParser()
+00105:     p.add_argument(""--train-fraction"", type=float, default=0.70)
+00106:     p.add_argument(""--seed"", type=int, default=109027)
+00107:     p.add_argument(""--gui"", action=""store_true"")
+00108:     p.add_argument(
+00109:         ""--retention-threshold"","
+experiments\13_three_step_learned_search.py,57,TRANSIENT_ACTUATOR_JAM,<module>,1,420,"00047: TRANSITION_PATH = MODELS / ""stage2_learned_transition_model_exp12.joblib""
+00048: BURDEN_PATH = MODELS / ""stage2_residual_burden_model_exp12.joblib""
+00049: 
+00050: ACTIONS = [
+00051:     ""RETRY_MOTION"",
+00052:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00053:     ""RETRY_ARM_IK"",
+00054:     ""REACQUIRE_OBJECT"",
+00055: ]
+00056: 
+00057: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00058: IK = ""TRANSIENT_IK_FAILURE""
+00059: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00060: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00061: 
+00062: 
+00063: def parse_args():
+00064:     p = argparse.ArgumentParser()
+00065:     p.add_argument(""--trials-per-triple"", type=int, default=5)
+00066:     p.add_argument(""--seed"", type=int, default=130027)
+00067:     p.add_argument(""--gui"", action=""store_true"")"
+experiments\13_three_step_learned_search.py,58,TRANSIENT_IK_FAILURE,<module>,1,420,"00048: BURDEN_PATH = MODELS / ""stage2_residual_burden_model_exp12.joblib""
+00049: 
+00050: ACTIONS = [
+00051:     ""RETRY_MOTION"",
+00052:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00053:     ""RETRY_ARM_IK"",
+00054:     ""REACQUIRE_OBJECT"",
+00055: ]
+00056: 
+00057: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00058: IK = ""TRANSIENT_IK_FAILURE""
+00059: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00060: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00061: 
+00062: 
+00063: def parse_args():
+00064:     p = argparse.ArgumentParser()
+00065:     p.add_argument(""--trials-per-triple"", type=int, default=5)
+00066:     p.add_argument(""--seed"", type=int, default=130027)
+00067:     p.add_argument(""--gui"", action=""store_true"")
+00068:     return p.parse_args()"
+experiments\13_three_step_learned_search.py,59,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,420,"00049: 
+00050: ACTIONS = [
+00051:     ""RETRY_MOTION"",
+00052:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00053:     ""RETRY_ARM_IK"",
+00054:     ""REACQUIRE_OBJECT"",
+00055: ]
+00056: 
+00057: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00058: IK = ""TRANSIENT_IK_FAILURE""
+00059: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00060: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00061: 
+00062: 
+00063: def parse_args():
+00064:     p = argparse.ArgumentParser()
+00065:     p.add_argument(""--trials-per-triple"", type=int, default=5)
+00066:     p.add_argument(""--seed"", type=int, default=130027)
+00067:     p.add_argument(""--gui"", action=""store_true"")
+00068:     return p.parse_args()
+00069: "
+experiments\13_three_step_learned_search.py,60,POST_GRASP_OBJECT_LOSS,<module>,1,420,"00050: ACTIONS = [
+00051:     ""RETRY_MOTION"",
+00052:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00053:     ""RETRY_ARM_IK"",
+00054:     ""REACQUIRE_OBJECT"",
+00055: ]
+00056: 
+00057: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00058: IK = ""TRANSIENT_IK_FAILURE""
+00059: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00060: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00061: 
+00062: 
+00063: def parse_args():
+00064:     p = argparse.ArgumentParser()
+00065:     p.add_argument(""--trials-per-triple"", type=int, default=5)
+00066:     p.add_argument(""--seed"", type=int, default=130027)
+00067:     p.add_argument(""--gui"", action=""store_true"")
+00068:     return p.parse_args()
+00069: 
+00070: "
+experiments\14_horizon_failure_diagnostic_v4.py,24,TRANSIENT_ACTUATOR_JAM,<module>,1,179,"00014: 
+00015: ROOT=Path(__file__).resolve().parents[1]
+00016: RESULTS=ROOT/'results'; MODELS=ROOT/'models'
+00017: EXP07=ROOT/'experiments'/'07_live_compound_execution.py'
+00018: EXP09=ROOT/'experiments'/'09_history_aware_search.py'
+00019: STAGE1=ROOT.parent/'pybullet_failure_recover_mir250_ur5'
+00020: VALUE=MODELS/'stage2_transition_adapted_value_exp10.joblib'
+00021: TRANS=MODELS/'stage2_learned_transition_model_exp12.joblib'
+00022: BURDEN=MODELS/'stage2_residual_burden_model_exp12.joblib'
+00023: ACTIONS=['RETRY_MOTION','REPLAN_ARM_TO_OBSERVED_OBJECT','RETRY_ARM_IK','REACQUIRE_OBJECT']
+00024: JAM='TRANSIENT_ACTUATOR_JAM'; IK='TRANSIENT_IK_FAILURE'; TARGET='POST_PLAN_TARGET_DISPLACEMENT'; LOSS='POST_GRASP_OBJECT_LOSS'
+00025: 
+00026: def args_parse():
+00027:     p=argparse.ArgumentParser(); p.add_argument('--trials-per-triple',type=int,default=5); p.add_argument('--seed',type=int,default=130027); p.add_argument('--gui',action='store_true'); return p.parse_args()
+00028: 
+00029: def ensure_pybullet():
+00030:     try:
+00031:         import pybullet; return
+00032:     except Exception: pass
+00033:     py=STAGE1/'.venv'/'Scripts'/'python.exe'
+00034:     if os.environ.get('EXP14V4_REEXEC')=='1': raise RuntimeError('PyBullet unavailable after re-exec')"
+experiments\14_horizon_failure_diagnostic_v4.py,24,TRANSIENT_IK_FAILURE,<module>,1,179,"00014: 
+00015: ROOT=Path(__file__).resolve().parents[1]
+00016: RESULTS=ROOT/'results'; MODELS=ROOT/'models'
+00017: EXP07=ROOT/'experiments'/'07_live_compound_execution.py'
+00018: EXP09=ROOT/'experiments'/'09_history_aware_search.py'
+00019: STAGE1=ROOT.parent/'pybullet_failure_recover_mir250_ur5'
+00020: VALUE=MODELS/'stage2_transition_adapted_value_exp10.joblib'
+00021: TRANS=MODELS/'stage2_learned_transition_model_exp12.joblib'
+00022: BURDEN=MODELS/'stage2_residual_burden_model_exp12.joblib'
+00023: ACTIONS=['RETRY_MOTION','REPLAN_ARM_TO_OBSERVED_OBJECT','RETRY_ARM_IK','REACQUIRE_OBJECT']
+00024: JAM='TRANSIENT_ACTUATOR_JAM'; IK='TRANSIENT_IK_FAILURE'; TARGET='POST_PLAN_TARGET_DISPLACEMENT'; LOSS='POST_GRASP_OBJECT_LOSS'
+00025: 
+00026: def args_parse():
+00027:     p=argparse.ArgumentParser(); p.add_argument('--trials-per-triple',type=int,default=5); p.add_argument('--seed',type=int,default=130027); p.add_argument('--gui',action='store_true'); return p.parse_args()
+00028: 
+00029: def ensure_pybullet():
+00030:     try:
+00031:         import pybullet; return
+00032:     except Exception: pass
+00033:     py=STAGE1/'.venv'/'Scripts'/'python.exe'
+00034:     if os.environ.get('EXP14V4_REEXEC')=='1': raise RuntimeError('PyBullet unavailable after re-exec')"
+experiments\14_horizon_failure_diagnostic_v4.py,24,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,179,"00014: 
+00015: ROOT=Path(__file__).resolve().parents[1]
+00016: RESULTS=ROOT/'results'; MODELS=ROOT/'models'
+00017: EXP07=ROOT/'experiments'/'07_live_compound_execution.py'
+00018: EXP09=ROOT/'experiments'/'09_history_aware_search.py'
+00019: STAGE1=ROOT.parent/'pybullet_failure_recover_mir250_ur5'
+00020: VALUE=MODELS/'stage2_transition_adapted_value_exp10.joblib'
+00021: TRANS=MODELS/'stage2_learned_transition_model_exp12.joblib'
+00022: BURDEN=MODELS/'stage2_residual_burden_model_exp12.joblib'
+00023: ACTIONS=['RETRY_MOTION','REPLAN_ARM_TO_OBSERVED_OBJECT','RETRY_ARM_IK','REACQUIRE_OBJECT']
+00024: JAM='TRANSIENT_ACTUATOR_JAM'; IK='TRANSIENT_IK_FAILURE'; TARGET='POST_PLAN_TARGET_DISPLACEMENT'; LOSS='POST_GRASP_OBJECT_LOSS'
+00025: 
+00026: def args_parse():
+00027:     p=argparse.ArgumentParser(); p.add_argument('--trials-per-triple',type=int,default=5); p.add_argument('--seed',type=int,default=130027); p.add_argument('--gui',action='store_true'); return p.parse_args()
+00028: 
+00029: def ensure_pybullet():
+00030:     try:
+00031:         import pybullet; return
+00032:     except Exception: pass
+00033:     py=STAGE1/'.venv'/'Scripts'/'python.exe'
+00034:     if os.environ.get('EXP14V4_REEXEC')=='1': raise RuntimeError('PyBullet unavailable after re-exec')"
+experiments\14_horizon_failure_diagnostic_v4.py,24,POST_GRASP_OBJECT_LOSS,<module>,1,179,"00014: 
+00015: ROOT=Path(__file__).resolve().parents[1]
+00016: RESULTS=ROOT/'results'; MODELS=ROOT/'models'
+00017: EXP07=ROOT/'experiments'/'07_live_compound_execution.py'
+00018: EXP09=ROOT/'experiments'/'09_history_aware_search.py'
+00019: STAGE1=ROOT.parent/'pybullet_failure_recover_mir250_ur5'
+00020: VALUE=MODELS/'stage2_transition_adapted_value_exp10.joblib'
+00021: TRANS=MODELS/'stage2_learned_transition_model_exp12.joblib'
+00022: BURDEN=MODELS/'stage2_residual_burden_model_exp12.joblib'
+00023: ACTIONS=['RETRY_MOTION','REPLAN_ARM_TO_OBSERVED_OBJECT','RETRY_ARM_IK','REACQUIRE_OBJECT']
+00024: JAM='TRANSIENT_ACTUATOR_JAM'; IK='TRANSIENT_IK_FAILURE'; TARGET='POST_PLAN_TARGET_DISPLACEMENT'; LOSS='POST_GRASP_OBJECT_LOSS'
+00025: 
+00026: def args_parse():
+00027:     p=argparse.ArgumentParser(); p.add_argument('--trials-per-triple',type=int,default=5); p.add_argument('--seed',type=int,default=130027); p.add_argument('--gui',action='store_true'); return p.parse_args()
+00028: 
+00029: def ensure_pybullet():
+00030:     try:
+00031:         import pybullet; return
+00032:     except Exception: pass
+00033:     py=STAGE1/'.venv'/'Scripts'/'python.exe'
+00034:     if os.environ.get('EXP14V4_REEXEC')=='1': raise RuntimeError('PyBullet unavailable after re-exec')"
+experiments\15A_burden_horizon_adaptation_v2.py,67,TRANSIENT_ACTUATOR_JAM,<module>,1,1171,"00057: 
+00058: OUT_MODEL = MODELS / ""stage2_residual_burden_model_exp15A.joblib""
+00059: 
+00060: ACTIONS = [
+00061:     ""RETRY_MOTION"",
+00062:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00063:     ""RETRY_ARM_IK"",
+00064:     ""REACQUIRE_OBJECT"",
+00065: ]
+00066: 
+00067: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00068: IK = ""TRANSIENT_IK_FAILURE""
+00069: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00070: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00071: 
+00072: 
+00073: def parse_args():
+00074:     p = argparse.ArgumentParser()
+00075:     p.add_argument(""--train-trials-per-triple"", type=int, default=5)
+00076:     p.add_argument(""--test-trials-per-triple"", type=int, default=5)
+00077:     p.add_argument(""--train-seed"", type=int, default=350027)"
+experiments\15A_burden_horizon_adaptation_v2.py,68,TRANSIENT_IK_FAILURE,<module>,1,1171,"00058: OUT_MODEL = MODELS / ""stage2_residual_burden_model_exp15A.joblib""
+00059: 
+00060: ACTIONS = [
+00061:     ""RETRY_MOTION"",
+00062:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00063:     ""RETRY_ARM_IK"",
+00064:     ""REACQUIRE_OBJECT"",
+00065: ]
+00066: 
+00067: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00068: IK = ""TRANSIENT_IK_FAILURE""
+00069: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00070: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00071: 
+00072: 
+00073: def parse_args():
+00074:     p = argparse.ArgumentParser()
+00075:     p.add_argument(""--train-trials-per-triple"", type=int, default=5)
+00076:     p.add_argument(""--test-trials-per-triple"", type=int, default=5)
+00077:     p.add_argument(""--train-seed"", type=int, default=350027)
+00078:     p.add_argument(""--test-seed"", type=int, default=130027)"
+experiments\15A_burden_horizon_adaptation_v2.py,69,POST_PLAN_TARGET_DISPLACEMENT,<module>,1,1171,"00059: 
+00060: ACTIONS = [
+00061:     ""RETRY_MOTION"",
+00062:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00063:     ""RETRY_ARM_IK"",
+00064:     ""REACQUIRE_OBJECT"",
+00065: ]
+00066: 
+00067: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00068: IK = ""TRANSIENT_IK_FAILURE""
+00069: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00070: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00071: 
+00072: 
+00073: def parse_args():
+00074:     p = argparse.ArgumentParser()
+00075:     p.add_argument(""--train-trials-per-triple"", type=int, default=5)
+00076:     p.add_argument(""--test-trials-per-triple"", type=int, default=5)
+00077:     p.add_argument(""--train-seed"", type=int, default=350027)
+00078:     p.add_argument(""--test-seed"", type=int, default=130027)
+00079:     p.add_argument(""--model-seed"", type=int, default=150027)"
+experiments\15A_burden_horizon_adaptation_v2.py,70,POST_GRASP_OBJECT_LOSS,<module>,1,1171,"00060: ACTIONS = [
+00061:     ""RETRY_MOTION"",
+00062:     ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00063:     ""RETRY_ARM_IK"",
+00064:     ""REACQUIRE_OBJECT"",
+00065: ]
+00066: 
+00067: JAM = ""TRANSIENT_ACTUATOR_JAM""
+00068: IK = ""TRANSIENT_IK_FAILURE""
+00069: TARGET = ""POST_PLAN_TARGET_DISPLACEMENT""
+00070: LOSS = ""POST_GRASP_OBJECT_LOSS""
+00071: 
+00072: 
+00073: def parse_args():
+00074:     p = argparse.ArgumentParser()
+00075:     p.add_argument(""--train-trials-per-triple"", type=int, default=5)
+00076:     p.add_argument(""--test-trials-per-triple"", type=int, default=5)
+00077:     p.add_argument(""--train-seed"", type=int, default=350027)
+00078:     p.add_argument(""--test-seed"", type=int, default=130027)
+00079:     p.add_argument(""--model-seed"", type=int, default=150027)
+00080:     p.add_argument(""--gui"", action=""store_true"")"

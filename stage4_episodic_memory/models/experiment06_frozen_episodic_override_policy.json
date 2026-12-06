@@ -1,0 +1,90 @@
+{
+  "experiment": "06",
+  "policy_name": "Frozen conservative exact-episode-regime override",
+  "created_at": "2026-10-20T22:47:16",
+  "status": "FROZEN_BEFORE_PROSPECTIVE_STAGE4_TEST",
+  "memory_source": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\data\\episodic_memory.csv",
+  "memory_sha256": "65cb692983b4eef3c8ee8843c66c824d84b6e4613447caa6cf1cafe6b0720c09",
+  "base_policy": "Frozen Stage 3 KEEP-vs-REPLAN gate",
+  "retrieval_key": "exact ordered failure_sequence",
+  "fallback": "Frozen Stage 3 gate",
+  "no_knn_fallback": true,
+  "reason_no_knn": "Experiment 05 leave-one-ordered-triple-out performance was only about 57%, so cross-triple kNN is not frozen for prospective use.",
+  "eligibility_thresholds": {
+    "min_total_n": 20,
+    "min_discordant_n": 5,
+    "min_abs_paired_delta": 0.2,
+    "min_discordant_purity": 0.9
+  },
+  "decision_rule": "At the post-Step-1 Stage 3 decision point, retrieve prior verified episodes with the exact same ordered failure sequence. If that sequence has a frozen eligible memory recommendation, use it. Otherwise defer unchanged to the frozen Stage 3 gate.",
+  "overrides": {
+    "POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM": {
+      "recommendation": "REPLAN",
+      "n_total": 25,
+      "keep_success_rate": 0.0,
+      "replan_success_rate": 0.56,
+      "paired_delta_replan_minus_keep": 0.56,
+      "discordant_n": 14,
+      "replan_wins": 14,
+      "keep_wins": 0,
+      "discordant_purity": 1.0
+    },
+    "POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE": {
+      "recommendation": "REPLAN",
+      "n_total": 25,
+      "keep_success_rate": 0.68,
+      "replan_success_rate": 1.0,
+      "paired_delta_replan_minus_keep": 0.31999999999999995,
+      "discordant_n": 8,
+      "replan_wins": 8,
+      "keep_wins": 0,
+      "discordant_purity": 1.0
+    },
+    "POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM": {
+      "recommendation": "REPLAN",
+      "n_total": 25,
+      "keep_success_rate": 0.4,
+      "replan_success_rate": 1.0,
+      "paired_delta_replan_minus_keep": 0.6,
+      "discordant_n": 15,
+      "replan_wins": 15,
+      "keep_wins": 0,
+      "discordant_purity": 1.0
+    },
+    "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE": {
+      "recommendation": "KEEP",
+      "n_total": 25,
+      "keep_success_rate": 1.0,
+      "replan_success_rate": 0.0,
+      "paired_delta_replan_minus_keep": -1.0,
+      "discordant_n": 25,
+      "replan_wins": 0,
+      "keep_wins": 25,
+      "discordant_purity": 1.0
+    },
+    "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS": {
+      "recommendation": "REPLAN",
+      "n_total": 25,
+      "keep_success_rate": 0.0,
+      "replan_success_rate": 1.0,
+      "paired_delta_replan_minus_keep": 1.0,
+      "discordant_n": 25,
+      "replan_wins": 25,
+      "keep_wins": 0,
+      "discordant_purity": 1.0
+    },
+    "TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS": {
+      "recommendation": "KEEP",
+      "n_total": 25,
+      "keep_success_rate": 1.0,
+      "replan_success_rate": 0.0,
+      "paired_delta_replan_minus_keep": -1.0,
+      "discordant_n": 25,
+      "replan_wins": 0,
+      "keep_wins": 25,
+      "discordant_purity": 1.0
+    }
+  },
+  "n_override_sequences": 6,
+  "prospective_test_rule": "Do not alter this file, thresholds, or override table after viewing any fresh Stage 4 prospective test outcomes."
+}

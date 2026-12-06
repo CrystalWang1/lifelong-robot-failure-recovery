@@ -1,0 +1,28 @@
+{
+  "experiment": "Stage5 5A-05 observation-bias development calibration",
+  "base_physical_regime_m": [
+    0.17,
+    0.21
+  ],
+  "development_seed_bases": [
+    5030027,
+    5130027,
+    5230027
+  ],
+  "final_stage5_seeds_used": false,
+  "perturbed_feature": "estimated_shift_m_filled",
+  "perturbation": "systematic underestimation: observed = max(0, original - bias)",
+  "bias_candidates_m_frozen_before_evaluation": [
+    0.02,
+    0.04,
+    0.06
+  ],
+  "selection_rule": {
+    "oracle_success_min": 0.8,
+    "stage4_success_min": 0.5,
+    "oracle_headroom_min_pp": 5.0,
+    "choose": "mildest qualifying bias"
+  },
+  "selected_bias_m": null,
+  "status": "NO_OBSERVATION_BIAS_CANDIDATE_QUALIFIED"
+}

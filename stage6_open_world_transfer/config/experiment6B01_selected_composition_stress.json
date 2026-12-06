@@ -1,0 +1,17 @@
+{
+  "experiment": "Stage6 6B-01 selected composition stress",
+  "created_utc": "2026-10-27T20:44:44.068436+00:00",
+  "status": "SELECTED_STAGE6B_COMPOSITION_STRESS",
+  "selected": {
+    "composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+    "n": 45,
+    "stage4_success": 0.0,
+    "cold_start_stage5_success": 0.8666666666666667,
+    "oracle_success": 1.0,
+    "stage4_to_oracle_headroom_pp": 100.0,
+    "cold_to_oracle_gap_pp": 13.33333333333333,
+    "selection_rule": "Among qualifying compositions: maximize Stage4-to-oracle headroom, then cold-start-to-oracle gap, then prefer smaller support, then alphabetical composition."
+  },
+  "final_stage6_seeds_used": false,
+  "no_stage5_or_stage6A_retuning": true
+}

@@ -1,0 +1,96 @@
+{
+  "experiment": "Stage 3 Experiment 09 \u2014 minimal gate mechanism audit",
+  "timestamp_utc": "2026-10-19T19:14:57.441375+00:00",
+  "feature_sets": {
+    "confidence_logistic": [
+      "dp_local_best3_p"
+    ],
+    "confidence_plus_key_state": [
+      "dp_local_best3_p",
+      "dp_local_s2_state_change_magnitude",
+      "dp_local_s2_last_action_changed_state",
+      "dp_local_s2_ik_failed",
+      "dp_local_s2_estimated_shift_m_filled"
+    ],
+    "key_state_only": [
+      "dp_local_s2_state_change_magnitude",
+      "dp_local_s2_last_action_changed_state",
+      "dp_local_s2_ik_failed",
+      "dp_local_s2_estimated_shift_m_filled"
+    ],
+    "verified_state": [
+      "dp_local_s2_front_min_clearance_m",
+      "dp_local_s2_front_blockage_fraction",
+      "dp_local_s2_lidar_best_heading_deg",
+      "dp_local_s2_lidar_heading_span_deg",
+      "dp_local_s2_lidar_best_margin_m",
+      "dp_local_s2_lidar_confidence",
+      "dp_local_s2_visibility_fraction",
+      "dp_local_s2_valid_depth_fraction",
+      "dp_local_s2_perception_confidence",
+      "dp_local_s2_estimated_shift_m_filled",
+      "dp_local_s2_shift_measurement_available",
+      "dp_local_s2_observed_base_error_m",
+      "dp_local_s2_ik_failed",
+      "dp_local_s2_no_progress_count",
+      "dp_local_s2_same_action_count",
+      "dp_local_s2_last_action_changed_state",
+      "dp_local_s2_state_change_magnitude",
+      "dp_local_s2_repeated_no_progress_flag"
+    ],
+    "state_plus_plan": [
+      "dp_local_s2_front_min_clearance_m",
+      "dp_local_s2_front_blockage_fraction",
+      "dp_local_s2_lidar_best_heading_deg",
+      "dp_local_s2_lidar_heading_span_deg",
+      "dp_local_s2_lidar_best_margin_m",
+      "dp_local_s2_lidar_confidence",
+      "dp_local_s2_visibility_fraction",
+      "dp_local_s2_valid_depth_fraction",
+      "dp_local_s2_perception_confidence",
+      "dp_local_s2_estimated_shift_m_filled",
+      "dp_local_s2_shift_measurement_available",
+      "dp_local_s2_observed_base_error_m",
+      "dp_local_s2_ik_failed",
+      "dp_local_s2_no_progress_count",
+      "dp_local_s2_same_action_count",
+      "dp_local_s2_last_action_changed_state",
+      "dp_local_s2_state_change_magnitude",
+      "dp_local_s2_repeated_no_progress_flag",
+      "dp_local_best3_p",
+      "dp_local_best3_sequence_0",
+      "dp_local_best3_sequence_1",
+      "dp_local_best3_sequence_2",
+      "dp_local_a1"
+    ]
+  },
+  "threshold_stats": {
+    "leave_one_failure_triple_out": {
+      "n_folds": 12,
+      "direction_counts": {
+        "lt": 12
+      },
+      "threshold_mean": 0.513095238095238,
+      "threshold_sd": 0.018216725920913314,
+      "threshold_min": 0.46214285714285713,
+      "threshold_max": 0.545
+    },
+    "leave_one_seed_set_out": {
+      "n_folds": 5,
+      "direction_counts": {
+        "lt": 5
+      },
+      "threshold_mean": 0.5040000000000001,
+      "threshold_sd": 0.023417244648736454,
+      "threshold_min": 0.46214285714285713,
+      "threshold_max": 0.515
+    }
+  },
+  "interpretation": "If confidence_threshold or confidence_logistic approaches the full state_plus_plan gate under both grouped CV schemes, the main mechanism is interpretable: replan when the original remaining plan has low predicted success after verified execution. If key state features add a consistent gain, the stronger claim is that selective replanning combines plan confidence with execution deviation signals.",
+  "outputs": {
+    "model_summary": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment09_model_summary.csv",
+    "fold_metrics": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment09_fold_metrics.csv",
+    "oof_predictions": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment09_oof_predictions.csv",
+    "thresholds": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment09_thresholds.csv"
+  }
+}

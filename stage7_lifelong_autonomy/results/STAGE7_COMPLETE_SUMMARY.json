@@ -1,0 +1,10 @@
+{
+  "status": "STAGE7_COMPLETE_FROZEN_QUALIFIED",
+  "simulation_program_complete": true,
+  "overall_final_success": 0.9166666666666666,
+  "overall_oracle_success": 0.9166666666666666,
+  "teacher_call_rate": 0.08833333333333333,
+  "max_memory_rows": 100,
+  "all_predeclared_criteria_met": false,
+  "next": "PHYSICAL_ROBOT_VALIDATION_AND_MANUSCRIPT"
+}

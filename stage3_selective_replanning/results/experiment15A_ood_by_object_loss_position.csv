@@ -1,0 +1,5 @@
+object_loss_position,n,keep_success,replan_success,gate_success,oracle_success,gate_replan_rate,decision_critical_n,gate_errors_n,critical_gate_accuracy,gate_only_wins_vs_replan,replan_only_wins_vs_gate,oracle_misses_n,gate_minus_keep_pp,gate_minus_replan_pp,oracle_minus_gate_pp
+absent,150.0,0.8466666666666667,1.0,1.0,1.0,0.6133333333333333,23.0,0.0,1.0,0.0,0.0,0.0,15.333333333333332,0.0,0.0
+third,50.0,0.5,0.5,0.5,1.0,0.0,50.0,25.0,0.5,25.0,25.0,25.0,0.0,0.0,50.0
+second,50.0,1.0,0.5,1.0,1.0,0.0,25.0,0.0,1.0,25.0,0.0,0.0,0.0,50.0,0.0
+first,50.0,0.5,0.78,0.78,0.78,0.78,14.0,0.0,1.0,0.0,0.0,0.0,28.000000000000004,0.0,0.0

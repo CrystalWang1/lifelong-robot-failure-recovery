@@ -1,0 +1,28 @@
+{
+  "experiment": "Stage6 6C-01 selected source-target pair",
+  "created_utc": "2026-11-22T00:00:33.549781+00:00",
+  "status": "SELECTED_STAGE6C_SOURCE_TARGET_PAIR",
+  "selected_pair": {
+    "source_composition": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+    "target_composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+    "source_n": 50,
+    "source_keep_success": 0.0,
+    "source_replan_success": 1.0,
+    "source_dominant_action": "REPLAN",
+    "source_action_margin_abs": 1.0,
+    "source_oracle_success": 1.0,
+    "source_stage4_success": 1.0,
+    "target_keep_success": 1.0,
+    "target_replan_success": 0.0,
+    "target_dominant_action": "KEEP",
+    "target_oracle_success": 1.0,
+    "target_stage4_success": 0.0,
+    "same_failure_multiset": true,
+    "same_first_failure": true,
+    "opposite_dominant_action": true,
+    "qualifies": true
+  },
+  "final_stage6_seeds_used": false,
+  "no_stage5_or_stage6A_or_stage6B_retuning": true,
+  "selection_rule": "Source must use the same three failure families as the frozen 6B target, have n>=30, oracle>=0.95, and action margin>=0.50. Prefer same first failure, then opposite dominant action, then larger margin, higher oracle."
+}

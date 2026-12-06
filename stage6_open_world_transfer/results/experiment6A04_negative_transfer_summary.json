@@ -1,0 +1,136 @@
+{
+  "experiment": "Stage6 6A-04 negative-transfer diagnostic",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "status": "PASS_STAGE6A04_NEGATIVE_TRANSFER_DIAGNOSTIC",
+  "overall": {
+    "cold_success": 0.93,
+    "transfer_success": 0.9233333333333333,
+    "transfer_minus_cold_pp": -0.666666666666671,
+    "choice_difference_rate": 0.01,
+    "cold_only_successes": 2,
+    "transfer_only_successes": 0
+  },
+  "transfer_memory_composition": [
+    {
+      "decision": "KEEP",
+      "outcome": 1,
+      "n": 33,
+      "fraction": 0.33
+    },
+    {
+      "decision": "REPLAN",
+      "outcome": 0,
+      "n": 33,
+      "fraction": 0.33
+    },
+    {
+      "decision": "REPLAN",
+      "outcome": 1,
+      "n": 34,
+      "fraction": 0.34
+    }
+  ],
+  "group_diagnostics": [
+    {
+      "group": "ALL",
+      "n": 300,
+      "cold_success": 0.93,
+      "transfer_success": 0.9233333333333333,
+      "transfer_minus_cold_pp": -0.666666666666671,
+      "choice_difference_rate": 0.01,
+      "cold_override_rate": 0.13,
+      "transfer_override_rate": 0.14,
+      "cold_only_successes": 2,
+      "transfer_only_successes": 0,
+      "both_fail": 21
+    },
+    {
+      "group": "JAM_FIRST",
+      "n": 180,
+      "cold_success": 0.9666666666666667,
+      "transfer_success": 0.9555555555555556,
+      "transfer_minus_cold_pp": -1.1111111111111072,
+      "choice_difference_rate": 0.011111111111111112,
+      "cold_override_rate": 0.21666666666666667,
+      "transfer_override_rate": 0.22777777777777777,
+      "cold_only_successes": 2,
+      "transfer_only_successes": 0,
+      "both_fail": 6
+    },
+    {
+      "group": "JAM_THEN_IK",
+      "n": 90,
+      "cold_success": 1.0,
+      "transfer_success": 0.9777777777777777,
+      "transfer_minus_cold_pp": -2.2222222222222254,
+      "choice_difference_rate": 0.022222222222222223,
+      "cold_override_rate": 0.0,
+      "transfer_override_rate": 0.022222222222222223,
+      "cold_only_successes": 2,
+      "transfer_only_successes": 0,
+      "both_fail": 0
+    },
+    {
+      "group": "IK_THEN_JAM",
+      "n": 30,
+      "cold_success": 1.0,
+      "transfer_success": 1.0,
+      "transfer_minus_cold_pp": 0.0,
+      "choice_difference_rate": 0.0,
+      "cold_override_rate": 0.0,
+      "transfer_override_rate": 0.0,
+      "cold_only_successes": 0,
+      "transfer_only_successes": 0,
+      "both_fail": 0
+    },
+    {
+      "group": "NON_JAM_FIRST",
+      "n": 120,
+      "cold_success": 0.875,
+      "transfer_success": 0.875,
+      "transfer_minus_cold_pp": 0.0,
+      "choice_difference_rate": 0.008333333333333333,
+      "cold_override_rate": 0.0,
+      "transfer_override_rate": 0.008333333333333333,
+      "cold_only_successes": 0,
+      "transfer_only_successes": 0,
+      "both_fail": 15
+    }
+  ],
+  "result_changing_episodes": [
+    {
+      "seed_base": 8130027,
+      "stream_episode": 21,
+      "failure_sequence": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+      "stage4_choice": "REPLAN",
+      "cold_choice": "REPLAN",
+      "transfer_choice": "KEEP",
+      "cold_success": 1,
+      "transfer_success": 0,
+      "cold_baseline_local_failures": 4,
+      "transfer_baseline_local_failures": 11,
+      "cold_baseline_local_successes": 2,
+      "transfer_baseline_local_successes": 0,
+      "cold_alternate_local_failures": 0,
+      "transfer_alternate_local_failures": 0
+    },
+    {
+      "seed_base": 8130027,
+      "stream_episode": 46,
+      "failure_sequence": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+      "stage4_choice": "REPLAN",
+      "cold_choice": "REPLAN",
+      "transfer_choice": "KEEP",
+      "cold_success": 1,
+      "transfer_success": 0,
+      "cold_baseline_local_failures": 5,
+      "transfer_baseline_local_failures": 10,
+      "cold_baseline_local_successes": 2,
+      "transfer_baseline_local_successes": 0,
+      "cold_alternate_local_failures": 0,
+      "transfer_alternate_local_failures": 2
+    }
+  ],
+  "interpretation_rule": "Do not tune Stage5 parameters. Use this diagnostic only to determine whether Stage6 should proceed with direct memory transfer, filtered transfer, or context-aware transfer as a new Stage6 mechanism."
+}

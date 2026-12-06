@@ -1,0 +1,45 @@
+{
+  "experiment": "10",
+  "created_at": "2026-10-21T08:51:38",
+  "n_episodes": 300,
+  "fresh_seed_bases": [
+    3530027,
+    3630027,
+    3730027,
+    3830027,
+    3930027
+  ],
+  "ood_slip_range_m": [
+    0.09,
+    0.13
+  ],
+  "policy": "frozen observable-only weighted 5-NN episodic memory",
+  "features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "failure_sequence_used_by_policy": false,
+  "frozen_stage3_gate_success": 0.8866666666666667,
+  "frozen_stage4_memory_success": 0.97,
+  "oracle_success": 0.97,
+  "absolute_gain_vs_stage3": 0.08333333333333326,
+  "gap_to_oracle": 0.0,
+  "decision_changes": 60,
+  "helpful_changes": 25,
+  "harmful_changes": 0,
+  "paired_counts": {
+    "both_success": 266,
+    "memory_only_success": 25,
+    "stage3_only_success": 0,
+    "both_fail": 9
+  },
+  "mcnemar_exact_two_sided_p": 5.960464477539063e-08,
+  "historical_memory_unchanged": true,
+  "stage3_source_unchanged": true,
+  "stage3_outputs_restored": true,
+  "prospective_rows_appended_to_memory": false,
+  "status": "PASS_PROSPECTIVE_OBSERVABLE_TEST"
+}

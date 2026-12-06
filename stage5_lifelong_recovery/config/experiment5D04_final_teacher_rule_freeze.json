@@ -1,0 +1,40 @@
+{
+  "experiment": "Stage5 5D-04 final teacher-assistance rule freeze",
+  "created_utc": "2026-10-25T20:24:34.546691+00:00",
+  "status": "FINAL_5D_RULE_FROZEN_BEFORE_PROSPECTIVE_TEST",
+  "source_files": {
+    "stage5B_rule_freeze": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5B02_final_memory_rule_freeze.json",
+    "stage5B_rule_freeze_sha256": "99072d98e0f9875610039597bd44a771b8b4950ed3948e3b63d31692723e478e",
+    "stage5D02_development": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\results\\experiment5D02_teacher_execution_development_summary.json",
+    "stage5D02_sha256": "42f52200f394d12ab4fb8b97f1edd8ed91fda8197e6a4335d093770b54322e46",
+    "stage5D03_ablation": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\results\\experiment5D03_teacher_memory_ablation.json",
+    "stage5D03_sha256": "2b23261f3fbe7b6e70dad82e4db46405dae8eb7b7f46f3191a3f504772058499"
+  },
+  "frozen_stage5B_base": {
+    "memory_strategy": "STRATIFIED_ACTION_OUTCOME",
+    "memory_budget": 100,
+    "best3_p_offset": -0.2,
+    "local_radius": 0.5,
+    "minimum_prior_verified_failures": 3
+  },
+  "frozen_teacher_protocol": {
+    "trigger": "after every verified first-action failure",
+    "teacher_proposal": "opposite recovery decision from failed first action",
+    "teacher_proposal_executed": true,
+    "teacher_outcome_verified": true,
+    "retain_first_action_outcome": true,
+    "retain_teacher_action_outcome": true,
+    "counterfactual_outcome_used_before_teacher_call": false,
+    "memory_consolidation_after_each_verified_append": true
+  },
+  "development_evidence": {
+    "stage5D02_final_success_rate": 0.916667,
+    "stage5D02_teacher_call_rate": 0.101667,
+    "stage5D02_teacher_calls": 61,
+    "stage5D03_teacher_calls_saved_by_retention": 6,
+    "stage5D03_teacher_call_rate_reduction_pp": 1.0,
+    "stage5D03_first_action_success_gain_pp": 1.0,
+    "claim_limit": "Teacher-memory retention modestly reduces assistance demand relative to not retaining teacher outcomes; do not claim monotonic decline in teacher dependence over deployment."
+  },
+  "no_more_tuning_rule": "Do not change the teacher trigger, teacher proposal, memory-retention logic, Stage5B decision rule, memory budget, consolidation strategy, observation shift, local radius, or failure threshold after viewing any prospective Stage5D outcome."
+}

@@ -1,0 +1,5 @@
+novel_type,n,lightweight_admissible_rate,selective_admissible_rate,escalation_rate,llm_admissible_when_called
+LIDAR_DEGRADED,5,0.4,1.0,1.0,1.0
+REPEATED_NO_PROGRESS,5,0.2,1.0,1.0,1.0
+RGBD_DEGRADED,5,1.0,1.0,1.0,1.0
+SENSOR_CONTRADICTION,5,0.2,1.0,1.0,1.0

@@ -1,0 +1,5 @@
+round,validated_memory_total,replay_n,replay_agreement,teaching_fit,jam_probe_retention,prior_validated_retention,gate_pass,promoted,candidate_model_path
+1,5,427,1.0,1.0,0.0,1.0,0,0,
+2,5,427,1.0,1.0,0.0,1.0,0,0,
+3,7,427,1.0,1.0,0.65,1.0,0,0,
+4,7,427,1.0,1.0,0.0,1.0,0,0,

@@ -1,0 +1,7 @@
+|--- ik_feasible <= 0.50
+|   |--- path_blocked <= 0.50
+|   |   |--- class: MOVE_BASE_TO_MANIPULATION_POSE
+|   |--- path_blocked >  0.50
+|   |   |--- class: REPLAN_BASE_PATH
+|--- ik_feasible >  0.50
+|   |--- class: REPLAN_ARM_TO_OBSERVED_OBJECT

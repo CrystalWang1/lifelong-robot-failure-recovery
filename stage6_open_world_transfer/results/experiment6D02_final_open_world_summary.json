@@ -1,0 +1,121 @@
+{
+  "status": "PASS_STAGE6D02_FINAL_PROSPECTIVE_OPEN_WORLD",
+  "final_seeds": [
+    9030027,
+    9130027,
+    9230027,
+    9330027,
+    9430027,
+    9530027,
+    9630027,
+    9730027,
+    9830027,
+    9930027
+  ],
+  "n": 300,
+  "overall": {
+    "stage4_success": 0.7933333333333333,
+    "stage5d_first_success": 0.94,
+    "stage5d_final_success": 0.96,
+    "oracle_success": 0.96,
+    "first_gain_vs_stage4_pp": 14.66666666666666,
+    "final_gain_vs_stage4_pp": 16.666666666666664,
+    "gap_to_oracle_pp": 0.0,
+    "teacher_call_rate": 0.06,
+    "teacher_calls": 18,
+    "successful_teacher_rescues": 6,
+    "max_memory_rows": 100
+  },
+  "phase_summary": [
+    {
+      "phase": "PHASE1_GENERAL",
+      "n": 100,
+      "stage4_success": 0.88,
+      "first_success": 0.88,
+      "final_success": 0.88,
+      "oracle_success": 0.88,
+      "teacher_call_rate": 0.12,
+      "teacher_rescue_rate": 0.0
+    },
+    {
+      "phase": "PHASE2_JAM_SHIFT",
+      "n": 150,
+      "stage4_success": 1.0,
+      "first_success": 1.0,
+      "final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_call_rate": 0.0,
+      "teacher_rescue_rate": 0.0
+    },
+    {
+      "phase": "PHASE3_HARD_COMPOSITION",
+      "n": 50,
+      "stage4_success": 0.0,
+      "first_success": 0.88,
+      "final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_call_rate": 0.12,
+      "teacher_rescue_rate": 0.12
+    }
+  ],
+  "hard_curve": [
+    {
+      "hard_exposures_seen": 5,
+      "stage4_cumulative_success": 0.0,
+      "first_cumulative_success": 0.4,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_calls": 3
+    },
+    {
+      "hard_exposures_seen": 10,
+      "stage4_cumulative_success": 0.0,
+      "first_cumulative_success": 0.6,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_calls": 4
+    },
+    {
+      "hard_exposures_seen": 20,
+      "stage4_cumulative_success": 0.0,
+      "first_cumulative_success": 0.75,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_calls": 5
+    },
+    {
+      "hard_exposures_seen": 30,
+      "stage4_cumulative_success": 0.0,
+      "first_cumulative_success": 0.8333333333333334,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_calls": 5
+    },
+    {
+      "hard_exposures_seen": 40,
+      "stage4_cumulative_success": 0.0,
+      "first_cumulative_success": 0.85,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_calls": 6
+    },
+    {
+      "hard_exposures_seen": 50,
+      "stage4_cumulative_success": 0.0,
+      "first_cumulative_success": 0.88,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_calls": 6
+    }
+  ],
+  "success_checks": {
+    "overall_final_recovery": true,
+    "gap_to_oracle": true,
+    "first_action_gain_vs_stage4": true,
+    "teacher_call_rate": true,
+    "memory_budget": true,
+    "hard_composition_final": true,
+    "phase_floor": true
+  },
+  "all_success_criteria_met": true
+}

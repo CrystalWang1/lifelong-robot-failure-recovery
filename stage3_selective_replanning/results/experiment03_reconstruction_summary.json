@@ -1,0 +1,11 @@
+{
+  "experiment": "Stage 3 Experiment 03 \u2014 Reconstruct Verified Decision-Point State",
+  "timestamp_utc": "2026-10-19T17:58:46.274440+00:00",
+  "paired_episode_source": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\results\\experiment15L_multiseed_paired_episodes.csv",
+  "paired_rows": 300,
+  "csv_logs_scanned": 167,
+  "valid_merge_candidates": 0,
+  "selected_source": null,
+  "reconstruction_succeeded": false,
+  "next_action": "Inspect top inventory candidate or re-run frozen 15L with decision-point logging enabled."
+}

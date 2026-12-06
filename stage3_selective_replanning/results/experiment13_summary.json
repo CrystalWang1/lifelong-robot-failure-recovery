@@ -1,0 +1,13 @@
+{
+  "experiment": "Stage 3 Experiment 13 \u2014 OOD stress-test parameter audit",
+  "timestamp_utc": "2026-10-19T21:09:37.654401+00:00",
+  "stage2_root": "C:\\robot_research\\robot_recovery_stage2_kb_value_search",
+  "python_files_scanned": 53,
+  "candidate_count": 282,
+  "purpose": "Identify candidate failure-severity parameters for one frozen-gate OOD stress test. No benchmark or model is changed by this audit.",
+  "next_rule": "Choose ONE scientifically meaningful parameter shift before running new outcomes. Do not tune the frozen Stage 3 gate.",
+  "outputs": {
+    "candidates_csv": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment13_ood_parameter_candidates.csv",
+    "audit_txt": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment13_ood_parameter_audit.txt"
+  }
+}

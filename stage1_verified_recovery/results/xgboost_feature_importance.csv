@@ -1,0 +1,16 @@
+feature,importance
+path_blocked,0.470896
+arm_reachable,0.19602682
+base_xy_error_m,0.17598192
+ik_feasible,0.086437784
+alternate_path_available,0.07045031
+object_displacement_m,0.00020714896
+base_yaw_error_deg,0.0
+perception_confident,0.0
+object_detected,0.0
+base_at_pose,0.0
+object_displaced,0.0
+motion_blocked,0.0
+motion_blocked_transient,0.0
+motion_blocked_persistent,0.0
+retry_remaining,0.0

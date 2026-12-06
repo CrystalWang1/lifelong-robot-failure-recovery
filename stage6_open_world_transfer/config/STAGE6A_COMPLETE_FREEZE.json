@@ -1,0 +1,48 @@
+{
+  "experiment": "Stage 6A complete freeze",
+  "created_utc": "2026-10-27T20:43:29.870730+00:00",
+  "status": "STAGE6A_COMPLETE_QUALIFIED_NEGATIVE_TRANSFER",
+  "selected_context_shift": "JAM_FIRST_X3",
+  "development_evidence": {
+    "frozen_stage4_success": 0.8,
+    "cold_start_stage5_success": 0.93,
+    "direct_transfer_stage5_success": 0.9233333333333333,
+    "oracle_success": 0.95,
+    "cold_start_gain_vs_stage4_pp": 13.0,
+    "direct_transfer_gain_vs_cold_pp": -0.666666666666671,
+    "direct_transfer_gap_to_oracle_pp": 2.6666666666666616
+  },
+  "negative_transfer_diagnostic": {
+    "choice_difference_rate": 0.01,
+    "cold_only_successes": 2,
+    "transfer_only_successes": 0,
+    "localized_failure_sequence": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS"
+  },
+  "safe_transfer_attempt": {
+    "diagnostic_rule_appeared_to_qualify": true,
+    "fully_executable_rule_qualified": false,
+    "final_executable_status": "SAFE_TRANSFER_RULE_DID_NOT_QUALIFY",
+    "interpretation": "A diagnostic fallback appeared safe, but the fully executable source-aware mechanism did not outperform or match cold start without harmful paired outcomes. No transfer rule is selected."
+  },
+  "stage6A_conclusions": [
+    "The frozen lifelong recovery architecture can adapt strongly from a cold start under a changed known-failure distribution.",
+    "Direct transfer of prior bounded deployment memory does not provide positive transfer in this context and causes slight negative transfer.",
+    "A fully executable source-gating rule did not eliminate the negative transfer, so no Stage6A memory-transfer mechanism is frozen."
+  ],
+  "frozen_decision": {
+    "selected_transfer_rule": "NONE",
+    "preferred_initialization_for_future_comparison": "COLD_START_NO_PRIOR_DEPLOYMENT_MEMORY",
+    "no_more_stage6A_transfer_tuning": true,
+    "final_stage6_prospective_seeds_used": false
+  },
+  "claim_limit": "Stage6A supports robust continual adaptation under context shift, but does not support a claim that prior episodic memory transfers beneficially across the tested context change.",
+  "next_stage": "6B_NOVEL_COMPOSITIONS_OF_KNOWN_FAILURES",
+  "source_hashes": {
+    "6A01_protocol": "d8a81cda9744c3f28331a565735bf4a4c1744013e2b9834c8e7047d1799051fe",
+    "6A02_context": "df89b50c97ee0b85fd2cb826c4aa79dba289e3c3f78e6fe5da5420c27e149124",
+    "6A03_transfer": "44f572e2d8d1f5d6da22180c39d8618e862865c84d784c4f80ddd5ac544ba54a",
+    "6A04_diag": "53d60ea008a600e335d3a59097afff6a1c48f6c07cf0642b90d9c4caf0ebffd8",
+    "6A05_diag": "b13e24547cf71f2a000ae2fe0e17a02daf0b9dd1451b1186397bb57b839a80c6",
+    "6A06_exec": "6c03c4cd6ff9ccd013eb878212a3391b73a812c23045d9c69b29adf08cb3043e"
+  }
+}

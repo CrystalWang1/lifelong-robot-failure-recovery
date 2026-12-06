@@ -1,0 +1,5 @@
+round,validated_memory_total,replay_n,replay_agreement,teaching_fit,jam_probe_retention_diagnostic,jam_execution_task_success_rate,jam_execution_retry_motion_rate,jam_execution_joint_retention_rate,target_execution_task_success_rate,target_execution_correct_action_rate,target_execution_joint_retention_rate,prior_validated_retention,gate_pass,promoted,candidate_model_path
+1,12,427,1.0,1.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,0,0,
+2,24,427,0.9976580796252927,1.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,0,0,
+3,36,427,0.9976580796252927,1.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,0,0,
+4,48,427,0.9976580796252927,1.0,0.0,1.0,0.0,0.0,1.0,1.0,1.0,1.0,0,0,

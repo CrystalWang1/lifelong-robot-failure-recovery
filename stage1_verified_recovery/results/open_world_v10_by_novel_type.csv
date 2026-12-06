@@ -1,0 +1,5 @@
+novel_type,n,Original_Transition_XGB_admissible,Naive_Transfer_XGB_admissible,Rehearsal2_XGB_admissible,Rehearsal4_XGB_admissible,Rehearsal8_XGB_admissible
+LIDAR_DEGRADED,50,0.44,0.78,0.74,0.74,0.74
+REPEATED_NO_PROGRESS,50,0.14,0.26,0.26,0.26,0.26
+RGBD_DEGRADED,50,0.64,1.0,0.92,0.9,0.84
+SENSOR_CONTRADICTION,50,0.22,0.72,0.7,0.66,0.66

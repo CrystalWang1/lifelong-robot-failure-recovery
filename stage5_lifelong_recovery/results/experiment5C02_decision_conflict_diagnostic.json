@@ -1,0 +1,17 @@
+{
+  "experiment": "Stage5 5C-02 decision-conflict / uncertainty diagnostic",
+  "source": "Completed Stage5B final stream reused as Stage5C development data.",
+  "new_prospective_seeds_used": false,
+  "n_episodes": 600,
+  "recoverable_failures": 17,
+  "best_score": {
+    "name": "score_baseline_failure_fraction",
+    "auc": 0.8587932600141257
+  },
+  "decision_rule": {
+    "if_best_auc_ge_0_70": "Proceed to development-only threshold calibration.",
+    "if_best_auc_0_60_to_0_70": "Try a small frozen combination of top signals.",
+    "if_best_auc_lt_0_60": "Observable uncertainty remains weak; move to explicit abstention based on repeated verified failure or teacher help."
+  },
+  "status": "PASS_5C02_DIAGNOSTIC"
+}

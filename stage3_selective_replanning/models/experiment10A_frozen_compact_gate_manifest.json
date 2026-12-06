@@ -1,0 +1,57 @@
+{
+  "freeze_timestamp_utc": "2026-10-19T19:16:33.168310+00:00",
+  "stage": "Stage 3 selective replanning",
+  "status": "FROZEN_BEFORE_PROSPECTIVE_TEST",
+  "source_training_file": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment06_merged_decision_outcomes.csv",
+  "source_training_sha256": "e5825ecc6a0f08af63fe34c793088f3074e60437c79aea51a4a7a39782f7b0ee",
+  "model_file": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\models\\experiment10A_frozen_compact_gate.joblib",
+  "training_rows_total": 300,
+  "training_rows_decision_critical": 97,
+  "class_counts": {
+    "KEEP_BETTER": 46,
+    "REPLAN_BETTER": 51
+  },
+  "frozen_spec": {
+    "model_family": "logistic_regression",
+    "features": [
+      "dp_local_best3_p",
+      "dp_local_s2_state_change_magnitude",
+      "dp_local_s2_last_action_changed_state",
+      "dp_local_s2_ik_failed",
+      "dp_local_s2_estimated_shift_m_filled"
+    ],
+    "training_rows": "decision-critical episodes only",
+    "preprocessing": {
+      "numeric_imputation": "median",
+      "scaling": "StandardScaler"
+    },
+    "hyperparameters": {
+      "class_weight": "balanced",
+      "C": 1.0,
+      "solver": "liblinear",
+      "max_iter": 5000,
+      "random_state": 20261019
+    },
+    "decision_rule": {
+      "threshold": 0.5,
+      "positive_class": "REPLAN_BETTER",
+      "if_probability_gte_threshold": "REPLAN",
+      "otherwise": "KEEP_PLAN"
+    }
+  },
+  "standardized_logistic_coefficients": {
+    "dp_local_best3_p": -1.8850069384854689,
+    "dp_local_s2_state_change_magnitude": -1.055821904986541,
+    "dp_local_s2_last_action_changed_state": -1.1374854626214919,
+    "dp_local_s2_ik_failed": 0.9667993536436889,
+    "dp_local_s2_estimated_shift_m_filled": -0.447968782080508
+  },
+  "intercept": 0.13919250692827512,
+  "development_evidence": {
+    "experiment07_seed_set_cv_best_policy_success": 0.99,
+    "experiment09_failure_triple_cv_compact_policy_success": 0.986667,
+    "experiment09_seed_set_cv_compact_policy_success": 0.99,
+    "confidence_only_threshold_failure_triple_cv": 0.963333
+  },
+  "prospective_test_rule": "No feature, hyperparameter, preprocessing, model-family, or decision-threshold changes are permitted after viewing prospective test outcomes. Prospective episodes must not be used for retraining."
+}

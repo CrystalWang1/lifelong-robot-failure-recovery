@@ -1,0 +1,12 @@
+{
+  "experiment": "09",
+  "historical_development_replay_only": {
+    "frozen_stage3_success": 0.88,
+    "observable_knn5_success": 0.9633333333333334,
+    "oracle_success": 0.9633333333333334,
+    "decisions_changed_vs_stage3": 53
+  },
+  "scientific_basis": "Experiment 08A achieved 100% leave-one-seed-base-out accuracy and balanced accuracy for k=1,3,5,7,11 using only the five observable Stage 3 decision features. k=5 is frozen as the simple pre-specified middle setting.",
+  "status": "PASS_OBSERVABLE_POLICY_FROZEN",
+  "next_experiment": "Generate a completely new fresh-seed OOD batch and compare the frozen observable-only memory policy against the frozen Stage 3 gate."
+}

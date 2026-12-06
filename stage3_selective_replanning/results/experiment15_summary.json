@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-10-19T23:49:58.115699+00:00",
+  "id_slip_range_m": [
+    0.04,
+    0.08
+  ],
+  "ood_slip_range_m": [
+    0.09,
+    0.13
+  ],
+  "id_mean_shift_object_loss_first": 0.0,
+  "ood_mean_shift_object_loss_first": 0.0,
+  "shift_ratio": null,
+  "frozen_gate_id_success": 0.9833333333333333,
+  "frozen_gate_ood_success": 0.9966666666666667,
+  "ood_minus_id_pp": 1.333333333333342
+}

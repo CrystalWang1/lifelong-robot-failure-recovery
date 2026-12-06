@@ -1,0 +1,6 @@
+case_type,novel_type,n,correct_route_rate,core_route_rate,adaptive_route_rate,llm_rate,core_admissible,adaptive_admissible,selected_admissible_when_not_escalated
+FAMILIAR,,500,0.994,0.994,0.004,0.002,0.856,0.934,0.8577154308617234
+LEARNED_OPEN_WORLD,LIDAR_DEGRADED,50,1.0,0.0,1.0,0.0,0.32,0.8,0.8
+LEARNED_OPEN_WORLD,REPEATED_NO_PROGRESS,50,1.0,0.0,1.0,0.0,0.28,0.4,0.4
+LEARNED_OPEN_WORLD,RGBD_DEGRADED,50,1.0,0.0,1.0,0.0,0.7,0.92,0.92
+LEARNED_OPEN_WORLD,SENSOR_CONTRADICTION,50,1.0,0.0,1.0,0.0,0.32,0.82,0.82

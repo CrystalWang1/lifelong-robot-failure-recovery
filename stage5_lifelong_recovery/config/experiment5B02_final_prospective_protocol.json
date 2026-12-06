@@ -1,0 +1,67 @@
+{
+  "experiment": "Stage5 5B final prospective bounded-memory validation",
+  "created_utc": "2026-10-25T14:23:57.651477+00:00",
+  "status": "PROSPECTIVE_5B_PROTOCOL_PREREGISTERED",
+  "fresh_seed_bases": [
+    6030027,
+    6130027,
+    6230027,
+    6330027,
+    6430027,
+    6530027,
+    6630027,
+    6730027,
+    6830027,
+    6930027
+  ],
+  "episodes_per_seed": 60,
+  "planned_total_episodes": 600,
+  "learning_curve_checkpoints": [
+    0,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300,
+    450,
+    600
+  ],
+  "physical_regime": {
+    "post_grasp_object_loss_slip_range_m": [
+      0.17,
+      0.21
+    ]
+  },
+  "observation_shift": {
+    "feature": "best3_p",
+    "offset": -0.2
+  },
+  "primary_comparison": "Frozen Stage5B bounded 100-record stratified memory versus the exact frozen Stage5A unbounded factual-memory rule on the same fresh stream.",
+  "secondary_comparisons": [
+    "Frozen Stage4 shifted baseline",
+    "Frozen Stage3 shifted baseline",
+    "simulation-only oracle ceiling"
+  ],
+  "primary_endpoints": [
+    "overall bounded-memory success rate",
+    "performance loss versus unbounded Stage5A",
+    "bounded-memory helpful versus harmful changes relative to Stage4",
+    "final and maximum deployment memory size"
+  ],
+  "success_criterion": {
+    "max_loss_vs_unbounded_stage5A_pp": 1.0,
+    "must_outperform_stage4": true,
+    "must_have_zero_harmful_changes_vs_stage4": true,
+    "memory_must_never_exceed": 100
+  },
+  "integrity_rules": [
+    "Episode t decisions may use only deployment memories retained before t.",
+    "The episode's executed action and verified outcome are appended only after execution.",
+    "The unexecuted counterfactual outcome is never used for online updating.",
+    "Consolidation occurs only after verified append.",
+    "Full ordered future failure sequence is not a decision input.",
+    "No retuning after prospective outcomes are viewed."
+  ],
+  "frozen_rule_reference": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5B02_final_memory_rule_freeze.json"
+}

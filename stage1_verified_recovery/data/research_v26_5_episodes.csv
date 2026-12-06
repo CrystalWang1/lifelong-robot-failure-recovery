@@ -1,0 +1,73 @@
+round,episode,failure_family,physical_shift_m,no_progress_count,local_action,local_confidence,local_success,teacher_called,teacher_action,teacher_numeric_choice,teacher_success,teacher_latency_s,teacher_reason,teacher_raw_response,teacher_error,teacher_task_error_m,forced_replan_control_success,forced_replan_control_error_m,final_success
+1,1,POST_PLAN_TARGET_DISPLACEMENT,0.06206883163047191,3,RETRY_MOTION,0.9061663150787354,0,1,,,0,26.47035000001779,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to go by.
+
+Here are the key observations:
+
+- **object_detected**: 1 – This means the object was detected, so perception is not missing.
+
+- **perception_confidence**: 0.98 – This is high confidence, so perception is not uncertain or occluded.
+
+- **estimated_target_shift_m**: 0",No unambiguous recovery choice found in teacher output.,,1,0.003512862240307051,0
+1,2,POST_PLAN_TARGET_DISPLACEMENT,0.13408312018241048,3,RETRY_MOTION,0.8653320670127869,0,1,,,0,22.157653199974447,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to go by.
+
+Here are the observations:
+
+- object_detected: 1 → This means the object was detected, so perception is okay.
+
+- perception_confidence: 0.98 → High confidence, so perception isn't uncertain.
+
+- estimated_target_shift_m: 0.13408 → There's a small",No unambiguous recovery choice found in teacher output.,,1,0.0037259437718786116,0
+1,3,POST_PLAN_TARGET_DISPLACEMENT,0.13722612010117768,3,RETRY_MOTION,0.8653320670127869,0,1,,,0,22.966737600043416,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to go by.
+
+Here are the key observations:
+
+- object_detected: 1 → This means an object was detected, so perception isn't missing.
+
+- perception_confidence: 0.98 → This is high confidence, so perception is not uncertain or occluded.
+
+- estimated_target_shift_m: 0.137",No unambiguous recovery choice found in teacher output.,,1,0.003480079073257661,0
+1,4,POST_PLAN_TARGET_DISPLACEMENT,0.10650832666159138,3,RETRY_MOTION,0.86533522605896,0,1,,,0,23.0543068999541,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to go by.
+
+Here are the observations:
+
+- object_detected: 1 → This means the object was detected, so perception is okay.
+
+- perception_confidence: 0.98 → High confidence, so perception isn't uncertain.
+
+- estimated_target_shift_m: 0.10651 → This is a small",No unambiguous recovery choice found in teacher output.,,1,0.003751190376706204,0
+1,5,POST_PLAN_TARGET_DISPLACEMENT,0.09024169204558595,3,RETRY_MOTION,0.8645756244659424,0,1,,,0,22.8040900999913,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to go by.
+
+Here are the observations:
+
+- object_detected: 1 → This means the object was detected, so perception is okay.
+
+- perception_confidence: 0.98 → High confidence in perception, so not uncertain.
+
+- estimated_target_shift_m: .09024 → This is a small shift",No unambiguous recovery choice found in teacher output.,,1,0.003425383494544146,0
+1,6,POST_PLAN_TARGET_DISPLACEMENT,0.12549435347352125,3,RETRY_MOTION,0.8653336763381958,0,1,,,0,26.26761079998687,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to work with.
+
+Here are the observations:
+
+- object_detected: 1 → This means the object was detected, so perception is okay.
+
+- perception_confidence: 0.98 → High confidence, so perception isn't uncertain.
+
+- estimated_target_shift_m: 0.12549 → This is a small",No unambiguous recovery choice found in teacher output.,,1,0.0034087252664779227,0
+1,7,POST_PLAN_TARGET_DISPLACEMENT,0.06384983316232248,3,RETRY_MOTION,0.9061663150787354,0,1,,,0,23.20084589999169,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to go by.
+
+Here are the observations:
+
+- object_detected: 1 → This means the object was detected, so perception is okay.
+
+- perception_confidence: 0.98 → High confidence, so perception isn't uncertain.
+
+- estimated_target_shift_m: 0.06385 → This is a small",No unambiguous recovery choice found in teacher output.,,1,0.0032980927493939556,0
+1,8,POST_PLAN_TARGET_DISPLACEMENT,0.059962752439208754,3,RETRY_MOTION,0.9118630290031433,0,1,,,0,22.37185670004692,,"First, I need to understand what's happening with the UR5e robot. The robot failed to complete a task, and I have several observations to work with.
+
+Here are the observations:
+
+- object_detected: 1 → This means the object was detected, so perception is okay.
+
+- perception_confidence: 0.98 → High confidence in perception, so not uncertain.
+
+- estimated_target_shift_m: .05996 → This is a small shift",No unambiguous recovery choice found in teacher output.,,1,0.0032793875765085635,0

@@ -1,0 +1,40 @@
+{
+  "experiment": "Stage 6A-01 Stage 5 provenance import",
+  "created_utc": "2026-10-27T15:21:46.210304+00:00",
+  "status": "STAGE5_IMPORTED_AS_FROZEN_BASELINE",
+  "stage5_source": {
+    "freeze_path": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\STAGE5_COMPLETE_FREEZE.json",
+    "freeze_sha256": "478150de7736eb4c6485f6ba55b5994798d1455e23b51bc6dfa0490882af5924",
+    "summary_path": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\results\\STAGE5_COMPLETE_SUMMARY.json",
+    "summary_sha256": "de1b9aee1087d416db229caf05d7a85005b05909c25e6735a34e90ec927fe3d1"
+  },
+  "frozen_stage5_components": {
+    "stage5A": {
+      "best3_p_offset": -0.2,
+      "local_radius": 0.5,
+      "minimum_prior_verified_failures": 3,
+      "online_update": "executed action + verified factual outcome only"
+    },
+    "stage5B": {
+      "memory_strategy": "STRATIFIED_ACTION_OUTCOME",
+      "memory_budget": 100
+    },
+    "stage5C": {
+      "efficient_preaction_abstention_rule_selected": false
+    },
+    "stage5D": {
+      "teacher_trigger": "after every verified first-action failure",
+      "teacher_proposal": "opposite recovery decision from failed first action",
+      "execute_teacher_proposal": true,
+      "verify_teacher_outcome": true,
+      "retain_teacher_outcome": true
+    }
+  },
+  "stage5_final_reference_results": {
+    "final_success_rate": 0.91667,
+    "oracle_success_rate": 0.91667,
+    "teacher_call_rate": 0.10167,
+    "memory_budget": 100
+  },
+  "stage6_rule": "Stage 6 may change only deployment context/distribution and transfer initialization. Frozen Stage 5 decision, memory, and teacher parameters may not be retuned."
+}

@@ -1,0 +1,2 @@
+round,n,local_solve_rate,teacher_escalation_rate,teacher_success_rate_when_called,overall_success_rate,new_validated_teacher_examples,validated_memory_total,target_n,target_local_solve_rate,target_teacher_escalation_rate,jam_n,jam_local_solve_rate,model_promoted_after_round,promotion_replay_agreement,promotion_teaching_fit,promotion_jam_probe_retention
+1,8,0.0,1.0,0.75,0.75,6,6,8,0.0,1.0,0,,0,0.9976580796252927,1.0,0.0

@@ -1,0 +1,774 @@
+{
+  "experiment": "05",
+  "title": "Leave-one-ordered-failure-triple-out episodic retrieval",
+  "created_at": "2026-10-20T22:45:25",
+  "historical_rows": 300,
+  "decision_critical_rows": 112,
+  "n_failure_triples": 6,
+  "retrieval_features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "overall_metrics": {
+    "exact_pred": {
+      "coverage": 0.0,
+      "accuracy": null,
+      "balanced_accuracy": null,
+      "confusion_keep_replan": null
+    },
+    "knn1_pred": {
+      "coverage": 1.0,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.5483870967741935,
+      "confusion_keep_replan": [
+        [
+          25,
+          25
+        ],
+        [
+          25,
+          37
+        ]
+      ]
+    },
+    "knn3_pred": {
+      "coverage": 1.0,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.5483870967741935,
+      "confusion_keep_replan": [
+        [
+          25,
+          25
+        ],
+        [
+          25,
+          37
+        ]
+      ]
+    },
+    "knn5_pred": {
+      "coverage": 1.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5683870967741935,
+      "confusion_keep_replan": [
+        [
+          27,
+          23
+        ],
+        [
+          25,
+          37
+        ]
+      ]
+    },
+    "knn7_pred": {
+      "coverage": 1.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5683870967741935,
+      "confusion_keep_replan": [
+        [
+          27,
+          23
+        ],
+        [
+          25,
+          37
+        ]
+      ]
+    },
+    "knn11_pred": {
+      "coverage": 1.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5683870967741935,
+      "confusion_keep_replan": [
+        [
+          27,
+          23
+        ],
+        [
+          25,
+          37
+        ]
+      ]
+    },
+    "hybrid_pred": {
+      "coverage": 1.0,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5683870967741935,
+      "confusion_keep_replan": [
+        [
+          27,
+          23
+        ],
+        [
+          25,
+          37
+        ]
+      ]
+    }
+  },
+  "by_heldout_triple": {
+    "POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM": {
+      "n": 14,
+      "oracle_counts": {
+        "REPLAN": 14
+      },
+      "metrics": {
+        "exact_pred": {
+          "coverage": 0.0,
+          "accuracy": null,
+          "balanced_accuracy": null,
+          "confusion_keep_replan": null
+        },
+        "knn1_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "knn3_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "knn5_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "knn7_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "knn11_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        },
+        "hybrid_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              14
+            ]
+          ]
+        }
+      }
+    },
+    "POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE": {
+      "n": 8,
+      "oracle_counts": {
+        "REPLAN": 8
+      },
+      "metrics": {
+        "exact_pred": {
+          "coverage": 0.0,
+          "accuracy": null,
+          "balanced_accuracy": null,
+          "confusion_keep_replan": null
+        },
+        "knn1_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        "knn3_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        "knn5_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        "knn7_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        "knn11_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        "hybrid_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              8
+            ]
+          ]
+        }
+      }
+    },
+    "POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM": {
+      "n": 15,
+      "oracle_counts": {
+        "REPLAN": 15
+      },
+      "metrics": {
+        "exact_pred": {
+          "coverage": 0.0,
+          "accuracy": null,
+          "balanced_accuracy": null,
+          "confusion_keep_replan": null
+        },
+        "knn1_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        "knn3_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        "knn5_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        "knn7_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        "knn11_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        },
+        "hybrid_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              15
+            ]
+          ]
+        }
+      }
+    },
+    "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE": {
+      "n": 25,
+      "oracle_counts": {
+        "KEEP": 25
+      },
+      "metrics": {
+        "exact_pred": {
+          "coverage": 0.0,
+          "accuracy": null,
+          "balanced_accuracy": null,
+          "confusion_keep_replan": null
+        },
+        "knn1_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              25
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn3_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              25
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn5_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.08,
+          "balanced_accuracy": 0.08,
+          "confusion_keep_replan": [
+            [
+              2,
+              23
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn7_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.08,
+          "balanced_accuracy": 0.08,
+          "confusion_keep_replan": [
+            [
+              2,
+              23
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn11_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.08,
+          "balanced_accuracy": 0.08,
+          "confusion_keep_replan": [
+            [
+              2,
+              23
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "hybrid_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.08,
+          "balanced_accuracy": 0.08,
+          "confusion_keep_replan": [
+            [
+              2,
+              23
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS": {
+      "n": 25,
+      "oracle_counts": {
+        "REPLAN": 25
+      },
+      "metrics": {
+        "exact_pred": {
+          "coverage": 0.0,
+          "accuracy": null,
+          "balanced_accuracy": null,
+          "confusion_keep_replan": null
+        },
+        "knn1_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ]
+        },
+        "knn3_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ]
+        },
+        "knn5_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ]
+        },
+        "knn7_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ]
+        },
+        "knn11_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ]
+        },
+        "hybrid_pred": {
+          "coverage": 1.0,
+          "accuracy": 0.0,
+          "balanced_accuracy": 0.0,
+          "confusion_keep_replan": [
+            [
+              0,
+              0
+            ],
+            [
+              25,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS": {
+      "n": 25,
+      "oracle_counts": {
+        "KEEP": 25
+      },
+      "metrics": {
+        "exact_pred": {
+          "coverage": 0.0,
+          "accuracy": null,
+          "balanced_accuracy": null,
+          "confusion_keep_replan": null
+        },
+        "knn1_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              25,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn3_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              25,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn5_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              25,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn7_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              25,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "knn11_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              25,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "hybrid_pred": {
+          "coverage": 1.0,
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "confusion_keep_replan": [
+            [
+              25,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "knn_ranking": [
+    {
+      "k": 5,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5683870967741935,
+      "coverage": 1.0
+    },
+    {
+      "k": 7,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5683870967741935,
+      "coverage": 1.0
+    },
+    {
+      "k": 11,
+      "accuracy": 0.5714285714285714,
+      "balanced_accuracy": 0.5683870967741935,
+      "coverage": 1.0
+    },
+    {
+      "k": 1,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.5483870967741935,
+      "coverage": 1.0
+    },
+    {
+      "k": 3,
+      "accuracy": 0.5535714285714286,
+      "balanced_accuracy": 0.5483870967741935,
+      "coverage": 1.0
+    }
+  ],
+  "scientific_status": "STRUCTURAL_DEVELOPMENT_VALIDATION",
+  "interpretation": "Unlike Experiment 04, this test removes all memories with the query episode's ordered failure triple. Exact-triple memory therefore has zero coverage. Any kNN success must come from cross-triple similarity in the five frozen Stage 3 decision features rather than exact triple memorization.",
+  "next_rule": "If one simple kNN setting remains robust across held-out triples, freeze it before generating any fresh Stage 4 prospective episodes."
+}

@@ -1,0 +1,2 @@
+selector,n,live_triple_success,step1_clear_rate,step2_clear_rate,step3_clear_rate,mean_runtime_s,mean_predicted_success
+direct_outcome_exp15J,60,0.7833333333333333,1.0,0.7833333333333333,1.0,1.8037815616660131,0.5238192369302461

@@ -1,0 +1,142 @@
+{
+  "experiment": "Stage7-01 long-horizon integrated lifelong autonomy protocol freeze",
+  "created_utc": "2026-11-22T15:05:00.253815+00:00",
+  "status": "STAGE7_01_PROTOCOL_FROZEN",
+  "scientific_role": "Final simulation validation stage. No new recovery algorithm, no parameter retuning, and no new decision mechanism may be introduced.",
+  "scientific_question": "Can the fully frozen recovery architecture sustain reliable autonomous failure recovery over long-horizon deployment as conditions, failure frequencies, and failure compositions change, while keeping bounded memory and low-frequency selective teacher assistance?",
+  "stage6_provenance": {
+    "source_repo": "C:\\robot_research\\robot_recovery_stage6_open_world_transfer",
+    "status": "STAGE6_COMPLETE_FROZEN",
+    "stage6_final_success": 0.96,
+    "stage6_oracle_success": 0.96,
+    "stage6_teacher_call_rate": 0.06,
+    "stage6_memory_rows": 100
+  },
+  "frozen_architecture": {
+    "stage1_verified_recovery_skills": true,
+    "stage2_outcome_level_planning": true,
+    "stage3_selective_keep_replan": true,
+    "stage4_persistent_episodic_memory": true,
+    "stage5_continual_verified_learning": true,
+    "stage5_bounded_memory": true,
+    "stage5_teacher_rule": "POST_VERIFIED_FAILURE_OPPOSITE_KEEP_REPLAN",
+    "stage6_open_world_initialization": "COLD_START_NO_PRIOR_DEPLOYMENT_MEMORY",
+    "best3_p_offset": -0.2,
+    "local_radius": 0.5,
+    "minimum_prior_verified_failures": 3,
+    "baseline_local_successes_required": 0,
+    "alternate_local_failures_less_than": 3,
+    "memory_budget": 100,
+    "memory_consolidation": "STRATIFIED_ACTION_OUTCOME",
+    "updates": "FACTUAL_EXECUTED_VERIFIED_ONLY"
+  },
+  "stage7_final_seeds": [
+    11030027,
+    11130027,
+    11230027,
+    11330027,
+    11430027,
+    11530027,
+    11630027,
+    11730027,
+    11830027,
+    11930027,
+    12030027,
+    12130027,
+    12230027,
+    12330027,
+    12430027,
+    12530027,
+    12630027,
+    12730027,
+    12830027,
+    12930027
+  ],
+  "stage7_final_seeds_used": false,
+  "long_horizon_stream": {
+    "total_episodes": 1200,
+    "seed_sets": 20,
+    "episodes_per_seed_set": 60,
+    "phases": [
+      {
+        "phase": 1,
+        "name": "FAMILIAR_BASELINE",
+        "episodes": 200,
+        "purpose": "Establish stable long-horizon baseline under familiar mixed conditions."
+      },
+      {
+        "phase": 2,
+        "name": "JAM_FREQUENCY_SHIFT",
+        "episodes": 200,
+        "purpose": "Increase JAM-first prevalence without changing the frozen architecture."
+      },
+      {
+        "phase": 3,
+        "name": "HARD_COMPOSITION_BURST",
+        "episodes": 200,
+        "purpose": "Expose repeated difficult JAM -> OBJECT_LOSS -> IK compositions.",
+        "hard_target": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE"
+      },
+      {
+        "phase": 4,
+        "name": "MIXED_OPEN_WORLD",
+        "episodes": 200,
+        "purpose": "Return to heterogeneous failure mixtures after adaptation."
+      },
+      {
+        "phase": 5,
+        "name": "SECOND_DISTRIBUTION_SHIFT",
+        "episodes": 200,
+        "purpose": "Change failure ordering/frequency again to test retained adaptability."
+      },
+      {
+        "phase": 6,
+        "name": "RECOVERY_AND_RETENTION",
+        "episodes": 200,
+        "purpose": "Return to mixed conditions and test whether earlier competencies remain intact."
+      }
+    ],
+    "selection_rule": "Episode membership may depend only on frozen failure labels, seed/trial order, and declared phase rules. It may never depend on recovery outcome, oracle outcome, teacher outcome, or observed performance."
+  },
+  "primary_metrics": [
+    "overall_first_action_success",
+    "overall_final_recovery_success",
+    "oracle_success",
+    "gap_to_oracle_pp",
+    "teacher_call_rate",
+    "teacher_rescue_count",
+    "maximum_memory_rows",
+    "phase_specific_first_action_success",
+    "phase_specific_final_success",
+    "phase_specific_teacher_call_rate",
+    "rolling_100_episode_final_success",
+    "rolling_100_episode_teacher_call_rate",
+    "hard_composition_learning_curve",
+    "retention_after_distribution_shifts"
+  ],
+  "predeclared_success_criteria": {
+    "overall_final_recovery_min": 0.9,
+    "overall_gap_to_oracle_pp_max": 2.0,
+    "overall_teacher_call_rate_max": 0.15,
+    "maximum_memory_rows": 100,
+    "every_phase_final_recovery_min": 0.85,
+    "minimum_rolling_100_final_recovery": 0.85,
+    "final_200_episode_recovery_min": 0.9,
+    "no_catastrophic_retention_drop_pp_max": 10.0
+  },
+  "prohibited": [
+    "Any Stage1-6 parameter retuning",
+    "Changing memory radius or failure threshold",
+    "Changing teacher trigger or teacher action",
+    "Adding a new novelty detector",
+    "Adding a new planner or selector",
+    "Dropping unfavorable episodes",
+    "Changing phase definitions after viewing outcomes",
+    "Reusing Stage7 final seeds for tuning"
+  ],
+  "interpretation": {
+    "pass": "Supports long-horizon integrated lifelong recovery under changing conditions with bounded memory and selective assistance.",
+    "qualified": "Any failed criterion must be reported as a limitation; no Stage7 tuning is allowed."
+  },
+  "after_stage7": "Stop simulation algorithm development. Proceed to physical robot validation and manuscript preparation."
+}

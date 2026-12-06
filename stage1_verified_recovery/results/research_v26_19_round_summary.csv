@@ -1,0 +1,13 @@
+round,n,local_solve_rate,teacher_escalation_rate,teacher_success_rate_when_called,overall_success_rate,new_validated_teacher_examples,validated_memory_total,ik_n,ik_local_solve_rate,ik_teacher_escalation_rate,target_n,target_local_solve_rate,target_teacher_escalation_rate,jam_n,jam_local_solve_rate,reacquire_n,reacquire_local_solve_rate,reacquire_teacher_escalation_rate,model_promoted_after_round,promotion_replay_agreement,promotion_teaching_fit,promotion_jam_probe_retention_diagnostic,promotion_jam_execution_task_success_rate,promotion_jam_execution_retry_motion_rate,promotion_jam_execution_joint_retention_rate,promotion_target_execution_task_success_rate,promotion_target_execution_correct_action_rate,promotion_target_execution_joint_retention_rate,promotion_prior_validated_retention,promotion_prior_jam_memory_retention,promotion_prior_target_memory_retention,promotion_prior_ik_memory_retention,promotion_ik_execution_task_success_rate,promotion_ik_execution_correct_action_rate,promotion_ik_execution_joint_retention_rate,seed
+1,12,0.0,1.0,1.0,1.0,12,12,0,,,0,,,0,,12,0.0,1.0,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,56027
+2,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,56027
+3,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,56027
+4,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,56027
+1,12,0.0,1.0,1.0,1.0,12,12,0,,,0,,,0,,12,0.0,1.0,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,57027
+2,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,57027
+3,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,57027
+4,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,57027
+1,12,0.0,1.0,1.0,1.0,12,12,0,,,0,,,0,,12,0.0,1.0,1,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,58027
+2,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,58027
+3,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,58027
+4,12,1.0,0.0,,1.0,0,12,0,,,0,,,0,,12,1.0,0.0,0,,,,,,,,,,,,,,,,,58027

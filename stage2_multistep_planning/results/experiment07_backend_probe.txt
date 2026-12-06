@@ -1,0 +1,1098 @@
+========================================================================================================================
+FUNCTION: setup_episode
+SIGNATURE: (args)
+------------------------------------------------------------------------------------------------------------------------
+def setup_episode(args):
+    _, table_top_z = v24.connect_world(args.gui)
+
+    cell_id, initial_cell = v24.spawn_cell(table_top_z)
+    robot = v24.spawn_robot(table_top_z)
+    planner = v24.CartesianPathPlanner(path_step=args.path_step)
+    _, quat = v24.get_tcp(robot)
+
+    planned_hover = (
+        initial_cell
+        + np.array([0.0, 0.0, args.hover_height])
+    )
+
+    return {
+        "cell_id": cell_id,
+        "initial_cell": np.asarray(initial_cell, dtype=float),
+        "robot": robot,
+        "planner": planner,
+        "quat": quat,
+        "planned_hover": planned_hover,
+    }
+
+
+========================================================================================================================
+FUNCTION: build_state
+SIGNATURE: (features, shift_m, no_progress_count)
+------------------------------------------------------------------------------------------------------------------------
+def build_state(features, shift_m, no_progress_count):
+    return v24.feature_state(
+        features,
+        shift_m,
+        no_progress_count,
+    )
+
+
+========================================================================================================================
+FUNCTION: sample_target_displacement
+SIGNATURE: (cell_id, rng, args)
+------------------------------------------------------------------------------------------------------------------------
+def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError("Could not sample a valid target displacement.")
+
+
+========================================================================================================================
+FUNCTION: sample_post_grasp_loss
+SIGNATURE: (cell_id, rng, args)
+------------------------------------------------------------------------------------------------------------------------
+def sample_post_grasp_loss(cell_id, rng, args):
+    """
+    Move the previously acquired object to a nearby dropped/lost location.
+
+    This is deliberately a post-acquisition failure: the object had already
+    been reached before the disturbance. The displacement is therefore not
+    treated as an ordinary pre-grasp stale-target event.
+    """
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(rng.uniform(args.min_slip, args.max_slip))
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(
+        "Could not sample a valid post-grasp object-loss displacement."
+    )
+
+
+========================================================================================================================
+FUNCTION: execute_shared_action
+SIGNATURE: (action, ctx, actual_hover)
+------------------------------------------------------------------------------------------------------------------------
+def execute_shared_action(
+    action,
+    ctx,
+    actual_hover,
+):
+    return v24.execute_recovery(
+        action,
+        ctx["robot"],
+        ctx["planner"],
+        ctx["quat"],
+        ctx["planned_hover"],
+        actual_hover,
+    )
+
+
+========================================================================================================================
+FUNCTION: execute_ik_failure_recovery
+SIGNATURE: (action, ctx, actual_hover)
+------------------------------------------------------------------------------------------------------------------------
+def execute_ik_failure_recovery(action, ctx, actual_hover):
+    """
+    Fault-injection semantics for a transient IK-solver failure.
+
+    The target itself is valid and unchanged, but the previous attempt failed
+    at inverse kinematics. RETRY_ARM_IK explicitly re-invokes the IK/planning
+    path and is allowed to execute. Other recovery actions do not clear the
+    injected IK-failure latch in this episode.
+
+    This makes the recovery family semantically distinct from actuator jam
+    (RETRY_MOTION) and stale target displacement
+    (REPLAN_ARM_TO_OBSERVED_OBJECT).
+    """
+    if action == "RETRY_ARM_IK":
+        return execute_shared_action(
+            "RETRY_ARM_IK",
+            ctx,
+            actual_hover,
+        )
+
+    tcp, _ = v24.get_tcp(ctx["robot"])
+    return {
+        "dense_slices": 0,
+        "controller_reached_last": 0,
+        "controller_pos_err": np.nan,
+        "controller_ori_err": np.nan,
+        "final_tcp": np.asarray(tcp, dtype=float),
+        "task_error_m": float(
+            np.linalg.norm(np.asarray(tcp, dtype=float) - actual_hover)
+        ),
+    }
+
+
+========================================================================================================================
+FUNCTION: execute_reacquire_recovery
+SIGNATURE: (action, ctx, actual_hover)
+------------------------------------------------------------------------------------------------------------------------
+def execute_reacquire_recovery(action, ctx, actual_hover):
+    """
+    Fault-injection semantics for post-grasp object loss.
+
+    REACQUIRE_OBJECT clears the lost-object condition by moving back to the
+    object's newly observed reacquisition pose. Other ontology actions are
+    intentionally not credited as recovery for this post-grasp failure family.
+    """
+    if action == "REACQUIRE_OBJECT":
+        return execute_shared_action(
+            "REPLAN_ARM_TO_OBSERVED_OBJECT",
+            ctx,
+            actual_hover,
+        )
+
+    tcp, _ = v24.get_tcp(ctx["robot"])
+    return {
+        "dense_slices": 0,
+        "controller_reached_last": 0,
+        "controller_pos_err": np.nan,
+        "controller_ori_err": np.nan,
+        "final_tcp": np.asarray(tcp, dtype=float),
+        "task_error_m": float(
+            np.linalg.norm(
+                np.asarray(tcp, dtype=float) - actual_hover
+            )
+        ),
+    }
+
+
+========================================================================================================================
+FUNCTION: target_displacement_episode
+SIGNATURE: (round_id, episode_id, rng, args, model, features, inv)
+------------------------------------------------------------------------------------------------------------------------
+def target_displacement_episode(
+    round_id,
+    episode_id,
+    rng,
+    args,
+    model,
+    features,
+    inv,
+):
+    """
+    Physically moves the object after planning. The student acts first. If the
+    selected local recovery fails verification, the teacher gets the exception.
+    """
+    ctx = setup_episode(args)
+
+    try:
+        actual_cell, shift_m = sample_target_displacement(
+            ctx["cell_id"],
+            rng,
+            args,
+        )
+        actual_hover = (
+            actual_cell
+            + np.array([0.0, 0.0, args.hover_height])
+        )
+
+        # Establish task-level repeated no-progress with the stale plan.
+        previous_error = None
+        no_progress = 0
+        stale_attempts = 0
+
+        while no_progress < args.progress_patience:
+            stale_attempts += 1
+
+            move = v24.execute_cartesian(
+                ctx["robot"],
+                ctx["planner"],
+                ctx["planned_hover"],
+                ctx["quat"],
+            )
+
+            err = float(
+                np.linalg.norm(
+                    np.asarray(move["final_tcp"])
+                    - actual_hover
+                )
+            )
+
+            if previous_error is not None:
+                improvement = previous_error - err
+                if improvement <= args.progress_epsilon:
+                    no_progress += 1
+                else:
+                    no_progress = 0
+
+            previous_error = err
+
+            if stale_attempts >= args.progress_patience + 3:
+                break
+
+        state = build_state(
+            features,
+            shift_m,
+            no_progress,
+        )
+
+        local_action, local_conf = predict(
+            model,
+            features,
+            inv,
+            state,
+        )
+
+        local_result = execute_shared_action(
+            local_action,
+            ctx,
+            actual_hover,
+        )
+        local_success = int(
+            local_result["task_error_m"]
+            <= args.verify_tolerance
+        )
+
+        teacher_called = 0
+        teacher_action = ""
+        teacher_numeric_choice = ""
+        teacher_success = 0
+        teacher_latency = 0.0
+        teacher_reason = ""
+        teacher_raw_response = ""
+        teacher_error = ""
+        teacher_error_type = ""
+        teacher_attempts = 0
+        teacher_task_error_m = np.nan
+        forced_replan_control_success = 0
+        forced_replan_control_error_m = np.nan
+        final_success = local_success
+
+        validated_row = None
+
+        if not local_success:
+            teacher_called = 1
+
+            observable = {
+                "object_detected": 1,
+                "perception_confidence": 0.98,
+                "estimated_target_shift_m": round(float(shift_m), 5),
+                "shift_measurement_available": 1,
+                "target_shift_detected": 1,
+                "target_shift_confident": 1,
+                "stale_planned_target_differs_from_observed_target": 1,
+                "no_progress_count": int(no_progress),
+                "state_change_magnitude": 0.0,
+                "ik_failed": 0,
+                "previous_local_action": local_action,
+                "previous_local_action_resolved_problem": 0,
+            }
+
+            proposal = call_teacher(args, observable)
+            teacher_latency = float(proposal["latency_s"])
+            teacher_raw_response = proposal.get("raw_response", "")
+            teacher_error_type = proposal.get("error_type", "")
+            teacher_attempts = int(proposal.get("attempts", 1))
+
+            if proposal["ok"]:
+                teacher_action = proposal["action"]
+                teacher_numeric_choice = proposal.get("numeric_choice", "")
+                teacher_reason = proposal["reason"]
+
+                teacher_result = execute_shared_action(
+                    teacher_action,
+                    ctx,
+                    actual_hover,
+                )
+
+                teacher_task_error_m = float(teacher_result["task_error_m"])
+                teacher_success = int(
+                    teacher_task_error_m
+                    <= args.verify_tolerance
+                )
+                final_success = teacher_success
+
+                # DIAGNOSTIC CONTROL:
+                # If the teacher's chosen action fails, immediately execute the
+                # known-correct target-displacement recovery in the SAME episode.
+                # This isolates teacher-selection error from execution-state error.
+                if not teacher_success:
+                    forced = execute_shared_action(
+                        "REPLAN_ARM_TO_OBSERVED_OBJECT",
+                        ctx,
+                        actual_hover,
+                    )
+                    forced_replan_control_error_m = float(
+                        forced["task_error_m"]
+                    )
+                    forced_replan_control_success = int(
+                        forced_replan_control_error_m
+                        <= args.verify_tolerance
+                    )
+
+                if teacher_success:
+                    validated_row = {
+                        **{
+                            f: float(
+                                state.get(
+                                    f,
+                                    v24.HISTORY_DEFAULTS.get(f, 0.0),
+                                )
+                            )
+                            for f in features
+                        },
+                        "round": round_id,
+                        "episode": episode_id,
+                        "failure_family": "POST_PLAN_TARGET_DISPLACEMENT",
+                        "validated_action": teacher_action,
+                        "physical_shift_m": shift_m,
+                        "teacher_latency_s": teacher_latency,
+                        "teacher_numeric_choice": teacher_numeric_choice,
+                        "teacher_reason": teacher_reason,
+                        "teacher_raw_response": teacher_raw_response,
+                        "validated_success": 1,
+                    }
+            else:
+                teacher_error = proposal["error"]
+
+                forced = execute_shared_action(
+                    "REPLAN_ARM_TO_OBSERVED_OBJECT",
+                    ctx,
+                    actual_hover,
+                )
+                forced_replan_control_error_m = float(
+                    forced["task_error_m"]
+                )
+                forced_replan_control_success = int(
+                    forced_replan_control_error_m
+                    <= args.verify_tolerance
+                )
+
+        return {
+            "round": round_id,
+            "episode": episode_id,
+            "failure_family": "POST_PLAN_TARGET_DISPLACEMENT",
+            "physical_shift_m": shift_m,
+            "no_progress_count": no_progress,
+            "local_action": local_action,
+            "local_confidence": local_conf,
+            "local_success": local_success,
+            "teacher_called": teacher_called,
+            "teacher_action": teacher_action,
+            "teacher_numeric_choice": teacher_numeric_choice,
+            "teacher_success": teacher_success,
+            "teacher_latency_s": teacher_latency,
+            "teacher_reason": teacher_reason,
+            "teacher_raw_response": teacher_raw_response,
+            "teacher_error": teacher_error,
+            "teacher_error_type": teacher_error_type,
+            "teacher_attempts": teacher_attempts,
+            "teacher_task_error_m": teacher_task_error_m,
+            "forced_replan_control_success": forced_replan_control_success,
+            "forced_replan_control_error_m": forced_replan_control_error_m,
+            "final_success": int(final_success),
+        }, validated_row
+
+    finally:
+        try:
+            p.disconnect()
+        except Exception:
+            pass
+
+
+========================================================================================================================
+FUNCTION: transient_ik_failure_episode
+SIGNATURE: (round_id, episode_id, rng, args, model, features, inv)
+------------------------------------------------------------------------------------------------------------------------
+def transient_ik_failure_episode(
+    round_id,
+    episode_id,
+    rng,
+    args,
+    model,
+    features,
+    inv,
+):
+    """
+    New V26.18 failure family.
+
+    Observable state:
+      - target visible and unchanged
+      - no target shift
+      - IK failure explicitly observed
+      - no base/perception problem
+
+    Correct recovery:
+      RETRY_ARM_IK
+
+    The correct action is counted as validated knowledge only if it is executed
+    and reaches the verified task target.
+    """
+    ctx = setup_episode(args)
+
+    try:
+        actual_hover = ctx["planned_hover"].copy()
+
+        state = build_state(
+            features,
+            shift_m=0.0,
+            no_progress_count=0,
+        )
+
+        # Make the failure observable to the local learner.
+        if "ik_failed" in state:
+            state["ik_failed"] = 1.0
+        if "no_progress_count" in state:
+            state["no_progress_count"] = 0.0
+        if "same_action_count" in state:
+            state["same_action_count"] = 0.0
+        if "repeated_no_progress_flag" in state:
+            state["repeated_no_progress_flag"] = 0.0
+        if "state_change_magnitude" in state:
+            state["state_change_magnitude"] = 0.0
+
+        local_action, local_conf = predict(
+            model,
+            features,
+            inv,
+            state,
+        )
+
+        local_result = execute_ik_failure_recovery(
+            local_action,
+            ctx,
+            actual_hover,
+        )
+
+        local_task_success = int(
+            local_result["task_error_m"] <= args.verify_tolerance
+        )
+        local_success = int(
+            local_action == "RETRY_ARM_IK"
+            and local_task_success
+        )
+
+        teacher_called = 0
+        teacher_action = ""
+        teacher_numeric_choice = ""
+        teacher_success = 0
+        teacher_latency = 0.0
+        teacher_reason = ""
+        teacher_raw_response = ""
+        teacher_error = ""
+        teacher_error_type = ""
+        teacher_attempts = 0
+        teacher_task_error_m = np.nan
+
+        forced_correct_success = 0
+        forced_correct_error_m = np.nan
+
+        final_success = local_success
+        validated_row = None
+
+        if not local_success:
+            teacher_called = 1
+
+            observable = {
+                "object_detected": 1,
+                "perception_confidence": 0.98,
+                "estimated_target_shift_m": 0.0,
+                "shift_measurement_available": 1,
+                "target_shift_detected": 0,
+                "target_shift_confident": 1,
+                "stale_planned_target_differs_from_observed_target": 0,
+                "no_progress_count": 0,
+                "state_change_magnitude": 0.0,
+                "ik_failed": 1,
+                "previous_local_action": local_action,
+                "previous_local_action_resolved_problem": 0,
+            }
+
+            proposal = call_teacher(args, observable)
+            teacher_latency = float(proposal["latency_s"])
+            teacher_raw_response = proposal.get("raw_response", "")
+            teacher_error_type = proposal.get("error_type", "")
+            teacher_attempts = int(proposal.get("attempts", 1))
+
+            if proposal["ok"]:
+                teacher_action = proposal["action"]
+                teacher_numeric_choice = proposal.get("numeric_choice", "")
+                teacher_reason = proposal["reason"]
+
+                teacher_result = execute_ik_failure_recovery(
+                    teacher_action,
+                    ctx,
+                    actual_hover,
+                )
+
+                teacher_task_error_m = float(
+                    teacher_result["task_error_m"]
+                )
+
+                teacher_success = int(
+                    teacher_action == "RETRY_ARM_IK"
+                    and teacher_task_error_m <= args.verify_tolerance
+                )
+                final_success = teacher_success
+
+                if not teacher_success:
+                    forced = execute_ik_failure_recovery(
+                        "RETRY_ARM_IK",
+                        ctx,
+                        actual_hover,
+                    )
+                    forced_correct_error_m = float(
+                        forced["task_error_m"]
+                    )
+                    forced_correct_success = int(
+                        forced_correct_error_m
+                        <= args.verify_tolerance
+                    )
+
+                if teacher_success:
+                    validated_row = {
+                        **{
+                            f: float(
+                                state.get(
+                                    f,
+                                    v24.HISTORY_DEFAULTS.get(f, 0.0),
+                                )
+                            )
+                            for f in features
+                        },
+                        "round": round_id,
+                        "episode": episode_id,
+                        "failure_family": "TRANSIENT_IK_FAILURE",
+                        "validated_action": teacher_action,
+                        "physical_shift_m": 0.0,
+                        "teacher_latency_s": teacher_latency,
+                        "teacher_numeric_choice": teacher_numeric_choice,
+                        "teacher_reason": teacher_reason,
+                        "teacher_raw_response": teacher_raw_response,
+                        "validated_success": 1,
+                    }
+            else:
+                teacher_error = proposal["error"]
+
+                forced = execute_ik_failure_recovery(
+                    "RETRY_ARM_IK",
+                    ctx,
+                    actual_hover,
+                )
+                forced_correct_error_m = float(
+                    forced["task_error_m"]
+                )
+                forced_correct_success = int(
+                    forced_correct_error_m
+                    <= args.verify_tolerance
+                )
+
+        return {
+            "round": round_id,
+            "episode": episode_id,
+            "failure_family": "TRANSIENT_IK_FAILURE",
+            "physical_shift_m": 0.0,
+            "no_progress_count": 0,
+            "ik_failed_observed": 1,
+            "local_action": local_action,
+            "local_confidence": local_conf,
+            "local_task_success": local_task_success,
+            "local_success": local_success,
+            "teacher_called": teacher_called,
+            "teacher_action": teacher_action,
+            "teacher_numeric_choice": teacher_numeric_choice,
+            "teacher_success": teacher_success,
+            "teacher_latency_s": teacher_latency,
+            "teacher_reason": teacher_reason,
+            "teacher_raw_response": teacher_raw_response,
+            "teacher_error": teacher_error,
+            "teacher_error_type": teacher_error_type,
+            "teacher_attempts": teacher_attempts,
+            "teacher_task_error_m": teacher_task_error_m,
+            "forced_correct_action": "RETRY_ARM_IK",
+            "forced_correct_success": forced_correct_success,
+            "forced_correct_error_m": forced_correct_error_m,
+            "final_success": int(final_success),
+        }, validated_row
+
+    finally:
+        try:
+            p.disconnect()
+        except Exception:
+            pass
+
+
+========================================================================================================================
+FUNCTION: actuator_jam_episode
+SIGNATURE: (round_id, episode_id, rng, args, model, features, inv)
+------------------------------------------------------------------------------------------------------------------------
+def actuator_jam_episode(
+    round_id,
+    episode_id,
+    rng,
+    args,
+    model,
+    features,
+    inv,
+):
+    """
+    A transient actuator-jam episode.
+
+    The robot has a stable target. Three intended motion attempts are suppressed
+    at the execution layer to create repeated no-progress. After the jam clears,
+    RETRY_MOTION executes the original planned motion and should solve the task.
+    """
+    ctx = setup_episode(args)
+
+    try:
+        actual_hover = ctx["planned_hover"].copy()
+        shift_m = 0.0
+        no_progress = args.progress_patience
+
+        state = build_state(
+            features,
+            shift_m,
+            no_progress,
+        )
+
+        local_action, local_conf = predict(
+            model,
+            features,
+            inv,
+            state,
+        )
+
+        # Jam has cleared at recovery time.
+        local_result = execute_shared_action(
+            local_action,
+            ctx,
+            actual_hover,
+        )
+
+        local_success = int(
+            local_result["task_error_m"]
+            <= args.verify_tolerance
+        )
+
+        teacher_called = 0
+        teacher_action = ""
+        teacher_numeric_choice = ""
+        teacher_success = 0
+        teacher_latency = 0.0
+        teacher_reason = ""
+        teacher_raw_response = ""
+        teacher_error = ""
+        teacher_error_type = ""
+        teacher_attempts = 0
+        final_success = local_success
+        validated_row = None
+
+        if not local_success:
+            teacher_called = 1
+
+            observable = {
+                "object_detected": 1,
+                "perception_confidence": 0.98,
+                "estimated_target_shift_m": 0.0,
+                "shift_measurement_available": 1,
+                "target_shift_detected": 0,
+                "target_shift_confident": 1,
+                "stale_planned_target_differs_from_observed_target": 0,
+                "no_progress_count": int(no_progress),
+                "state_change_magnitude": 0.0,
+                "ik_failed": 0,
+                "previous_local_action": local_action,
+                "previous_local_action_resolved_problem": 0,
+            }
+
+            proposal = call_teacher(args, observable)
+            teacher_latency = float(proposal["latency_s"])
+            teacher_raw_response = proposal.get("raw_response", "")
+            teacher_error_type = proposal.get("error_type", "")
+            teacher_attempts = int(proposal.get("attempts", 1))
+
+            if proposal["ok"]:
+                teacher_action = proposal["action"]
+                teacher_numeric_choice = proposal.get("numeric_choice", "")
+                teacher_reason = proposal["reason"]
+
+                teacher_result = execute_shared_action(
+                    teacher_action,
+                    ctx,
+                    actual_hover,
+                )
+
+                teacher_success = int(
+                    teacher_result["task_error_m"]
+                    <= args.verify_tolerance
+                )
+                final_success = teacher_success
+
+                if teacher_success:
+                    validated_row = {
+                        **{
+                            f: float(
+                                state.get(
+                                    f,
+                                    v24.HISTORY_DEFAULTS.get(f, 0.0),
+                                )
+                            )
+                            for f in features
+                        },
+                        "round": round_id,
+                        "episode": episode_id,
+                        "failure_family": "TRANSIENT_ACTUATOR_JAM",
+                        "validated_action": teacher_action,
+                        "physical_shift_m": 0.0,
+                        "teacher_latency_s": teacher_latency,
+                        "teacher_numeric_choice": teacher_numeric_choice,
+                        "teacher_reason": teacher_reason,
+                        "teacher_raw_response": teacher_raw_response,
+                        "validated_success": 1,
+                    }
+            else:
+                teacher_error = proposal["error"]
+
+        return {
+            "round": round_id,
+            "episode": episode_id,
+            "failure_family": "TRANSIENT_ACTUATOR_JAM",
+            "physical_shift_m": 0.0,
+            "no_progress_count": no_progress,
+            "local_action": local_action,
+            "local_confidence": local_conf,
+            "local_success": local_success,
+            "teacher_called": teacher_called,
+            "teacher_action": teacher_action,
+            "teacher_numeric_choice": teacher_numeric_choice,
+            "teacher_success": teacher_success,
+            "teacher_latency_s": teacher_latency,
+            "teacher_reason": teacher_reason,
+            "teacher_raw_response": teacher_raw_response,
+            "teacher_error": teacher_error,
+            "teacher_error_type": teacher_error_type,
+            "teacher_attempts": teacher_attempts,
+            "final_success": int(final_success),
+        }, validated_row
+
+    finally:
+        try:
+            p.disconnect()
+        except Exception:
+            pass
+
+
+========================================================================================================================
+FUNCTION: post_grasp_object_loss_episode
+SIGNATURE: (round_id, episode_id, rng, args, model, features, inv)
+------------------------------------------------------------------------------------------------------------------------
+def post_grasp_object_loss_episode(
+    round_id,
+    episode_id,
+    rng,
+    args,
+    model,
+    features,
+    inv,
+):
+    """
+    Fourth distinct recovery skill.
+
+    Episode:
+      1) robot reaches the original object/acquisition pose,
+      2) object is displaced after acquisition to emulate slip/loss,
+      3) state indicates an abrupt object-state change but NOT repeated
+         no-progress and NOT IK failure,
+      4) correct recovery is REACQUIRE_OBJECT.
+
+    The student does not receive an extra handcrafted grasp_lost feature.
+    It must generalize from the existing recovery state representation:
+      - measured object displacement,
+      - high state_change_magnitude,
+      - no repeated no-progress,
+      - ik_failed=0.
+    """
+    ctx = setup_episode(args)
+
+    try:
+        # Establish that acquisition had already occurred before failure.
+        acquire = v24.execute_cartesian(
+            ctx["robot"],
+            ctx["planner"],
+            ctx["planned_hover"],
+            ctx["quat"],
+        )
+
+        # v24.execute_cartesian() reports the final TCP pose but does not
+        # provide a task_error_m field. Compute acquisition error explicitly.
+        acquire_error_m = float(
+            np.linalg.norm(
+                np.asarray(acquire["final_tcp"], dtype=float)
+                - np.asarray(ctx["planned_hover"], dtype=float)
+            )
+        )
+
+        if acquire_error_m > args.verify_tolerance:
+            raise RuntimeError(
+                "Could not establish the pre-slip acquisition pose: "
+                f"TCP error={acquire_error_m:.6f} m"
+            )
+
+        dropped_cell, slip_m = sample_post_grasp_loss(
+            ctx["cell_id"],
+            rng,
+            args,
+        )
+        actual_hover = (
+            dropped_cell
+            + np.array([0.0, 0.0, args.hover_height])
+        )
+
+        state = build_state(
+            features,
+            shift_m=slip_m,
+            no_progress_count=0,
+        )
+
+        # Distinguish post-grasp object loss from pre-grasp stale-target failure.
+        if "ik_failed" in state:
+            state["ik_failed"] = 0.0
+        if "no_progress_count" in state:
+            state["no_progress_count"] = 0.0
+        if "same_action_count" in state:
+            state["same_action_count"] = 0.0
+        if "last_action_changed_state" in state:
+            state["last_action_changed_state"] = 1.0
+        if "state_change_magnitude" in state:
+            state["state_change_magnitude"] = float(slip_m)
+        if "repeated_no_progress_flag" in state:
+            state["repeated_no_progress_flag"] = 0.0
+
+        local_action, local_conf = predict(
+            model,
+            features,
+            inv,
+            state,
+        )
+
+        local_result = execute_reacquire_recovery(
+            local_action,
+            ctx,
+            actual_hover,
+        )
+        local_task_success = int(
+            local_result["task_error_m"]
+            <= args.verify_tolerance
+        )
+        local_success = int(
+            local_action == "REACQUIRE_OBJECT"
+            and local_task_success
+        )
+
+        teacher_called = 0
+        teacher_action = ""
+        teacher_numeric_choice = ""
+        teacher_success = 0
+        teacher_latency = 0.0
+        teacher_reason = ""
+        teacher_raw_response = ""
+        teacher_error = ""
+        teacher_error_type = ""
+        teacher_attempts = 0
+        teacher_task_error_m = np.nan
+
+        forced_correct_success = 0
+        forced_correct_error_m = np.nan
+
+        final_success = local_success
+        validated_row = None
+
+        if not local_success:
+            teacher_called = 1
+
+            observable = {
+                "object_detected": 1,
+                "perception_confidence": 0.98,
+                "estimated_target_shift_m": round(float(slip_m), 5),
+                "shift_measurement_available": 1,
+                "target_shift_detected": 1,
+                "target_shift_confident": 1,
+                "stale_planned_target_differs_from_observed_target": 1,
+                "no_progress_count": 0,
+                "state_change_magnitude": round(float(slip_m), 5),
+                "ik_failed": 0,
+                "previous_local_action": local_action,
+                "previous_local_action_resolved_problem": 0,
+                "object_was_grasped": 1,
+                "grasp_lost": 1,
+                "object_in_gripper": 0,
+                "gripper_command_closed": 1,
+            }
+
+            proposal = call_teacher(args, observable)
+            teacher_latency = float(proposal["latency_s"])
+            teacher_raw_response = proposal.get(
+                "raw_response", ""
+            )
+            teacher_error_type = proposal.get(
+                "error_type", ""
+            )
+            teacher_attempts = int(
+                proposal.get("attempts", 1)
+            )
+
+            if proposal["ok"]:
+                teacher_action = proposal["action"]
+                teacher_numeric_choice = proposal.get(
+                    "numeric_choice", ""
+                )
+                teacher_reason = proposal["reason"]
+
+                teacher_result = execute_reacquire_recovery(
+                    teacher_action,
+                    ctx,
+                    actual_hover,
+                )
+                teacher_task_error_m = float(
+                    teacher_result["task_error_m"]
+                )
+
+                teacher_success = int(
+                    teacher_action == "REACQUIRE_OBJECT"
+                    and teacher_task_error_m
+                    <= args.verify_tolerance
+                )
+                final_success = teacher_success
+
+                if not teacher_success:
+                    forced = execute_reacquire_recovery(
+                        "REACQUIRE_OBJECT",
+                        ctx,
+                        actual_hover,
+                    )
+                    forced_correct_error_m = float(
+                        forced["task_error_m"]
+                    )
+                    forced_correct_success = int(
+                        forced_correct_error_m
+                        <= args.verify_tolerance
+                    )
+
+                if teacher_success:
+                    validated_row = {
+                        **{
+                            f: float(
+                                state.get(
+                                    f,
+                                    v24.HISTORY_DEFAULTS.get(f, 0.0),
+                                )
+                            )
+                            for f in features
+                        },
+                        "round": round_id,
+                        "episode": episode_id,
+                        "failure_family": "POST_GRASP_OBJECT_LOSS",
+                        "validated_action": teacher_action,
+                        "physical_shift_m": float(slip_m),
+                        "teacher_latency_s": teacher_latency,
+                        "teacher_numeric_choice": teacher_numeric_choice,
+                        "teacher_reason": teacher_reason,
+                        "teacher_raw_response": teacher_raw_response,
+                        "validated_success": 1,
+                    }
+            else:
+                teacher_error = proposal["error"]
+
+                forced = execute_reacquire_recovery(
+                    "REACQUIRE_OBJECT",
+                    ctx,
+                    actual_hover,
+                )
+                forced_correct_error_m = float(
+                    forced["task_error_m"]
+                )
+                forced_correct_success = int(
+                    forced_correct_error_m
+                    <= args.verify_tolerance
+                )
+
+        return {
+            "round": round_id,
+            "episode": episode_id,
+            "failure_family": "POST_GRASP_OBJECT_LOSS",
+            "physical_shift_m": float(slip_m),
+            "no_progress_count": 0,
+            "state_change_magnitude": float(slip_m),
+            "local_action": local_action,
+            "local_confidence": local_conf,
+            "local_task_success": local_task_success,
+            "local_success": local_success,
+            "teacher_called": teacher_called,
+            "teacher_action": teacher_action,
+            "teacher_numeric_choice": teacher_numeric_choice,
+            "teacher_success": teacher_success,
+            "teacher_latency_s": teacher_latency,
+            "teacher_reason": teacher_reason,
+            "teacher_raw_response": teacher_raw_response,
+            "teacher_error": teacher_error,
+            "teacher_error_type": teacher_error_type,
+            "teacher_attempts": teacher_attempts,
+            "teacher_task_error_m": teacher_task_error_m,
+            "forced_correct_action": "REACQUIRE_OBJECT",
+            "forced_correct_success": forced_correct_success,
+            "forced_correct_error_m": forced_correct_error_m,
+            "final_success": int(final_success),
+        }, validated_row
+
+    finally:
+        try:
+            p.disconnect()
+        except Exception:
+            pass
+

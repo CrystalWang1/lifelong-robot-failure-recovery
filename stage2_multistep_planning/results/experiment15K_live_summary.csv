@@ -1,0 +1,2 @@
+selector,n,live_triple_success,step1_clear_rate,step2_clear_rate,step3_clear_rate,mean_actions_executed,mean_remaining_after_final,mean_selected_plan_probability,mean_runtime_s
+variable_horizon_direct_outcome_exp15K,60,0.15,0.48333333333333334,0.26666666666666666,0.9,3.0,1.35,0.6447326475327205,1.9485619416683524

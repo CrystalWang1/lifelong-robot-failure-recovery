@@ -1,0 +1,221 @@
+{
+  "experiment": "Stage5 5D-05 final prospective teacher-assistance validation",
+  "timestamp_utc": "2026-10-25T20:51:20.007131+00:00",
+  "status": "PASS_FINAL_5D_PROSPECTIVE_TEST",
+  "fresh_seed_bases": [
+    7030027,
+    7130027,
+    7230027,
+    7330027,
+    7430027,
+    7530027,
+    7630027,
+    7730027,
+    7830027,
+    7930027
+  ],
+  "n_episodes": 600,
+  "results": {
+    "stage4_success_rate": 0.8333333333333334,
+    "stage5D_retain_teacher_memory": {
+      "policy": "RETAIN_TEACHER_MEMORY",
+      "retain_teacher_outcome": true,
+      "first_action_success_rate": 0.8983333333333333,
+      "final_success_rate": 0.9166666666666666,
+      "teacher_calls": 61,
+      "teacher_call_rate": 0.10166666666666667,
+      "teacher_successes": 11,
+      "final_memory_rows": 100,
+      "max_memory_rows": 100
+    },
+    "stage5D_no_teacher_memory": {
+      "policy": "NO_TEACHER_MEMORY",
+      "retain_teacher_outcome": false,
+      "first_action_success_rate": 0.8933333333333333,
+      "final_success_rate": 0.9166666666666666,
+      "teacher_calls": 64,
+      "teacher_call_rate": 0.10666666666666667,
+      "teacher_successes": 14,
+      "final_memory_rows": 100,
+      "max_memory_rows": 100
+    },
+    "oracle_success_rate": 0.9166666666666666,
+    "gain_vs_stage4_pp": 8.333333333333325,
+    "gap_to_oracle_pp": 0.0,
+    "teacher_calls_saved_by_retention": 3,
+    "teacher_call_rate_reduction_pp": 0.5000000000000004
+  },
+  "success_criteria": {
+    "stage5D_final_within_1pp_oracle": true,
+    "teacher_call_rate_le_15pct": true,
+    "stage5D_outperforms_stage4": true,
+    "memory_never_exceeds_100": true,
+    "teacher_memory_not_more_calls_than_ablation": true
+  },
+  "paired_tests": [
+    {
+      "a_only_success": 0,
+      "b_only_success": 0,
+      "discordant_pairs": 0,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "comparison": "stage5D_retain_vs_no_teacher_memory"
+    },
+    {
+      "a_only_success": 50,
+      "b_only_success": 0,
+      "discordant_pairs": 50,
+      "mcnemar_exact_two_sided_p": 1.7763568394002505e-15,
+      "comparison": "stage5D_retain_vs_stage4"
+    }
+  ],
+  "teacher_dependence_segments": [
+    {
+      "policy": "RETAIN_TEACHER_MEMORY",
+      "segment": "early_1_200",
+      "teacher_calls": 20,
+      "teacher_call_rate": 0.1,
+      "first_action_success_rate": 0.9,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "RETAIN_TEACHER_MEMORY",
+      "segment": "middle_201_400",
+      "teacher_calls": 18,
+      "teacher_call_rate": 0.09,
+      "first_action_success_rate": 0.91,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "RETAIN_TEACHER_MEMORY",
+      "segment": "late_401_600",
+      "teacher_calls": 23,
+      "teacher_call_rate": 0.115,
+      "first_action_success_rate": 0.885,
+      "final_success_rate": 0.9
+    },
+    {
+      "policy": "NO_TEACHER_MEMORY",
+      "segment": "early_1_200",
+      "teacher_calls": 20,
+      "teacher_call_rate": 0.1,
+      "first_action_success_rate": 0.9,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "NO_TEACHER_MEMORY",
+      "segment": "middle_201_400",
+      "teacher_calls": 21,
+      "teacher_call_rate": 0.105,
+      "first_action_success_rate": 0.895,
+      "final_success_rate": 0.925
+    },
+    {
+      "policy": "NO_TEACHER_MEMORY",
+      "segment": "late_401_600",
+      "teacher_calls": 23,
+      "teacher_call_rate": 0.115,
+      "first_action_success_rate": 0.885,
+      "final_success_rate": 0.9
+    }
+  ],
+  "learning_curve": [
+    {
+      "episodes_seen": 0,
+      "stage4_success": NaN,
+      "stage5D_first_action_success": NaN,
+      "stage5D_final_success": NaN,
+      "oracle_success": NaN,
+      "teacher_calls": 0,
+      "teacher_call_rate": NaN,
+      "memory_rows": 0
+    },
+    {
+      "episodes_seen": 10,
+      "stage4_success": 1.0,
+      "stage5D_first_action_success": 1.0,
+      "stage5D_final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_calls": 0,
+      "teacher_call_rate": 0.0,
+      "memory_rows": 10
+    },
+    {
+      "episodes_seen": 25,
+      "stage4_success": 1.0,
+      "stage5D_first_action_success": 1.0,
+      "stage5D_final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_calls": 0,
+      "teacher_call_rate": 0.0,
+      "memory_rows": 25
+    },
+    {
+      "episodes_seen": 50,
+      "stage4_success": 0.9,
+      "stage5D_first_action_success": 0.92,
+      "stage5D_final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_calls": 4,
+      "teacher_call_rate": 0.08,
+      "memory_rows": 54
+    },
+    {
+      "episodes_seen": 100,
+      "stage4_success": 0.85,
+      "stage5D_first_action_success": 0.91,
+      "stage5D_final_success": 0.95,
+      "oracle_success": 0.95,
+      "teacher_calls": 9,
+      "teacher_call_rate": 0.09,
+      "memory_rows": 100
+    },
+    {
+      "episodes_seen": 200,
+      "stage4_success": 0.85,
+      "stage5D_first_action_success": 0.9,
+      "stage5D_final_success": 0.925,
+      "oracle_success": 0.925,
+      "teacher_calls": 20,
+      "teacher_call_rate": 0.1,
+      "memory_rows": 100
+    },
+    {
+      "episodes_seen": 300,
+      "stage4_success": 0.8333333333333334,
+      "stage5D_first_action_success": 0.9,
+      "stage5D_final_success": 0.9166666666666666,
+      "oracle_success": 0.9166666666666666,
+      "teacher_calls": 30,
+      "teacher_call_rate": 0.1,
+      "memory_rows": 100
+    },
+    {
+      "episodes_seen": 450,
+      "stage4_success": 0.8444444444444444,
+      "stage5D_first_action_success": 0.9044444444444445,
+      "stage5D_final_success": 0.9222222222222223,
+      "oracle_success": 0.9222222222222223,
+      "teacher_calls": 43,
+      "teacher_call_rate": 0.09555555555555556,
+      "memory_rows": 100
+    },
+    {
+      "episodes_seen": 600,
+      "stage4_success": 0.8333333333333334,
+      "stage5D_first_action_success": 0.8983333333333333,
+      "stage5D_final_success": 0.9166666666666666,
+      "oracle_success": 0.9166666666666666,
+      "teacher_calls": 61,
+      "teacher_call_rate": 0.10166666666666667,
+      "memory_rows": 100
+    }
+  ],
+  "integrity": {
+    "rule_frozen_before_outcomes": true,
+    "fresh_seeds_preregistered": true,
+    "teacher_queried_after_verified_failure_only": true,
+    "teacher_proposal_executed_before_outcome_known": true,
+    "unexecuted_counterfactual_not_used_for_online_updates": true,
+    "post_test_tuning_permitted": false
+  }
+}

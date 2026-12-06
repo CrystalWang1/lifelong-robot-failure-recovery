@@ -1,0 +1,21 @@
+{
+  "status": "PASS_5D_FINAL_RULE_AND_PROTOCOL_FREEZE",
+  "teacher_trigger": "after every verified first-action failure",
+  "teacher_proposal": "opposite recovery decision",
+  "retain_teacher_outcome": true,
+  "memory_budget": 100,
+  "fresh_seed_bases": [
+    7030027,
+    7130027,
+    7230027,
+    7330027,
+    7430027,
+    7530027,
+    7630027,
+    7730027,
+    7830027,
+    7930027
+  ],
+  "planned_total_episodes": 600,
+  "next_step": "Run one-shot fresh prospective Stage5D validation."
+}

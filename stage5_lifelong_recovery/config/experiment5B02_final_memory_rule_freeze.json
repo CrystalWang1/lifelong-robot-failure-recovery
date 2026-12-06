@@ -1,0 +1,38 @@
+{
+  "experiment": "Stage5 5B-02 final bounded-memory rule freeze",
+  "created_utc": "2026-10-25T14:23:57.651477+00:00",
+  "status": "FINAL_5B_RULE_FROZEN_BEFORE_PROSPECTIVE_TEST",
+  "source_files": {
+    "stage5A_rule_freeze": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5A11_final_rule_freeze.json",
+    "stage5A_rule_freeze_sha256": "0fbb09c4df53a71c2530f628c12816980ca60018180af392b7d0226082ad7c27",
+    "stage5B01_selection": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5B01_selected_memory_rule.json",
+    "stage5B01_selection_sha256": "53e4b4ed8d3a1de5bc31a4221593bfc97b4be4d3a021c8f17641ef73c7f487f5"
+  },
+  "stage5A_rule_unchanged": {
+    "best3_p_offset": -0.2,
+    "local_radius": 0.5,
+    "minimum_prior_verified_failures": 3,
+    "factual_update_after_verification_only": true
+  },
+  "bounded_memory_rule": {
+    "strategy": "STRATIFIED_ACTION_OUTCOME",
+    "memory_budget": 100,
+    "strata": [
+      "KEEP-success",
+      "KEEP-failure",
+      "REPLAN-success",
+      "REPLAN-failure"
+    ],
+    "eviction_rule": "After appending a verified factual deployment record, if memory exceeds 100 records, identify the currently most represented action-outcome stratum. Evict the oldest record from that stratum. If multiple strata tie for largest count, evict the globally oldest eligible record among the tied strata. Repeat until memory size is 100."
+  },
+  "development_result": {
+    "unbounded_stage5A_success": 0.8944444444444445,
+    "bounded_100_stratified_success": 0.8944444444444445,
+    "loss_vs_unbounded_pp": 0.0,
+    "gain_vs_stage4_pp": 6.111111111111111,
+    "helpful_vs_stage4": 11,
+    "harmful_vs_stage4": 0,
+    "development_memory_reduction": "180 records to 100 records"
+  },
+  "no_more_tuning_rule": "No change to memory budget, consolidation strategy, eviction rule, Stage5A observation shift, local radius, failure threshold, feature set, or update logic after viewing any 5B prospective outcome."
+}

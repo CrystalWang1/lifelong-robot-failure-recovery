@@ -1,0 +1,33 @@
+{
+  "timestamp_utc": "2026-10-19T18:50:28.326966+00:00",
+  "return_code": 0,
+  "snapshots_captured": 300,
+  "has_seed": true,
+  "has_failure": true,
+  "has_state": true,
+  "has_plan": true,
+  "validation": {
+    "found": true,
+    "fresh": true,
+    "reference_match": true,
+    "record": {
+      "n_paired_episodes": 300.0,
+      "15J_success_rate": 0.83,
+      "15K_v2_success_rate": 0.8466666666666667,
+      "absolute_improvement": 0.0166666666666667,
+      "relative_failure_reduction": 0.0980392156862747,
+      "both_success": 203.0,
+      "both_fail": 0.0,
+      "15J_only_success": 46.0,
+      "15K_v2_only_success": 51.0,
+      "discordant_pairs": 97.0,
+      "mcnemar_exact_two_sided_p": 0.6848587772144034
+    }
+  },
+  "ready_for_merge": true,
+  "outputs": {
+    "jsonl": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05E_decision_point_snapshots.jsonl",
+    "flat_csv": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment05E_decision_point_flat.csv",
+    "stdout": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05E_15L_stdout.txt"
+  }
+}

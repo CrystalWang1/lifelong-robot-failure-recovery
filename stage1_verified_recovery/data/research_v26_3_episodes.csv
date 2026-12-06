@@ -1,0 +1,19 @@
+round,episode,failure_family,physical_shift_m,no_progress_count,local_action,local_confidence,local_success,teacher_called,teacher_action,teacher_success,teacher_latency_s,teacher_reason,teacher_raw_response,teacher_error,teacher_task_error_m,forced_replan_control_success,forced_replan_control_error_m,final_success
+1,1,POST_PLAN_TARGET_DISPLACEMENT,0.1089073856043037,3,RETRY_MOTION,0.86533522605896,0,1,,0,34.81543130002683,,"First, I need to understand the problem. I'm the exception-recovery teacher for a UR5e robot. The robot tried a task, but its lightweight",No allowed action found in teacher output.,,1,0.0035537264605402185,0
+1,2,POST_PLAN_TARGET_DISPLACEMENT,0.13503365359216277,3,RETRY_MOTION,0.8653320670127869,0,1,,0,26.147876399976667,,"First, I need to understand the problem. I'm the exception-recovery teacher for a UR5e robot. The robot tried a task, but its lightweight",No allowed action found in teacher output.,,1,0.0037261365468202194,0
+1,3,POST_PLAN_TARGET_DISPLACEMENT,0.057416270119040755,3,RETRY_MOTION,0.9118630290031433,0,1,,0,23.21197480004048,,"First, I need to understand the problem. I'm the exception-recovery teacher for a UR5e robot. The robot tried a task, but its lightweight",No allowed action found in teacher output.,,1,0.0036796390865992327,0
+1,4,POST_PLAN_TARGET_DISPLACEMENT,0.09548759892534119,3,RETRY_MOTION,0.8645753264427185,0,1,,0,21.626162200002,,"First, I need to understand the problem. I'm the exception-recovery teacher for a UR5e robot. The robot tried a task, but its lightweight",No allowed action found in teacher output.,,1,0.0035655135148880573,0
+1,5,POST_PLAN_TARGET_DISPLACEMENT,0.08798456468344563,3,RETRY_MOTION,0.8645756244659424,0,1,,0,19.77365440002177,,"We are given an OBSERVABLE STATE and a RECOVERY SKILL GUIDE with decision constraints.
+
+Let's break down the state:
+
+{
+  ""object_detected"":",No allowed action found in teacher output.,,1,0.0034837522945976407,0
+1,6,POST_PLAN_TARGET_DISPLACEMENT,0.1134621269755981,3,RETRY_MOTION,0.86533522605896,0,1,,0,18.57427020004252,,"First, I need to understand the problem. I'm the exception-recovery teacher for a UR5e robot. The robot tried a task, but its lightweight",No allowed action found in teacher output.,,1,0.003595431450328635,0
+1,7,POST_PLAN_TARGET_DISPLACEMENT,0.1385670220244936,3,RETRY_MOTION,0.8653320670127869,0,1,,0,18.341094799980056,,"We are given an OBSERVABLE STATE and a RECOVERY SKILL GUIDE with decision constraints.
+
+Let's break down the state:
+
+{
+  ""object_detected"":",No allowed action found in teacher output.,,1,0.0034276541744579984,0
+1,8,POST_PLAN_TARGET_DISPLACEMENT,0.13006008543353814,3,RETRY_MOTION,0.8653320670127869,0,1,,0,19.564381999953184,,"First, I need to understand the problem. I'm the exception-recovery teacher for a UR5e robot. The robot tried a task, but its lightweight",No allowed action found in teacher output.,,1,0.003587311582461704,0

@@ -1,0 +1,7 @@
+metric,value
+object_detection_accuracy,1.0
+perception_confidence_accuracy,1.0
+object_shift_accuracy,0.7
+llm_escalation_rate,1.0
+mean_visibility_fraction,0.0
+mean_perception_confidence,0.0

@@ -1,0 +1,3 @@
+case_type,n,lightweight_admissible_rate,selective_admissible_rate,escalation_rate,llm_admissible_when_called,mean_llm_latency_s
+FAMILIAR,30,0.7333333333333333,0.8333333333333334,0.4,0.8333333333333334,82.23357395834076
+OPEN_WORLD,20,0.45,1.0,1.0,1.0,90.81413906499802

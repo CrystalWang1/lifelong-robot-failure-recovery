@@ -1,0 +1,24 @@
+{
+  "status": "PASS_FINAL_RULE_AND_PROTOCOL_FREEZE",
+  "final_rule_file": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5A11_final_rule_freeze.json",
+  "final_protocol_file": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5A11_final_prospective_protocol.json",
+  "final_seed_bases": [
+    4030027,
+    4130027,
+    4230027,
+    4330027,
+    4430027,
+    4530027,
+    4630027,
+    4730027,
+    4830027,
+    4930027
+  ],
+  "planned_total_episodes": 600,
+  "rule": {
+    "best3_p_offset": -0.2,
+    "local_radius": 0.5,
+    "minimum_prior_verified_failures": 3
+  },
+  "next_step": "Build and run the prospective final Stage5A stream using only the frozen rule and reserved final seeds. Do not tune after outcomes are observed."
+}

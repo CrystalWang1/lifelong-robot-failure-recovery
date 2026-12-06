@@ -1,0 +1,4 @@
+a_only_success,b_only_success,discordant_pairs,mcnemar_exact_two_sided_p,comparison
+0,11,11,0.0009765625,stage5B_bounded_vs_stage5A_unbounded
+38,5,43,2.4995097192004323e-07,stage5B_bounded_vs_stage4
+45,12,57,1.3127443164284713e-05,stage5B_bounded_vs_stage3

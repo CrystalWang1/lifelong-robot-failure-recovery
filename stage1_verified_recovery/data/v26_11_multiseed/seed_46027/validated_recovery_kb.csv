@@ -1,0 +1,42 @@
+front_min_clearance_m,front_blockage_fraction,lidar_best_heading_deg,lidar_heading_span_deg,lidar_best_margin_m,lidar_confidence,visibility_fraction,valid_depth_fraction,perception_confidence,estimated_shift_m_filled,shift_measurement_available,observed_base_error_m,ik_failed,no_progress_count,same_action_count,last_action_changed_state,state_change_magnitude,repeated_no_progress_flag,validated_action,memory_source,source_file,round,episode,failure_family,physical_shift_m,teacher_latency_s,teacher_numeric_choice,teacher_reason,teacher_raw_response,validated_success
+2.5,0.0,0.0,180.0,1.85,1.0,0.4554455445544554,0.4554455445544554,0.7693069306930693,0.0091121520547835,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,RETRY_MOTION,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v19_validated_llm_teaching.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,0.4554455445544554,0.4554455445544554,0.7693069306930693,0.0091121520547835,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,RETRY_MOTION,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v19_validated_llm_teaching.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,0.4554455445544554,0.4554455445544554,0.7693069306930693,0.0091121520547835,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,RETRY_MOTION,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v19_validated_llm_teaching.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,0.4554455445544554,0.4554455445544554,0.7693069306930693,0.0091121520547835,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,RETRY_MOTION,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v19_validated_llm_teaching.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,0.4554455445544554,0.4554455445544554,0.7693069306930693,0.0091121520547835,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,RETRY_MOTION,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v19_validated_llm_teaching.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.099601052790747,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,1.0,POST_PLAN_TARGET_DISPLACEMENT,0.099601052790747,83.25372770009562,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.13989907426595335,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,2.0,POST_PLAN_TARGET_DISPLACEMENT,0.13989907426595335,47.87101189990062,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed position of the object.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.09448433341432179,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,3.0,POST_PLAN_TARGET_DISPLACEMENT,0.09448433341432179,47.00694130000193,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.11060695226085188,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,4.0,POST_PLAN_TARGET_DISPLACEMENT,0.11060695226085188,69.57420739997178,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.13355492968506916,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,5.0,POST_PLAN_TARGET_DISPLACEMENT,0.13355492968506916,165.28178859991021,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.13797825940853833,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,6.0,POST_PLAN_TARGET_DISPLACEMENT,0.13797825940853833,88.25573370000347,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.09188272969675167,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,7.0,POST_PLAN_TARGET_DISPLACEMENT,0.09188272969675167,195.6878221000079,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.10702518227568578,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,8.0,POST_PLAN_TARGET_DISPLACEMENT,0.10702518227568578,162.8523990000831,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06619027236203122,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,9.0,POST_PLAN_TARGET_DISPLACEMENT,0.06619027236203122,194.66642999998294,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.12529818783253527,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,10.0,POST_PLAN_TARGET_DISPLACEMENT,0.12529818783253527,201.30794740002602,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.13886694968724358,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,11.0,POST_PLAN_TARGET_DISPLACEMENT,0.13886694968724358,59.01576330000535,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07624114395349604,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,NEW_TEACHER_EXECUTION_VALIDATED,V26.10_CURRENT_RUN,1.0,12.0,POST_PLAN_TARGET_DISPLACEMENT,0.07624114395349604,205.80090709996875,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed position of the object.",1.0

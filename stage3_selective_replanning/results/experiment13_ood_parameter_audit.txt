@@ -1,0 +1,3672 @@
+Stage2 root: C:\robot_research\robot_recovery_stage2_kb_value_search
+Python files scanned: 53
+
+========================================================================================================================
+CANDIDATE OOD PARAMETERS
+========================================================================================================================
+
+experiments\01_kb_retrieval_baseline.py:535 | target=q[f] | numbers= | keywords=ik
+00530:     q = dict(state)
+00531: 
+00532:     # Sample nuisance variables from the same predeclared operating envelopes
+00533:     # used to solve sparse old-skill coverage in V26.16.
+00534:     for f, (lo, hi) in NUISANCE_RANGES.items():
+00535:         q[f] = float(rng.uniform(lo, hi))
+00536: 
+00537:     # Very small measurement noise on continuous geometry/state variables.
+00538:     # Mechanism-defining history flags and ik_failed are NOT changed.
+00539:     small_noise = {
+00540:         "front_min_clearance_m": 0.01,
+
+experiments\01_kb_retrieval_baseline.py:535 | target=<random_call> | numbers= | keywords=ik
+00530:     q = dict(state)
+00531: 
+00532:     # Sample nuisance variables from the same predeclared operating envelopes
+00533:     # used to solve sparse old-skill coverage in V26.16.
+00534:     for f, (lo, hi) in NUISANCE_RANGES.items():
+00535:         q[f] = float(rng.uniform(lo, hi))
+00536: 
+00537:     # Very small measurement noise on continuous geometry/state variables.
+00538:     # Mechanism-defining history flags and ik_failed are NOT changed.
+00539:     small_noise = {
+00540:         "front_min_clearance_m": 0.01,
+
+experiments\01_kb_retrieval_baseline.py:539 | target=small_noise | numbers=0.01;0.03;2.0;2.0;0.01;0.003;0.003 | keywords=ik
+00534:     for f, (lo, hi) in NUISANCE_RANGES.items():
+00535:         q[f] = float(rng.uniform(lo, hi))
+00536: 
+00537:     # Very small measurement noise on continuous geometry/state variables.
+00538:     # Mechanism-defining history flags and ik_failed are NOT changed.
+00539:     small_noise = {
+00540:         "front_min_clearance_m": 0.01,
+00541:         "front_blockage_fraction": 0.03,
+00542:         "lidar_best_heading_deg": 2.0,
+00543:         "lidar_heading_span_deg": 2.0,
+00544:         "lidar_best_margin_m": 0.01,
+
+experiments\01_kb_retrieval_baseline.py:557 | target=q[f] | numbers=0.0;1.0 | keywords=shift
+00552: 
+00553:     # Keep bounded fractions valid.
+00554:     for f in ["front_blockage_fraction", "visibility_fraction",
+00555:               "valid_depth_fraction", "perception_confidence", "lidar_confidence"]:
+00556:         if f in q:
+00557:             q[f] = float(np.clip(q[f], 0.0, 1.0))
+00558: 
+00559:     # Preserve Stage 1 causal distinction:
+00560:     # RETRY_MOTION may tolerate only small/non-actionable target shift.
+00561:     # We do not change estimated_shift_m_filled here because we do not know the
+00562:     # action inside this function. The original validated shift is preserved.
+
+experiments\01_kb_retrieval_baseline.py:585 | target=nearest | numbers=1 | keywords=perturb
+00580:         true_skill = str(row["recovery_skill"])
+00581: 
+00582:         for j in range(n_per_case):
+00583:             q = nuisance_perturb(state, rng)
+00584: 
+00585:             nearest = retriever.retrieve_cases(q, top_k=1)
+00586:             nn_skill = nearest[0].recovery_skill if nearest else None
+00587:             nn_distance = nearest[0].distance if nearest else np.nan
+00588: 
+00589:             weighted_skill, score, n_support, ids = retrieval_predict(
+00590:                 kb,
+
+experiments\01_kb_retrieval_baseline.py:586 | target=nn_skill | numbers=0 | keywords=perturb
+00581: 
+00582:         for j in range(n_per_case):
+00583:             q = nuisance_perturb(state, rng)
+00584: 
+00585:             nearest = retriever.retrieve_cases(q, top_k=1)
+00586:             nn_skill = nearest[0].recovery_skill if nearest else None
+00587:             nn_distance = nearest[0].distance if nearest else np.nan
+00588: 
+00589:             weighted_skill, score, n_support, ids = retrieval_predict(
+00590:                 kb,
+00591:                 q,
+
+experiments\01_kb_retrieval_baseline.py:587 | target=nn_distance | numbers=0 | keywords=perturb
+00582:         for j in range(n_per_case):
+00583:             q = nuisance_perturb(state, rng)
+00584: 
+00585:             nearest = retriever.retrieve_cases(q, top_k=1)
+00586:             nn_skill = nearest[0].recovery_skill if nearest else None
+00587:             nn_distance = nearest[0].distance if nearest else np.nan
+00588: 
+00589:             weighted_skill, score, n_support, ids = retrieval_predict(
+00590:                 kb,
+00591:                 q,
+00592:                 top_k=top_k,
+
+experiments\01_kb_retrieval_baseline.py:695 | target=ok | numbers=True | keywords=ik
+00690:         # Direct id -> action mapping.
+00691:         for k in ["id_to_action", "label_to_action", "class_to_action"]:
+00692:             m = bundle.get(k)
+00693:             if isinstance(m, dict):
+00694:                 trial = {}
+00695:                 ok = True
+00696:                 for key, val in m.items():
+00697:                     try:
+00698:                         ikey = int(key)
+00699:                     except Exception:
+00700:                         ok = False
+
+experiments\01_kb_retrieval_baseline.py:700 | target=ok | numbers=False | keywords=ik
+00695:                 ok = True
+00696:                 for key, val in m.items():
+00697:                     try:
+00698:                         ikey = int(key)
+00699:                     except Exception:
+00700:                         ok = False
+00701:                         break
+00702:                     if str(val) not in ACTIONS:
+00703:                         ok = False
+00704:                         break
+00705:                     trial[ikey] = str(val)
+
+experiments\01_kb_retrieval_baseline.py:703 | target=ok | numbers=False | keywords=ik
+00698:                         ikey = int(key)
+00699:                     except Exception:
+00700:                         ok = False
+00701:                         break
+00702:                     if str(val) not in ACTIONS:
+00703:                         ok = False
+00704:                         break
+00705:                     trial[ikey] = str(val)
+00706:                 if ok and trial:
+00707:                     id_to_action = trial
+00708:                     break
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:250 | target=info | numbers=False;0;False;False | keywords=failure
+00245: 
+00246:     return False
+00247: 
+00248: 
+00249: def inspect_csv(path: Path) -> dict[str, Any]:
+00250:     info = {
+00251:         "path": str(path),
+00252:         "readable": False,
+00253:         "rows": 0,
+00254:         "has_all_18_features": False,
+00255:         "missing_features": "",
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:267 | target=info["readable"] | numbers=True | keywords=failure
+00262:     try:
+00263:         df = pd.read_csv(path, nrows=5)
+00264:     except Exception:
+00265:         return info
+00266: 
+00267:     info["readable"] = True
+00268:     info["rows"] = sum(1 for _ in open(path, "rb")) - 1 if path.exists() else 0
+00269: 
+00270:     missing = [f for f in FEATURES if f not in df.columns]
+00271:     action = first_present(df.columns, ACTION_COLUMNS)
+00272:     failure = first_present(df.columns, FAILURE_COLUMNS)
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:268 | target=info["rows"] | numbers=0;1;1 | keywords=failure
+00263:         df = pd.read_csv(path, nrows=5)
+00264:     except Exception:
+00265:         return info
+00266: 
+00267:     info["readable"] = True
+00268:     info["rows"] = sum(1 for _ in open(path, "rb")) - 1 if path.exists() else 0
+00269: 
+00270:     missing = [f for f in FEATURES if f not in df.columns]
+00271:     action = first_present(df.columns, ACTION_COLUMNS)
+00272:     failure = first_present(df.columns, FAILURE_COLUMNS)
+00273:     success = [c for c in SUCCESS_COLUMNS if c in df.columns]
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:275 | target=info["has_all_18_features"] | numbers=0 | keywords=failure
+00270:     missing = [f for f in FEATURES if f not in df.columns]
+00271:     action = first_present(df.columns, ACTION_COLUMNS)
+00272:     failure = first_present(df.columns, FAILURE_COLUMNS)
+00273:     success = [c for c in SUCCESS_COLUMNS if c in df.columns]
+00274: 
+00275:     info["has_all_18_features"] = len(missing) == 0
+00276:     info["missing_features"] = "|".join(missing)
+00277:     info["action_column"] = action or ""
+00278:     info["failure_column"] = failure or ""
+00279:     info["success_columns"] = "|".join(success)
+00280:     info["eligible_schema"] = bool(len(missing) == 0 and action)
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:280 | target=info["eligible_schema"] | numbers=0 | keywords=failure
+00275:     info["has_all_18_features"] = len(missing) == 0
+00276:     info["missing_features"] = "|".join(missing)
+00277:     info["action_column"] = action or ""
+00278:     info["failure_column"] = failure or ""
+00279:     info["success_columns"] = "|".join(success)
+00280:     info["eligible_schema"] = bool(len(missing) == 0 and action)
+00281: 
+00282:     return info
+00283: 
+00284: 
+00285: def discover_full_state_source(
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:371 | target=failure | numbers= | keywords=failure
+00366:             continue
+00367: 
+00368:         if any(pd.isna(row.get(f, np.nan)) for f in FEATURES):
+00369:             continue
+00370: 
+00371:         failure = normalized_failure(
+00372:             row.get(failure_col) if failure_col else None,
+00373:             action,
+00374:         )
+00375: 
+00376:         if failure not in FOUR_SKILLS:
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:371 | target=<random_call> | numbers= | keywords=failure
+00366:             continue
+00367: 
+00368:         if any(pd.isna(row.get(f, np.nan)) for f in FEATURES):
+00369:             continue
+00370: 
+00371:         failure = normalized_failure(
+00372:             row.get(failure_col) if failure_col else None,
+00373:             action,
+00374:         )
+00375: 
+00376:         if failure not in FOUR_SKILLS:
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:450 | target=ok | numbers=True | keywords=ik
+00445: 
+00446:         for k in ["id_to_action", "label_to_action", "class_to_action"]:
+00447:             m = bundle.get(k)
+00448:             if isinstance(m, dict):
+00449:                 trial = {}
+00450:                 ok = True
+00451:                 for kk, vv in m.items():
+00452:                     try:
+00453:                         ik = int(kk)
+00454:                     except Exception:
+00455:                         ok = False
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:455 | target=ok | numbers=False | keywords=ik
+00450:                 ok = True
+00451:                 for kk, vv in m.items():
+00452:                     try:
+00453:                         ik = int(kk)
+00454:                     except Exception:
+00455:                         ok = False
+00456:                         break
+00457:                     sv = str(vv)
+00458:                     if sv not in ACTIONS:
+00459:                         ok = False
+00460:                         break
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:459 | target=ok | numbers=False | keywords=ik
+00454:                     except Exception:
+00455:                         ok = False
+00456:                         break
+00457:                     sv = str(vv)
+00458:                     if sv not in ACTIONS:
+00459:                         ok = False
+00460:                         break
+00461:                     trial[ik] = sv
+00462:                 if ok and trial:
+00463:                     id_to_action = trial
+00464:                     break
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:707 | target=per | numbers=False | keywords=failure
+00702:     if tmp.exists():
+00703:         tmp.unlink()
+00704: 
+00705:     pred = pd.DataFrame(records)
+00706: 
+00707:     per = (
+00708:         pred.groupby(["selector", "failure_family"], dropna=False)
+00709:         .agg(
+00710:             n=("selection_correct", "size"),
+00711:             selection_accuracy=("selection_correct", "mean"),
+00712:             validated_recovery_match_rate=("validated_recovery_match", "mean"),
+
+experiments\02_execution_retrieval_vs_stage1_xgb.py:732 | target=summary | numbers=True | keywords=failure
+00727:         )
+00728:         .reset_index()
+00729:     )
+00730:     overall.insert(1, "failure_family", "OVERALL")
+00731: 
+00732:     summary = pd.concat([overall, per], ignore_index=True)
+00733: 
+00734:     return source, validated, pred, summary
+00735: 
+00736: 
+00737: def run_preflight(args: argparse.Namespace, results_dir: Path):
+
+experiments\03_matched_new_execution_baseline.py:57 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00052: import joblib
+00053: import numpy as np
+00054: import pandas as pd
+00055: 
+00056: 
+00057: ROOT = Path(__file__).resolve().parents[1]
+00058: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00059: STAGE1_SCRIPT = (
+00060:     STAGE1_ROOT
+00061:     / "experiments"
+00062:     / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+
+experiments\03_matched_new_execution_baseline.py:633 | target=rng | numbers= | keywords=failure
+00628:     features: list[str],
+00629:     int_to_action: dict[int, str],
+00630: ):
+00631:     safe_disconnect()
+00632: 
+00633:     rng = np.random.default_rng(
+00634:         episode_seed
+00635:     )
+00636: 
+00637:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00638:         failure
+
+experiments\03_matched_new_execution_baseline.py:633 | target=<random_call> | numbers= | keywords=failure
+00628:     features: list[str],
+00629:     int_to_action: dict[int, str],
+00630: ):
+00631:     safe_disconnect()
+00632: 
+00633:     rng = np.random.default_rng(
+00634:         episode_seed
+00635:     )
+00636: 
+00637:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00638:         failure
+
+experiments\03_matched_new_execution_baseline.py:709 | target=per | numbers=False | keywords=failure
+00704:     ].copy()
+00705: 
+00706:     if len(valid) == 0:
+00707:         return pd.DataFrame()
+00708: 
+00709:     per = (
+00710:         valid.groupby(
+00711:             ["selector", "failure_family"],
+00712:             dropna=False,
+00713:         )
+00714:         .agg(
+
+experiments\03_matched_new_execution_baseline.py:859 | target=episode_counter | numbers=0 | keywords=failure
+00854:         ("kb_nn1", nn_model),
+00855:         ("kb_weighted_topk", topk_model),
+00856:     ]
+00857: 
+00858:     rows = []
+00859:     episode_counter = 0
+00860: 
+00861:     for failure_idx, failure in enumerate(
+00862:         FAILURE_TO_ACTION
+00863:     ):
+00864:         expected_action = (
+
+experiments\03_matched_new_execution_baseline.py:878 | target=episode_seed | numbers=10000 | keywords=failure
+00873:         for trial in range(
+00874:             cli.trials_per_failure
+00875:         ):
+00876:             # Unique new seed for this failure/trial; exactly reused by all
+00877:             # three selectors.
+00878:             episode_seed = (
+00879:                 cli.seed
+00880:                 + failure_idx * 10000
+00881:                 + trial
+00882:             )
+00883: 
+
+experiments\03_matched_new_execution_baseline_LIVE.py:57 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00052: import joblib
+00053: import numpy as np
+00054: import pandas as pd
+00055: 
+00056: 
+00057: ROOT = Path(__file__).resolve().parents[1]
+00058: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00059: STAGE1_SCRIPT = (
+00060:     STAGE1_ROOT
+00061:     / "experiments"
+00062:     / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+
+experiments\03_matched_new_execution_baseline_LIVE.py:633 | target=rng | numbers= | keywords=failure
+00628:     features: list[str],
+00629:     int_to_action: dict[int, str],
+00630: ):
+00631:     safe_disconnect()
+00632: 
+00633:     rng = np.random.default_rng(
+00634:         episode_seed
+00635:     )
+00636: 
+00637:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00638:         failure
+
+experiments\03_matched_new_execution_baseline_LIVE.py:633 | target=<random_call> | numbers= | keywords=failure
+00628:     features: list[str],
+00629:     int_to_action: dict[int, str],
+00630: ):
+00631:     safe_disconnect()
+00632: 
+00633:     rng = np.random.default_rng(
+00634:         episode_seed
+00635:     )
+00636: 
+00637:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00638:         failure
+
+experiments\03_matched_new_execution_baseline_LIVE.py:709 | target=per | numbers=False | keywords=failure
+00704:     ].copy()
+00705: 
+00706:     if len(valid) == 0:
+00707:         return pd.DataFrame()
+00708: 
+00709:     per = (
+00710:         valid.groupby(
+00711:             ["selector", "failure_family"],
+00712:             dropna=False,
+00713:         )
+00714:         .agg(
+
+experiments\03_matched_new_execution_baseline_LIVE.py:859 | target=episode_counter | numbers=0 | keywords=failure
+00854:         ("kb_nn1", nn_model),
+00855:         ("kb_weighted_topk", topk_model),
+00856:     ]
+00857: 
+00858:     rows = []
+00859:     episode_counter = 0
+00860: 
+00861:     for failure_idx, failure in enumerate(
+00862:         FAILURE_TO_ACTION
+00863:     ):
+00864:         expected_action = (
+
+experiments\03_matched_new_execution_baseline_LIVE.py:878 | target=episode_seed | numbers=10000 | keywords=failure
+00873:         for trial in range(
+00874:             cli.trials_per_failure
+00875:         ):
+00876:             # Unique new seed for this failure/trial; exactly reused by all
+00877:             # three selectors.
+00878:             episode_seed = (
+00879:                 cli.seed
+00880:                 + failure_idx * 10000
+00881:                 + trial
+00882:             )
+00883: 
+
+experiments\03_matched_new_execution_baseline_v3.py:57 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00052: import joblib
+00053: import numpy as np
+00054: import pandas as pd
+00055: 
+00056: 
+00057: ROOT = Path(__file__).resolve().parents[1]
+00058: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00059: STAGE1_SCRIPT = (
+00060:     STAGE1_ROOT
+00061:     / "experiments"
+00062:     / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+
+experiments\03_matched_new_execution_baseline_v3.py:705 | target=rng | numbers= | keywords=failure
+00700:     features: list[str],
+00701:     int_to_action: dict[int, str],
+00702: ):
+00703:     safe_disconnect()
+00704: 
+00705:     rng = np.random.default_rng(
+00706:         episode_seed
+00707:     )
+00708: 
+00709:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00710:         failure
+
+experiments\03_matched_new_execution_baseline_v3.py:705 | target=<random_call> | numbers= | keywords=failure
+00700:     features: list[str],
+00701:     int_to_action: dict[int, str],
+00702: ):
+00703:     safe_disconnect()
+00704: 
+00705:     rng = np.random.default_rng(
+00706:         episode_seed
+00707:     )
+00708: 
+00709:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00710:         failure
+
+experiments\03_matched_new_execution_baseline_v3.py:781 | target=per | numbers=False | keywords=failure
+00776:     ].copy()
+00777: 
+00778:     if len(valid) == 0:
+00779:         return pd.DataFrame()
+00780: 
+00781:     per = (
+00782:         valid.groupby(
+00783:             ["selector", "failure_family"],
+00784:             dropna=False,
+00785:         )
+00786:         .agg(
+
+experiments\03_matched_new_execution_baseline_v3.py:935 | target=episode_counter | numbers=0 | keywords=failure
+00930:         ("kb_nn1", nn_model),
+00931:         ("kb_weighted_topk", topk_model),
+00932:     ]
+00933: 
+00934:     rows = []
+00935:     episode_counter = 0
+00936: 
+00937:     for failure_idx, failure in enumerate(
+00938:         FAILURE_TO_ACTION
+00939:     ):
+00940:         expected_action = (
+
+experiments\03_matched_new_execution_baseline_v3.py:954 | target=episode_seed | numbers=10000 | keywords=failure
+00949:         for trial in range(
+00950:             cli.trials_per_failure
+00951:         ):
+00952:             # Unique new seed for this failure/trial; exactly reused by all
+00953:             # three selectors.
+00954:             episode_seed = (
+00955:                 cli.seed
+00956:                 + failure_idx * 10000
+00957:                 + trial
+00958:             )
+00959: 
+
+experiments\03_matched_new_execution_baseline_v4.py:57 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00052: import joblib
+00053: import numpy as np
+00054: import pandas as pd
+00055: 
+00056: 
+00057: ROOT = Path(__file__).resolve().parents[1]
+00058: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00059: STAGE1_SCRIPT = (
+00060:     STAGE1_ROOT
+00061:     / "experiments"
+00062:     / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+
+experiments\03_matched_new_execution_baseline_v4.py:838 | target=rng | numbers= | keywords=failure
+00833:     features: list[str],
+00834:     int_to_action: dict[int, str],
+00835: ):
+00836:     safe_disconnect()
+00837: 
+00838:     rng = np.random.default_rng(
+00839:         episode_seed
+00840:     )
+00841: 
+00842:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00843:         failure
+
+experiments\03_matched_new_execution_baseline_v4.py:838 | target=<random_call> | numbers= | keywords=failure
+00833:     features: list[str],
+00834:     int_to_action: dict[int, str],
+00835: ):
+00836:     safe_disconnect()
+00837: 
+00838:     rng = np.random.default_rng(
+00839:         episode_seed
+00840:     )
+00841: 
+00842:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00843:         failure
+
+experiments\03_matched_new_execution_baseline_v4.py:914 | target=per | numbers=False | keywords=failure
+00909:     ].copy()
+00910: 
+00911:     if len(valid) == 0:
+00912:         return pd.DataFrame()
+00913: 
+00914:     per = (
+00915:         valid.groupby(
+00916:             ["selector", "failure_family"],
+00917:             dropna=False,
+00918:         )
+00919:         .agg(
+
+experiments\03_matched_new_execution_baseline_v4.py:1068 | target=episode_counter | numbers=0 | keywords=failure
+01063:         ("kb_nn1", nn_model),
+01064:         ("kb_weighted_topk", topk_model),
+01065:     ]
+01066: 
+01067:     rows = []
+01068:     episode_counter = 0
+01069: 
+01070:     for failure_idx, failure in enumerate(
+01071:         FAILURE_TO_ACTION
+01072:     ):
+01073:         expected_action = (
+
+experiments\03_matched_new_execution_baseline_v4.py:1087 | target=episode_seed | numbers=10000 | keywords=failure
+01082:         for trial in range(
+01083:             cli.trials_per_failure
+01084:         ):
+01085:             # Unique new seed for this failure/trial; exactly reused by all
+01086:             # three selectors.
+01087:             episode_seed = (
+01088:                 cli.seed
+01089:                 + failure_idx * 10000
+01090:                 + trial
+01091:             )
+01092: 
+
+experiments\03_matched_new_execution_baseline_v5.py:58 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00053: import joblib
+00054: import numpy as np
+00055: import pandas as pd
+00056: 
+00057: 
+00058: ROOT = Path(__file__).resolve().parents[1]
+00059: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00060: STAGE1_SCRIPT = (
+00061:     STAGE1_ROOT
+00062:     / "experiments"
+00063:     / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+
+experiments\03_matched_new_execution_baseline_v5.py:839 | target=rng | numbers= | keywords=failure
+00834:     features: list[str],
+00835:     int_to_action: dict[int, str],
+00836: ):
+00837:     safe_disconnect()
+00838: 
+00839:     rng = np.random.default_rng(
+00840:         episode_seed
+00841:     )
+00842: 
+00843:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00844:         failure
+
+experiments\03_matched_new_execution_baseline_v5.py:839 | target=<random_call> | numbers= | keywords=failure
+00834:     features: list[str],
+00835:     int_to_action: dict[int, str],
+00836: ):
+00837:     safe_disconnect()
+00838: 
+00839:     rng = np.random.default_rng(
+00840:         episode_seed
+00841:     )
+00842: 
+00843:     fn_name = FAILURE_TO_EPISODE_FUNCTION[
+00844:         failure
+
+experiments\03_matched_new_execution_baseline_v5.py:915 | target=per | numbers=False | keywords=failure
+00910:     ].copy()
+00911: 
+00912:     if len(valid) == 0:
+00913:         return pd.DataFrame()
+00914: 
+00915:     per = (
+00916:         valid.groupby(
+00917:             ["selector", "failure_family"],
+00918:             dropna=False,
+00919:         )
+00920:         .agg(
+
+experiments\03_matched_new_execution_baseline_v5.py:1077 | target=episode_counter | numbers=0 | keywords=failure
+01072:         ("kb_nn1", nn_model),
+01073:         ("kb_weighted_topk", topk_model),
+01074:     ]
+01075: 
+01076:     rows = []
+01077:     episode_counter = 0
+01078: 
+01079:     for failure_idx, failure in enumerate(
+01080:         FAILURE_TO_ACTION
+01081:     ):
+01082:         expected_action = (
+
+experiments\03_matched_new_execution_baseline_v5.py:1096 | target=episode_seed | numbers=10000 | keywords=failure
+01091:         for trial in range(
+01092:             cli.trials_per_failure
+01093:         ):
+01094:             # Unique new seed for this failure/trial; exactly reused by all
+01095:             # three selectors.
+01096:             episode_seed = (
+01097:                 cli.seed
+01098:                 + failure_idx * 10000
+01099:                 + trial
+01100:             )
+01101: 
+
+experiments\03b_diagnose_live_result_semantics.py:48 | target=row | numbers=0 | keywords=jam
+00043:     for selector in ["stage1_xgb", "kb_nn1", "kb_weighted_topk"]:
+00044:         g = jam.loc[jam["selector"].astype(str).eq(selector)]
+00045:         if g.empty:
+00046:             continue
+00047: 
+00048:         row = g.iloc[0]
+00049: 
+00050:         print("-" * 120)
+00051:         print(f"SELECTOR: {selector}")
+00052:         print(f"selected_action column: {row.get('selected_action')}")
+00053:         print(f"selection_correct:       {row.get('selection_correct')}")
+
+experiments\03b_diagnose_live_result_semantics.py:90 | target=bad | numbers=0;1 | keywords=jam
+00085: 
+00086:     print("=" * 120)
+00087:     print("DIAGNOSTIC CHECK")
+00088:     print("=" * 120)
+00089: 
+00090:     bad = jam.loc[
+00091:         jam["selection_correct"].eq(0)
+00092:         & jam["local_execution_success"].eq(1)
+00093:     ]
+00094: 
+00095:     print(
+
+experiments\04_train_value_model.py:91 | target=ROOT | numbers=1 | keywords=failure
+00086: import joblib
+00087: import numpy as np
+00088: import pandas as pd
+00089: 
+00090: 
+00091: ROOT = Path(__file__).resolve().parents[1]
+00092: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00093: 
+00094: STAGE1_SCRIPT = (
+00095:     STAGE1_ROOT
+00096:     / "experiments"
+
+experiments\04_train_value_model.py:564 | target=rng | numbers= | keywords=failure
+00559:         forced_action,
+00560:         action_to_int,
+00561:         features,
+00562:     )
+00563: 
+00564:     rng = np.random.default_rng(seed)
+00565:     fn = getattr(
+00566:         mod,
+00567:         FAILURE_TO_EPISODE_FUNCTION[failure],
+00568:     )
+00569: 
+
+experiments\04_train_value_model.py:564 | target=<random_call> | numbers= | keywords=failure
+00559:         forced_action,
+00560:         action_to_int,
+00561:         features,
+00562:     )
+00563: 
+00564:     rng = np.random.default_rng(seed)
+00565:     fn = getattr(
+00566:         mod,
+00567:         FAILURE_TO_EPISODE_FUNCTION[failure],
+00568:     )
+00569: 
+
+experiments\04_train_value_model.py:607 | target=verified | numbers=1;1 | keywords=failure
+00602: 
+00603:         correct_action = int(
+00604:             forced_action == FAILURE_TO_ACTION[failure]
+00605:         )
+00606: 
+00607:         verified = int(
+00608:             correct_action == 1
+00609:             and local_success == 1
+00610:         )
+00611: 
+00612:         return {
+
+experiments\04_train_value_model.py:651 | target=rng | numbers= | keywords=failure
+00646: def make_group_split(
+00647:     outcomes: pd.DataFrame,
+00648:     train_fraction: float,
+00649:     seed: int,
+00650: ):
+00651:     rng = np.random.default_rng(seed)
+00652:     manifest_rows = []
+00653: 
+00654:     worlds = (
+00655:         outcomes[
+00656:             ["world_id", "failure_family", "matched_seed"]
+
+experiments\04_train_value_model.py:651 | target=<random_call> | numbers= | keywords=failure
+00646: def make_group_split(
+00647:     outcomes: pd.DataFrame,
+00648:     train_fraction: float,
+00649:     seed: int,
+00650: ):
+00651:     rng = np.random.default_rng(seed)
+00652:     manifest_rows = []
+00653: 
+00654:     worlds = (
+00655:         outcomes[
+00656:             ["world_id", "failure_family", "matched_seed"]
+
+experiments\04_train_value_model.py:800 | target=worlds | numbers=True | keywords=failure
+00795: 
+00796:     test = split_df.loc[
+00797:         split_df["split"].eq("test")
+00798:     ].copy()
+00799: 
+00800:     worlds = (
+00801:         test[
+00802:             ["world_id", "failure_family", "matched_seed"]
+00803:             + features
+00804:         ]
+00805:         .drop_duplicates(subset=["world_id"])
+
+experiments\04_train_value_model.py:916 | target=per | numbers=False | keywords=failure
+00911:             )
+00912: 
+00913:     pred = pd.DataFrame(rows)
+00914:     prob = pd.DataFrame(prob_diag)
+00915: 
+00916:     per = (
+00917:         pred.groupby(
+00918:             ["selector", "failure_family"],
+00919:             dropna=False,
+00920:         )
+00921:         .agg(
+
+experiments\04_train_value_model.py:959 | target=summary | numbers=True | keywords=failure
+00954:         1,
+00955:         "failure_family",
+00956:         "OVERALL",
+00957:     )
+00958: 
+00959:     summary = pd.concat(
+00960:         [overall, per],
+00961:         ignore_index=True,
+00962:     )
+00963: 
+00964:     return pred, summary, prob
+
+experiments\04_train_value_model.py:1022 | target=episode_id | numbers=0 | keywords=failure
+01017:     print(f"Feature count:         {len(features)}")
+01018:     print("Generating matched action-outcome data...")
+01019:     print()
+01020: 
+01021:     records = []
+01022:     episode_id = 0
+01023: 
+01024:     for failure_index, failure in enumerate(
+01025:         FAILURE_TO_ACTION
+01026:     ):
+01027:         print("-" * 124)
+
+experiments\04_train_value_model.py:1035 | target=matched_seed | numbers=10000 | keywords=failure
+01030:         )
+01031: 
+01032:         for trial in range(
+01033:             cli.trials_per_failure
+01034:         ):
+01035:             matched_seed = (
+01036:                 cli.seed
+01037:                 + failure_index * 10000
+01038:                 + trial
+01039:             )
+01040: 
+
+experiments\04_train_value_model_v2.py:62 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00057: 
+00058: import joblib
+00059: import numpy as np
+00060: import pandas as pd
+00061: 
+00062: ROOT = Path(__file__).resolve().parents[1]
+00063: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00064: STAGE1_SCRIPT = STAGE1_ROOT / "experiments" / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+00065: STAGE1_MODEL = STAGE1_ROOT / "models" / "open_world_v26_18_four_skill_adaptive_xgb.joblib"
+00066: STAGE2_KB = ROOT / "data" / "validated_recovery_kb.csv"
+00067: 
+
+experiments\04_train_value_model_v2.py:371 | target=rng | numbers= | keywords=failure
+00366:         action_to_int,
+00367:         features,
+00368:     )
+00369: 
+00370:     safe_disconnect()
+00371:     rng = np.random.default_rng(seed)
+00372:     fn = getattr(mod, FAILURE_TO_EPISODE_FUNCTION[failure])
+00373:     t0 = time.perf_counter()
+00374: 
+00375:     try:
+00376:         result = fn(
+
+experiments\04_train_value_model_v2.py:371 | target=<random_call> | numbers= | keywords=failure
+00366:         action_to_int,
+00367:         features,
+00368:     )
+00369: 
+00370:     safe_disconnect()
+00371:     rng = np.random.default_rng(seed)
+00372:     fn = getattr(mod, FAILURE_TO_EPISODE_FUNCTION[failure])
+00373:     t0 = time.perf_counter()
+00374: 
+00375:     try:
+00376:         result = fn(
+
+experiments\04_train_value_model_v2.py:376 | target=result | numbers=1 | keywords=failure
+00371:     rng = np.random.default_rng(seed)
+00372:     fn = getattr(mod, FAILURE_TO_EPISODE_FUNCTION[failure])
+00373:     t0 = time.perf_counter()
+00374: 
+00375:     try:
+00376:         result = fn(
+00377:             1,
+00378:             episode_id,
+00379:             rng,
+00380:             stage1_args,
+00381:             selector,
+
+experiments\04_train_value_model_v2.py:393 | target=state | numbers=0 | keywords=failure
+00388:         success, success_field = local_success(row)
+00389: 
+00390:         if not selector.captured:
+00391:             raise RuntimeError("No selector state was captured.")
+00392: 
+00393:         state = dict(selector.captured[0])
+00394: 
+00395:         return {
+00396:             "run_ok": 1,
+00397:             "error": "",
+00398:             "failure_family": failure,
+
+experiments\04_train_value_model_v2.py:456 | target=rng | numbers= | keywords=failure
+00451: 
+00452:     return pd.DataFrame(rows)
+00453: 
+00454: 
+00455: def split_worlds(worlds, train_fraction, seed):
+00456:     rng = np.random.default_rng(seed)
+00457:     records = []
+00458: 
+00459:     for failure, g in worlds.groupby("failure_family", sort=True):
+00460:         ids = g["world_id"].tolist()
+00461:         rng.shuffle(ids)
+
+experiments\04_train_value_model_v2.py:456 | target=<random_call> | numbers= | keywords=failure
+00451: 
+00452:     return pd.DataFrame(rows)
+00453: 
+00454: 
+00455: def split_worlds(worlds, train_fraction, seed):
+00456:     rng = np.random.default_rng(seed)
+00457:     records = []
+00458: 
+00459:     for failure, g in worlds.groupby("failure_family", sort=True):
+00460:         ids = g["world_id"].tolist()
+00461:         rng.shuffle(ids)
+
+experiments\04_train_value_model_v2.py:469 | target=n_train | numbers=1;1 | keywords=failure
+00464:             raise RuntimeError(
+00465:                 f"Need >=2 worlds for {failure}; got {len(ids)}"
+00466:             )
+00467: 
+00468:         n_train = int(round(len(ids) * train_fraction))
+00469:         n_train = max(1, min(len(ids) - 1, n_train))
+00470:         train_ids = set(ids[:n_train])
+00471: 
+00472:         for wid in ids:
+00473:             records.append(
+00474:                 {
+
+experiments\04_train_value_model_v2.py:667 | target=per | numbers=False | keywords=failure
+00662:             )
+00663: 
+00664:     pred = pd.DataFrame(predictions)
+00665:     diag = pd.DataFrame(diagnostics)
+00666: 
+00667:     per = (
+00668:         pred.groupby(
+00669:             ["selector", "failure_family"],
+00670:             dropna=False,
+00671:         )
+00672:         .agg(
+
+experiments\04_train_value_model_v2.py:697 | target=summary | numbers=True | keywords=failure
+00692:         )
+00693:         .reset_index()
+00694:     )
+00695:     overall.insert(1, "failure_family", "OVERALL")
+00696: 
+00697:     summary = pd.concat(
+00698:         [overall, per],
+00699:         ignore_index=True,
+00700:     )
+00701:     return pred, summary, diag
+00702: 
+
+experiments\04_train_value_model_v2.py:741 | target=episode_id | numbers=0 | keywords=failure
+00736:         action_to_int,
+00737:         int_to_action,
+00738:     ) = load_stage1_bundle()
+00739: 
+00740:     worlds = []
+00741:     episode_id = 0
+00742: 
+00743:     for failure_index, failure in enumerate(FAILURE_TO_ACTION):
+00744:         print("-" * 124)
+00745:         print(f"{failure} -> {FAILURE_TO_ACTION[failure]}")
+00746: 
+
+experiments\04_train_value_model_v2.py:749 | target=seed | numbers=10000 | keywords=failure
+00744:         print("-" * 124)
+00745:         print(f"{failure} -> {FAILURE_TO_ACTION[failure]}")
+00746: 
+00747:         for trial in range(cli.trials_per_failure):
+00748:             episode_id += 1
+00749:             seed = cli.seed + failure_index * 10000 + trial
+00750: 
+00751:             result = generate_validated_world(
+00752:                 mod,
+00753:                 stage1_args,
+00754:                 failure,
+
+experiments\05_value_guided_search.py:426 | target=rng | numbers= | keywords=failure
+00421: def build_compound_tasks(
+00422:     test_worlds,
+00423:     tasks_per_pair,
+00424:     seed,
+00425: ):
+00426:     rng = np.random.default_rng(seed)
+00427: 
+00428:     by_failure = {}
+00429: 
+00430:     for failure in FAILURE_TO_ACTION:
+00431:         g = (
+
+experiments\05_value_guided_search.py:426 | target=<random_call> | numbers= | keywords=failure
+00421: def build_compound_tasks(
+00422:     test_worlds,
+00423:     tasks_per_pair,
+00424:     seed,
+00425: ):
+00426:     rng = np.random.default_rng(seed)
+00427: 
+00428:     by_failure = {}
+00429: 
+00430:     for failure in FAILURE_TO_ACTION:
+00431:         g = (
+
+experiments\05_value_guided_search.py:431 | target=g | numbers=True | keywords=failure
+00426:     rng = np.random.default_rng(seed)
+00427: 
+00428:     by_failure = {}
+00429: 
+00430:     for failure in FAILURE_TO_ACTION:
+00431:         g = (
+00432:             test_worlds.loc[
+00433:                 test_worlds["failure_family"]
+00434:                 .astype(str)
+00435:                 .eq(failure)
+00436:             ]
+
+experiments\05_value_guided_search.py:441 | target=order | numbers= | keywords=failure
+00436:             ]
+00437:             .sort_values("world_id")
+00438:             .reset_index(drop=True)
+00439:         )
+00440: 
+00441:         order = np.arange(len(g))
+00442:         rng.shuffle(order)
+00443: 
+00444:         by_failure[failure] = g.iloc[
+00445:             order
+00446:         ].reset_index(drop=True)
+
+experiments\05_value_guided_search.py:444 | target=by_failure[failure] | numbers=True | keywords=failure
+00439:         )
+00440: 
+00441:         order = np.arange(len(g))
+00442:         rng.shuffle(order)
+00443: 
+00444:         by_failure[failure] = g.iloc[
+00445:             order
+00446:         ].reset_index(drop=True)
+00447: 
+00448:     tasks = []
+00449: 
+
+experiments\05_value_guided_search.py:450 | target=task_id | numbers=0 | keywords=failure
+00445:             order
+00446:         ].reset_index(drop=True)
+00447: 
+00448:     tasks = []
+00449: 
+00450:     task_id = 0
+00451: 
+00452:     for failure1, failure2 in itertools.permutations(
+00453:         FAILURE_TO_ACTION.keys(),
+00454:         2,
+00455:     ):
+
+experiments\05_value_guided_search.py:466 | target=rotation | numbers=2 | keywords=failure
+00461:         if tasks_per_pair > 0:
+00462:             n = min(n, tasks_per_pair)
+00463: 
+00464:         # rotate second list differently for each ordered pair so the
+00465:         # compound pairings are not all index-identical.
+00466:         rotation = (
+00467:             list(FAILURE_TO_ACTION).index(failure1)
+00468:             + 2 * list(FAILURE_TO_ACTION).index(failure2)
+00469:         ) % len(g2)
+00470: 
+00471:         for i in range(n):
+
+experiments\06_transition_aware_search.py:284 | target=expected | numbers=0 | keywords=failure
+00279:     active = tuple(active_failures)
+00280: 
+00281:     if not active:
+00282:         return active, second_state, True
+00283: 
+00284:     expected = FAILURE_TO_ACTION[active[0]]
+00285: 
+00286:     if action != expected:
+00287:         return active, root_state, False
+00288: 
+00289:     remaining = active[1:]
+
+experiments\06_transition_aware_search.py:289 | target=remaining | numbers=1 | keywords=failure
+00284:     expected = FAILURE_TO_ACTION[active[0]]
+00285: 
+00286:     if action != expected:
+00287:         return active, root_state, False
+00288: 
+00289:     remaining = active[1:]
+00290: 
+00291:     if not remaining:
+00292:         return remaining, second_state, True
+00293: 
+00294:     return remaining, second_state, True
+
+experiments\06_transition_aware_search.py:381 | target=rng | numbers= | keywords=failure
+00376: 
+00377:     return scored[0], scored
+00378: 
+00379: 
+00380: def build_tasks(test_worlds, tasks_per_pair, seed):
+00381:     rng = np.random.default_rng(seed)
+00382:     by_failure = {}
+00383: 
+00384:     for failure in FAILURE_TO_ACTION:
+00385:         g = (
+00386:             test_worlds.loc[
+
+experiments\06_transition_aware_search.py:381 | target=<random_call> | numbers= | keywords=failure
+00376: 
+00377:     return scored[0], scored
+00378: 
+00379: 
+00380: def build_tasks(test_worlds, tasks_per_pair, seed):
+00381:     rng = np.random.default_rng(seed)
+00382:     by_failure = {}
+00383: 
+00384:     for failure in FAILURE_TO_ACTION:
+00385:         g = (
+00386:             test_worlds.loc[
+
+experiments\06_transition_aware_search.py:385 | target=g | numbers=True | keywords=failure
+00380: def build_tasks(test_worlds, tasks_per_pair, seed):
+00381:     rng = np.random.default_rng(seed)
+00382:     by_failure = {}
+00383: 
+00384:     for failure in FAILURE_TO_ACTION:
+00385:         g = (
+00386:             test_worlds.loc[
+00387:                 test_worlds["failure_family"].astype(str).eq(failure)
+00388:             ]
+00389:             .sort_values("world_id")
+00390:             .reset_index(drop=True)
+
+experiments\06_transition_aware_search.py:393 | target=order | numbers= | keywords=failure
+00388:             ]
+00389:             .sort_values("world_id")
+00390:             .reset_index(drop=True)
+00391:         )
+00392: 
+00393:         order = np.arange(len(g))
+00394:         rng.shuffle(order)
+00395:         by_failure[failure] = g.iloc[order].reset_index(drop=True)
+00396: 
+00397:     rows = []
+00398:     task_id = 0
+
+experiments\06_transition_aware_search.py:395 | target=by_failure[failure] | numbers=True | keywords=failure
+00390:             .reset_index(drop=True)
+00391:         )
+00392: 
+00393:         order = np.arange(len(g))
+00394:         rng.shuffle(order)
+00395:         by_failure[failure] = g.iloc[order].reset_index(drop=True)
+00396: 
+00397:     rows = []
+00398:     task_id = 0
+00399: 
+00400:     failures = list(FAILURE_TO_ACTION)
+
+experiments\06_transition_aware_search.py:398 | target=task_id | numbers=0 | keywords=failure
+00393:         order = np.arange(len(g))
+00394:         rng.shuffle(order)
+00395:         by_failure[failure] = g.iloc[order].reset_index(drop=True)
+00396: 
+00397:     rows = []
+00398:     task_id = 0
+00399: 
+00400:     failures = list(FAILURE_TO_ACTION)
+00401: 
+00402:     for f1, f2 in itertools.permutations(failures, 2):
+00403:         g1 = by_failure[f1]
+
+experiments\06_transition_aware_search.py:411 | target=rotation | numbers=2 | keywords=failure
+00406:         n = min(len(g1), len(g2))
+00407: 
+00408:         if tasks_per_pair > 0:
+00409:             n = min(n, tasks_per_pair)
+00410: 
+00411:         rotation = (
+00412:             failures.index(f1)
+00413:             + 2 * failures.index(f2)
+00414:         ) % len(g2)
+00415: 
+00416:         for i in range(n):
+
+experiments\06_transition_aware_search.py:529 | target=greedy_plan | numbers=0;0 | keywords=failure
+00524:             best["action1"],
+00525:             best["action2"],
+00526:             int(best["terminal_success"]),
+00527:         )
+00528: 
+00529:         greedy_plan = run_policy_two_steps(
+00530:             first_action_fn=lambda state: greedy_value_action(
+00531:                 pipeline, state, features
+00532:             )[0],
+00533:             second_action_fn=lambda state: greedy_value_action(
+00534:                 pipeline, state, features
+
+experiments\06_transition_aware_search.py:577 | target=random_a1 | numbers= | keywords=failure
+00572:             ordered_failures=ordered_failures,
+00573:             root_state=root,
+00574:             second_state=s2,
+00575:         )
+00576: 
+00577:         random_a1 = str(rng.choice(CANDIDATE_ACTIONS))
+00578:         remaining1, random_state1, _ = symbolic_transition(
+00579:             ordered_failures,
+00580:             random_a1,
+00581:             root,
+00582:             s2,
+
+experiments\06_transition_aware_search.py:577 | target=<random_call> | numbers= | keywords=failure
+00572:             ordered_failures=ordered_failures,
+00573:             root_state=root,
+00574:             second_state=s2,
+00575:         )
+00576: 
+00577:         random_a1 = str(rng.choice(CANDIDATE_ACTIONS))
+00578:         remaining1, random_state1, _ = symbolic_transition(
+00579:             ordered_failures,
+00580:             random_a1,
+00581:             root,
+00582:             s2,
+
+experiments\06_transition_aware_search.py:578 | target=remaining1, random_state1, _ | numbers= | keywords=failure
+00573:             root_state=root,
+00574:             second_state=s2,
+00575:         )
+00576: 
+00577:         random_a1 = str(rng.choice(CANDIDATE_ACTIONS))
+00578:         remaining1, random_state1, _ = symbolic_transition(
+00579:             ordered_failures,
+00580:             random_a1,
+00581:             root,
+00582:             s2,
+00583:         )
+
+experiments\06_transition_aware_search.py:584 | target=random_a2 | numbers= | keywords=failure
+00579:             ordered_failures,
+00580:             random_a1,
+00581:             root,
+00582:             s2,
+00583:         )
+00584:         random_a2 = str(rng.choice(CANDIDATE_ACTIONS))
+00585:         remaining2, _, _ = symbolic_transition(
+00586:             remaining1,
+00587:             random_a2,
+00588:             random_state1,
+00589:             s2,
+
+experiments\06_transition_aware_search.py:584 | target=<random_call> | numbers= | keywords=failure
+00579:             ordered_failures,
+00580:             random_a1,
+00581:             root,
+00582:             s2,
+00583:         )
+00584:         random_a2 = str(rng.choice(CANDIDATE_ACTIONS))
+00585:         remaining2, _, _ = symbolic_transition(
+00586:             remaining1,
+00587:             random_a2,
+00588:             random_state1,
+00589:             s2,
+
+experiments\07_live_compound_backend_probe.py:38 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00033: from pathlib import Path
+00034: 
+00035: import pandas as pd
+00036: 
+00037: 
+00038: ROOT = Path(__file__).resolve().parents[1]
+00039: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00040: SCRIPT = (
+00041:     STAGE1_ROOT
+00042:     / "experiments"
+00043:     / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+
+experiments\07_live_compound_backend_probe_v2.py:39 | target=ROOT | numbers=1 | keywords=POST_GRASP_OBJECT_LOSS;failure;object_loss
+00034: from pathlib import Path
+00035: 
+00036: import pandas as pd
+00037: 
+00038: 
+00039: ROOT = Path(__file__).resolve().parents[1]
+00040: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00041: SCRIPT = (
+00042:     STAGE1_ROOT
+00043:     / "experiments"
+00044:     / "research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py"
+
+experiments\07_live_compound_execution.py:76 | target=ROOT | numbers=1 | keywords=failure
+00071: import joblib
+00072: import numpy as np
+00073: import pandas as pd
+00074: 
+00075: 
+00076: ROOT = Path(__file__).resolve().parents[1]
+00077: DATA_DIR = ROOT / "data"
+00078: RESULTS_DIR = ROOT / "results"
+00079: MODELS_DIR = ROOT / "models"
+00080: 
+00081: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+
+experiments\07_live_compound_execution.py:334 | target=shift_m | numbers=0.0 | keywords=POST_GRASP_OBJECT_LOSS;displacement;failure;object_loss;shift
+00329:     ordered compound fault.
+00330: 
+00331:     Returns a mutable episode-state dictionary.
+00332:     """
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx["planned_hover"].copy()
+00336:     displacement_kind = None
+00337: 
+00338:     if "POST_GRASP_OBJECT_LOSS" in active:
+00339:         # Establish pre-loss acquisition exactly as V26.18 does.
+
+experiments\07_live_compound_execution.py:360 | target=<random_call> | numbers= | keywords=shift
+00355:             raise RuntimeError(
+00356:                 "Could not establish pre-slip acquisition pose: "
+00357:                 f"{acquire_error:.6f} m"
+00358:             )
+00359: 
+00360:         dropped_cell, shift_m = mod.sample_post_grasp_loss(
+00361:             ctx["cell_id"],
+00362:             rng,
+00363:             args,
+00364:         )
+00365: 
+
+experiments\07_live_compound_execution.py:366 | target=actual_hover | numbers=0.0;0.0 | keywords=POST_GRASP_OBJECT_LOSS;displacement;object_loss
+00361:             ctx["cell_id"],
+00362:             rng,
+00363:             args,
+00364:         )
+00365: 
+00366:         actual_hover = (
+00367:             np.asarray(dropped_cell, dtype=float)
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = "POST_GRASP_OBJECT_LOSS"
+00371: 
+
+experiments\07_live_compound_execution.py:373 | target=<random_call> | numbers= | keywords=POST_GRASP_OBJECT_LOSS;POST_PLAN_TARGET_DISPLACEMENT;displacement;object_loss;shift;target_displacement
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = "POST_GRASP_OBJECT_LOSS"
+00371: 
+00372:     elif "POST_PLAN_TARGET_DISPLACEMENT" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx["cell_id"],
+00375:             rng,
+00376:             args,
+00377:         )
+00378: 
+
+experiments\07_live_compound_execution.py:379 | target=actual_hover | numbers=0.0;0.0 | keywords=POST_PLAN_TARGET_DISPLACEMENT;displacement;target_displacement
+00374:             ctx["cell_id"],
+00375:             rng,
+00376:             args,
+00377:         )
+00378: 
+00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)
+00381:             + np.array([0.0, 0.0, args.hover_height])
+00382:         )
+00383:         displacement_kind = "POST_PLAN_TARGET_DISPLACEMENT"
+00384: 
+
+experiments\07_live_compound_execution.py:400 | target=shift | numbers=0.0 | keywords=displacement;shift
+00395: 
+00396:     displacement_active = (
+00397:         episode_state["displacement_kind"] in active
+00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state["physical_shift_m"])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: 
+
+experiments\07_live_compound_execution.py:406 | target=no_progress | numbers=0 | keywords=TRANSIENT_ACTUATOR_JAM;actuator;displacement;jam;shift
+00401:         float(episode_state["physical_shift_m"])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: 
+00406:     no_progress = (
+00407:         int(args.progress_patience)
+00408:         if "TRANSIENT_ACTUATOR_JAM" in active
+00409:         else 0
+00410:     )
+00411: 
+
+experiments\07_live_compound_execution.py:427 | target=state["same_action_count"] | numbers=0.0 | keywords=TRANSIENT_ACTUATOR_JAM;actuator;jam
+00422: 
+00423:     if "no_progress_count" in state:
+00424:         state["no_progress_count"] = float(no_progress)
+00425: 
+00426:     if "same_action_count" in state:
+00427:         state["same_action_count"] = 0.0
+00428: 
+00429:     if "repeated_no_progress_flag" in state:
+00430:         state["repeated_no_progress_flag"] = float(
+00431:             "TRANSIENT_ACTUATOR_JAM" in active
+00432:         )
+
+experiments\07_live_compound_execution.py:440 | target=state["state_change_magnitude"] | numbers=0.0 | keywords=POST_GRASP_OBJECT_LOSS;object_loss;shift
+00435:         state["last_action_changed_state"] = float(
+00436:             "POST_GRASP_OBJECT_LOSS" in active
+00437:         )
+00438: 
+00439:     if "state_change_magnitude" in state:
+00440:         state["state_change_magnitude"] = (
+00441:             shift
+00442:             if "POST_GRASP_OBJECT_LOSS" in active
+00443:             else 0.0
+00444:         )
+00445: 
+
+experiments\07_live_compound_execution.py:579 | target=shift | numbers=0.0 | keywords=displacement;shift
+00574: 
+00575:     displacement_active = (
+00576:         episode_state["displacement_kind"] in active
+00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state["physical_shift_m"])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: 
+
+experiments\07_live_compound_execution.py:585 | target=no_progress | numbers=0 | keywords=TRANSIENT_ACTUATOR_JAM;actuator;displacement;jam;shift
+00580:         float(episode_state["physical_shift_m"])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: 
+00585:     no_progress = (
+00586:         int(args.progress_patience)
+00587:         if "TRANSIENT_ACTUATOR_JAM" in active
+00588:         else 0
+00589:     )
+00590: 
+
+experiments\07_live_compound_execution.py:604 | target=state["same_action_count"] | numbers=0.0 | keywords=TRANSIENT_ACTUATOR_JAM;TRANSIENT_IK_FAILURE;actuator;failure;ik;jam
+00599:             "TRANSIENT_IK_FAILURE" in active
+00600:         )
+00601:     if "no_progress_count" in state:
+00602:         state["no_progress_count"] = float(no_progress)
+00603:     if "same_action_count" in state:
+00604:         state["same_action_count"] = 0.0
+00605:     if "repeated_no_progress_flag" in state:
+00606:         state["repeated_no_progress_flag"] = float(
+00607:             "TRANSIENT_ACTUATOR_JAM" in active
+00608:         )
+00609:     if "last_action_changed_state" in state:
+
+experiments\07_live_compound_execution.py:614 | target=state["state_change_magnitude"] | numbers=0.0 | keywords=POST_GRASP_OBJECT_LOSS;object_loss;shift
+00609:     if "last_action_changed_state" in state:
+00610:         state["last_action_changed_state"] = float(
+00611:             "POST_GRASP_OBJECT_LOSS" in active
+00612:         )
+00613:     if "state_change_magnitude" in state:
+00614:         state["state_change_magnitude"] = (
+00615:             shift
+00616:             if "POST_GRASP_OBJECT_LOSS" in active
+00617:             else 0.0
+00618:         )
+00619: 
+
+experiments\07_live_compound_execution.py:672 | target=terminal | numbers=0 | keywords=failure
+00667:                 a2,
+00668:                 features,
+00669:                 args,
+00670:             )
+00671: 
+00672:             terminal = int(
+00673:                 len(sim2["active_failures"]) == 0
+00674:             )
+00675: 
+00676:             heuristic = (
+00677:                 math.log(max(root_values[a1], eps))
+
+experiments\07_live_compound_execution.py:743 | target=first_failure | numbers=0 | keywords=failure
+00738:             "low_level_success": 0,
+00739:             "fault_cleared": 0,
+00740:             "task_error_m": np.nan,
+00741:         }
+00742: 
+00743:     first_failure = active[0]
+00744:     expected = FAILURE_TO_ACTION[first_failure]
+00745: 
+00746:     if action != expected:
+00747:         result = no_op_result(
+00748:             mod,
+
+experiments\07_live_compound_execution.py:822 | target=fault_cleared | numbers=1 | keywords=failure
+00817:     error = float(result["task_error_m"])
+00818:     low_level_success = int(
+00819:         error <= args.verify_tolerance
+00820:     )
+00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: 
+00827:         if cleared_failure in {
+
+experiments\07_live_compound_execution.py:825 | target=cleared_failure | numbers=0 | keywords=POST_GRASP_OBJECT_LOSS;POST_PLAN_TARGET_DISPLACEMENT;displacement;failure;object_loss;target_displacement
+00820:     )
+00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: 
+00827:         if cleared_failure in {
+00828:             "POST_PLAN_TARGET_DISPLACEMENT",
+00829:             "POST_GRASP_OBJECT_LOSS",
+00830:         }:
+
+experiments\07_live_compound_execution.py:969 | target=success | numbers=0 | keywords=failure
+00964:                     "active_after": after,
+00965:                     **exec_row,
+00966:                 }
+00967:             )
+00968: 
+00969:         success = int(
+00970:             len(episode_state["active_failures"]) == 0
+00971:         )
+00972: 
+00973:         return {
+00974:             "run_ok": 1,
+
+experiments\07_live_compound_execution.py:1061 | target=pair | numbers=True | keywords=failure
+01056:         good["failure1"]
+01057:         + " -> "
+01058:         + good["failure2"]
+01059:     )
+01060: 
+01061:     pair = (
+01062:         good.groupby(
+01063:             ["selector", "ordered_pair"],
+01064:             sort=True,
+01065:         )
+01066:         .agg(
+
+experiments\07_live_compound_execution.py:1149 | target=seed | numbers=10000 | keywords=failure
+01144:             f"{FAILURE_TO_ACTION[pair[0]]} -> "
+01145:             f"{FAILURE_TO_ACTION[pair[1]]}"
+01146:         )
+01147: 
+01148:         for trial in range(cli.trials_per_pair):
+01149:             seed = (
+01150:                 cli.seed
+01151:                 + pair_index * 10000
+01152:                 + trial
+01153:             )
+01154: 
+
+experiments\08_oracle_order_ablation.py:59 | target=ROOT | numbers=1 | keywords=failure
+00054: 
+00055: import numpy as np
+00056: import pandas as pd
+00057: 
+00058: 
+00059: ROOT = Path(__file__).resolve().parents[1]
+00060: RESULTS = ROOT / "results"
+00061: EXP07_PATH = ROOT / "experiments" / "07_live_compound_execution.py"
+00062: 
+00063: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00064: 
+
+experiments\08_oracle_order_ablation.py:154 | target=jam | numbers=1.0;3.0 | keywords=failure;ik;jam
+00149:     Residual observable-fault score. Zero means no recognized unresolved cue.
+00150: 
+00151:     This is intentionally transparent and uses only the Stage 1 feature state.
+00152:     It does NOT inspect hidden failure labels.
+00153:     """
+00154:     jam = max(
+00155:         _get(state, "repeated_no_progress_flag"),
+00156:         min(1.0, _get(state, "no_progress_count") / 3.0),
+00157:     )
+00158: 
+00159:     ik = min(
+
+experiments\08_oracle_order_ablation.py:159 | target=ik | numbers=1.0;0.0 | keywords=ik;jam;shift
+00154:     jam = max(
+00155:         _get(state, "repeated_no_progress_flag"),
+00156:         min(1.0, _get(state, "no_progress_count") / 3.0),
+00157:     )
+00158: 
+00159:     ik = min(
+00160:         1.0,
+00161:         max(0.0, _get(state, "ik_failed")),
+00162:     )
+00163: 
+00164:     shift = min(
+
+experiments\08_oracle_order_ablation.py:164 | target=shift | numbers=1.0;0.0;0.04 | keywords=ik;shift
+00159:     ik = min(
+00160:         1.0,
+00161:         max(0.0, _get(state, "ik_failed")),
+00162:     )
+00163: 
+00164:     shift = min(
+00165:         1.0,
+00166:         max(
+00167:             0.0,
+00168:             _get(state, "estimated_shift_m_filled") / 0.04,
+00169:         ),
+
+experiments\08_oracle_order_ablation.py:172 | target=change | numbers=1.0;0.0;0.04 | keywords=shift
+00167:             0.0,
+00168:             _get(state, "estimated_shift_m_filled") / 0.04,
+00169:         ),
+00170:     )
+00171: 
+00172:     change = min(
+00173:         1.0,
+00174:         max(
+00175:             0.0,
+00176:             _get(state, "state_change_magnitude") / 0.04,
+00177:         ),
+
+experiments\08_oracle_order_ablation.py:199 | target=s["repeated_no_progress_flag"] | numbers=0.0 | keywords=ik
+00194: 
+00195:     if action == "RETRY_MOTION":
+00196:         if "no_progress_count" in s:
+00197:             s["no_progress_count"] = 0.0
+00198:         if "repeated_no_progress_flag" in s:
+00199:             s["repeated_no_progress_flag"] = 0.0
+00200:         if "same_action_count" in s:
+00201:             s["same_action_count"] = 0.0
+00202: 
+00203:     elif action == "RETRY_ARM_IK":
+00204:         if "ik_failed" in s:
+
+experiments\08_oracle_order_ablation.py:201 | target=s["same_action_count"] | numbers=0.0 | keywords=ik
+00196:         if "no_progress_count" in s:
+00197:             s["no_progress_count"] = 0.0
+00198:         if "repeated_no_progress_flag" in s:
+00199:             s["repeated_no_progress_flag"] = 0.0
+00200:         if "same_action_count" in s:
+00201:             s["same_action_count"] = 0.0
+00202: 
+00203:     elif action == "RETRY_ARM_IK":
+00204:         if "ik_failed" in s:
+00205:             s["ik_failed"] = 0.0
+00206: 
+
+experiments\08_oracle_order_ablation.py:205 | target=s["ik_failed"] | numbers=0.0 | keywords=displacement;ik;shift
+00200:         if "same_action_count" in s:
+00201:             s["same_action_count"] = 0.0
+00202: 
+00203:     elif action == "RETRY_ARM_IK":
+00204:         if "ik_failed" in s:
+00205:             s["ik_failed"] = 0.0
+00206: 
+00207:     elif action == "REPLAN_ARM_TO_OBSERVED_OBJECT":
+00208:         # Stale-target displacement in Stage 1 has shift evidence but does not
+00209:         # use the high post-grasp state-change signature.
+00210:         post_grasp_like = (
+
+experiments\08_oracle_order_ablation.py:210 | target=post_grasp_like | numbers=0.01;0.5 | keywords=displacement;ik;shift
+00205:             s["ik_failed"] = 0.0
+00206: 
+00207:     elif action == "REPLAN_ARM_TO_OBSERVED_OBJECT":
+00208:         # Stale-target displacement in Stage 1 has shift evidence but does not
+00209:         # use the high post-grasp state-change signature.
+00210:         post_grasp_like = (
+00211:             _get(s, "state_change_magnitude") > 0.01
+00212:             or _get(s, "last_action_changed_state") > 0.5
+00213:         )
+00214: 
+00215:         if not post_grasp_like:
+
+experiments\08_oracle_order_ablation.py:217 | target=s["estimated_shift_m_filled"] | numbers=0.0 | keywords=ik;shift
+00212:             or _get(s, "last_action_changed_state") > 0.5
+00213:         )
+00214: 
+00215:         if not post_grasp_like:
+00216:             if "estimated_shift_m_filled" in s:
+00217:                 s["estimated_shift_m_filled"] = 0.0
+00218: 
+00219:     elif action == "REACQUIRE_OBJECT":
+00220:         # Post-grasp loss is distinguished using the existing history/state
+00221:         # change features, not a hidden grasp_lost flag.
+00222:         post_grasp_like = (
+
+experiments\08_oracle_order_ablation.py:222 | target=post_grasp_like | numbers=0.01;0.5 | keywords=ik;shift
+00217:                 s["estimated_shift_m_filled"] = 0.0
+00218: 
+00219:     elif action == "REACQUIRE_OBJECT":
+00220:         # Post-grasp loss is distinguished using the existing history/state
+00221:         # change features, not a hidden grasp_lost flag.
+00222:         post_grasp_like = (
+00223:             _get(s, "state_change_magnitude") > 0.01
+00224:             or _get(s, "last_action_changed_state") > 0.5
+00225:         )
+00226: 
+00227:         if post_grasp_like:
+
+experiments\08_oracle_order_ablation.py:229 | target=s["estimated_shift_m_filled"] | numbers=0.0 | keywords=ik;shift
+00224:             or _get(s, "last_action_changed_state") > 0.5
+00225:         )
+00226: 
+00227:         if post_grasp_like:
+00228:             if "estimated_shift_m_filled" in s:
+00229:                 s["estimated_shift_m_filled"] = 0.0
+00230:             if "state_change_magnitude" in s:
+00231:                 s["state_change_magnitude"] = 0.0
+00232: 
+00233:     return s
+00234: 
+
+experiments\08_oracle_order_ablation.py:231 | target=s["state_change_magnitude"] | numbers=0.0 | keywords=ik;shift
+00226: 
+00227:         if post_grasp_like:
+00228:             if "estimated_shift_m_filled" in s:
+00229:                 s["estimated_shift_m_filled"] = 0.0
+00230:             if "state_change_magnitude" in s:
+00231:                 s["state_change_magnitude"] = 0.0
+00232: 
+00233:     return s
+00234: 
+00235: 
+00236: def observation_only_plan(
+
+experiments\08_oracle_order_ablation.py:251 | target=eps | numbers=1e-12 | keywords=failure
+00246:       1. minimize residual observable failure score after two actions
+00247:       2. maximize learned value heuristic
+00248: 
+00249:     No failure labels and no failure order are supplied.
+00250:     """
+00251:     eps = 1e-12
+00252:     root_values = exp07.value_probs(
+00253:         pipeline,
+00254:         root_state,
+00255:         features,
+00256:     )
+
+experiments\08_oracle_order_ablation.py:391 | target=action | numbers=1 | keywords=failure
+00386:                     value_pipeline,
+00387:                     state,
+00388:                     features,
+00389:                 )
+00390:             else:
+00391:                 action = actions[step - 1]
+00392: 
+00393:             before = "|".join(
+00394:                 episode_state["active_failures"]
+00395:             )
+00396: 
+
+experiments\08_oracle_order_ablation.py:419 | target=success | numbers=0 | keywords=failure
+00414:                     "active_after": after,
+00415:                     **result,
+00416:                 }
+00417:             )
+00418: 
+00419:         success = int(
+00420:             len(
+00421:                 episode_state["active_failures"]
+00422:             ) == 0
+00423:         )
+00424: 
+
+experiments\08_oracle_order_ablation.py:503 | target=pair | numbers=True | keywords=failure
+00498:         good["failure1"]
+00499:         + " -> "
+00500:         + good["failure2"]
+00501:     )
+00502: 
+00503:     pair = (
+00504:         good.groupby(
+00505:             ["selector", "ordered_pair"],
+00506:             sort=True,
+00507:         )
+00508:         .agg(
+
+experiments\09_history_aware_search.py:159 | target=state | numbers=0.0 | keywords=displacement;failure;shift
+00154:     spec.loader.exec_module(mod)
+00155:     return mod
+00156: 
+00157: 
+00158: def observe_baseline(exp07, mod, ctx, features, args):
+00159:     state = {
+00160:         "active_failures": [],
+00161:         "physical_shift_m": 0.0,
+00162:         "actual_hover": np.asarray(
+00163:             ctx["planned_hover"],
+00164:             dtype=float,
+
+experiments\09_history_aware_search.py:203 | target=<random_call> | numbers= | keywords=shift
+00198:         if acquire_error > args.verify_tolerance:
+00199:             raise RuntimeError(
+00200:                 f"Pre-slip acquisition failed: {acquire_error:.6f}"
+00201:             )
+00202: 
+00203:         dropped, shift = mod.sample_post_grasp_loss(
+00204:             ctx["cell_id"],
+00205:             rng,
+00206:             args,
+00207:         )
+00208: 
+
+experiments\09_history_aware_search.py:220 | target=<random_call> | numbers= | keywords=POST_PLAN_TARGET_DISPLACEMENT;displacement;failure;shift;target_displacement
+00215:             ),
+00216:             "displacement_kind": failure,
+00217:         }
+00218: 
+00219:     if failure == "POST_PLAN_TARGET_DISPLACEMENT":
+00220:         actual_cell, shift = mod.sample_target_displacement(
+00221:             ctx["cell_id"],
+00222:             rng,
+00223:             args,
+00224:         )
+00225: 
+
+experiments\09_history_aware_search.py:298 | target=<random_call> | numbers= | keywords=shift
+00293:         if acquire_error > args.verify_tolerance:
+00294:             raise RuntimeError(
+00295:                 f"Pre-slip acquisition failed: {acquire_error:.6f}"
+00296:             )
+00297: 
+00298:         dropped, shift = mod.sample_post_grasp_loss(
+00299:             ctx["cell_id"],
+00300:             rng,
+00301:             args,
+00302:         )
+00303: 
+
+experiments\09_history_aware_search.py:305 | target=result["actual_hover"] | numbers=0.0;0.0 | keywords=displacement;failure;shift
+00300:             rng,
+00301:             args,
+00302:         )
+00303: 
+00304:         result["physical_shift_m"] = float(shift)
+00305:         result["actual_hover"] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )
+00309:         result["displacement_kind"] = second_failure
+00310: 
+
+experiments\09_history_aware_search.py:317 | target=<random_call> | numbers= | keywords=displacement;shift;target_displacement
+00312:         if result["displacement_kind"] is not None:
+00313:             raise RuntimeError(
+00314:                 "Incompatible displacement-family compound reached unexpectedly."
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement(
+00318:             ctx["cell_id"],
+00319:             rng,
+00320:             args,
+00321:         )
+00322: 
+
+experiments\09_history_aware_search.py:324 | target=result["actual_hover"] | numbers=0.0;0.0 | keywords=displacement;failure;shift
+00319:             rng,
+00320:             args,
+00321:         )
+00322: 
+00323:         result["physical_shift_m"] = float(shift)
+00324:         result["actual_hover"] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )
+00328:         result["displacement_kind"] = second_failure
+00329: 
+
+experiments\09_history_aware_search.py:702 | target=success | numbers=0 | keywords=failure
+00697:             actions.append(action)
+00698:             clears.append(
+00699:                 int(result["fault_cleared"])
+00700:             )
+00701: 
+00702:         success = int(
+00703:             len(
+00704:                 episode_state["active_failures"]
+00705:             ) == 0
+00706:         )
+00707: 
+
+experiments\09_history_aware_search.py:798 | target=pair | numbers=True | keywords=failure
+00793:         good["failure1"]
+00794:         + " -> "
+00795:         + good["failure2"]
+00796:     )
+00797: 
+00798:     pair = (
+00799:         good.groupby(
+00800:             ["selector", "ordered_pair"],
+00801:             sort=True,
+00802:         )
+00803:         .agg(
+
+experiments\09b_diagnose_second_step.py:71 | target=failed | numbers=0 | keywords=failure
+00066: print()
+00067: print("=" * 120)
+00068: print("ONLY FAILED FINAL EPISODES")
+00069: print("=" * 120)
+00070: 
+00071: failed = h.loc[
+00072:     h["live_compound_success"].eq(0)
+00073: ].copy()
+00074: 
+00075: if failed.empty:
+00076:     print("No failures.")
+
+experiments\10_transition_value_adaptation.py:331 | target=rng | numbers= | keywords=failure
+00326:       baseline -> first cue -> compound state -> execute correct action 1 ->
+00327:       verify -> observe residual second-failure state.
+00328:     """
+00329:     exp07.safe_disconnect()
+00330: 
+00331:     rng = np.random.default_rng(seed)
+00332: 
+00333:     try:
+00334:         ctx = mod.setup_episode(args)
+00335: 
+00336:         _h0 = exp09.observe_baseline(
+
+experiments\10_transition_value_adaptation.py:331 | target=<random_call> | numbers= | keywords=failure
+00326:       baseline -> first cue -> compound state -> execute correct action 1 ->
+00327:       verify -> observe residual second-failure state.
+00328:     """
+00329:     exp07.safe_disconnect()
+00330: 
+00331:     rng = np.random.default_rng(seed)
+00332: 
+00333:     try:
+00334:         ctx = mod.setup_episode(args)
+00335: 
+00336:         _h0 = exp09.observe_baseline(
+
+experiments\10_transition_value_adaptation.py:379 | target=correct_first | numbers=0 | keywords=failure
+00374:             episode_state,
+00375:             features,
+00376:             args,
+00377:         )
+00378: 
+00379:         correct_first = FAILURE_TO_ACTION[
+00380:             pair[0]
+00381:         ]
+00382: 
+00383:         result = exp07.execute_credited_action(
+00384:             mod,
+
+experiments\10_transition_value_adaptation.py:946 | target=pair | numbers=True | keywords=failure
+00941:         good["failure1"]
+00942:         + " -> "
+00943:         + good["failure2"]
+00944:     )
+00945: 
+00946:     pair = (
+00947:         good.groupby(
+00948:             ["selector", "ordered_pair"],
+00949:             sort=True,
+00950:         )
+00951:         .agg(
+
+experiments\12_learned_transition_search.py:265 | target=correct_first | numbers=0 | keywords=failure
+00260:     try:
+00261:         if stage == 1:
+00262:             current_state = h2
+00263: 
+00264:         elif stage == 2:
+00265:             correct_first = exp07.FAILURE_TO_ACTION[pair[0]]
+00266: 
+00267:             first_result = exp07.execute_credited_action(
+00268:                 mod,
+00269:                 ctx,
+00270:                 episode_state,
+
+experiments\12_learned_transition_search.py:315 | target=row | numbers=1;0;1 | keywords=failure
+00310: 
+00311:         remaining_after = int(
+00312:             len(episode_state["active_failures"])
+00313:         )
+00314: 
+00315:         row = {
+00316:             "run_ok": 1,
+00317:             "error": "",
+00318:             "stage": int(stage),
+00319:             "failure1": pair[0],
+00320:             "failure2": pair[1],
+
+experiments\12_learned_transition_search.py:361 | target=total | numbers=2 | keywords=failure
+00356:     args,
+00357:     features,
+00358:     train_hist,
+00359: ):
+00360:     rows = []
+00361:     total = len(train_hist) * 2 * len(CANDIDATE_ACTIONS)
+00362:     done = 0
+00363: 
+00364:     for _, r in train_hist.iterrows():
+00365:         pair = (
+00366:             str(r["failure1"]),
+
+experiments\12_learned_transition_search.py:362 | target=done | numbers=0 | keywords=failure
+00357:     features,
+00358:     train_hist,
+00359: ):
+00360:     rows = []
+00361:     total = len(train_hist) * 2 * len(CANDIDATE_ACTIONS)
+00362:     done = 0
+00363: 
+00364:     for _, r in train_hist.iterrows():
+00365:         pair = (
+00366:             str(r["failure1"]),
+00367:             str(r["failure2"]),
+
+experiments\12_learned_transition_search.py:589 | target=eps | numbers=1e-12 | keywords=failure
+00584:     burden_state_cols,
+00585: ):
+00586:     """
+00587:     Learned-model search. No hidden failure labels/order.
+00588:     """
+00589:     eps = 1e-12
+00590:     root_values = value_scores(
+00591:         value_pipeline,
+00592:         root_state,
+00593:         features,
+00594:     )
+
+experiments\12_learned_transition_search.py:886 | target=success | numbers=0 | keywords=failure
+00881:             actions.append(action)
+00882:             clears.append(
+00883:                 int(result["fault_cleared"])
+00884:             )
+00885: 
+00886:         success = int(
+00887:             len(
+00888:                 episode_state["active_failures"]
+00889:             ) == 0
+00890:         )
+00891: 
+
+experiments\12_learned_transition_search.py:970 | target=pair | numbers=True | keywords=failure
+00965:         good["failure1"]
+00966:         + " -> "
+00967:         + good["failure2"]
+00968:     )
+00969: 
+00970:     pair = (
+00971:         good.groupby(
+00972:             ["selector", "ordered_pair"],
+00973:             sort=True,
+00974:         )
+00975:         .agg(
+
+experiments\13_three_step_learned_search.py:36 | target=ROOT | numbers=1 | keywords=failure
+00031: 
+00032: import joblib
+00033: import numpy as np
+00034: import pandas as pd
+00035: 
+00036: ROOT = Path(__file__).resolve().parents[1]
+00037: RESULTS = ROOT / "results"
+00038: MODELS = ROOT / "models"
+00039: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00040: 
+00041: EXP07 = ROOT / "experiments" / "07_live_compound_execution.py"
+
+experiments\13_three_step_learned_search.py:237 | target=b | numbers=0 | keywords=failure
+00232:                 s3 = exp08.apply_observation_action(s2, a3)
+00233:                 residual = float(exp08.observable_failure_score(s3))
+00234:                 logv = math.log(max(root_v[a1], eps)) + math.log(max(v2[a2], eps)) + math.log(max(v3[a3], eps))
+00235:                 plans.append((residual, -logv, a1, a2, a3))
+00236:     plans.sort()
+00237:     b = plans[0]
+00238:     return [b[2], b[3], b[4]]
+00239: 
+00240: 
+00241: def history_first(models, exp09, ep, features):
+00242:     hv = exp09.history_vector(ep["h0"], ep["h1"], ep["h3"], features)
+
+experiments\14_horizon_failure_diagnostic.py:77 | target=expected | numbers=0 | keywords=failure
+00072: def fresh(e13,e07,e09,mod,args,M,triple,seed):
+00073:     return e13.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00074: 
+00075: def root_action_diag(e13,e07,e09,mod,args,M,triple,seed):
+00076:     rows=[]
+00077:     expected=e07.FAILURE_TO_ACTION[triple[0]]
+00078:     for action in ACTIONS:
+00079:         e07.safe_disconnect()
+00080:         try:
+00081:             ep=fresh(e13,e07,e09,mod,args,M,triple,seed)
+00082:             pred=pred_next(e13,M,ep["context"],ep["h3"],action)
+
+experiments\14_horizon_failure_diagnostic.py:104 | target=oracle_rank | numbers=1 | keywords=failure
+00099:     ep=fresh(e13,e07,e09,mod,args,M,triple,seed)
+00100:     try:
+00101:         ctx,st,context=ep["ctx"],ep["episode_state"],ep["context"]
+00102:         oracle=[e07.FAILURE_TO_ACTION[f] for f in triple]
+00103:         chosen, plans=e13.learned_depth3_search(M,context,ep["h3"])
+00104:         oracle_rank=next(i for i,r in enumerate(plans,1) if (r["a1"],r["a2"],r["a3"])==tuple(oracle))
+00105:         true_states=[ep["h3"]]
+00106:         for a in oracle:
+00107:             e07.execute_credited_action(mod,ctx,st,a,args)
+00108:             true_states.append(e07.observe_state(mod,ctx,st,M["features"],args))
+00109:         burden=[]
+
+experiments\14_horizon_failure_diagnostic.py:111 | target=tr | numbers=3 | keywords=failure
+00106:         for a in oracle:
+00107:             e07.execute_credited_action(mod,ctx,st,a,args)
+00108:             true_states.append(e07.observe_state(mod,ctx,st,M["features"],args))
+00109:         burden=[]
+00110:         for d,s in enumerate(true_states):
+00111:             tr=3-d; pb=pred_burden(e13,M,context,s)
+00112:             burden.append({"depth":d,"true_remaining":tr,"predicted_burden":pb,"abs_burden_error":abs(pb-tr),
+00113:                            "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+00114:         tf=[]; rec=[]; imagined=true_states[0]
+00115:         for d,a in enumerate(oracle,1):
+00116:             p1=pred_next(e13,M,context,true_states[d-1],a)
+
+experiments\14_horizon_failure_diagnostic.py:114 | target=imagined | numbers=0 | keywords=failure
+00109:         burden=[]
+00110:         for d,s in enumerate(true_states):
+00111:             tr=3-d; pb=pred_burden(e13,M,context,s)
+00112:             burden.append({"depth":d,"true_remaining":tr,"predicted_burden":pb,"abs_burden_error":abs(pb-tr),
+00113:                            "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+00114:         tf=[]; rec=[]; imagined=true_states[0]
+00115:         for d,a in enumerate(oracle,1):
+00116:             p1=pred_next(e13,M,context,true_states[d-1],a)
+00117:             tf.append({"depth":d,"teacher_forced_mae":mae(p1,true_states[d],M["features"]),
+00118:                        "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+00119:             imagined=pred_next(e13,M,context,imagined,a)
+
+experiments\14_horizon_failure_diagnostic.py:116 | target=p1 | numbers=1 | keywords=failure
+00111:             tr=3-d; pb=pred_burden(e13,M,context,s)
+00112:             burden.append({"depth":d,"true_remaining":tr,"predicted_burden":pb,"abs_burden_error":abs(pb-tr),
+00113:                            "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+00114:         tf=[]; rec=[]; imagined=true_states[0]
+00115:         for d,a in enumerate(oracle,1):
+00116:             p1=pred_next(e13,M,context,true_states[d-1],a)
+00117:             tf.append({"depth":d,"teacher_forced_mae":mae(p1,true_states[d],M["features"]),
+00118:                        "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+00119:             imagined=pred_next(e13,M,context,imagined,a)
+00120:             rec.append({"depth":d,"recursive_mae":mae(imagined,true_states[d],M["features"]),
+00121:                         "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+
+experiments\14_horizon_failure_diagnostic.py:122 | target=rank | numbers=0;1;2;0;1;2;1;3;5;10 | keywords=failure
+00117:             tf.append({"depth":d,"teacher_forced_mae":mae(p1,true_states[d],M["features"]),
+00118:                        "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+00119:             imagined=pred_next(e13,M,context,imagined,a)
+00120:             rec.append({"depth":d,"recursive_mae":mae(imagined,true_states[d],M["features"]),
+00121:                         "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed})
+00122:         rank={"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],"matched_seed":seed,
+00123:               "oracle_rank":oracle_rank,"oracle_top1":int(oracle_rank==1),"oracle_top3":int(oracle_rank<=3),
+00124:               "oracle_top5":int(oracle_rank<=5),"oracle_top10":int(oracle_rank<=10),
+00125:               "selected_action1":chosen[0],"selected_action2":chosen[1],"selected_action3":chosen[2]}
+00126:         return burden,tf,rec,rank
+00127:     finally:
+
+experiments\14_horizon_failure_diagnostic.py:139 | target=k | numbers=0 | keywords=failure
+00134:     triples=e13.triple_families()
+00135:     root=[]; burden=[]; tf=[]; rec=[]; ranks=[]; errs=[]
+00136:     total=len(triples)*cli.trials_per_triple
+00137:     print("="*120); print("STAGE 2 — EXPERIMENT 14: HORIZON-FAILURE DIAGNOSTIC"); print("="*120)
+00138:     print(f"Diagnostic triple tasks: {total}\nNo model retraining occurs.\n")
+00139:     k=0
+00140:     for ti,triple in enumerate(triples):
+00141:         for trial in range(cli.trials_per_triple):
+00142:             seed=cli.seed+ti*10000+trial
+00143:             rr=root_action_diag(e13,e07,e09,mod,args,M,triple,seed); root.extend(rr)
+00144:             errs.extend([dict(diagnostic="root_action",**r) for r in rr if not r.get("run_ok",0)])
+
+experiments\14_horizon_failure_diagnostic.py:142 | target=seed | numbers=10000 | keywords=failure
+00137:     print("="*120); print("STAGE 2 — EXPERIMENT 14: HORIZON-FAILURE DIAGNOSTIC"); print("="*120)
+00138:     print(f"Diagnostic triple tasks: {total}\nNo model retraining occurs.\n")
+00139:     k=0
+00140:     for ti,triple in enumerate(triples):
+00141:         for trial in range(cli.trials_per_triple):
+00142:             seed=cli.seed+ti*10000+trial
+00143:             rr=root_action_diag(e13,e07,e09,mod,args,M,triple,seed); root.extend(rr)
+00144:             errs.extend([dict(diagnostic="root_action",**r) for r in rr if not r.get("run_ok",0)])
+00145:             try:
+00146:                 b,t,r,rank=rollout_diag(e13,e07,e09,mod,args,M,triple,seed)
+00147:                 burden+=b; tf+=t; rec+=r; ranks.append(rank)
+
+experiments\14_horizon_failure_diagnostic.py:153 | target=rsum | numbers=1 | keywords=failure
+00148:             except Exception as ex:
+00149:                 errs.append({"diagnostic":"rollout","failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+00150:                              "matched_seed":seed,"error":f"{type(ex).__name__}: {ex}"})
+00151:             k+=1; print(f"completed {k}/{total}: {triple[0]} -> {triple[1]} -> {triple[2]} seed={seed}")
+00152:     rdf=pd.DataFrame(root); bdf=pd.DataFrame(burden); tdf=pd.DataFrame(tf); rcdf=pd.DataFrame(rec); rkdf=pd.DataFrame(ranks); edf=pd.DataFrame(errs)
+00153:     rsum=(rdf[rdf.run_ok.eq(1)].groupby("is_oracle_first_action")
+00154:           .agg(n=("transition_mae","size"),mean_transition_mae=("transition_mae","mean"),
+00155:                median_transition_mae=("transition_mae","median"),actual_clear_rate=("fault_cleared","mean")).reset_index())
+00156:     rsum["group"]=rsum.is_oracle_first_action.map({0:"wrong_candidate_actions",1:"oracle_first_action"})
+00157:     bsum=(bdf.groupby("true_remaining").agg(n=("predicted_burden","size"),mean_predicted_burden=("predicted_burden","mean"),
+00158:            mean_abs_error=("abs_burden_error","mean")).reset_index().sort_values("true_remaining",ascending=False))
+
+experiments\14_horizon_failure_diagnostic_v2.py:164 | target=expected | numbers=0 | keywords=failure
+00159:     )
+00160: 
+00161: 
+00162: def root_action_diag(e13, e07, e09, mod, args, M, triple, seed):
+00163:     rows = []
+00164:     expected = e07.FAILURE_TO_ACTION[triple[0]]
+00165: 
+00166:     for action in ACTIONS:
+00167:         e07.safe_disconnect()
+00168: 
+00169:         base = {
+
+experiments\14_horizon_failure_diagnostic_v2.py:169 | target=base | numbers=0;1;2 | keywords=failure
+00164:     expected = e07.FAILURE_TO_ACTION[triple[0]]
+00165: 
+00166:     for action in ACTIONS:
+00167:         e07.safe_disconnect()
+00168: 
+00169:         base = {
+00170:             "failure1": triple[0],
+00171:             "failure2": triple[1],
+00172:             "failure3": triple[2],
+00173:             "matched_seed": int(seed),
+00174:             "action": action,
+
+experiments\14_horizon_failure_diagnostic_v2.py:403 | target=rank_row | numbers=0;1;2;0;1;2;1;3;5;10 | keywords=failure
+00398:                         M["features"],
+00399:                     ),
+00400:                 }
+00401:             )
+00402: 
+00403:         rank_row = {
+00404:             "failure1": triple[0],
+00405:             "failure2": triple[1],
+00406:             "failure3": triple[2],
+00407:             "matched_seed": int(seed),
+00408:             "oracle_rank": int(oracle_rank),
+
+experiments\14_horizon_failure_diagnostic_v3.py:189 | target=expected | numbers=0 | keywords=failure
+00184:     )
+00185: 
+00186: 
+00187: def root_action_diag(e13, e07, e09, mod, args, M, triple, seed):
+00188:     rows = []
+00189:     expected = e07.FAILURE_TO_ACTION[triple[0]]
+00190: 
+00191:     for action in ACTIONS:
+00192:         e07.safe_disconnect()
+00193: 
+00194:         base = {
+
+experiments\14_horizon_failure_diagnostic_v3.py:194 | target=base | numbers=0;1;2 | keywords=failure
+00189:     expected = e07.FAILURE_TO_ACTION[triple[0]]
+00190: 
+00191:     for action in ACTIONS:
+00192:         e07.safe_disconnect()
+00193: 
+00194:         base = {
+00195:             "failure1": triple[0],
+00196:             "failure2": triple[1],
+00197:             "failure3": triple[2],
+00198:             "matched_seed": int(seed),
+00199:             "action": action,
+
+experiments\14_horizon_failure_diagnostic_v3.py:331 | target=true_remaining | numbers=3 | keywords=failure
+00326:             )
+00327: 
+00328:         burden_rows = []
+00329: 
+00330:         for depth, state in enumerate(true_states):
+00331:             true_remaining = 3 - depth
+00332:             pb = pred_burden(M, context, state)
+00333: 
+00334:             burden_rows.append(
+00335:                 {
+00336:                     "failure1": triple[0],
+
+experiments\14_horizon_failure_diagnostic_v3.py:400 | target=rank_row | numbers=0;1;2;0;1;2;1;3;5;10 | keywords=failure
+00395:                         M["features"],
+00396:                     ),
+00397:                 }
+00398:             )
+00399: 
+00400:         rank_row = {
+00401:             "failure1": triple[0],
+00402:             "failure2": triple[1],
+00403:             "failure3": triple[2],
+00404:             "matched_seed": int(seed),
+00405:             "oracle_rank": int(oracle_rank),
+
+experiments\14_horizon_failure_diagnostic_v4.py:15 | target=ROOT | numbers=1 | keywords=failure
+00010: from __future__ import annotations
+00011: import argparse, importlib.util, itertools, math, os, subprocess, sys
+00012: from pathlib import Path
+00013: import joblib, numpy as np, pandas as pd
+00014: 
+00015: ROOT=Path(__file__).resolve().parents[1]
+00016: RESULTS=ROOT/'results'; MODELS=ROOT/'models'
+00017: EXP07=ROOT/'experiments'/'07_live_compound_execution.py'
+00018: EXP09=ROOT/'experiments'/'09_history_aware_search.py'
+00019: STAGE1=ROOT.parent/'pybullet_failure_recover_mir250_ur5'
+00020: VALUE=MODELS/'stage2_transition_adapted_value_exp10.joblib'
+
+experiments\14_horizon_failure_diagnostic_v4.py:49 | target=rng | numbers= | keywords=ik;jam
+00044: 
+00045: def triples():
+00046:     return list(itertools.permutations((JAM,IK,TARGET),3))+list(itertools.permutations((JAM,IK,LOSS),3))
+00047: 
+00048: def build_triple(e07,e09,mod,args,features,triple,seed):
+00049:     e07.safe_disconnect(); rng=np.random.default_rng(seed); ctx=mod.setup_episode(args)
+00050:     h0=e09.observe_baseline(e07,mod,ctx,features,args)
+00051:     s1=e09.inject_single_cue(e07,mod,ctx,triple[0],rng,args); h1=e07.observe_state(mod,ctx,s1,features,args)
+00052:     s2=e09.extend_to_compound(e07,mod,ctx,s1,triple[1],rng,args); h2=e07.observe_state(mod,ctx,s2,features,args)
+00053:     s3=e09.extend_to_compound(e07,mod,ctx,s2,triple[2],rng,args); h3=e07.observe_state(mod,ctx,s3,features,args)
+00054:     context=e09.history_vector(h0,h1,h3,features)
+
+experiments\14_horizon_failure_diagnostic_v4.py:49 | target=<random_call> | numbers= | keywords=ik;jam
+00044: 
+00045: def triples():
+00046:     return list(itertools.permutations((JAM,IK,TARGET),3))+list(itertools.permutations((JAM,IK,LOSS),3))
+00047: 
+00048: def build_triple(e07,e09,mod,args,features,triple,seed):
+00049:     e07.safe_disconnect(); rng=np.random.default_rng(seed); ctx=mod.setup_episode(args)
+00050:     h0=e09.observe_baseline(e07,mod,ctx,features,args)
+00051:     s1=e09.inject_single_cue(e07,mod,ctx,triple[0],rng,args); h1=e07.observe_state(mod,ctx,s1,features,args)
+00052:     s2=e09.extend_to_compound(e07,mod,ctx,s1,triple[1],rng,args); h2=e07.observe_state(mod,ctx,s2,features,args)
+00053:     s3=e09.extend_to_compound(e07,mod,ctx,s2,triple[2],rng,args); h3=e07.observe_state(mod,ctx,s3,features,args)
+00054:     context=e09.history_vector(h0,h1,h3,features)
+
+experiments\14_horizon_failure_diagnostic_v4.py:51 | target=s1 | numbers=0 | keywords=ik;jam
+00046:     return list(itertools.permutations((JAM,IK,TARGET),3))+list(itertools.permutations((JAM,IK,LOSS),3))
+00047: 
+00048: def build_triple(e07,e09,mod,args,features,triple,seed):
+00049:     e07.safe_disconnect(); rng=np.random.default_rng(seed); ctx=mod.setup_episode(args)
+00050:     h0=e09.observe_baseline(e07,mod,ctx,features,args)
+00051:     s1=e09.inject_single_cue(e07,mod,ctx,triple[0],rng,args); h1=e07.observe_state(mod,ctx,s1,features,args)
+00052:     s2=e09.extend_to_compound(e07,mod,ctx,s1,triple[1],rng,args); h2=e07.observe_state(mod,ctx,s2,features,args)
+00053:     s3=e09.extend_to_compound(e07,mod,ctx,s2,triple[2],rng,args); h3=e07.observe_state(mod,ctx,s3,features,args)
+00054:     context=e09.history_vector(h0,h1,h3,features)
+00055:     return {'ctx':ctx,'episode_state':s3,'h0':h0,'h1':h1,'h2':h2,'h3':h3,'context':context}
+00056: 
+
+experiments\14_horizon_failure_diagnostic_v4.py:92 | target=b | numbers=0 | keywords=failure
+00087:             for a3 in ACTIONS:
+00088:                 s3=pred_next(M,context,s2,a3); b3=pred_burden(M,context,s3)
+00089:                 score=math.log(max(rv[a1],eps))+math.log(max(v2[a2],eps))+math.log(max(v3[a3],eps))
+00090:                 cand.append({'a1':a1,'a2':a2,'a3':a3,'b1':b1,'b2':b2,'b3':b3,'value_log_score':score})
+00091:     cand.sort(key=lambda r:(r['b3'],r['b2'],r['b1'],-r['value_log_score'],r['a1'],r['a2'],r['a3']))
+00092:     b=cand[0]; return [b['a1'],b['a2'],b['a3']],cand
+00093: 
+00094: def mae(a,b,features): return float(np.mean([abs(float(a[f])-float(b[f])) for f in features]))
+00095: 
+00096: def root_diag(e07,e09,mod,args,M,triple,seed):
+00097:     out=[]; expected=e07.FAILURE_TO_ACTION[triple[0]]
+
+experiments\14_horizon_failure_diagnostic_v4.py:97 | target=expected | numbers=0 | keywords=failure
+00092:     b=cand[0]; return [b['a1'],b['a2'],b['a3']],cand
+00093: 
+00094: def mae(a,b,features): return float(np.mean([abs(float(a[f])-float(b[f])) for f in features]))
+00095: 
+00096: def root_diag(e07,e09,mod,args,M,triple,seed):
+00097:     out=[]; expected=e07.FAILURE_TO_ACTION[triple[0]]
+00098:     for action in ACTIONS:
+00099:         base={'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'action':action,'is_oracle_first_action':int(action==expected)}
+00100:         e07.safe_disconnect()
+00101:         try:
+00102:             ep=build_triple(e07,e09,mod,args,M['features'],triple,seed); p=pred_next(M,ep['context'],ep['h3'],action)
+
+experiments\14_horizon_failure_diagnostic_v4.py:99 | target=base | numbers=0;1;2 | keywords=failure
+00094: def mae(a,b,features): return float(np.mean([abs(float(a[f])-float(b[f])) for f in features]))
+00095: 
+00096: def root_diag(e07,e09,mod,args,M,triple,seed):
+00097:     out=[]; expected=e07.FAILURE_TO_ACTION[triple[0]]
+00098:     for action in ACTIONS:
+00099:         base={'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'action':action,'is_oracle_first_action':int(action==expected)}
+00100:         e07.safe_disconnect()
+00101:         try:
+00102:             ep=build_triple(e07,e09,mod,args,M['features'],triple,seed); p=pred_next(M,ep['context'],ep['h3'],action)
+00103:             res=e07.execute_credited_action(mod,ep['ctx'],ep['episode_state'],action,args); true=e07.observe_state(mod,ep['ctx'],ep['episode_state'],M['features'],args)
+00104:             row={**base,'run_ok':1,'error':'','fault_cleared':int(res['fault_cleared']),'transition_mae':mae(p,true,M['features'])}
+
+experiments\14_horizon_failure_diagnostic_v4.py:104 | target=row | numbers=1 | keywords=failure
+00099:         base={'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'action':action,'is_oracle_first_action':int(action==expected)}
+00100:         e07.safe_disconnect()
+00101:         try:
+00102:             ep=build_triple(e07,e09,mod,args,M['features'],triple,seed); p=pred_next(M,ep['context'],ep['h3'],action)
+00103:             res=e07.execute_credited_action(mod,ep['ctx'],ep['episode_state'],action,args); true=e07.observe_state(mod,ep['ctx'],ep['episode_state'],M['features'],args)
+00104:             row={**base,'run_ok':1,'error':'','fault_cleared':int(res['fault_cleared']),'transition_mae':mae(p,true,M['features'])}
+00105:             for f in M['features']: row['abs_err__'+f]=abs(float(p[f])-float(true[f]))
+00106:             out.append(row)
+00107:         except Exception as ex: out.append({**base,'run_ok':0,'error':f'{type(ex).__name__}: {ex}','fault_cleared':np.nan,'transition_mae':np.nan})
+00108:         finally: e07.safe_disconnect()
+00109:     return out
+
+experiments\14_horizon_failure_diagnostic_v4.py:125 | target=tr | numbers=3 | keywords=failure
+00120:             res=e07.execute_credited_action(mod,ctx,st,a,args)
+00121:             if int(res['fault_cleared'])!=1: raise RuntimeError(f'Oracle action did not clear: {a}')
+00122:             true.append(e07.observe_state(mod,ctx,st,M['features'],args))
+00123:         burden=[]
+00124:         for d,s in enumerate(true):
+00125:             tr=3-d; pb=pred_burden(M,context,s); burden.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'true_remaining':tr,'predicted_burden':pb,'abs_burden_error':abs(pb-tr)})
+00126:         teacher=[]; recursive=[]; imagined=true[0]
+00127:         for d,a in enumerate(oracle,1):
+00128:             pt=pred_next(M,context,true[d-1],a); teacher.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'teacher_forced_mae':mae(pt,true[d],M['features'])})
+00129:             imagined=pred_next(M,context,imagined,a); recursive.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'recursive_mae':mae(imagined,true[d],M['features'])})
+00130:         rank={'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'oracle_rank':oracle_rank,'oracle_top1':int(oracle_rank==1),'oracle_top3':int(oracle_rank<=3),'oracle_top5':int(oracle_rank<=5),'oracle_top10':int(oracle_rank<=10),'selected_action1':chosen[0],'selected_action2':chosen[1],'selected_action3':chosen[2],'oracle_pred_burden1':oracle_rec['b1'],'oracle_pred_burden2':oracle_rec['b2'],'oracle_pred_burden3':oracle_rec['b3']}
+
+experiments\14_horizon_failure_diagnostic_v4.py:126 | target=imagined | numbers=0 | keywords=failure
+00121:             if int(res['fault_cleared'])!=1: raise RuntimeError(f'Oracle action did not clear: {a}')
+00122:             true.append(e07.observe_state(mod,ctx,st,M['features'],args))
+00123:         burden=[]
+00124:         for d,s in enumerate(true):
+00125:             tr=3-d; pb=pred_burden(M,context,s); burden.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'true_remaining':tr,'predicted_burden':pb,'abs_burden_error':abs(pb-tr)})
+00126:         teacher=[]; recursive=[]; imagined=true[0]
+00127:         for d,a in enumerate(oracle,1):
+00128:             pt=pred_next(M,context,true[d-1],a); teacher.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'teacher_forced_mae':mae(pt,true[d],M['features'])})
+00129:             imagined=pred_next(M,context,imagined,a); recursive.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'recursive_mae':mae(imagined,true[d],M['features'])})
+00130:         rank={'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'oracle_rank':oracle_rank,'oracle_top1':int(oracle_rank==1),'oracle_top3':int(oracle_rank<=3),'oracle_top5':int(oracle_rank<=5),'oracle_top10':int(oracle_rank<=10),'selected_action1':chosen[0],'selected_action2':chosen[1],'selected_action3':chosen[2],'oracle_pred_burden1':oracle_rec['b1'],'oracle_pred_burden2':oracle_rec['b2'],'oracle_pred_burden3':oracle_rec['b3']}
+00131:         return burden,teacher,recursive,rank
+
+experiments\14_horizon_failure_diagnostic_v4.py:128 | target=pt | numbers=1 | keywords=failure
+00123:         burden=[]
+00124:         for d,s in enumerate(true):
+00125:             tr=3-d; pb=pred_burden(M,context,s); burden.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'true_remaining':tr,'predicted_burden':pb,'abs_burden_error':abs(pb-tr)})
+00126:         teacher=[]; recursive=[]; imagined=true[0]
+00127:         for d,a in enumerate(oracle,1):
+00128:             pt=pred_next(M,context,true[d-1],a); teacher.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'teacher_forced_mae':mae(pt,true[d],M['features'])})
+00129:             imagined=pred_next(M,context,imagined,a); recursive.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'recursive_mae':mae(imagined,true[d],M['features'])})
+00130:         rank={'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'oracle_rank':oracle_rank,'oracle_top1':int(oracle_rank==1),'oracle_top3':int(oracle_rank<=3),'oracle_top5':int(oracle_rank<=5),'oracle_top10':int(oracle_rank<=10),'selected_action1':chosen[0],'selected_action2':chosen[1],'selected_action3':chosen[2],'oracle_pred_burden1':oracle_rec['b1'],'oracle_pred_burden2':oracle_rec['b2'],'oracle_pred_burden3':oracle_rec['b3']}
+00131:         return burden,teacher,recursive,rank
+00132:     finally: e07.safe_disconnect()
+00133: 
+
+experiments\14_horizon_failure_diagnostic_v4.py:130 | target=rank | numbers=0;1;2;0;1;2;1;3;5;10 | keywords=failure
+00125:             tr=3-d; pb=pred_burden(M,context,s); burden.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'true_remaining':tr,'predicted_burden':pb,'abs_burden_error':abs(pb-tr)})
+00126:         teacher=[]; recursive=[]; imagined=true[0]
+00127:         for d,a in enumerate(oracle,1):
+00128:             pt=pred_next(M,context,true[d-1],a); teacher.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'teacher_forced_mae':mae(pt,true[d],M['features'])})
+00129:             imagined=pred_next(M,context,imagined,a); recursive.append({'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'depth':d,'action':a,'recursive_mae':mae(imagined,true[d],M['features'])})
+00130:         rank={'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'oracle_rank':oracle_rank,'oracle_top1':int(oracle_rank==1),'oracle_top3':int(oracle_rank<=3),'oracle_top5':int(oracle_rank<=5),'oracle_top10':int(oracle_rank<=10),'selected_action1':chosen[0],'selected_action2':chosen[1],'selected_action3':chosen[2],'oracle_pred_burden1':oracle_rec['b1'],'oracle_pred_burden2':oracle_rec['b2'],'oracle_pred_burden3':oracle_rec['b3']}
+00131:         return burden,teacher,recursive,rank
+00132:     finally: e07.safe_disconnect()
+00133: 
+00134: def main():
+00135:     cli=args_parse(); ensure_pybullet(); RESULTS.mkdir(parents=True,exist_ok=True)
+
+experiments\14_horizon_failure_diagnostic_v4.py:138 | target=k | numbers=0 | keywords=failure
+00133: 
+00134: def main():
+00135:     cli=args_parse(); ensure_pybullet(); RESULTS.mkdir(parents=True,exist_ok=True)
+00136:     e07=load_script(EXP07,'e07x14v4'); e09=load_script(EXP09,'e09x14v4'); mod=e07.load_stage1_module(); args=e07.stage1_args(mod,cli.gui); M=load_models(); T=triples(); total=len(T)*cli.trials_per_triple
+00137:     print('='*126); print('STAGE 2 — EXPERIMENT 14 v4: HORIZON-FAILURE DIAGNOSTIC'); print('='*126); print(f'Diagnostic triple tasks: {total}\nExperiment 13 is NOT imported.\nNo model retraining occurs.\n')
+00138:     rr=[]; bb=[]; tt=[]; rc=[]; rk=[]; ee=[]; k=0
+00139:     for ti,triple in enumerate(T):
+00140:         for trial in range(cli.trials_per_triple):
+00141:             seed=cli.seed+ti*10000+trial
+00142:             rows=root_diag(e07,e09,mod,args,M,triple,seed)
+00143:             for r in rows:
+
+experiments\14_horizon_failure_diagnostic_v4.py:141 | target=seed | numbers=10000 | keywords=failure
+00136:     e07=load_script(EXP07,'e07x14v4'); e09=load_script(EXP09,'e09x14v4'); mod=e07.load_stage1_module(); args=e07.stage1_args(mod,cli.gui); M=load_models(); T=triples(); total=len(T)*cli.trials_per_triple
+00137:     print('='*126); print('STAGE 2 — EXPERIMENT 14 v4: HORIZON-FAILURE DIAGNOSTIC'); print('='*126); print(f'Diagnostic triple tasks: {total}\nExperiment 13 is NOT imported.\nNo model retraining occurs.\n')
+00138:     rr=[]; bb=[]; tt=[]; rc=[]; rk=[]; ee=[]; k=0
+00139:     for ti,triple in enumerate(T):
+00140:         for trial in range(cli.trials_per_triple):
+00141:             seed=cli.seed+ti*10000+trial
+00142:             rows=root_diag(e07,e09,mod,args,M,triple,seed)
+00143:             for r in rows:
+00144:                 r['trial']=trial; rr.append(r)
+00145:                 if not r['run_ok']: ee.append({'diagnostic':'root_action',**r})
+00146:             try:
+
+experiments\14_horizon_failure_diagnostic_v4.py:157 | target=good | numbers=1 | keywords=failure
+00152:             except Exception as ex: ee.append({'diagnostic':'oracle_rollout','failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'matched_seed':seed,'trial':trial,'error':f'{type(ex).__name__}: {ex}'})
+00153:             k+=1; print(f'completed {k}/{total}: {triple[0]} -> {triple[1]} -> {triple[2]} seed={seed}')
+00154:     rdf=pd.DataFrame(rr); bdf=pd.DataFrame(bb); tdf=pd.DataFrame(tt); rcdf=pd.DataFrame(rc); rkdf=pd.DataFrame(rk); edf=pd.DataFrame(ee)
+00155:     paths={'root':RESULTS/'experiment14_v4_root_all_action_transitions.csv','burden':RESULTS/'experiment14_v4_burden_diagnostic.csv','teacher':RESULTS/'experiment14_v4_teacher_forced_rollout.csv','recursive':RESULTS/'experiment14_v4_recursive_rollout.csv','rank':RESULTS/'experiment14_v4_search_ranking.csv','errors':RESULTS/'experiment14_v4_errors.csv'}
+00156:     for df,p in [(rdf,paths['root']),(bdf,paths['burden']),(tdf,paths['teacher']),(rcdf,paths['recursive']),(rkdf,paths['rank']),(edf,paths['errors'])]: df.to_csv(p,index=False)
+00157:     good=rdf[rdf.run_ok.eq(1)].copy() if not rdf.empty else pd.DataFrame()
+00158:     rsum=(good.groupby('is_oracle_first_action').agg(n=('transition_mae','size'),mean_transition_mae=('transition_mae','mean'),median_transition_mae=('transition_mae','median'),actual_clear_rate=('fault_cleared','mean')).reset_index()) if not good.empty else pd.DataFrame()
+00159:     if not rsum.empty: rsum['group']=rsum.is_oracle_first_action.map({0:'wrong_candidate_actions',1:'oracle_first_action'}); rsum=rsum[['group','n','mean_transition_mae','median_transition_mae','actual_clear_rate']]
+00160:     fcols=[c for c in good.columns if c.startswith('abs_err__')] if not good.empty else []
+00161:     fsum=pd.DataFrame([{'feature':c[9:],'mean_abs_error':good[c].mean()} for c in fcols]).sort_values('mean_abs_error',ascending=False).head(10) if fcols else pd.DataFrame()
+00162:     bsum=(bdf.groupby('true_remaining').agg(n=('predicted_burden','size'),mean_predicted_burden=('predicted_burden','mean'),mean_abs_error=('abs_burden_error','mean'),median_abs_error=('abs_burden_error','median')).reset_index().sort_values('true_remaining',ascending=False)) if not bdf.empty else pd.DataFrame()
+
+experiments\15A_burden_horizon_adaptation.py:124 | target=states | numbers=3 | keywords=failure
+00119:                 )
+00120:                 ctx = ep["ctx"]
+00121:                 estate = ep["episode_state"]
+00122:                 history = ep["context"]
+00123: 
+00124:                 states = [(3, ep["h3"])]
+00125: 
+00126:                 for step, failure in enumerate(triple, start=1):
+00127:                     action = e07.FAILURE_TO_ACTION[failure]
+00128:                     result = e07.execute_credited_action(
+00129:                         mod, ctx, estate, action, stage1_args
+
+experiments\15A_burden_horizon_adaptation.py:140 | target=row | numbers=0;1;2 | keywords=failure
+00135:                         mod, ctx, estate, M["features"], stage1_args
+00136:                     )
+00137:                     states.append((3-step, obs))
+00138: 
+00139:                 for remaining, state in states:
+00140:                     row = {
+00141:                         "source": "verified_triple_train",
+00142:                         "failure1": triple[0],
+00143:                         "failure2": triple[1],
+00144:                         "failure3": triple[2],
+00145:                         "matched_seed": seed,
+
+experiments\15A_burden_horizon_adaptation.py:215 | target=states | numbers=3 | keywords=failure
+00210:             try:
+00211:                 ep = e14.build_triple_episode(
+00212:                     e07, e09, mod, stage1_args, M["features"], triple, seed
+00213:                 )
+00214:                 ctx, estate, history = ep["ctx"], ep["episode_state"], ep["context"]
+00215:                 states = [(3, ep["h3"])]
+00216: 
+00217:                 for step, failure in enumerate(triple, start=1):
+00218:                     action = e07.FAILURE_TO_ACTION[failure]
+00219:                     result = e07.execute_credited_action(
+00220:                         mod, ctx, estate, action, stage1_args
+
+experiments\15A_burden_horizon_adaptation_v2.py:446 | target=verified_states | numbers=3 | keywords=failure
+00441: 
+00442:                 ctx = ep["ctx"]
+00443:                 estate = ep["episode_state"]
+00444:                 context = ep["context"]
+00445: 
+00446:                 verified_states = [(3, ep["h3"])]
+00447: 
+00448:                 for step, failure in enumerate(triple, start=1):
+00449:                     action = exp07.FAILURE_TO_ACTION[failure]
+00450: 
+00451:                     result = exp07.execute_credited_action(
+
+experiments\15A_burden_horizon_adaptation_v2.py:477 | target=row | numbers=0;1;2 | keywords=failure
+00472:                     verified_states.append(
+00473:                         (3 - step, obs)
+00474:                     )
+00475: 
+00476:                 for remaining, state in verified_states:
+00477:                     row = {
+00478:                         "source": "verified_triple_train",
+00479:                         "failure1": triple[0],
+00480:                         "failure2": triple[1],
+00481:                         "failure3": triple[2],
+00482:                         "matched_seed": int(seed),
+
+experiments\15A_burden_horizon_adaptation_v2.py:620 | target=verified_states | numbers=3 | keywords=failure
+00615: 
+00616:                 ctx = ep["ctx"]
+00617:                 estate = ep["episode_state"]
+00618:                 context = ep["context"]
+00619: 
+00620:                 verified_states = [(3, ep["h3"])]
+00621: 
+00622:                 for step, failure in enumerate(triple, start=1):
+00623:                     action = exp07.FAILURE_TO_ACTION[failure]
+00624: 
+00625:                     result = exp07.execute_credited_action(
+
+experiments\15A_burden_horizon_adaptation_v2.py:752 | target=success | numbers=0 | keywords=failure
+00747:             selected.append(action)
+00748:             clears.append(
+00749:                 int(result["fault_cleared"])
+00750:             )
+00751: 
+00752:         success = int(
+00753:             len(
+00754:                 ep["episode_state"]["active_failures"]
+00755:             ) == 0
+00756:         )
+00757: 
+
+experiments\15B_rollout_aware_transition_adaptation.py:232 | target=meta | numbers=0;1;2 | keywords=failure
+00227:                             M["features"],
+00228:                             stage1_args,
+00229:                         )
+00230:                     )
+00231: 
+00232:                 meta = {
+00233:                     "failure1": triple[0],
+00234:                     "failure2": triple[1],
+00235:                     "failure3": triple[2],
+00236:                     "matched_seed": int(seed),
+00237:                     "trial": int(trial),
+
+experiments\15B_rollout_aware_transition_adaptation\15B_rollout_aware_transition_adaptation.py:232 | target=meta | numbers=0;1;2 | keywords=failure
+00227:                             M["features"],
+00228:                             stage1_args,
+00229:                         )
+00230:                     )
+00231: 
+00232:                 meta = {
+00233:                     "failure1": triple[0],
+00234:                     "failure2": triple[1],
+00235:                     "failure3": triple[2],
+00236:                     "matched_seed": int(seed),
+00237:                     "trial": int(trial),
+
+experiments\15B_rollout_aware_transition_adaptation_v2.py:232 | target=meta | numbers=0;1;2 | keywords=failure
+00227:                             M["features"],
+00228:                             stage1_args,
+00229:                         )
+00230:                     )
+00231: 
+00232:                 meta = {
+00233:                     "failure1": triple[0],
+00234:                     "failure2": triple[1],
+00235:                     "failure3": triple[2],
+00236:                     "matched_seed": int(seed),
+00237:                     "trial": int(trial),
+
+experiments\15B_rollout_aware_transition_adaptation_v2\15B_rollout_aware_transition_adaptation_v2.py:232 | target=meta | numbers=0;1;2 | keywords=failure
+00227:                             M["features"],
+00228:                             stage1_args,
+00229:                         )
+00230:                     )
+00231: 
+00232:                 meta = {
+00233:                     "failure1": triple[0],
+00234:                     "failure2": triple[1],
+00235:                     "failure3": triple[2],
+00236:                     "matched_seed": int(seed),
+00237:                     "trial": int(trial),
+
+experiments\15B_rollout_aware_transition_adaptation_v3.py:233 | target=meta | numbers=0;1;2 | keywords=failure
+00228:                             M["features"],
+00229:                             stage1_args,
+00230:                         )
+00231:                     )
+00232: 
+00233:                 meta = {
+00234:                     "failure1": triple[0],
+00235:                     "failure2": triple[1],
+00236:                     "failure3": triple[2],
+00237:                     "matched_seed": int(seed),
+00238:                     "trial": int(trial),
+
+experiments\15C_search_objective_exact_transition_diagnostic.py:249 | target=eps | numbers=1e-12 | keywords=failure
+00244:     That function mirrors the live ordered semantic fault latch:
+00245:     a matching recovery clears the first active failure; a wrong action is a no-op.
+00246: 
+00247:     Value, burden, and ranking objective are otherwise identical to learned_search.
+00248:     """
+00249:     eps = 1e-12
+00250:     actions = list(base.ACTIONS)
+00251:     candidates = []
+00252: 
+00253:     v1 = base.value_scores(M, root_state)
+00254: 
+
+experiments\15D_decision_critical_feature_repair_diagnostic.py:22 | target=ROOT | numbers=1 | keywords=failure
+00017: from pathlib import Path
+00018: import joblib
+00019: import numpy as np
+00020: import pandas as pd
+00021: 
+00022: ROOT = Path(__file__).resolve().parents[1]
+00023: RESULTS = ROOT / "results"
+00024: MODELS = ROOT / "models"
+00025: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00026: EXP15C_PATH = ROOT / "experiments" / "15C_search_objective_exact_transition_diagnostic.py"
+00027: EXP07_PATH = ROOT / "experiments" / "07_live_compound_execution.py"
+
+experiments\15D_decision_critical_feature_repair_diagnostic.py:126 | target=seed | numbers=10000 | keywords=failure
+00121: def eval_rank(base,e07,e09,mod,sargs,M,burden,triples,ntrials,seed0):
+00122:     selectors=[("baseline_learned",None,False)]+[("repair__"+f,i,False) for i,f in enumerate(M["features"])]+[("exact_semantic_transition",None,True)]
+00123:     rows=[]; ferr=[]; errs=[]; total=len(triples)*ntrials; done=0
+00124:     for ti,triple in enumerate(triples):
+00125:         for trial in range(ntrials):
+00126:             seed=seed0+ti*10000+trial; e07.safe_disconnect()
+00127:             try:
+00128:                 ep=base.build_triple_episode(e07,e09,mod,sargs,M["features"],triple,seed)
+00129:                 oracle=[e07.FAILURE_TO_ACTION[f] for f in triple]
+00130:                 er=oracle_recursive_errors(base,e07,mod,sargs,M,ep["context"],ep["episode_state"],ep["h3"],oracle)
+00131:                 for r in er: r.update(seed=seed,failure1=triple[0],failure2=triple[1],failure3=triple[2])
+
+experiments\15D_decision_critical_feature_repair_diagnostic.py:135 | target=ch | numbers=0 | keywords=failure
+00130:                 er=oracle_recursive_errors(base,e07,mod,sargs,M,ep["context"],ep["episode_state"],ep["h3"],oracle)
+00131:                 for r in er: r.update(seed=seed,failure1=triple[0],failure2=triple[1],failure3=triple[2])
+00132:                 ferr.extend(er)
+00133:                 for sel,idx,exact_all in selectors:
+00134:                     plan,C=hybrid_search(base,e07,mod,sargs,M,burden,ep["context"],ep["episode_state"],ep["h3"],idx,exact_all)
+00135:                     rk,oro=rank_of(C,oracle); ch=C[0]
+00136:                     rows.append(dict(selector=sel,repaired_feature=(M["features"][idx] if idx is not None else ""),seed=seed,
+00137:                         failure1=triple[0],failure2=triple[1],failure3=triple[2],oracle_rank=rk,
+00138:                         oracle_top1=int(rk<=1),oracle_top3=int(rk<=3),oracle_top5=int(rk<=5),oracle_top10=int(rk<=10),
+00139:                         oracle_b1=oro["b1"],oracle_b2=oro["b2"],oracle_b3=oro["b3"],oracle_value_log_score=oro["value_log_score"],
+00140:                         chosen_b1=ch["b1"],chosen_b2=ch["b2"],chosen_b3=ch["b3"],chosen_value_log_score=ch["value_log_score"],
+
+experiments\15D_decision_critical_feature_repair_diagnostic.py:180 | target=done | numbers=0 | keywords=failure
+00175:         return dict(run_ok=0,error=f"{type(ex).__name__}: {ex}",selector=sel,seed=seed,failure1=triple[0],failure2=triple[1],failure3=triple[2],runtime_s=time.perf_counter()-t)
+00176:     finally: e07.safe_disconnect()
+00177: 
+00178: 
+00179: def eval_live(selectors,base,e07,e09,mod,sargs,M,burden,triples,ntrials,seed0):
+00180:     rows=[]; total=len(selectors)*len(triples)*ntrials; done=0
+00181:     for sel in selectors:
+00182:         for ti,triple in enumerate(triples):
+00183:             for trial in range(ntrials):
+00184:                 seed=seed0+ti*10000+trial
+00185:                 rows.append(live_one(sel,base,e07,e09,mod,sargs,M,burden,triple,seed)); done+=1
+
+experiments\15D_decision_critical_feature_repair_diagnostic_v2.py:134 | target=<random_call> | numbers= | keywords=ik
+00129:         ):
+00130:             return np.asarray(state, dtype=float)
+00131:         # Search tuple elements from the end for a state-like object.
+00132:         for item in reversed(state):
+00133:             try:
+00134:                 return normalize_state(base, e07, item, features)
+00135:             except Exception:
+00136:                 pass
+00137: 
+00138:     # Dictionary keyed by feature names
+00139:     if isinstance(state, dict):
+
+experiments\15D_decision_critical_feature_repair_diagnostic_v2.py:367 | target=root_state | numbers= | keywords=failure
+00362:             try:
+00363:                 ep = base.build_triple_episode(
+00364:                     e07, e09, mod, stage1_args, M["features"], triple, seed
+00365:                 )
+00366:                 oracle = [e07.FAILURE_TO_ACTION[f] for f in triple]
+00367:                 root_state = normalize_state(base, e07, ep["h3"], M["features"])
+00368: 
+00369:                 ferr = oracle_rollout_feature_errors(
+00370:                     base, e07, mod, stage1_args, M,
+00371:                     ep["context"], ep["episode_state"], root_state, oracle,
+00372:                 )
+
+experiments\15D_decision_critical_feature_repair_diagnostic_v2.py:367 | target=<random_call> | numbers= | keywords=failure
+00362:             try:
+00363:                 ep = base.build_triple_episode(
+00364:                     e07, e09, mod, stage1_args, M["features"], triple, seed
+00365:                 )
+00366:                 oracle = [e07.FAILURE_TO_ACTION[f] for f in triple]
+00367:                 root_state = normalize_state(base, e07, ep["h3"], M["features"])
+00368: 
+00369:                 ferr = oracle_rollout_feature_errors(
+00370:                     base, e07, mod, stage1_args, M,
+00371:                     ep["context"], ep["episode_state"], root_state, oracle,
+00372:                 )
+
+experiments\15E_semantic_hybrid_transition_model.py:333 | target=models["no_progress_count"] | numbers=150127 | keywords=shift
+00328:     y = np.rint(df[target_cols["repeated_no_progress_flag"]].astype(float)).astype(int)
+00329:     models["repeated_no_progress_flag"] = make_classifier(150027)
+00330:     models["repeated_no_progress_flag"].fit(Z, y)
+00331: 
+00332:     y = np.rint(df[target_cols["no_progress_count"]].astype(float)).astype(int)
+00333:     models["no_progress_count"] = make_classifier(150127)
+00334:     models["no_progress_count"].fit(Z, y)
+00335: 
+00336:     y = df[target_cols["estimated_shift_m_filled"]].astype(float).values
+00337:     models["estimated_shift_m_filled"] = make_regressor(150227)
+00338:     models["estimated_shift_m_filled"].fit(Z, y)
+
+experiments\15E_semantic_hybrid_transition_model.py:337 | target=models["estimated_shift_m_filled"] | numbers=150227 | keywords=shift
+00332:     y = np.rint(df[target_cols["no_progress_count"]].astype(float)).astype(int)
+00333:     models["no_progress_count"] = make_classifier(150127)
+00334:     models["no_progress_count"].fit(Z, y)
+00335: 
+00336:     y = df[target_cols["estimated_shift_m_filled"]].astype(float).values
+00337:     models["estimated_shift_m_filled"] = make_regressor(150227)
+00338:     models["estimated_shift_m_filled"].fit(Z, y)
+00339: 
+00340:     return models, action_col
+00341: 
+00342: 
+
+experiments\15E_semantic_hybrid_transition_model_v2.py:342 | target=models["no_progress_count"] | numbers=150127 | keywords=shift
+00337:     y = np.rint(df[target_cols["repeated_no_progress_flag"]].astype(float)).astype(int)
+00338:     models["repeated_no_progress_flag"] = make_classifier(150027)
+00339:     models["repeated_no_progress_flag"].fit(Z, y)
+00340: 
+00341:     y = np.rint(df[target_cols["no_progress_count"]].astype(float)).astype(int)
+00342:     models["no_progress_count"] = make_classifier(150127)
+00343:     models["no_progress_count"].fit(Z, y)
+00344: 
+00345:     y = df[target_cols["estimated_shift_m_filled"]].astype(float).values
+00346:     models["estimated_shift_m_filled"] = make_regressor(150227)
+00347:     models["estimated_shift_m_filled"].fit(Z, y)
+
+experiments\15E_semantic_hybrid_transition_model_v2.py:346 | target=models["estimated_shift_m_filled"] | numbers=150227 | keywords=shift
+00341:     y = np.rint(df[target_cols["no_progress_count"]].astype(float)).astype(int)
+00342:     models["no_progress_count"] = make_classifier(150127)
+00343:     models["no_progress_count"].fit(Z, y)
+00344: 
+00345:     y = df[target_cols["estimated_shift_m_filled"]].astype(float).values
+00346:     models["estimated_shift_m_filled"] = make_regressor(150227)
+00347:     models["estimated_shift_m_filled"].fit(Z, y)
+00348: 
+00349:     return models, action_col
+00350: 
+00351: 
+
+experiments\15G_planner_induced_rollout_adaptation.py:11 | target=ROOT | numbers=1 | keywords=failure
+00006: from sklearn.compose import ColumnTransformer
+00007: from sklearn.ensemble import RandomForestRegressor
+00008: from sklearn.pipeline import Pipeline
+00009: from sklearn.preprocessing import OneHotEncoder
+00010: 
+00011: ROOT=Path(__file__).resolve().parents[1]; RESULTS=ROOT/"results"; MODELS=ROOT/"models"; DATA=ROOT/"data"
+00012: EXP07_PATH=ROOT/"experiments"/"07_live_compound_execution.py"
+00013: EXP09_PATH=ROOT/"experiments"/"09_history_aware_search.py"
+00014: EXP15A_PATH=ROOT/"experiments"/"15A_burden_horizon_adaptation_v2.py"
+00015: EXP15D_PATH=ROOT/"experiments"/"15D_decision_critical_feature_repair_diagnostic_v4.py"
+00016: STAGE1_ROOT=ROOT.parent/"pybullet_failure_recover_mir250_ur5"
+
+experiments\15G_planner_induced_rollout_adaptation.py:124 | target=row | numbers=0;1;2 | keywords=failure
+00119:                 for depth in (1,2,3):
+00120:                     nxt=[]
+00121:                     for prefix,pstate in level:
+00122:                         for a in actions:
+00123:                             newp=prefix+(a,); bnext=base.predict_next(M,ctx,pstate,a)
+00124:                             row={"source":"planner_induced","train_seed":seed,"depth":depth,"prefix":"|".join(newp),"action":a,
+00125:                                  "failure1":triple[0],"failure2":triple[1],"failure3":triple[2]}
+00126:                             cv=native_vec(v4,pstate,fn); bv=native_vec(v4,bnext,fn); tv=native_vec(v4,exact[newp][1],fn)
+00127:                             for j,f in enumerate(fn):
+00128:                                 row[f"cur__{f}"]=cv[j]; row[f"base_next__{f}"]=bv[j]; row[f"target__{f}"]=tv[j]
+00129:                             rows.append(row); nxt.append((newp,bnext))
+
+experiments\15G_planner_induced_rollout_adaptation.py:126 | target=tv | numbers=1 | keywords=failure
+00121:                     for prefix,pstate in level:
+00122:                         for a in actions:
+00123:                             newp=prefix+(a,); bnext=base.predict_next(M,ctx,pstate,a)
+00124:                             row={"source":"planner_induced","train_seed":seed,"depth":depth,"prefix":"|".join(newp),"action":a,
+00125:                                  "failure1":triple[0],"failure2":triple[1],"failure3":triple[2]}
+00126:                             cv=native_vec(v4,pstate,fn); bv=native_vec(v4,bnext,fn); tv=native_vec(v4,exact[newp][1],fn)
+00127:                             for j,f in enumerate(fn):
+00128:                                 row[f"cur__{f}"]=cv[j]; row[f"base_next__{f}"]=bv[j]; row[f"target__{f}"]=tv[j]
+00129:                             rows.append(row); nxt.append((newp,bnext))
+00130:                     level=nxt
+00131:             finally:
+
+experiments\15G_planner_induced_rollout_adaptation.py:139 | target=out | numbers=-1;0;1 | keywords=failure
+00134:     return pd.DataFrame(rows)
+00135: 
+00136: def rehearsal_rows(df,M,input_cols,fn):
+00137:     require_schema(df,fn); bp=predict_base_matrix(M["transition"],df,input_cols,len(fn))
+00138:     cur=np.column_stack([df[f"s__{f}"].astype(float).values for f in fn]); tar=np.column_stack([df[f"sp__{f}"].astype(float).values for f in fn])
+00139:     out=pd.DataFrame({"source":"original_verified_rehearsal","train_seed":-1,"depth":0,"prefix":"","action":df["action"].astype(str),
+00140:                       "failure1":"","failure2":"","failure3":""})
+00141:     for j,f in enumerate(fn):
+00142:         out[f"cur__{f}"]=cur[:,j]; out[f"base_next__{f}"]=bp[:,j]; out[f"target__{f}"]=tar[:,j]
+00143:     return out
+00144: 
+
+experiments\15G_planner_induced_rollout_adaptation.py:148 | target=model | numbers=1;150727;-1;1.0;1 | keywords=ik;shift
+00143:     return out
+00144: 
+00145: def train_corrector(df,fn,n):
+00146:     inputs=[f"cur__{f}" for f in fn]+[f"base_next__{f}" for f in fn]+["action"]; targets=[f"target__{f}" for f in fn]
+00147:     pre=ColumnTransformer([("action",OneHotEncoder(handle_unknown="ignore"),["action"])],remainder="passthrough")
+00148:     model=Pipeline([("pre",pre),("rf",RandomForestRegressor(n_estimators=n,min_samples_leaf=1,random_state=150727,n_jobs=-1,max_features=1.0))])
+00149:     model.fit(df[inputs],df[targets].astype(float).values); return model,inputs,targets
+00150: 
+00151: def postprocess(v,fn):
+00152:     x=np.asarray(v,dtype=float).copy()
+00153:     for f in ("shift_measurement_available","ik_failed","last_action_changed_state","repeated_no_progress_flag"):
+
+experiments\15G_planner_induced_rollout_adaptation.py:148 | target=<random_call> | numbers=1;150727;-1;1.0;1 | keywords=ik;shift
+00143:     return out
+00144: 
+00145: def train_corrector(df,fn,n):
+00146:     inputs=[f"cur__{f}" for f in fn]+[f"base_next__{f}" for f in fn]+["action"]; targets=[f"target__{f}" for f in fn]
+00147:     pre=ColumnTransformer([("action",OneHotEncoder(handle_unknown="ignore"),["action"])],remainder="passthrough")
+00148:     model=Pipeline([("pre",pre),("rf",RandomForestRegressor(n_estimators=n,min_samples_leaf=1,random_state=150727,n_jobs=-1,max_features=1.0))])
+00149:     model.fit(df[inputs],df[targets].astype(float).values); return model,inputs,targets
+00150: 
+00151: def postprocess(v,fn):
+00152:     x=np.asarray(v,dtype=float).copy()
+00153:     for f in ("shift_measurement_available","ik_failed","last_action_changed_state","repeated_no_progress_flag"):
+
+experiments\15G_planner_induced_rollout_adaptation.py:154 | target=x[j] | numbers=0;1 | keywords=ik;shift
+00149:     model.fit(df[inputs],df[targets].astype(float).values); return model,inputs,targets
+00150: 
+00151: def postprocess(v,fn):
+00152:     x=np.asarray(v,dtype=float).copy()
+00153:     for f in ("shift_measurement_available","ik_failed","last_action_changed_state","repeated_no_progress_flag"):
+00154:         if f in fn: j=fn.index(f); x[j]=float(np.clip(np.rint(x[j]),0,1))
+00155:     for f in ("no_progress_count","same_action_count"):
+00156:         if f in fn: j=fn.index(f); x[j]=float(max(0,np.rint(x[j])))
+00157:     for f in ("estimated_shift_m_filled","observed_base_error_m","state_change_magnitude","front_min_clearance_m","front_blockage_fraction","lidar_best_margin_m","lidar_confidence","visibility_fraction","valid_depth_fraction","perception_confidence"):
+00158:         if f in fn: j=fn.index(f); x[j]=float(max(0.0,x[j]))
+00159:     return x
+
+experiments\15G_planner_induced_rollout_adaptation.py:156 | target=x[j] | numbers=0 | keywords=ik;shift
+00151: def postprocess(v,fn):
+00152:     x=np.asarray(v,dtype=float).copy()
+00153:     for f in ("shift_measurement_available","ik_failed","last_action_changed_state","repeated_no_progress_flag"):
+00154:         if f in fn: j=fn.index(f); x[j]=float(np.clip(np.rint(x[j]),0,1))
+00155:     for f in ("no_progress_count","same_action_count"):
+00156:         if f in fn: j=fn.index(f); x[j]=float(max(0,np.rint(x[j])))
+00157:     for f in ("estimated_shift_m_filled","observed_base_error_m","state_change_magnitude","front_min_clearance_m","front_blockage_fraction","lidar_best_margin_m","lidar_confidence","visibility_fraction","valid_depth_fraction","perception_confidence"):
+00158:         if f in fn: j=fn.index(f); x[j]=float(max(0.0,x[j]))
+00159:     return x
+00160: 
+00161: def corrected_step(base,v4,M,corr,ctx,state,a,fn):
+
+experiments\15G_planner_induced_rollout_adaptation.py:158 | target=x[j] | numbers=0.0 | keywords=ik;shift
+00153:     for f in ("shift_measurement_available","ik_failed","last_action_changed_state","repeated_no_progress_flag"):
+00154:         if f in fn: j=fn.index(f); x[j]=float(np.clip(np.rint(x[j]),0,1))
+00155:     for f in ("no_progress_count","same_action_count"):
+00156:         if f in fn: j=fn.index(f); x[j]=float(max(0,np.rint(x[j])))
+00157:     for f in ("estimated_shift_m_filled","observed_base_error_m","state_change_magnitude","front_min_clearance_m","front_blockage_fraction","lidar_best_margin_m","lidar_confidence","visibility_fraction","valid_depth_fraction","perception_confidence"):
+00158:         if f in fn: j=fn.index(f); x[j]=float(max(0.0,x[j]))
+00159:     return x
+00160: 
+00161: def corrected_step(base,v4,M,corr,ctx,state,a,fn):
+00162:     b=base.predict_next(M,ctx,state,a); cur=native_vec(v4,state,fn).reshape(1,-1); bp=native_vec(v4,b,fn).reshape(1,-1)
+00163:     pred=postprocess(np.asarray(corr.predict(correction_frame(cur,bp,fn,[a])),dtype=float).reshape(-1),fn)
+
+experiments\15G_planner_induced_rollout_adaptation.py:162 | target=cur | numbers=1;-1;1 | keywords=shift
+00157:     for f in ("estimated_shift_m_filled","observed_base_error_m","state_change_magnitude","front_min_clearance_m","front_blockage_fraction","lidar_best_margin_m","lidar_confidence","visibility_fraction","valid_depth_fraction","perception_confidence"):
+00158:         if f in fn: j=fn.index(f); x[j]=float(max(0.0,x[j]))
+00159:     return x
+00160: 
+00161: def corrected_step(base,v4,M,corr,ctx,state,a,fn):
+00162:     b=base.predict_next(M,ctx,state,a); cur=native_vec(v4,state,fn).reshape(1,-1); bp=native_vec(v4,b,fn).reshape(1,-1)
+00163:     pred=postprocess(np.asarray(corr.predict(correction_frame(cur,bp,fn,[a])),dtype=float).reshape(-1),fn)
+00164:     out=b
+00165:     for j,f in enumerate(fn): out=set_native(v4,out,f,j,pred[j],fn)
+00166:     return out
+00167: 
+
+experiments\15G_planner_induced_rollout_adaptation.py:162 | target=bp | numbers=1;-1;1 | keywords=shift
+00157:     for f in ("estimated_shift_m_filled","observed_base_error_m","state_change_magnitude","front_min_clearance_m","front_blockage_fraction","lidar_best_margin_m","lidar_confidence","visibility_fraction","valid_depth_fraction","perception_confidence"):
+00158:         if f in fn: j=fn.index(f); x[j]=float(max(0.0,x[j]))
+00159:     return x
+00160: 
+00161: def corrected_step(base,v4,M,corr,ctx,state,a,fn):
+00162:     b=base.predict_next(M,ctx,state,a); cur=native_vec(v4,state,fn).reshape(1,-1); bp=native_vec(v4,b,fn).reshape(1,-1)
+00163:     pred=postprocess(np.asarray(corr.predict(correction_frame(cur,bp,fn,[a])),dtype=float).reshape(-1),fn)
+00164:     out=b
+00165:     for j,f in enumerate(fn): out=set_native(v4,out,f,j,pred[j],fn)
+00166:     return out
+00167: 
+
+experiments\15G_planner_induced_rollout_adaptation.py:198 | target=done | numbers=0 | keywords=failure
+00193:     for name,p in (("base_exp15B",bp),("rollout_corrected_exp15G",cp)):
+00194:         ae=np.abs(p-y); rows.append({"model":name,"n":len(df),"mean_feature_mae":float(ae.mean()),"median_row_mae":float(np.median(ae.mean(axis=1))),"p90_row_mae":float(np.quantile(ae.mean(axis=1),.90))})
+00195:     return pd.DataFrame(rows)
+00196: 
+00197: def eval_rank(base,e07,e09,v4,mod,args,M,burden,corr,triples,trials,seed_base):
+00198:     rows=[]; errs=[]; total=len(triples)*trials; done=0
+00199:     for ti,t in enumerate(triples):
+00200:         for k in range(trials):
+00201:             seed=seed_base+ti*10000+k; e07.safe_disconnect()
+00202:             try:
+00203:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],t,seed); exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"]); oracle=[e07.FAILURE_TO_ACTION[f] for f in t]
+
+experiments\15G_planner_induced_rollout_adaptation.py:201 | target=seed | numbers=10000 | keywords=failure
+00196: 
+00197: def eval_rank(base,e07,e09,v4,mod,args,M,burden,corr,triples,trials,seed_base):
+00198:     rows=[]; errs=[]; total=len(triples)*trials; done=0
+00199:     for ti,t in enumerate(triples):
+00200:         for k in range(trials):
+00201:             seed=seed_base+ti*10000+k; e07.safe_disconnect()
+00202:             try:
+00203:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],t,seed); exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"]); oracle=[e07.FAILURE_TO_ACTION[f] for f in t]
+00204:                 for mode in ("base","corrected","exact"):
+00205:                     plan,c=search(base,v4,M,burden,corr,ep["context"],ep["h3"],exact,mode); rank,orr=find_rank(c,oracle); ch=c[0]
+00206:                     rows.append({"selector":{"base":"base_exp15B","corrected":"rollout_corrected_exp15G","exact":"exact_semantic_ceiling"}[mode],"seed":seed,
+
+experiments\15G_planner_induced_rollout_adaptation.py:205 | target=ch | numbers=0 | keywords=failure
+00200:         for k in range(trials):
+00201:             seed=seed_base+ti*10000+k; e07.safe_disconnect()
+00202:             try:
+00203:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],t,seed); exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"]); oracle=[e07.FAILURE_TO_ACTION[f] for f in t]
+00204:                 for mode in ("base","corrected","exact"):
+00205:                     plan,c=search(base,v4,M,burden,corr,ep["context"],ep["h3"],exact,mode); rank,orr=find_rank(c,oracle); ch=c[0]
+00206:                     rows.append({"selector":{"base":"base_exp15B","corrected":"rollout_corrected_exp15G","exact":"exact_semantic_ceiling"}[mode],"seed":seed,
+00207:                                  "failure1":t[0],"failure2":t[1],"failure3":t[2],"oracle_rank":rank,"oracle_top1":int(rank<=1),"oracle_top3":int(rank<=3),"oracle_top5":int(rank<=5),"oracle_top10":int(rank<=10),
+00208:                                  "mean_oracle_b3":orr["b3"],"mean_chosen_b3":ch["b3"],"chosen_a1":plan[0],"chosen_a2":plan[1],"chosen_a3":plan[2]})
+00209:             except Exception as ex: errs.append({"seed":seed,"error":f"{type(ex).__name__}: {ex}","traceback":traceback.format_exc()})
+00210:             finally: e07.safe_disconnect()
+
+experiments\15G_planner_induced_rollout_adaptation.py:230 | target=done | numbers=0 | keywords=failure
+00225:     except Exception as ex:
+00226:         return {"run_ok":0,"error":f"{type(ex).__name__}: {ex}","selector":sel,"seed":seed,"failure1":t[0],"failure2":t[1],"failure3":t[2],"step1_clear":np.nan,"step2_clear":np.nan,"step3_clear":np.nan,"live_triple_success":np.nan,"runtime_s":time.perf_counter()-t0}
+00227:     finally: e07.safe_disconnect()
+00228: 
+00229: def eval_live(base,e07,e09,v4,mod,args,M,burden,corr,triples,trials,seed_base):
+00230:     sels=["base_exp15B","rollout_corrected_exp15G","exact_semantic_ceiling"]; rows=[]; total=len(sels)*len(triples)*trials; done=0
+00231:     for s in sels:
+00232:         for ti,t in enumerate(triples):
+00233:             for k in range(trials):
+00234:                 rows.append(live_one(s,base,e07,e09,v4,mod,args,M,burden,corr,t,seed_base+ti*10000+k)); done+=1
+00235:                 if done%20==0 or done==total: print(f"Held-out depth-3 live: {done}/{total}",flush=True)
+
+experiments\15H_closed_loop_verified_replanning.py:67 | target=horizon | numbers=3 | keywords=failure
+00062:     try:
+00063:         ep=base.build_triple_episode(e07,e09,mod,sargs,M['features'],triple,seed); current=ep['h3']; ctx=ep['context']; steps=[]
+00064:         for k in range(1,max_actions+1):
+00065:             rb=len(ep['episode_state']['active_failures'])
+00066:             if rb==0: break
+00067:             horizon=min(3,rb)
+00068:             exact=v4.build_exact_tree(base,e07,mod,sargs,M,ep['episode_state'])
+00069:             _,seq,bs,_=plan(mode,horizon,g15,v4,base,M,burden,corr,ctx,current)
+00070:             a=seq[0]; r=e07.execute_credited_action(mod,ep['ctx'],ep['episode_state'],a,sargs); ra=len(ep['episode_state']['active_failures'])
+00071:             steps.append({'step':k,'horizon':horizon,'selected_action':a,'predicted_sequence':'|'.join(seq),'predicted_terminal_burden':bs[-1],'fault_cleared':int(r['fault_cleared']),'remaining_before':rb,'remaining_after':ra})
+00072:             current=exact[(a,)][1]
+
+experiments\15H_closed_loop_verified_replanning.py:70 | target=a | numbers=0 | keywords=failure
+00065:             rb=len(ep['episode_state']['active_failures'])
+00066:             if rb==0: break
+00067:             horizon=min(3,rb)
+00068:             exact=v4.build_exact_tree(base,e07,mod,sargs,M,ep['episode_state'])
+00069:             _,seq,bs,_=plan(mode,horizon,g15,v4,base,M,burden,corr,ctx,current)
+00070:             a=seq[0]; r=e07.execute_credited_action(mod,ep['ctx'],ep['episode_state'],a,sargs); ra=len(ep['episode_state']['active_failures'])
+00071:             steps.append({'step':k,'horizon':horizon,'selected_action':a,'predicted_sequence':'|'.join(seq),'predicted_terminal_burden':bs[-1],'fault_cleared':int(r['fault_cleared']),'remaining_before':rb,'remaining_after':ra})
+00072:             current=exact[(a,)][1]
+00073:         return {'run_ok':1,'error':'','selector':selector,'seed':seed,'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'actions_executed':len(steps),'live_triple_success':int(len(ep['episode_state']['active_failures'])==0),'step1_clear':steps[0]['fault_cleared'] if len(steps)>0 else np.nan,'step2_clear':steps[1]['fault_cleared'] if len(steps)>1 else np.nan,'step3_clear':steps[2]['fault_cleared'] if len(steps)>2 else np.nan,'remaining_after_final':len(ep['episode_state']['active_failures']),'selected_actions':'|'.join(x['selected_action'] for x in steps),'runtime_s':time.perf_counter()-t0},steps
+00074:     except Exception as ex:
+00075:         return {'run_ok':0,'error':f'{type(ex).__name__}: {ex}','traceback':traceback.format_exc(),'selector':selector,'seed':seed,'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'live_triple_success':np.nan,'runtime_s':time.perf_counter()-t0},[]
+
+experiments\15H_closed_loop_verified_replanning.py:72 | target=current | numbers=1 | keywords=failure
+00067:             horizon=min(3,rb)
+00068:             exact=v4.build_exact_tree(base,e07,mod,sargs,M,ep['episode_state'])
+00069:             _,seq,bs,_=plan(mode,horizon,g15,v4,base,M,burden,corr,ctx,current)
+00070:             a=seq[0]; r=e07.execute_credited_action(mod,ep['ctx'],ep['episode_state'],a,sargs); ra=len(ep['episode_state']['active_failures'])
+00071:             steps.append({'step':k,'horizon':horizon,'selected_action':a,'predicted_sequence':'|'.join(seq),'predicted_terminal_burden':bs[-1],'fault_cleared':int(r['fault_cleared']),'remaining_before':rb,'remaining_after':ra})
+00072:             current=exact[(a,)][1]
+00073:         return {'run_ok':1,'error':'','selector':selector,'seed':seed,'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'actions_executed':len(steps),'live_triple_success':int(len(ep['episode_state']['active_failures'])==0),'step1_clear':steps[0]['fault_cleared'] if len(steps)>0 else np.nan,'step2_clear':steps[1]['fault_cleared'] if len(steps)>1 else np.nan,'step3_clear':steps[2]['fault_cleared'] if len(steps)>2 else np.nan,'remaining_after_final':len(ep['episode_state']['active_failures']),'selected_actions':'|'.join(x['selected_action'] for x in steps),'runtime_s':time.perf_counter()-t0},steps
+00074:     except Exception as ex:
+00075:         return {'run_ok':0,'error':f'{type(ex).__name__}: {ex}','traceback':traceback.format_exc(),'selector':selector,'seed':seed,'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'live_triple_success':np.nan,'runtime_s':time.perf_counter()-t0},[]
+00076:     finally: e07.safe_disconnect()
+00077: 
+
+experiments\15H_closed_loop_verified_replanning.py:79 | target=g | numbers=1 | keywords=failure
+00074:     except Exception as ex:
+00075:         return {'run_ok':0,'error':f'{type(ex).__name__}: {ex}','traceback':traceback.format_exc(),'selector':selector,'seed':seed,'failure1':triple[0],'failure2':triple[1],'failure3':triple[2],'live_triple_success':np.nan,'runtime_s':time.perf_counter()-t0},[]
+00076:     finally: e07.safe_disconnect()
+00077: 
+00078: def summarize(df):
+00079:     g=df[df.run_ok.eq(1)]
+00080:     return g.groupby('selector').agg(n=('live_triple_success','size'),live_triple_success=('live_triple_success','mean'),step1_clear_rate=('step1_clear','mean'),step2_clear_rate=('step2_clear','mean'),step3_clear_rate=('step3_clear','mean'),mean_actions_executed=('actions_executed','mean'),mean_remaining_after_final=('remaining_after_final','mean'),mean_runtime_s=('runtime_s','mean')).reset_index()
+00081: 
+00082: def open_summary():
+00083:     if not G_LIVE.exists(): return pd.DataFrame()
+00084:     d=pd.read_csv(G_LIVE); d=d[d.run_ok.eq(1)] if 'run_ok' in d.columns else d
+
+experiments\15H_closed_loop_verified_replanning.py:92 | target=done | numbers=0 | keywords=failure
+00087: def main():
+00088:     a=args(); ensure_pybullet(); RESULTS.mkdir(exist_ok=True)
+00089:     base=load(EXP15A,'e15a'); e07=load(EXP07,'e07'); e09=load(EXP09,'e09'); v4=load(EXP15D,'e15d'); g15=load(EXP15G,'e15g')
+00090:     mod=e07.load_stage1_module(); sargs=e07.stage1_args(mod,a.gui); M,burden,corr=load_models(base); triples=base.triple_families()
+00091:     print('='*150); print('STAGE 2 — EXPERIMENT 15H: CLOSED-LOOP VERIFIED-STATE REPLANNING'); print('='*150)
+00092:     rows=[]; srows=[]; sels=[('closed_loop_base_verified_feedback','base'),('closed_loop_exp15G_verified_feedback','exp15G')]; total=len(sels)*len(triples)*a.trials_per_triple; done=0
+00093:     for sel,mode in sels:
+00094:         for ti,t in enumerate(triples):
+00095:             for k in range(a.trials_per_triple):
+00096:                 seed=a.test_seed_base+ti*10000+k; r,ss=run_episode(sel,mode,base,e07,e09,v4,g15,mod,sargs,M,burden,corr,t,seed,a.max_actions); rows.append(r)
+00097:                 for z in ss: srows.append({'selector':sel,'seed':seed,'failure1':t[0],'failure2':t[1],'failure3':t[2],**z})
+
+experiments\15H_closed_loop_verified_replanning.py:96 | target=seed | numbers=10000 | keywords=failure
+00091:     print('='*150); print('STAGE 2 — EXPERIMENT 15H: CLOSED-LOOP VERIFIED-STATE REPLANNING'); print('='*150)
+00092:     rows=[]; srows=[]; sels=[('closed_loop_base_verified_feedback','base'),('closed_loop_exp15G_verified_feedback','exp15G')]; total=len(sels)*len(triples)*a.trials_per_triple; done=0
+00093:     for sel,mode in sels:
+00094:         for ti,t in enumerate(triples):
+00095:             for k in range(a.trials_per_triple):
+00096:                 seed=a.test_seed_base+ti*10000+k; r,ss=run_episode(sel,mode,base,e07,e09,v4,g15,mod,sargs,M,burden,corr,t,seed,a.max_actions); rows.append(r)
+00097:                 for z in ss: srows.append({'selector':sel,'seed':seed,'failure1':t[0],'failure2':t[1],'failure3':t[2],**z})
+00098:                 done+=1; print(f'Closed-loop held-out live: {done}/{total}',flush=True)
+00099:     df=pd.DataFrame(rows); sd=pd.DataFrame(srows); err=df[~df.run_ok.eq(1)]; summ=summarize(df); op=open_summary()
+00100:     ep=RESULTS/'experiment15H_closed_loop_episodes.csv'; sp=RESULTS/'experiment15H_closed_loop_steps.csv'; erp=RESULTS/'experiment15H_closed_loop_errors.csv'; sump=RESULTS/'experiment15H_closed_loop_summary.csv'; cp=RESULTS/'experiment15H_open_vs_closed_summary.csv'
+00101:     df.to_csv(ep,index=False); sd.to_csv(sp,index=False); err.to_csv(erp,index=False); summ.to_csv(sump,index=False)
+
+experiments\15H_closed_loop_verified_replanning.py:99 | target=err | numbers=1 | keywords=failure
+00094:         for ti,t in enumerate(triples):
+00095:             for k in range(a.trials_per_triple):
+00096:                 seed=a.test_seed_base+ti*10000+k; r,ss=run_episode(sel,mode,base,e07,e09,v4,g15,mod,sargs,M,burden,corr,t,seed,a.max_actions); rows.append(r)
+00097:                 for z in ss: srows.append({'selector':sel,'seed':seed,'failure1':t[0],'failure2':t[1],'failure3':t[2],**z})
+00098:                 done+=1; print(f'Closed-loop held-out live: {done}/{total}',flush=True)
+00099:     df=pd.DataFrame(rows); sd=pd.DataFrame(srows); err=df[~df.run_ok.eq(1)]; summ=summarize(df); op=open_summary()
+00100:     ep=RESULTS/'experiment15H_closed_loop_episodes.csv'; sp=RESULTS/'experiment15H_closed_loop_steps.csv'; erp=RESULTS/'experiment15H_closed_loop_errors.csv'; sump=RESULTS/'experiment15H_closed_loop_summary.csv'; cp=RESULTS/'experiment15H_open_vs_closed_summary.csv'
+00101:     df.to_csv(ep,index=False); sd.to_csv(sp,index=False); err.to_csv(erp,index=False); summ.to_csv(sump,index=False)
+00102:     if len(err): print(err[['selector','seed','error']].to_string(index=False)); raise RuntimeError('15H errors; inspect error CSV')
+00103:     if len(op):
+00104:         op=op.copy(); op['control_mode']='open_loop'; sc=summ.copy(); sc['control_mode']='closed_loop_verified_feedback'; comp=pd.concat([op,sc],ignore_index=True,sort=False)
+
+experiments\15I_history_consistent_verified_replanning.py:129 | target=horizon | numbers=3 | keywords=failure
+00124:         ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00125:         fn=feature_names(M); current=ep["h3"]; ctx=ep["context"]; prev_action=None; steps=[]
+00126:         for step in range(1,max_actions+1):
+00127:             remaining_before=len(ep["episode_state"]["active_failures"])
+00128:             if remaining_before==0: break
+00129:             horizon=min(3,remaining_before)
+00130:             exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"])
+00131:             best=plan(mode,horizon,g15,v4,base,M,burden,corr,ctx,current)
+00132:             action=best["sequence"][0]
+00133:             result=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],action,args)
+00134:             cleared=int(result["fault_cleared"])
+
+experiments\15I_history_consistent_verified_replanning.py:132 | target=action | numbers=0 | keywords=failure
+00127:             remaining_before=len(ep["episode_state"]["active_failures"])
+00128:             if remaining_before==0: break
+00129:             horizon=min(3,remaining_before)
+00130:             exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"])
+00131:             best=plan(mode,horizon,g15,v4,base,M,burden,corr,ctx,current)
+00132:             action=best["sequence"][0]
+00133:             result=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],action,args)
+00134:             cleared=int(result["fault_cleared"])
+00135:             exact_next=exact[(action,)][1]
+00136:             current,hist=update_history(v4,exact_next,current,action,prev_action,cleared,fn)
+00137:             steps.append({
+
+experiments\15I_history_consistent_verified_replanning.py:176 | target=seed | numbers=10000 | keywords=failure
+00171:     configs=[("history_consistent_base","base"),("history_consistent_exp15G","exp15G")]
+00172:     eps=[]; steps=[]; total=len(configs)*len(triples)*trials; done=0
+00173:     for sel,mode in configs:
+00174:         for ti,triple in enumerate(triples):
+00175:             for k in range(trials):
+00176:                 seed=seed_base+ti*10000+k
+00177:                 row,srows=run_episode(sel,mode,base,e07,e09,v4,g15,mod,args,M,burden,corr,triple,seed,max_actions)
+00178:                 eps.append(row)
+00179:                 for s in srows: steps.append({"selector":sel,"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],**s})
+00180:                 done+=1; print(f"History-consistent closed-loop live: {done}/{total}",flush=True)
+00181:     return pd.DataFrame(eps),pd.DataFrame(steps)
+
+experiments\15I_history_consistent_verified_replanning.py:184 | target=g | numbers=1 | keywords=failure
+00179:                 for s in srows: steps.append({"selector":sel,"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],**s})
+00180:                 done+=1; print(f"History-consistent closed-loop live: {done}/{total}",flush=True)
+00181:     return pd.DataFrame(eps),pd.DataFrame(steps)
+00182: 
+00183: def summarize(df):
+00184:     g=df[df["run_ok"].eq(1)]
+00185:     return g.groupby("selector").agg(
+00186:         n=("live_triple_success","size"),
+00187:         live_triple_success=("live_triple_success","mean"),
+00188:         step1_clear_rate=("step1_clear","mean"),
+00189:         step2_clear_rate=("step2_clear","mean"),
+
+experiments\15J_direct_sequence_outcome_model.py:110 | target=seqs | numbers=3 | keywords=failure
+00105:     d["a2_a3"]=f"{seq[1]}->{seq[2]}"
+00106:     d["a1_a2_a3"]=f"{seq[0]}->{seq[1]}->{seq[2]}"
+00107:     return d
+00108: 
+00109: def build_training_data(base,e07,e09,v4,mod,args,M,triples,seeds_per,seed_base):
+00110:     actions=list(base.ACTIONS); seqs=list(itertools.product(actions,repeat=3))
+00111:     X=[]; y=[]; meta=[]; total=len(triples)*seeds_per; done=0
+00112:     for ti,triple in enumerate(triples):
+00113:         oracle=tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00114:         for si in range(seeds_per):
+00115:             seed=seed_base+ti*10000+si; e07.safe_disconnect()
+
+experiments\15J_direct_sequence_outcome_model.py:111 | target=done | numbers=0 | keywords=failure
+00106:     d["a1_a2_a3"]=f"{seq[0]}->{seq[1]}->{seq[2]}"
+00107:     return d
+00108: 
+00109: def build_training_data(base,e07,e09,v4,mod,args,M,triples,seeds_per,seed_base):
+00110:     actions=list(base.ACTIONS); seqs=list(itertools.product(actions,repeat=3))
+00111:     X=[]; y=[]; meta=[]; total=len(triples)*seeds_per; done=0
+00112:     for ti,triple in enumerate(triples):
+00113:         oracle=tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00114:         for si in range(seeds_per):
+00115:             seed=seed_base+ti*10000+si; e07.safe_disconnect()
+00116:             try:
+
+experiments\15J_direct_sequence_outcome_model.py:115 | target=seed | numbers=10000 | keywords=failure
+00110:     actions=list(base.ACTIONS); seqs=list(itertools.product(actions,repeat=3))
+00111:     X=[]; y=[]; meta=[]; total=len(triples)*seeds_per; done=0
+00112:     for ti,triple in enumerate(triples):
+00113:         oracle=tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00114:         for si in range(seeds_per):
+00115:             seed=seed_base+ti*10000+si; e07.safe_disconnect()
+00116:             try:
+00117:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00118:                 bf=episode_base_features(v4,ep,M)
+00119:                 for seq in seqs:
+00120:                     label=int(tuple(seq)==oracle)
+
+experiments\15J_direct_sequence_outcome_model.py:121 | target=<random_call> | numbers= | keywords=failure
+00116:             try:
+00117:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00118:                 bf=episode_base_features(v4,ep,M)
+00119:                 for seq in seqs:
+00120:                     label=int(tuple(seq)==oracle)
+00121:                     X.append(sequence_sample(bf,seq)); y.append(label)
+00122:                     meta.append({"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+00123:                                  "a1":seq[0],"a2":seq[1],"a3":seq[2],"full_recovery":label})
+00124:             finally:
+00125:                 e07.safe_disconnect()
+00126:             done+=1
+
+experiments\15J_direct_sequence_outcome_model.py:156 | target=done | numbers=0 | keywords=failure
+00151:     for i,r in enumerate(rows,1):
+00152:         if (r["a1"],r["a2"],r["a3"])==tuple(oracle): return i,r
+00153:     raise RuntimeError("Oracle sequence not found")
+00154: 
+00155: def eval_rank(model,base,e07,e09,v4,mod,args,M,triples,trials,seed_base):
+00156:     actions=list(base.ACTIONS); rows=[]; errs=[]; total=len(triples)*trials; done=0
+00157:     for ti,triple in enumerate(triples):
+00158:         oracle=tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00159:         for k in range(trials):
+00160:             seed=seed_base+ti*10000+k; e07.safe_disconnect()
+00161:             try:
+
+experiments\15J_direct_sequence_outcome_model.py:160 | target=seed | numbers=10000 | keywords=failure
+00155: def eval_rank(model,base,e07,e09,v4,mod,args,M,triples,trials,seed_base):
+00156:     actions=list(base.ACTIONS); rows=[]; errs=[]; total=len(triples)*trials; done=0
+00157:     for ti,triple in enumerate(triples):
+00158:         oracle=tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00159:         for k in range(trials):
+00160:             seed=seed_base+ti*10000+k; e07.safe_disconnect()
+00161:             try:
+00162:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00163:                 ranked=score_sequences(model,episode_base_features(v4,ep,M),actions)
+00164:                 rank,orr=find_rank(ranked,oracle); best=ranked[0]
+00165:                 rows.append({"selector":"direct_outcome_exp15J","seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+
+experiments\15J_direct_sequence_outcome_model.py:164 | target=best | numbers=0 | keywords=failure
+00159:         for k in range(trials):
+00160:             seed=seed_base+ti*10000+k; e07.safe_disconnect()
+00161:             try:
+00162:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00163:                 ranked=score_sequences(model,episode_base_features(v4,ep,M),actions)
+00164:                 rank,orr=find_rank(ranked,oracle); best=ranked[0]
+00165:                 rows.append({"selector":"direct_outcome_exp15J","seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+00166:                              "oracle_rank":rank,"oracle_top1":int(rank<=1),"oracle_top3":int(rank<=3),"oracle_top5":int(rank<=5),"oracle_top10":int(rank<=10),
+00167:                              "oracle_probability":orr["p_full_recovery"],"chosen_probability":best["p_full_recovery"],
+00168:                              "chosen_a1":best["a1"],"chosen_a2":best["a2"],"chosen_a3":best["a3"]})
+00169:             except Exception as ex:
+
+experiments\15J_direct_sequence_outcome_model.py:190 | target=best | numbers=0 | keywords=failure
+00185: def live_one(model,base,e07,e09,v4,mod,args,M,triple,seed):
+00186:     t0=time.perf_counter(); e07.safe_disconnect()
+00187:     try:
+00188:         ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00189:         ranked=score_sequences(model,episode_base_features(v4,ep,M),list(base.ACTIONS))
+00190:         best=ranked[0]; plan=[best["a1"],best["a2"],best["a3"]]; clears=[]
+00191:         for a in plan:
+00192:             clears.append(int(e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a,args)["fault_cleared"]))
+00193:         return {"run_ok":1,"error":"","selector":"direct_outcome_exp15J","seed":seed,
+00194:                 "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+00195:                 "predicted_full_recovery_probability":best["p_full_recovery"],
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:136 | target=done | numbers=0 | keywords=failure
+00131:     ])
+00132:     m.fit(X,y); return m
+00133: 
+00134: def build_h2_h1_training(base,e07,e09,v4,mod,args,M,triples,seeds_per,seed_base):
+00135:     actions=list(base.ACTIONS)
+00136:     X2=[]; y2=[]; X1=[]; y1=[]; meta=[]; total=len(triples)*seeds_per; done=0
+00137:     for ti,triple in enumerate(triples):
+00138:         oracle=tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00139:         for si in range(seeds_per):
+00140:             seed=seed_base+ti*10000+si; e07.safe_disconnect()
+00141:             try:
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:140 | target=seed | numbers=10000 | keywords=failure;ik
+00135:     actions=list(base.ACTIONS)
+00136:     X2=[]; y2=[]; X1=[]; y1=[]; meta=[]; total=len(triples)*seeds_per; done=0
+00137:     for ti,triple in enumerate(triples):
+00138:         oracle=tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00139:         for si in range(seeds_per):
+00140:             seed=seed_base+ti*10000+si; e07.safe_disconnect()
+00141:             try:
+00142:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00143:                 exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"])
+00144:                 s2=copy.deepcopy(exact[(oracle[0],)][1])
+00145:                 bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=(oracle[0],))
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:144 | target=s2 | numbers=1;0 | keywords=ik
+00139:         for si in range(seeds_per):
+00140:             seed=seed_base+ti*10000+si; e07.safe_disconnect()
+00141:             try:
+00142:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00143:                 exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"])
+00144:                 s2=copy.deepcopy(exact[(oracle[0],)][1])
+00145:                 bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=(oracle[0],))
+00146:                 for seq in itertools.product(actions,repeat=2):
+00147:                     label=int(tuple(seq)==oracle[1:])
+00148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:145 | target=bf2 | numbers=0 | keywords=ik
+00140:             seed=seed_base+ti*10000+si; e07.safe_disconnect()
+00141:             try:
+00142:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00143:                 exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"])
+00144:                 s2=copy.deepcopy(exact[(oracle[0],)][1])
+00145:                 bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=(oracle[0],))
+00146:                 for seq in itertools.product(actions,repeat=2):
+00147:                     label=int(tuple(seq)==oracle[1:])
+00148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+00150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:147 | target=label | numbers=1 | keywords=ik
+00142:                 ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00143:                 exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"])
+00144:                 s2=copy.deepcopy(exact[(oracle[0],)][1])
+00145:                 bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=(oracle[0],))
+00146:                 for seq in itertools.product(actions,repeat=2):
+00147:                     label=int(tuple(seq)==oracle[1:])
+00148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+00150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+00151:                 bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=(oracle[0],oracle[1]))
+00152:                 for seq in itertools.product(actions,repeat=1):
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:148 | target=<random_call> | numbers=2 | keywords=ik
+00143:                 exact=v4.build_exact_tree(base,e07,mod,args,M,ep["episode_state"])
+00144:                 s2=copy.deepcopy(exact[(oracle[0],)][1])
+00145:                 bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=(oracle[0],))
+00146:                 for seq in itertools.product(actions,repeat=2):
+00147:                     label=int(tuple(seq)==oracle[1:])
+00148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+00150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+00151:                 bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=(oracle[0],oracle[1]))
+00152:                 for seq in itertools.product(actions,repeat=1):
+00153:                     label=int(tuple(seq)==oracle[2:])
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:150 | target=s1 | numbers=1;0;1 | keywords=ik
+00145:                 bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=(oracle[0],))
+00146:                 for seq in itertools.product(actions,repeat=2):
+00147:                     label=int(tuple(seq)==oracle[1:])
+00148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+00150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+00151:                 bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=(oracle[0],oracle[1]))
+00152:                 for seq in itertools.product(actions,repeat=1):
+00153:                     label=int(tuple(seq)==oracle[2:])
+00154:                     X1.append(candidate_sample(bf1,seq,1)); y1.append(label)
+00155:                     meta.append({"horizon":1,"seed":seed,"candidate":"|".join(seq),"label":label})
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:151 | target=bf1 | numbers=0;1 | keywords=ik
+00146:                 for seq in itertools.product(actions,repeat=2):
+00147:                     label=int(tuple(seq)==oracle[1:])
+00148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+00150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+00151:                 bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=(oracle[0],oracle[1]))
+00152:                 for seq in itertools.product(actions,repeat=1):
+00153:                     label=int(tuple(seq)==oracle[2:])
+00154:                     X1.append(candidate_sample(bf1,seq,1)); y1.append(label)
+00155:                     meta.append({"horizon":1,"seed":seed,"candidate":"|".join(seq),"label":label})
+00156:             finally:
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:153 | target=label | numbers=2 | keywords=ik
+00148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+00150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+00151:                 bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=(oracle[0],oracle[1]))
+00152:                 for seq in itertools.product(actions,repeat=1):
+00153:                     label=int(tuple(seq)==oracle[2:])
+00154:                     X1.append(candidate_sample(bf1,seq,1)); y1.append(label)
+00155:                     meta.append({"horizon":1,"seed":seed,"candidate":"|".join(seq),"label":label})
+00156:             finally:
+00157:                 e07.safe_disconnect()
+00158:             done+=1; print(f"15K-v2 training worlds: {done}/{total}",flush=True)
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:154 | target=<random_call> | numbers=1 | keywords=ik
+00149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+00150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+00151:                 bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=(oracle[0],oracle[1]))
+00152:                 for seq in itertools.product(actions,repeat=1):
+00153:                     label=int(tuple(seq)==oracle[2:])
+00154:                     X1.append(candidate_sample(bf1,seq,1)); y1.append(label)
+00155:                     meta.append({"horizon":1,"seed":seed,"candidate":"|".join(seq),"label":label})
+00156:             finally:
+00157:                 e07.safe_disconnect()
+00158:             done+=1; print(f"15K-v2 training worlds: {done}/{total}",flush=True)
+00159:     return X2,np.asarray(y2),X1,np.asarray(y1),pd.DataFrame(meta)
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:200 | target=best3 | numbers=0 | keywords=ik
+00195:     try:
+00196:         ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00197:         actions=list(base.ACTIONS); steps=[]; executed=[]
+00198: 
+00199:         bf3=base_features_like_15J(v4,ep,M,state_override=ep["h3"],executed_prefix=None)
+00200:         best3=score_h3_exact_15j(h3,bf3,actions)[0]
+00201:         a1=best3["sequence"][0]
+00202:         first_match=np.nan if expected_first is None else int(a1==expected_first)
+00203: 
+00204:         s2=get_exact_next(base,e07,v4,mod,args,M,ep["episode_state"],a1)
+00205:         r1=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a1,args)
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:201 | target=a1 | numbers=0 | keywords=ik
+00196:         ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+00197:         actions=list(base.ACTIONS); steps=[]; executed=[]
+00198: 
+00199:         bf3=base_features_like_15J(v4,ep,M,state_override=ep["h3"],executed_prefix=None)
+00200:         best3=score_h3_exact_15j(h3,bf3,actions)[0]
+00201:         a1=best3["sequence"][0]
+00202:         first_match=np.nan if expected_first is None else int(a1==expected_first)
+00203: 
+00204:         s2=get_exact_next(base,e07,v4,mod,args,M,ep["episode_state"],a1)
+00205:         r1=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a1,args)
+00206:         steps.append({"step":1,"horizon":3,"selected_action":a1,"predicted_sequence":"|".join(best3["sequence"]),
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:211 | target=best2 | numbers=0;2 | keywords=ik
+00206:         steps.append({"step":1,"horizon":3,"selected_action":a1,"predicted_sequence":"|".join(best3["sequence"]),
+00207:                       "p":best3["p"],"fault_cleared":int(r1["fault_cleared"])})
+00208:         executed=[a1]
+00209: 
+00210:         bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=tuple(executed))
+00211:         best2=score_sequences(h2,bf2,actions,2)[0]
+00212:         a2=best2["sequence"][0]
+00213:         s1=get_exact_next(base,e07,v4,mod,args,M,ep["episode_state"],a2)
+00214:         r2=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a2,args)
+00215:         steps.append({"step":2,"horizon":2,"selected_action":a2,"predicted_sequence":"|".join(best2["sequence"]),
+00216:                       "p":best2["p"],"fault_cleared":int(r2["fault_cleared"])})
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:212 | target=a2 | numbers=0 | keywords=ik
+00207:                       "p":best3["p"],"fault_cleared":int(r1["fault_cleared"])})
+00208:         executed=[a1]
+00209: 
+00210:         bf2=base_features_like_15J(v4,ep,M,state_override=s2,executed_prefix=tuple(executed))
+00211:         best2=score_sequences(h2,bf2,actions,2)[0]
+00212:         a2=best2["sequence"][0]
+00213:         s1=get_exact_next(base,e07,v4,mod,args,M,ep["episode_state"],a2)
+00214:         r2=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a2,args)
+00215:         steps.append({"step":2,"horizon":2,"selected_action":a2,"predicted_sequence":"|".join(best2["sequence"]),
+00216:                       "p":best2["p"],"fault_cleared":int(r2["fault_cleared"])})
+00217:         executed.append(a2)
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:220 | target=best1 | numbers=0;1 | keywords=ik
+00215:         steps.append({"step":2,"horizon":2,"selected_action":a2,"predicted_sequence":"|".join(best2["sequence"]),
+00216:                       "p":best2["p"],"fault_cleared":int(r2["fault_cleared"])})
+00217:         executed.append(a2)
+00218: 
+00219:         bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=tuple(executed))
+00220:         best1=score_sequences(h1,bf1,actions,1)[0]
+00221:         a3=best1["sequence"][0]
+00222:         r3=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a3,args)
+00223:         steps.append({"step":3,"horizon":1,"selected_action":a3,"predicted_sequence":"|".join(best1["sequence"]),
+00224:                       "p":best1["p"],"fault_cleared":int(r3["fault_cleared"])})
+00225: 
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:221 | target=a3 | numbers=0 | keywords=ik
+00216:                       "p":best2["p"],"fault_cleared":int(r2["fault_cleared"])})
+00217:         executed.append(a2)
+00218: 
+00219:         bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=tuple(executed))
+00220:         best1=score_sequences(h1,bf1,actions,1)[0]
+00221:         a3=best1["sequence"][0]
+00222:         r3=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a3,args)
+00223:         steps.append({"step":3,"horizon":1,"selected_action":a3,"predicted_sequence":"|".join(best1["sequence"]),
+00224:                       "p":best1["p"],"fault_cleared":int(r3["fault_cleared"])})
+00225: 
+00226:         return {
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:265 | target=seed | numbers=10000 | keywords=failure
+00260: 
+00261:     expected=load_15j_first_actions()
+00262:     rows=[]; step_rows=[]; total=len(triples)*cli.test_trials_per_triple; done=0
+00263:     for ti,triple in enumerate(triples):
+00264:         for k in range(cli.test_trials_per_triple):
+00265:             seed=cli.test_seed_base+ti*10000+k
+00266:             row,steps=run_episode(h3,h2,h1,base,e07,e09,v4,mod,args,M,triple,seed,expected.get(seed))
+00267:             rows.append(row)
+00268:             for s in steps: step_rows.append({"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],**s})
+00269:             done+=1; print(f"15K-v2 held-out live: {done}/{total}",flush=True)
+00270: 
+
+experiments\15K_v2_context_preserving_direct_outcome_replanning.py:271 | target=errs | numbers=1 | keywords=failure
+00266:             row,steps=run_episode(h3,h2,h1,base,e07,e09,v4,mod,args,M,triple,seed,expected.get(seed))
+00267:             rows.append(row)
+00268:             for s in steps: step_rows.append({"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],**s})
+00269:             done+=1; print(f"15K-v2 held-out live: {done}/{total}",flush=True)
+00270: 
+00271:     df=pd.DataFrame(rows); sdf=pd.DataFrame(step_rows); errs=df[~df["run_ok"].eq(1)]
+00272:     df.to_csv(RESULTS/"experiment15K_v2_live_episodes.csv",index=False)
+00273:     sdf.to_csv(RESULTS/"experiment15K_v2_live_steps.csv",index=False)
+00274:     errs.to_csv(RESULTS/"experiment15K_v2_live_errors.csv",index=False)
+00275:     if len(errs):
+00276:         print(errs[["seed","error"]].to_string(index=False)); raise RuntimeError("15K-v2 execution errors")
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:112 | target=X_by_h | numbers=1;2;3 | keywords=failure
+00107:     return model
+00108: 
+00109: 
+00110: def build_training_data(base, e07, e09, v4, mod, stage1_args, M, triples, seeds_per_triple, seed_base):
+00111:     actions = list(base.ACTIONS)
+00112:     X_by_h = {1: [], 2: [], 3: []}; y_by_h = {1: [], 2: [], 3: []}; meta = []
+00113:     total = len(triples) * seeds_per_triple; done = 0
+00114:     for ti, triple in enumerate(triples):
+00115:         oracle = tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00116:         for si in range(seeds_per_triple):
+00117:             seed = seed_base + ti * 10000 + si
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:112 | target=y_by_h | numbers=1;2;3 | keywords=failure
+00107:     return model
+00108: 
+00109: 
+00110: def build_training_data(base, e07, e09, v4, mod, stage1_args, M, triples, seeds_per_triple, seed_base):
+00111:     actions = list(base.ACTIONS)
+00112:     X_by_h = {1: [], 2: [], 3: []}; y_by_h = {1: [], 2: [], 3: []}; meta = []
+00113:     total = len(triples) * seeds_per_triple; done = 0
+00114:     for ti, triple in enumerate(triples):
+00115:         oracle = tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00116:         for si in range(seeds_per_triple):
+00117:             seed = seed_base + ti * 10000 + si
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:113 | target=done | numbers=0 | keywords=failure
+00108: 
+00109: 
+00110: def build_training_data(base, e07, e09, v4, mod, stage1_args, M, triples, seeds_per_triple, seed_base):
+00111:     actions = list(base.ACTIONS)
+00112:     X_by_h = {1: [], 2: [], 3: []}; y_by_h = {1: [], 2: [], 3: []}; meta = []
+00113:     total = len(triples) * seeds_per_triple; done = 0
+00114:     for ti, triple in enumerate(triples):
+00115:         oracle = tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00116:         for si in range(seeds_per_triple):
+00117:             seed = seed_base + ti * 10000 + si
+00118:             e07.safe_disconnect()
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:117 | target=seed | numbers=10000 | keywords=failure
+00112:     X_by_h = {1: [], 2: [], 3: []}; y_by_h = {1: [], 2: [], 3: []}; meta = []
+00113:     total = len(triples) * seeds_per_triple; done = 0
+00114:     for ti, triple in enumerate(triples):
+00115:         oracle = tuple(e07.FAILURE_TO_ACTION[f] for f in triple)
+00116:         for si in range(seeds_per_triple):
+00117:             seed = seed_base + ti * 10000 + si
+00118:             e07.safe_disconnect()
+00119:             try:
+00120:                 ep = base.build_triple_episode(e07, e09, mod, stage1_args, M["features"], triple, seed)
+00121:                 exact_tree = v4.build_exact_tree(base, e07, mod, stage1_args, M, ep["episode_state"])
+00122:                 roots = {
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:132 | target=<random_call> | numbers= | keywords=failure
+00127:                 targets = {3: oracle, 2: oracle[1:], 1: oracle[2:]}
+00128:                 for h in (3, 2, 1):
+00129:                     state, prefix = roots[h]; target = tuple(targets[h]); bf = state_features(v4, state, M, prefix)
+00130:                     for seq in itertools.product(actions, repeat=h):
+00131:                         label = int(tuple(seq) == target)
+00132:                         X_by_h[h].append(candidate_sample(bf, seq, h)); y_by_h[h].append(label)
+00133:                         meta.append({"horizon": h, "seed": seed, "failure1": triple[0], "failure2": triple[1],
+00134:                                      "failure3": triple[2], "executed_prefix": "|".join(prefix),
+00135:                                      "candidate_sequence": "|".join(seq), "full_recovery": label})
+00136:             finally:
+00137:                 e07.safe_disconnect()
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:173 | target=remaining_budget | numbers=4 | keywords=failure
+00168:     try:
+00169:         ep = base.build_triple_episode(e07, e09, mod, stage1_args, M["features"], triple, seed)
+00170:         current_state = ep["h3"]; executed_prefix = []; steps = []
+00171:         for step in range(1, 4):
+00172:             remaining_failures = len(ep["episode_state"]["active_failures"])
+00173:             remaining_budget = 4 - step
+00174:             if remaining_failures == 0:
+00175:                 break
+00176:             horizon = min(remaining_failures, remaining_budget)
+00177:             bf = state_features(v4, current_state, M, tuple(executed_prefix))
+00178:             ranked = score_sequences(models[horizon], bf, list(base.ACTIONS), horizon)
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:179 | target=best | numbers=0 | keywords=failure
+00174:             if remaining_failures == 0:
+00175:                 break
+00176:             horizon = min(remaining_failures, remaining_budget)
+00177:             bf = state_features(v4, current_state, M, tuple(executed_prefix))
+00178:             ranked = score_sequences(models[horizon], bf, list(base.ACTIONS), horizon)
+00179:             best = ranked[0]; action = best["sequence"][0]
+00180:             exact_next = get_exact_next_state(base, e07, v4, mod, stage1_args, M, ep["episode_state"], action)
+00181:             result = e07.execute_credited_action(mod, ep["ctx"], ep["episode_state"], action, stage1_args)
+00182:             cleared = int(result["fault_cleared"])
+00183:             steps.append({"step": step, "horizon": horizon, "selected_action": action,
+00184:                           "predicted_sequence": "|".join(best["sequence"]),
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:179 | target=action | numbers=0 | keywords=failure
+00174:             if remaining_failures == 0:
+00175:                 break
+00176:             horizon = min(remaining_failures, remaining_budget)
+00177:             bf = state_features(v4, current_state, M, tuple(executed_prefix))
+00178:             ranked = score_sequences(models[horizon], bf, list(base.ACTIONS), horizon)
+00179:             best = ranked[0]; action = best["sequence"][0]
+00180:             exact_next = get_exact_next_state(base, e07, v4, mod, stage1_args, M, ep["episode_state"], action)
+00181:             result = e07.execute_credited_action(mod, ep["ctx"], ep["episode_state"], action, stage1_args)
+00182:             cleared = int(result["fault_cleared"])
+00183:             steps.append({"step": step, "horizon": horizon, "selected_action": action,
+00184:                           "predicted_sequence": "|".join(best["sequence"]),
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:189 | target=success | numbers=0 | keywords=failure
+00184:                           "predicted_sequence": "|".join(best["sequence"]),
+00185:                           "predicted_full_recovery_probability": best["p_full_recovery"],
+00186:                           "fault_cleared": cleared, "remaining_before": remaining_failures,
+00187:                           "remaining_after": len(ep["episode_state"]["active_failures"])})
+00188:             executed_prefix.append(action); current_state = exact_next
+00189:         success = int(len(ep["episode_state"]["active_failures"]) == 0)
+00190:         return {"run_ok": 1, "error": "", "selector": "variable_horizon_direct_outcome_exp15K",
+00191:                 "seed": seed, "failure1": triple[0], "failure2": triple[1], "failure3": triple[2],
+00192:                 "live_triple_success": success,
+00193:                 "step1_clear": steps[0]["fault_cleared"] if len(steps)>=1 else np.nan,
+00194:                 "step2_clear": steps[1]["fault_cleared"] if len(steps)>=2 else np.nan,
+
+experiments\15K_variable_horizon_direct_outcome_replanning.py:213 | target=seed | numbers=10000 | keywords=failure
+00208: 
+00209: def evaluate_live(models, base, e07, e09, v4, mod, stage1_args, M, triples, trials, seed_base):
+00210:     rows=[]; step_rows=[]; total=len(triples)*trials; done=0
+00211:     for ti,triple in enumerate(triples):
+00212:         for k in range(trials):
+00213:             seed=seed_base+ti*10000+k
+00214:             row,steps=run_live_episode(models,base,e07,e09,v4,mod,stage1_args,M,triple,seed)
+00215:             rows.append(row)
+00216:             for s in steps:
+00217:                 step_rows.append({"selector":row["selector"],"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],**s})
+00218:             done+=1; print(f"15K held-out live: {done}/{total}",flush=True)
+
+experiments\15L_final_multiseed_robustness_validation.py:75 | target=DEFAULT_SEED_BASES | numbers=230027;330027;530027;730027;830027 | keywords=failure
+00070: STAGE1_ROOT = ROOT.parent / "pybullet_failure_recover_mir250_ur5"
+00071: 
+00072: J_MODEL_PATH = MODELS / "stage2_direct_sequence_outcome_exp15J.joblib"
+00073: K2_MODEL_PATH = MODELS / "stage2_context_preserving_direct_outcome_exp15K_v2.joblib"
+00074: 
+00075: DEFAULT_SEED_BASES = [230027, 330027, 530027, 730027, 830027]
+00076: 
+00077: 
+00078: def parse_args():
+00079:     p = argparse.ArgumentParser()
+00080:     p.add_argument(
+
+src\knowledge_base.py:27 | target=validated_success | numbers=True | keywords=failure
+00022: @dataclass
+00023: class RecoveryCase:
+00024:     failure_family: str
+00025:     recovery_skill: str
+00026:     state: dict[str, float]
+00027:     validated_success: bool = True
+00028:     source_stage: str = "stage2"
+00029:     source_version: str = ""
+00030:     provenance: str = ""
+00031:     case_id: str = ""
+00032:     notes: str = ""
+
+src\value_model.py:31 | target=model | numbers=2000 | keywords=failure
+00026:             raise ValueError("Value model requires success and failure outcomes.")
+00027:         pre = ColumnTransformer([
+00028:             ("num", StandardScaler(), self.state_features),
+00029:             ("skill", OneHotEncoder(handle_unknown="ignore"), ["recovery_skill"]),
+00030:         ])
+00031:         self.model = Pipeline([
+00032:             ("preprocess", pre),
+00033:             ("classifier", LogisticRegression(max_iter=2000, class_weight="balanced")),
+00034:         ])
+00035:         self.model.fit(x, y)
+00036:         return self

@@ -1,0 +1,83 @@
+{
+  "experiment": "Stage6 6D-01 final prospective protocol freeze",
+  "created_utc": "2026-11-22T04:07:54.611909+00:00",
+  "status": "STAGE6D01_FINAL_PROTOCOL_FROZEN",
+  "final_stage6_seeds": [
+    9030027,
+    9130027,
+    9230027,
+    9330027,
+    9430027,
+    9530027,
+    9630027,
+    9730027,
+    9830027,
+    9930027
+  ],
+  "final_seeds_used_at_protocol_freeze": false,
+  "scientific_question": "Can the fully frozen recovery architecture sustain reliable recovery under a prospective open-world stream combining context shift, changed failure compositions, continual verified learning, bounded memory, and selective post-failure teacher assistance?",
+  "initialization": "COLD_START_NO_PRIOR_DEPLOYMENT_MEMORY",
+  "frozen_stage5": {
+    "best3_p_offset": -0.2,
+    "local_radius": 0.5,
+    "min_prior_verified_failures": 3,
+    "baseline_local_successes_required": 0,
+    "alternate_local_failures_less_than": 3,
+    "updates": "FACTUAL_EXECUTED_VERIFIED_ONLY",
+    "memory_budget": 100,
+    "memory_consolidation": "STRATIFIED_ACTION_OUTCOME",
+    "teacher_trigger": "AFTER_VERIFIED_FIRST_ACTION_FAILURE_ONLY",
+    "teacher_proposal": "OPPOSITE_KEEP_REPLAN_DECISION",
+    "teacher_execution": "EXECUTE_THEN_VERIFY",
+    "teacher_memory": "RETAIN_VERIFIED_FACTUAL_OUTCOMES"
+  },
+  "prospective_generator": {
+    "episodes": 600,
+    "seed_sets": 10,
+    "episodes_per_seed": 60,
+    "post_grasp_slip_m": [
+      0.17,
+      0.21
+    ]
+  },
+  "deployment_stream": {
+    "total": 300,
+    "phase1_general": {
+      "n": 100,
+      "rule": "First 100 deterministic seed/trial-ordered fresh episodes whose first failure is not TRANSIENT_ACTUATOR_JAM."
+    },
+    "phase2_jam_shift": {
+      "n": 150,
+      "rule": "Deterministic seed/trial-ordered fresh episodes whose first failure is TRANSIENT_ACTUATOR_JAM, excluding the hard target composition, capped at 150."
+    },
+    "phase3_hard_composition": {
+      "n": 50,
+      "composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE"
+    },
+    "selection_uses_outcomes": false
+  },
+  "comparators": [
+    "FROZEN_STAGE4_FIRST_ACTION_BASELINE",
+    "STAGE5D_FIRST_ACTION",
+    "STAGE5D_FINAL_AFTER_TEACHER",
+    "ORACLE_KEEP_REPLAN"
+  ],
+  "success_criteria": {
+    "overall_final_recovery_min": 0.9,
+    "gap_to_oracle_pp_max": 2.0,
+    "first_action_gain_vs_stage4_pp_min": 5.0,
+    "teacher_call_rate_max": 0.2,
+    "memory_rows_max": 100,
+    "hard_composition_final_recovery_min": 0.95,
+    "each_phase_final_recovery_min": 0.85
+  },
+  "prohibited_after_final_run": [
+    "retuning Stage5 parameters",
+    "changing stream definition",
+    "changing teacher rule",
+    "dropping episodes based on outcomes",
+    "reusing final seeds for tuning",
+    "changing success criteria"
+  ],
+  "next": "6D02_FINAL_PROSPECTIVE_OPEN_WORLD_RUN"
+}

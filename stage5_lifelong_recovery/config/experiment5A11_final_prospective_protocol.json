@@ -1,0 +1,65 @@
+{
+  "experiment": "Stage5 5A final prospective continual-learning validation",
+  "created_utc": "2026-10-24T19:10:11.161463+00:00",
+  "status": "PROSPECTIVE_PROTOCOL_PREREGISTERED",
+  "final_seed_bases": [
+    4030027,
+    4130027,
+    4230027,
+    4330027,
+    4430027,
+    4530027,
+    4630027,
+    4730027,
+    4830027,
+    4930027
+  ],
+  "planned_seed_sets": 10,
+  "episodes_per_seed_set": 60,
+  "planned_total_episodes": 600,
+  "learning_curve_checkpoints": [
+    0,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300,
+    450,
+    600
+  ],
+  "physical_regime": {
+    "post_grasp_object_loss_slip_range_m": [
+      0.17,
+      0.21
+    ]
+  },
+  "observation_shift": {
+    "feature": "best3_p",
+    "offset": -0.2
+  },
+  "primary_comparison": "Frozen Stage4 baseline versus Stage5 factual-only continual override under the same final prospective stream.",
+  "secondary_comparisons": [
+    "Stage3 frozen gate",
+    "Always KEEP",
+    "Always REPLAN",
+    "simulation-only oracle ceiling"
+  ],
+  "primary_endpoints": [
+    "overall final recovery success rate",
+    "paired helpful versus harmful decision changes",
+    "learning curve over deployment episodes"
+  ],
+  "secondary_endpoints": [
+    "number of overrides",
+    "teacher/counterfactual-free deployment memory growth",
+    "gap to oracle",
+    "per-seed robustness"
+  ],
+  "causal_learning_check": "At every episode, Stage5 may use only previously accumulated factual deployment memories. The episode's own outcome is appended only after execution and verification.",
+  "final_seed_protection": {
+    "used_during_development": false,
+    "rule_frozen_before_use": true
+  },
+  "frozen_rule_reference": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5A11_final_rule_freeze.json"
+}

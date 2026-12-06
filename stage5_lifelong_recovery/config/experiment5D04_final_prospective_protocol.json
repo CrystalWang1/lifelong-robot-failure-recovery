@@ -1,0 +1,71 @@
+{
+  "experiment": "Stage5 5D final prospective teacher-assistance validation",
+  "created_utc": "2026-10-25T20:24:34.546691+00:00",
+  "status": "PROSPECTIVE_5D_PROTOCOL_PREREGISTERED",
+  "fresh_seed_bases": [
+    7030027,
+    7130027,
+    7230027,
+    7330027,
+    7430027,
+    7530027,
+    7630027,
+    7730027,
+    7830027,
+    7930027
+  ],
+  "episodes_per_seed": 60,
+  "planned_total_episodes": 600,
+  "learning_curve_checkpoints": [
+    0,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300,
+    450,
+    600
+  ],
+  "physical_regime": {
+    "post_grasp_object_loss_slip_range_m": [
+      0.17,
+      0.21
+    ]
+  },
+  "observation_shift": {
+    "feature": "best3_p",
+    "offset": -0.2
+  },
+  "primary_policy": "Frozen Stage5D: bounded Stage5B first action; verify; if it fails, request teacher; teacher proposes opposite recovery decision; execute and verify; retain both verified factual outcomes under 100-record stratified bounded memory.",
+  "prospective_ablation": "Run a parallel NO_TEACHER_MEMORY policy on the same paired stream. It receives the same teacher rescue after verified failure but does not retain teacher-action outcomes. Each policy updates only from its own executed factual outcomes.",
+  "primary_endpoints": [
+    "Stage5D final episode success rate",
+    "teacher call rate",
+    "autonomous first-action success rate",
+    "final and maximum memory size",
+    "teacher-call reduction from retaining teacher outcomes"
+  ],
+  "secondary_endpoints": [
+    "performance gap to oracle",
+    "gain over frozen Stage4",
+    "teacher successful rescue count",
+    "early/middle/late teacher call rates"
+  ],
+  "success_criteria": {
+    "stage5D_final_success_within_oracle_pp": 1.0,
+    "max_teacher_call_rate": 0.15,
+    "must_outperform_stage4_final_success": true,
+    "memory_must_never_exceed": 100,
+    "teacher_memory_retention_effect": "directional: retained-teacher-memory policy should require no more teacher calls than no-teacher-memory ablation"
+  },
+  "integrity_rules": [
+    "Fresh Stage5D seeds are not used before this freeze.",
+    "Teacher is queried only after verified first-action failure.",
+    "Teacher proposal is executed before its outcome is known.",
+    "Unexecuted counterfactual outcomes are not used for online updates.",
+    "Both first-action and teacher-action outcomes are stored only after verification.",
+    "No post-outcome retuning is permitted."
+  ],
+  "frozen_rule_reference": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5D04_final_teacher_rule_freeze.json"
+}

@@ -1,0 +1,55 @@
+{
+  "created_utc": "2026-10-19T22:20:43.120633+00:00",
+  "status": "PROSPECTIVE_SEEDS_FIXED_BEFORE_OUTCOME_RUN",
+  "development_seed_bases": [
+    230027,
+    330027,
+    530027,
+    730027,
+    830027
+  ],
+  "prospective_seed_bases": [
+    1830027,
+    1930027,
+    2030027,
+    2130027,
+    2230027
+  ],
+  "frozen_model_sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939",
+  "frozen_manifest_sha256": "ca1773422756b6e2795d9d3ff842620b0b12fc6177e01862af58440b6e88ad3d",
+  "planned_n_seed_sets": 5,
+  "planned_episodes_per_seed_set": 60,
+  "planned_total_episodes": 300,
+  "primary_endpoint": "final recovery success rate",
+  "primary_comparators": [
+    "Always KEEP (15J)",
+    "Always REPLAN (15K-v2)"
+  ],
+  "gate_rule": "frozen Experiment 10A 5-feature logistic model at threshold 0.5",
+  "no_tuning_rule": "No model or threshold changes after prospective outcomes are viewed.",
+  "experiment14_ood": {
+    "experiment": "Stage 3 Experiment 14 \u2014 OOD slip-severity frozen-gate stress test",
+    "ood_fixed_before_outcomes": true,
+    "failure_family_stressed": "POST_GRASP_OBJECT_LOSS",
+    "in_distribution_slip_range_m": [
+      0.04,
+      0.08
+    ],
+    "ood_slip_range_m": [
+      0.09,
+      0.13
+    ],
+    "range_overlap": false,
+    "ood_seed_bases": [
+      1830027,
+      1930027,
+      2030027,
+      2130027,
+      2230027
+    ],
+    "frozen_gate_modified": false,
+    "stage2_planner_modified": false,
+    "only_private_clone_failure_severity_modified": true,
+    "created_utc": "2026-10-19T22:32:37.788730+00:00"
+  }
+}

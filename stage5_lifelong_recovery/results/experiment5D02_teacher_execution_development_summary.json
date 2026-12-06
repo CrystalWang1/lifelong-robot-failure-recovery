@@ -1,0 +1,48 @@
+{
+  "experiment": "Stage5 5D-02 executable teacher protocol development replay",
+  "development_source": "Completed Stage5B final stream reused only as Stage5D development data.",
+  "new_stage5D_prospective_seeds_used": false,
+  "teacher_protocol": {
+    "trigger": "after every verified first-action failure",
+    "teacher_proposal": "opposite recovery decision from failed first action",
+    "proposal_is_executed": true,
+    "teacher_outcome_verified": true,
+    "memory_update": "store both verified first-action outcome and verified teacher-action outcome, then apply frozen 100-record stratified consolidation",
+    "counterfactual_used_before_teacher_call": false
+  },
+  "results": {
+    "stage4_success_rate": 0.8333333333333334,
+    "stage5D_first_action_success_rate": 0.8983333333333333,
+    "stage5D_final_success_rate": 0.9166666666666666,
+    "oracle_success_rate": 0.9166666666666666,
+    "teacher_calls": 61,
+    "teacher_call_rate": 0.10166666666666667,
+    "teacher_successes": 11,
+    "teacher_precision": 0.18032786885245902,
+    "final_memory_rows": 100,
+    "teacher_dependence_by_segment": [
+      {
+        "segment": "early_1_200",
+        "episodes": 200,
+        "teacher_calls": 20,
+        "teacher_call_rate": 0.1,
+        "stage5D_success": 0.925
+      },
+      {
+        "segment": "middle_201_400",
+        "episodes": 200,
+        "teacher_calls": 19,
+        "teacher_call_rate": 0.095,
+        "stage5D_success": 0.925
+      },
+      {
+        "segment": "late_401_600",
+        "episodes": 200,
+        "teacher_calls": 22,
+        "teacher_call_rate": 0.11,
+        "stage5D_success": 0.9
+      }
+    ]
+  },
+  "status": "PASS_5D02_DEVELOPMENT_REPLAY"
+}

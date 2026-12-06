@@ -1,0 +1,4 @@
+round,validated_memory_total,replay_n,replay_agreement,teaching_fit,jam_probe_retention_diagnostic,jam_execution_task_success_rate,jam_execution_retry_motion_rate,jam_execution_joint_retention_rate,target_execution_task_success_rate,target_execution_correct_action_rate,target_execution_joint_retention_rate,prior_validated_retention,prior_jam_memory_retention,prior_target_memory_retention,gate_pass,promoted,candidate_model_path,seed
+1,12,427,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,1,C:\robot_research\pybullet_failure_recover_mir250_ur5\models\research_v26_16_student_round_01.joblib,52027
+1,12,427,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,1,C:\robot_research\pybullet_failure_recover_mir250_ur5\models\research_v26_16_student_round_01.joblib,53027
+1,12,427,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1,1,C:\robot_research\pybullet_failure_recover_mir250_ur5\models\research_v26_16_student_round_01.joblib,54027

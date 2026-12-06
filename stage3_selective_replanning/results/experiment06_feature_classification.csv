@@ -1,0 +1,543 @@
+column,classification,dtype,n_missing,n_unique,examples
+dp_stage3_snapshot_id,PRIVILEGED_OR_ID_EXCLUDE,int64,0,300,0 | 1 | 2 | 3 | 4
+dp_captured_utc,PRIVILEGED_OR_ID_EXCLUDE,str,0,300,2026-10-19T18:39:10.000100+00:00 | 2026-10-19T18:39:12.168606+00:00 | 2026-10-19T18:39:14.358724+00:00 | 2026-10-19T18:39:16.643608+00:00 | 2026-10-19T18:39:18.798925+00:00
+dp_local_m_features_0,REVIEW_EXCLUDE,str,0,1,front_min_clearance_m
+dp_local_m_features_1,REVIEW_EXCLUDE,str,0,1,front_blockage_fraction
+dp_local_m_features_2,REVIEW_EXCLUDE,str,0,1,lidar_best_heading_deg
+dp_local_m_features_3,REVIEW_EXCLUDE,str,0,1,lidar_heading_span_deg
+dp_local_m_features_4,REVIEW_EXCLUDE,str,0,1,lidar_best_margin_m
+dp_local_m_features_5,REVIEW_EXCLUDE,str,0,1,lidar_confidence
+dp_local_m_features_6,REVIEW_EXCLUDE,str,0,1,visibility_fraction
+dp_local_m_features_7,REVIEW_EXCLUDE,str,0,1,valid_depth_fraction
+dp_local_m_features_8,REVIEW_EXCLUDE,str,0,1,perception_confidence
+dp_local_m_features_9,REVIEW_EXCLUDE,str,0,1,estimated_shift_m_filled
+dp_local_m_features_10,REVIEW_EXCLUDE,str,0,1,shift_measurement_available
+dp_local_m_features_11,REVIEW_EXCLUDE,str,0,1,observed_base_error_m
+dp_local_m_features_12,REVIEW_EXCLUDE,str,0,1,ik_failed
+dp_local_m_features_13,REVIEW_EXCLUDE,str,0,1,no_progress_count
+dp_local_m_features_14,REVIEW_EXCLUDE,str,0,1,same_action_count
+dp_local_m_features_15,REVIEW_EXCLUDE,str,0,1,last_action_changed_state
+dp_local_m_features_16,REVIEW_EXCLUDE,str,0,1,state_change_magnitude
+dp_local_m_features_17,REVIEW_EXCLUDE,str,0,1,repeated_no_progress_flag
+dp_local_m_transition_ctx_cols_0,REVIEW_EXCLUDE,str,0,1,ctx__cur__front_min_clearance_m
+dp_local_m_transition_ctx_cols_1,REVIEW_EXCLUDE,str,0,1,ctx__d10__front_min_clearance_m
+dp_local_m_transition_ctx_cols_2,REVIEW_EXCLUDE,str,0,1,ctx__d21__front_min_clearance_m
+dp_local_m_transition_ctx_cols_3,REVIEW_EXCLUDE,str,0,1,ctx__d20__front_min_clearance_m
+dp_local_m_transition_ctx_cols_4,REVIEW_EXCLUDE,str,0,1,ctx__cur__front_blockage_fraction
+dp_local_m_transition_ctx_cols_5,REVIEW_EXCLUDE,str,0,1,ctx__d10__front_blockage_fraction
+dp_local_m_transition_ctx_cols_6,REVIEW_EXCLUDE,str,0,1,ctx__d21__front_blockage_fraction
+dp_local_m_transition_ctx_cols_7,REVIEW_EXCLUDE,str,0,1,ctx__d20__front_blockage_fraction
+dp_local_m_transition_ctx_cols_8,REVIEW_EXCLUDE,str,0,1,ctx__cur__lidar_best_heading_deg
+dp_local_m_transition_ctx_cols_9,REVIEW_EXCLUDE,str,0,1,ctx__d10__lidar_best_heading_deg
+dp_local_m_transition_ctx_cols_10,REVIEW_EXCLUDE,str,0,1,ctx__d21__lidar_best_heading_deg
+dp_local_m_transition_ctx_cols_11,REVIEW_EXCLUDE,str,0,1,ctx__d20__lidar_best_heading_deg
+dp_local_m_transition_ctx_cols_12,REVIEW_EXCLUDE,str,0,1,ctx__cur__lidar_heading_span_deg
+dp_local_m_transition_ctx_cols_13,REVIEW_EXCLUDE,str,0,1,ctx__d10__lidar_heading_span_deg
+dp_local_m_transition_ctx_cols_14,REVIEW_EXCLUDE,str,0,1,ctx__d21__lidar_heading_span_deg
+dp_local_m_transition_ctx_cols_15,REVIEW_EXCLUDE,str,0,1,ctx__d20__lidar_heading_span_deg
+dp_local_m_transition_ctx_cols_16,REVIEW_EXCLUDE,str,0,1,ctx__cur__lidar_best_margin_m
+dp_local_m_transition_ctx_cols_17,REVIEW_EXCLUDE,str,0,1,ctx__d10__lidar_best_margin_m
+dp_local_m_transition_ctx_cols_18,REVIEW_EXCLUDE,str,0,1,ctx__d21__lidar_best_margin_m
+dp_local_m_transition_ctx_cols_19,REVIEW_EXCLUDE,str,0,1,ctx__d20__lidar_best_margin_m
+dp_local_m_transition_ctx_cols_20,REVIEW_EXCLUDE,str,0,1,ctx__cur__lidar_confidence
+dp_local_m_transition_ctx_cols_21,REVIEW_EXCLUDE,str,0,1,ctx__d10__lidar_confidence
+dp_local_m_transition_ctx_cols_22,REVIEW_EXCLUDE,str,0,1,ctx__d21__lidar_confidence
+dp_local_m_transition_ctx_cols_23,REVIEW_EXCLUDE,str,0,1,ctx__d20__lidar_confidence
+dp_local_m_transition_ctx_cols_24,REVIEW_EXCLUDE,str,0,1,ctx__cur__visibility_fraction
+dp_local_m_transition_ctx_cols_25,REVIEW_EXCLUDE,str,0,1,ctx__d10__visibility_fraction
+dp_local_m_transition_ctx_cols_26,REVIEW_EXCLUDE,str,0,1,ctx__d21__visibility_fraction
+dp_local_m_transition_ctx_cols_27,REVIEW_EXCLUDE,str,0,1,ctx__d20__visibility_fraction
+dp_local_m_transition_ctx_cols_28,REVIEW_EXCLUDE,str,0,1,ctx__cur__valid_depth_fraction
+dp_local_m_transition_ctx_cols_29,REVIEW_EXCLUDE,str,0,1,ctx__d10__valid_depth_fraction
+dp_local_m_transition_ctx_cols_30,REVIEW_EXCLUDE,str,0,1,ctx__d21__valid_depth_fraction
+dp_local_m_transition_ctx_cols_31,REVIEW_EXCLUDE,str,0,1,ctx__d20__valid_depth_fraction
+dp_local_m_transition_ctx_cols_32,REVIEW_EXCLUDE,str,0,1,ctx__cur__perception_confidence
+dp_local_m_transition_ctx_cols_33,REVIEW_EXCLUDE,str,0,1,ctx__d10__perception_confidence
+dp_local_m_transition_ctx_cols_34,REVIEW_EXCLUDE,str,0,1,ctx__d21__perception_confidence
+dp_local_m_transition_ctx_cols_35,REVIEW_EXCLUDE,str,0,1,ctx__d20__perception_confidence
+dp_local_m_transition_ctx_cols_36,REVIEW_EXCLUDE,str,0,1,ctx__cur__estimated_shift_m_filled
+dp_local_m_transition_ctx_cols_37,REVIEW_EXCLUDE,str,0,1,ctx__d10__estimated_shift_m_filled
+dp_local_m_transition_ctx_cols_38,REVIEW_EXCLUDE,str,0,1,ctx__d21__estimated_shift_m_filled
+dp_local_m_transition_ctx_cols_39,REVIEW_EXCLUDE,str,0,1,ctx__d20__estimated_shift_m_filled
+dp_local_m_transition_ctx_cols_40,REVIEW_EXCLUDE,str,0,1,ctx__cur__shift_measurement_available
+dp_local_m_transition_ctx_cols_41,REVIEW_EXCLUDE,str,0,1,ctx__d10__shift_measurement_available
+dp_local_m_transition_ctx_cols_42,REVIEW_EXCLUDE,str,0,1,ctx__d21__shift_measurement_available
+dp_local_m_transition_ctx_cols_43,REVIEW_EXCLUDE,str,0,1,ctx__d20__shift_measurement_available
+dp_local_m_transition_ctx_cols_44,REVIEW_EXCLUDE,str,0,1,ctx__cur__observed_base_error_m
+dp_local_m_transition_ctx_cols_45,REVIEW_EXCLUDE,str,0,1,ctx__d10__observed_base_error_m
+dp_local_m_transition_ctx_cols_46,REVIEW_EXCLUDE,str,0,1,ctx__d21__observed_base_error_m
+dp_local_m_transition_ctx_cols_47,REVIEW_EXCLUDE,str,0,1,ctx__d20__observed_base_error_m
+dp_local_m_transition_ctx_cols_48,REVIEW_EXCLUDE,str,0,1,ctx__cur__ik_failed
+dp_local_m_transition_ctx_cols_49,REVIEW_EXCLUDE,str,0,1,ctx__d10__ik_failed
+dp_local_m_transition_ctx_cols_50,REVIEW_EXCLUDE,str,0,1,ctx__d21__ik_failed
+dp_local_m_transition_ctx_cols_51,REVIEW_EXCLUDE,str,0,1,ctx__d20__ik_failed
+dp_local_m_transition_ctx_cols_52,REVIEW_EXCLUDE,str,0,1,ctx__cur__no_progress_count
+dp_local_m_transition_ctx_cols_53,REVIEW_EXCLUDE,str,0,1,ctx__d10__no_progress_count
+dp_local_m_transition_ctx_cols_54,REVIEW_EXCLUDE,str,0,1,ctx__d21__no_progress_count
+dp_local_m_transition_ctx_cols_55,REVIEW_EXCLUDE,str,0,1,ctx__d20__no_progress_count
+dp_local_m_transition_ctx_cols_56,REVIEW_EXCLUDE,str,0,1,ctx__cur__same_action_count
+dp_local_m_transition_ctx_cols_57,REVIEW_EXCLUDE,str,0,1,ctx__d10__same_action_count
+dp_local_m_transition_ctx_cols_58,REVIEW_EXCLUDE,str,0,1,ctx__d21__same_action_count
+dp_local_m_transition_ctx_cols_59,REVIEW_EXCLUDE,str,0,1,ctx__d20__same_action_count
+dp_local_m_transition_ctx_cols_60,REVIEW_EXCLUDE,str,0,1,ctx__cur__last_action_changed_state
+dp_local_m_transition_ctx_cols_61,REVIEW_EXCLUDE,str,0,1,ctx__d10__last_action_changed_state
+dp_local_m_transition_ctx_cols_62,REVIEW_EXCLUDE,str,0,1,ctx__d21__last_action_changed_state
+dp_local_m_transition_ctx_cols_63,REVIEW_EXCLUDE,str,0,1,ctx__d20__last_action_changed_state
+dp_local_m_transition_ctx_cols_64,REVIEW_EXCLUDE,str,0,1,ctx__cur__state_change_magnitude
+dp_local_m_transition_ctx_cols_65,REVIEW_EXCLUDE,str,0,1,ctx__d10__state_change_magnitude
+dp_local_m_transition_ctx_cols_66,REVIEW_EXCLUDE,str,0,1,ctx__d21__state_change_magnitude
+dp_local_m_transition_ctx_cols_67,REVIEW_EXCLUDE,str,0,1,ctx__d20__state_change_magnitude
+dp_local_m_transition_ctx_cols_68,REVIEW_EXCLUDE,str,0,1,ctx__cur__repeated_no_progress_flag
+dp_local_m_transition_ctx_cols_69,REVIEW_EXCLUDE,str,0,1,ctx__d10__repeated_no_progress_flag
+dp_local_m_transition_ctx_cols_70,REVIEW_EXCLUDE,str,0,1,ctx__d21__repeated_no_progress_flag
+dp_local_m_transition_ctx_cols_71,REVIEW_EXCLUDE,str,0,1,ctx__d20__repeated_no_progress_flag
+dp_local_m_transition_state_cols_0,DECISION_TIME_CANDIDATE,str,0,1,s__front_min_clearance_m
+dp_local_m_transition_state_cols_1,DECISION_TIME_CANDIDATE,str,0,1,s__front_blockage_fraction
+dp_local_m_transition_state_cols_2,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_best_heading_deg
+dp_local_m_transition_state_cols_3,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_heading_span_deg
+dp_local_m_transition_state_cols_4,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_best_margin_m
+dp_local_m_transition_state_cols_5,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_confidence
+dp_local_m_transition_state_cols_6,DECISION_TIME_CANDIDATE,str,0,1,s__visibility_fraction
+dp_local_m_transition_state_cols_7,DECISION_TIME_CANDIDATE,str,0,1,s__valid_depth_fraction
+dp_local_m_transition_state_cols_8,DECISION_TIME_CANDIDATE,str,0,1,s__perception_confidence
+dp_local_m_transition_state_cols_9,DECISION_TIME_CANDIDATE,str,0,1,s__estimated_shift_m_filled
+dp_local_m_transition_state_cols_10,DECISION_TIME_CANDIDATE,str,0,1,s__shift_measurement_available
+dp_local_m_transition_state_cols_11,DECISION_TIME_CANDIDATE,str,0,1,s__observed_base_error_m
+dp_local_m_transition_state_cols_12,DECISION_TIME_CANDIDATE,str,0,1,s__ik_failed
+dp_local_m_transition_state_cols_13,DECISION_TIME_CANDIDATE,str,0,1,s__no_progress_count
+dp_local_m_transition_state_cols_14,DECISION_TIME_CANDIDATE,str,0,1,s__same_action_count
+dp_local_m_transition_state_cols_15,DECISION_TIME_CANDIDATE,str,0,1,s__last_action_changed_state
+dp_local_m_transition_state_cols_16,DECISION_TIME_CANDIDATE,str,0,1,s__state_change_magnitude
+dp_local_m_transition_state_cols_17,DECISION_TIME_CANDIDATE,str,0,1,s__repeated_no_progress_flag
+dp_local_m_burden_ctx_cols_0,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__front_min_clearance_m
+dp_local_m_burden_ctx_cols_1,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__front_min_clearance_m
+dp_local_m_burden_ctx_cols_2,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__front_min_clearance_m
+dp_local_m_burden_ctx_cols_3,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__front_min_clearance_m
+dp_local_m_burden_ctx_cols_4,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__front_blockage_fraction
+dp_local_m_burden_ctx_cols_5,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__front_blockage_fraction
+dp_local_m_burden_ctx_cols_6,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__front_blockage_fraction
+dp_local_m_burden_ctx_cols_7,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__front_blockage_fraction
+dp_local_m_burden_ctx_cols_8,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__lidar_best_heading_deg
+dp_local_m_burden_ctx_cols_9,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__lidar_best_heading_deg
+dp_local_m_burden_ctx_cols_10,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__lidar_best_heading_deg
+dp_local_m_burden_ctx_cols_11,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__lidar_best_heading_deg
+dp_local_m_burden_ctx_cols_12,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__lidar_heading_span_deg
+dp_local_m_burden_ctx_cols_13,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__lidar_heading_span_deg
+dp_local_m_burden_ctx_cols_14,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__lidar_heading_span_deg
+dp_local_m_burden_ctx_cols_15,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__lidar_heading_span_deg
+dp_local_m_burden_ctx_cols_16,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__lidar_best_margin_m
+dp_local_m_burden_ctx_cols_17,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__lidar_best_margin_m
+dp_local_m_burden_ctx_cols_18,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__lidar_best_margin_m
+dp_local_m_burden_ctx_cols_19,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__lidar_best_margin_m
+dp_local_m_burden_ctx_cols_20,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__lidar_confidence
+dp_local_m_burden_ctx_cols_21,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__lidar_confidence
+dp_local_m_burden_ctx_cols_22,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__lidar_confidence
+dp_local_m_burden_ctx_cols_23,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__lidar_confidence
+dp_local_m_burden_ctx_cols_24,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__visibility_fraction
+dp_local_m_burden_ctx_cols_25,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__visibility_fraction
+dp_local_m_burden_ctx_cols_26,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__visibility_fraction
+dp_local_m_burden_ctx_cols_27,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__visibility_fraction
+dp_local_m_burden_ctx_cols_28,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__valid_depth_fraction
+dp_local_m_burden_ctx_cols_29,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__valid_depth_fraction
+dp_local_m_burden_ctx_cols_30,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__valid_depth_fraction
+dp_local_m_burden_ctx_cols_31,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__valid_depth_fraction
+dp_local_m_burden_ctx_cols_32,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__perception_confidence
+dp_local_m_burden_ctx_cols_33,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__perception_confidence
+dp_local_m_burden_ctx_cols_34,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__perception_confidence
+dp_local_m_burden_ctx_cols_35,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__perception_confidence
+dp_local_m_burden_ctx_cols_36,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__estimated_shift_m_filled
+dp_local_m_burden_ctx_cols_37,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__estimated_shift_m_filled
+dp_local_m_burden_ctx_cols_38,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__estimated_shift_m_filled
+dp_local_m_burden_ctx_cols_39,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__estimated_shift_m_filled
+dp_local_m_burden_ctx_cols_40,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__shift_measurement_available
+dp_local_m_burden_ctx_cols_41,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__shift_measurement_available
+dp_local_m_burden_ctx_cols_42,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__shift_measurement_available
+dp_local_m_burden_ctx_cols_43,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__shift_measurement_available
+dp_local_m_burden_ctx_cols_44,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__observed_base_error_m
+dp_local_m_burden_ctx_cols_45,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__observed_base_error_m
+dp_local_m_burden_ctx_cols_46,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__observed_base_error_m
+dp_local_m_burden_ctx_cols_47,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__observed_base_error_m
+dp_local_m_burden_ctx_cols_48,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__ik_failed
+dp_local_m_burden_ctx_cols_49,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__ik_failed
+dp_local_m_burden_ctx_cols_50,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__ik_failed
+dp_local_m_burden_ctx_cols_51,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__ik_failed
+dp_local_m_burden_ctx_cols_52,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__no_progress_count
+dp_local_m_burden_ctx_cols_53,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__no_progress_count
+dp_local_m_burden_ctx_cols_54,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__no_progress_count
+dp_local_m_burden_ctx_cols_55,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__no_progress_count
+dp_local_m_burden_ctx_cols_56,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__same_action_count
+dp_local_m_burden_ctx_cols_57,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__same_action_count
+dp_local_m_burden_ctx_cols_58,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__same_action_count
+dp_local_m_burden_ctx_cols_59,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__same_action_count
+dp_local_m_burden_ctx_cols_60,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__last_action_changed_state
+dp_local_m_burden_ctx_cols_61,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__last_action_changed_state
+dp_local_m_burden_ctx_cols_62,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__last_action_changed_state
+dp_local_m_burden_ctx_cols_63,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__last_action_changed_state
+dp_local_m_burden_ctx_cols_64,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__state_change_magnitude
+dp_local_m_burden_ctx_cols_65,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__state_change_magnitude
+dp_local_m_burden_ctx_cols_66,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__state_change_magnitude
+dp_local_m_burden_ctx_cols_67,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__state_change_magnitude
+dp_local_m_burden_ctx_cols_68,DECISION_TIME_CANDIDATE,str,0,1,ctx__cur__repeated_no_progress_flag
+dp_local_m_burden_ctx_cols_69,DECISION_TIME_CANDIDATE,str,0,1,ctx__d10__repeated_no_progress_flag
+dp_local_m_burden_ctx_cols_70,DECISION_TIME_CANDIDATE,str,0,1,ctx__d21__repeated_no_progress_flag
+dp_local_m_burden_ctx_cols_71,DECISION_TIME_CANDIDATE,str,0,1,ctx__d20__repeated_no_progress_flag
+dp_local_m_burden_state_cols_0,DECISION_TIME_CANDIDATE,str,0,1,s__front_min_clearance_m
+dp_local_m_burden_state_cols_1,DECISION_TIME_CANDIDATE,str,0,1,s__front_blockage_fraction
+dp_local_m_burden_state_cols_2,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_best_heading_deg
+dp_local_m_burden_state_cols_3,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_heading_span_deg
+dp_local_m_burden_state_cols_4,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_best_margin_m
+dp_local_m_burden_state_cols_5,DECISION_TIME_CANDIDATE,str,0,1,s__lidar_confidence
+dp_local_m_burden_state_cols_6,DECISION_TIME_CANDIDATE,str,0,1,s__visibility_fraction
+dp_local_m_burden_state_cols_7,DECISION_TIME_CANDIDATE,str,0,1,s__valid_depth_fraction
+dp_local_m_burden_state_cols_8,DECISION_TIME_CANDIDATE,str,0,1,s__perception_confidence
+dp_local_m_burden_state_cols_9,DECISION_TIME_CANDIDATE,str,0,1,s__estimated_shift_m_filled
+dp_local_m_burden_state_cols_10,DECISION_TIME_CANDIDATE,str,0,1,s__shift_measurement_available
+dp_local_m_burden_state_cols_11,DECISION_TIME_CANDIDATE,str,0,1,s__observed_base_error_m
+dp_local_m_burden_state_cols_12,DECISION_TIME_CANDIDATE,str,0,1,s__ik_failed
+dp_local_m_burden_state_cols_13,DECISION_TIME_CANDIDATE,str,0,1,s__no_progress_count
+dp_local_m_burden_state_cols_14,DECISION_TIME_CANDIDATE,str,0,1,s__same_action_count
+dp_local_m_burden_state_cols_15,DECISION_TIME_CANDIDATE,str,0,1,s__last_action_changed_state
+dp_local_m_burden_state_cols_16,DECISION_TIME_CANDIDATE,str,0,1,s__state_change_magnitude
+dp_local_m_burden_state_cols_17,DECISION_TIME_CANDIDATE,str,0,1,s__repeated_no_progress_flag
+dp_local_t0,REVIEW_EXCLUDE,float64,0,300,327182.8320643 | 327185.0306333 | 327187.2187277 | 327189.4649891 | 327191.6429224
+dp_local_ep_ctx_cell_id,REVIEW_EXCLUDE,int64,0,1,2
+dp_local_ep_ctx_initial_cell_0,REVIEW_EXCLUDE,float64,0,1,1.0
+dp_local_ep_ctx_initial_cell_1,REVIEW_EXCLUDE,float64,0,1,0.2
+dp_local_ep_ctx_initial_cell_2,REVIEW_EXCLUDE,float64,0,1,0.6335
+dp_local_ep_ctx_quat_0,REVIEW_EXCLUDE,float64,0,1,-0.4389680922031402
+dp_local_ep_ctx_quat_1,REVIEW_EXCLUDE,float64,0,1,0.5632225275039673
+dp_local_ep_ctx_quat_2,REVIEW_EXCLUDE,float64,0,1,-0.5307078957557678
+dp_local_ep_ctx_quat_3,REVIEW_EXCLUDE,float64,0,1,0.456548660993576
+dp_local_ep_ctx_planned_hover_0,DECISION_TIME_CANDIDATE,float64,0,101,1.0 | 0.9333901372619268 | 1.072163845348043 | 0.977296444479832 | 0.9700691986133064
+dp_local_ep_ctx_planned_hover_1,DECISION_TIME_CANDIDATE,float64,0,101,0.2 | 0.1999290330830698 | 0.1722335166944474 | 0.2950366470596952 | 0.2873685115890509
+dp_local_ep_ctx_planned_hover_2,DECISION_TIME_CANDIDATE,float64,0,3,0.7334999999999999 | 0.7324901894199402 | 0.7324901894199036
+dp_local_ep_episode_state_active_failures_0,DECISION_TIME_CANDIDATE,str,0,4,TRANSIENT_IK_FAILURE | POST_PLAN_TARGET_DISPLACEMENT | TRANSIENT_ACTUATOR_JAM | POST_GRASP_OBJECT_LOSS
+dp_local_ep_episode_state_active_failures_1,DECISION_TIME_CANDIDATE,str,0,4,POST_PLAN_TARGET_DISPLACEMENT | TRANSIENT_IK_FAILURE | TRANSIENT_ACTUATOR_JAM | POST_GRASP_OBJECT_LOSS
+dp_local_ep_episode_state_physical_shift_m,DECISION_TIME_CANDIDATE,float64,0,300,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_ep_episode_state_actual_hover_0,DECISION_TIME_CANDIDATE,float64,0,300,1.0309209149864116 | 1.0473164026745223 | 1.0608593629599452 | 1.0130119096602204 | 1.047126288061228
+dp_local_ep_episode_state_actual_hover_1,DECISION_TIME_CANDIDATE,float64,0,300,0.2799552227090743 | 0.1367823152486332 | 0.2415517733173137 | 0.0776145776639737 | 0.2518079039307094
+dp_local_ep_episode_state_actual_hover_2,DECISION_TIME_CANDIDATE,float64,0,2,0.7324901894199402 | 0.7324901894199036
+dp_local_ep_episode_state_displacement_kind,DECISION_TIME_CANDIDATE,str,0,2,POST_PLAN_TARGET_DISPLACEMENT | POST_GRASP_OBJECT_LOSS
+dp_local_ep_h0_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_ep_h0_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_ep_h0_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_ep_h0_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h0_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h0_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h0_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_ep_h0_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h0_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h0_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h1_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_ep_h1_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h1_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h1_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_ep_h1_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_ep_h1_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h1_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h1_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h1_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_ep_h1_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0666113266245989 | 0.0773205604864799 | 0.0977098692102192 | 0.0923523374547164
+dp_local_ep_h1_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h1_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h1_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_h1_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,3.0 | 0.0
+dp_local_ep_h1_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h1_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_h1_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,51,0.0 | 0.0432751686798535 | 0.0580270330251745 | 0.0697763857875257 | 0.0574736597186401
+dp_local_ep_h1_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_ep_h2_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_ep_h2_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h2_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h2_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_ep_h2_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_ep_h2_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h2_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h2_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h2_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_ep_h2_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,201,0.0 | 0.1217204661507083 | 0.1092598439335817 | 0.0774061484522464 | 0.0644232065400216
+dp_local_ep_h2_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h2_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h2_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_ep_h2_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,3.0 | 0.0
+dp_local_ep_h2_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h2_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_h2_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0659144805480693 | 0.0727511676711318 | 0.0445602548914526 | 0.0770795437112536
+dp_local_ep_h2_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_ep_h3_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_ep_h3_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h3_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h3_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_ep_h3_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_ep_h3_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h3_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h3_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h3_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_ep_h3_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,300,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_ep_h3_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h3_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h3_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_h3_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,3.0
+dp_local_ep_h3_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_h3_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_h3_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,151,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_ep_h3_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_cur_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_ep_context_d10_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d10_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d10_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_ep_context_d10_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_ep_context_d10_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_d10_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_d10_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_d10_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_ep_context_d10_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,300,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_ep_context_d10_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0666113266245989 | 0.0773205604864799 | 0.0977098692102192 | 0.0923523374547164
+dp_local_ep_context_d21_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,201,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_ep_context_d20_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,300,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_ep_context_cur_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_d10_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d10_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_d10_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_context_d21_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_ep_context_d20_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_cur_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,3.0
+dp_local_ep_context_d10_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,3.0 | 0.0
+dp_local_ep_context_d21_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 3.0
+dp_local_ep_context_d20_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,3.0
+dp_local_ep_context_cur_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d10_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d21_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_d20_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_ep_context_cur_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_context_d10_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_context_d21_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_context_d20_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_context_cur_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,151,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_ep_context_d10_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,51,0.0 | 0.0432751686798535 | 0.0580270330251745 | 0.0697763857875257 | 0.0574736597186401
+dp_local_ep_context_d21_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_ep_context_d20_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,151,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_ep_context_cur_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_ep_context_d10_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_ep_context_d21_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_ep_context_d20_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_actions_0,REVIEW_EXCLUDE,str,0,1,RETRY_MOTION
+dp_local_actions_1,REVIEW_EXCLUDE,str,0,1,REPLAN_ARM_TO_OBSERVED_OBJECT
+dp_local_actions_2,REVIEW_EXCLUDE,str,0,1,RETRY_ARM_IK
+dp_local_actions_3,REVIEW_EXCLUDE,str,0,1,REACQUIRE_OBJECT
+dp_local_steps,REVIEW_EXCLUDE,str,0,220,"[{""step"": 1, ""horizon"": 3, ""selected_action"": ""RETRY_MOTION"", ""predicted_sequence"": ""RETRY_MOTION|RETRY_ARM_IK|REPLAN_ARM_TO_OBSERVED_OBJECT"", ""p"": 0.7814285714285715, ""fault_cleared"": 1}] | [{""step"": 1, ""horizon"": 3, ""selected_action"": ""RETRY_MOTION"", ""predicted_sequence"": ""RETRY_MOTION|RETRY_ARM_IK|REPLAN_ARM_TO_OBSERVED_OBJECT"", ""p"": 0.7357142857142858, ""fault_cleared"": 1}] | [{""step"": 1, ""horizon"": 3, ""selected_action"": ""RETRY_MOTION"", ""predicted_sequence"": ""RETRY_MOTION|RETRY_ARM_IK|REPLAN_ARM_TO_OBSERVED_OBJECT"", ""p"": 0.6771428571428572, ""fault_cleared"": 1}] | [{""step"": 1, ""horizon"": 3, ""selected_action"": ""RETRY_MOTION"", ""predicted_sequence"": ""RETRY_MOTION|RETRY_ARM_IK|REPLAN_ARM_TO_OBSERVED_OBJECT"", ""p"": 0.35, ""fault_cleared"": 1}] | [{""step"": 1, ""horizon"": 3, ""selected_action"": ""RETRY_MOTION"", ""predicted_sequence"": ""RETRY_MOTION|RETRY_ARM_IK|REPLAN_ARM_TO_OBSERVED_OBJECT"", ""p"": 0.4742857142857143, ""fault_cleared"": 1}]"
+dp_local_bf3_state_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_bf3_state_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_state_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_state_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_bf3_state_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_bf3_state_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_state_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_state_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_state_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_bf3_state_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,300,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_bf3_state_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_state_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_state_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_state_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,3.0
+dp_local_bf3_state_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_state_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_state_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,151,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_bf3_state_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_cur_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_bf3_context_d10_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d10_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d10_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_bf3_context_d10_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_bf3_context_d10_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_d10_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_d10_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_d10_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_bf3_context_d10_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,300,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_bf3_context_d10_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0666113266245989 | 0.0773205604864799 | 0.0977098692102192 | 0.0923523374547164
+dp_local_bf3_context_d21_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,201,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_bf3_context_d20_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,300,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_bf3_context_cur_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_d10_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d10_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_d10_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_context_d21_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_bf3_context_d20_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_cur_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,3.0
+dp_local_bf3_context_d10_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,3.0 | 0.0
+dp_local_bf3_context_d21_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 3.0
+dp_local_bf3_context_d20_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,3.0
+dp_local_bf3_context_cur_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d10_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d21_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_d20_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_context_cur_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_context_d10_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_context_d21_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_context_d20_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_context_cur_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,151,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_bf3_context_d10_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,51,0.0 | 0.0432751686798535 | 0.0580270330251745 | 0.0697763857875257 | 0.0574736597186401
+dp_local_bf3_context_d21_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_bf3_context_d20_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,151,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_bf3_context_cur_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_context_d10_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_bf3_context_d21_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_context_d20_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h0_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_bf3_h0_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_bf3_h0_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_bf3_h0_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h0_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h0_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h0_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_bf3_h0_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h0_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_ik_failed,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h0_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h1_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_bf3_h1_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h1_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h1_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_bf3_h1_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_bf3_h1_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h1_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h1_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h1_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_bf3_h1_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0666113266245989 | 0.0773205604864799 | 0.0977098692102192 | 0.0923523374547164
+dp_local_bf3_h1_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h1_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h1_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_h1_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,3.0 | 0.0
+dp_local_bf3_h1_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h1_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_h1_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,51,0.0 | 0.0432751686798535 | 0.0580270330251745 | 0.0697763857875257 | 0.0574736597186401
+dp_local_bf3_h1_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_bf3_h2_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_bf3_h2_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h2_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h2_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_bf3_h2_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_bf3_h2_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h2_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h2_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h2_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_bf3_h2_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,201,0.0 | 0.1217204661507083 | 0.1092598439335817 | 0.0774061484522464 | 0.0644232065400216
+dp_local_bf3_h2_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_bf3_h2_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h2_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_bf3_h2_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,3.0 | 0.0
+dp_local_bf3_h2_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_bf3_h2_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_bf3_h2_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0659144805480693 | 0.0727511676711318 | 0.0445602548914526 | 0.0770795437112536
+dp_local_bf3_h2_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_best3_sequence_0,DECISION_TIME_CANDIDATE,str,0,4,RETRY_MOTION | RETRY_ARM_IK | REPLAN_ARM_TO_OBSERVED_OBJECT | REACQUIRE_OBJECT
+dp_local_best3_sequence_1,DECISION_TIME_CANDIDATE,str,0,4,RETRY_ARM_IK | REPLAN_ARM_TO_OBSERVED_OBJECT | RETRY_MOTION | REACQUIRE_OBJECT
+dp_local_best3_sequence_2,DECISION_TIME_CANDIDATE,str,0,4,REPLAN_ARM_TO_OBSERVED_OBJECT | RETRY_ARM_IK | RETRY_MOTION | REACQUIRE_OBJECT
+dp_local_best3_p,DECISION_TIME_CANDIDATE,float64,0,183,0.7814285714285715 | 0.7357142857142858 | 0.6771428571428572 | 0.35 | 0.4742857142857143
+dp_local_a1,DECISION_TIME_CANDIDATE,str,0,4,RETRY_MOTION | RETRY_ARM_IK | REPLAN_ARM_TO_OBSERVED_OBJECT | REACQUIRE_OBJECT
+dp_local_first_match,REVIEW_EXCLUDE,float64,300,0,
+dp_local_s2_front_min_clearance_m,DECISION_TIME_CANDIDATE,float64,0,1,2.5
+dp_local_s2_front_blockage_fraction,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_s2_lidar_best_heading_deg,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_s2_lidar_heading_span_deg,DECISION_TIME_CANDIDATE,float64,0,1,180.0
+dp_local_s2_lidar_best_margin_m,DECISION_TIME_CANDIDATE,float64,0,1,1.85
+dp_local_s2_lidar_confidence,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_s2_visibility_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_s2_valid_depth_fraction,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_s2_perception_confidence,DECISION_TIME_CANDIDATE,float64,0,1,0.98
+dp_local_s2_estimated_shift_m_filled,DECISION_TIME_CANDIDATE,float64,0,201,0.0857241635392744 | 0.078964276794413 | 0.0736893753247792 | 0.1230764053302994 | 0.0700333414478885
+dp_local_s2_shift_measurement_available,DECISION_TIME_CANDIDATE,float64,0,1,1.0
+dp_local_s2_observed_base_error_m,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_s2_ik_failed,DECISION_TIME_CANDIDATE,float64,0,2,1.0 | 0.0
+dp_local_s2_no_progress_count,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 3.0
+dp_local_s2_same_action_count,DECISION_TIME_CANDIDATE,float64,0,1,0.0
+dp_local_s2_last_action_changed_state,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_s2_state_change_magnitude,DECISION_TIME_CANDIDATE,float64,0,101,0.0 | 0.0530227098778524 | 0.0481362214752966 | 0.0571654158058045 | 0.0615640456619527
+dp_local_s2_repeated_no_progress_flag,DECISION_TIME_CANDIDATE,float64,0,2,0.0 | 1.0
+dp_local_r1_action,REVIEW_EXCLUDE,str,0,4,RETRY_MOTION | RETRY_ARM_IK | REPLAN_ARM_TO_OBSERVED_OBJECT | REACQUIRE_OBJECT
+dp_local_r1_expected_action,REVIEW_EXCLUDE,str,0,4,RETRY_MOTION | RETRY_ARM_IK | REPLAN_ARM_TO_OBSERVED_OBJECT | REACQUIRE_OBJECT
+dp_local_r1_action_admissible,REVIEW_EXCLUDE,int64,0,1,1
+dp_local_r1_low_level_success,OUTCOME_LEAKAGE_EXCLUDE,int64,0,1,1
+dp_local_r1_fault_cleared,DECISION_TIME_CANDIDATE,int64,0,1,1
+dp_local_r1_task_error_m,REVIEW_EXCLUDE,float64,0,102,0.0034646519404205 | 0.0031605766769187 | 0.0035092983727254 | 0.003143467890021 | 0.0034846098716276

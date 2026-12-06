@@ -1,0 +1,25 @@
+{
+  "experiment": "14G_true_ood_slip_frozen_gate_validation",
+  "fresh_seed_bases": [
+    3030027,
+    3130027,
+    3230027,
+    3330027,
+    3430027
+  ],
+  "expected_total_episodes": 300,
+  "id_slip_range_m": [
+    0.04,
+    0.08
+  ],
+  "ood_slip_range_m": [
+    0.09,
+    0.13
+  ],
+  "gate": "Experiment 10A frozen compact gate; no retraining/tuning",
+  "patch_scope": [
+    "07_live_compound_execution.py: one sample_post_grasp_loss callsite",
+    "09_history_aware_search.py: two sample_post_grasp_loss callsites"
+  ],
+  "runtime_verification_required": true
+}

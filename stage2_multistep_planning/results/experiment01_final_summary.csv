@@ -1,0 +1,2 @@
+stage1_validated_kb_rows,stage1_validated_kb_skills,loo_exact_coverage,loo_exact_accuracy_when_covered,loo_nn1_accuracy,loo_weighted_topk_accuracy,perturbation_n,perturbation_nn1_accuracy,perturbation_weighted_topk_accuracy,stage1_xgb_accuracy_on_kb,stage1_xgb_status
+41,4,0.4146341463414634,1.0,1.0,1.0,1025,0.76,0.7629268292682927,1.0,OK

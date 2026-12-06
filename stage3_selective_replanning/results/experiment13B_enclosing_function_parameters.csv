@@ -1,0 +1,1720 @@
+file,failure,enclosing_function,line,kind,targets,numeric_literals,source,local_context
+experiments\01_kb_retrieval_baseline.py,POST_GRASP_OBJECT_LOSS,infer_failure_family,202,assignment,mapping,,"mapping = {         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",     }","00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,POST_GRASP_OBJECT_LOSS,normalized_failure,192,assignment,aliases,,"aliases = {             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",         }","00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"","
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,333,assignment,active,,active = list(ordered_failures),"00329:     ordered compound fault.
+00330: 
+00331:     Returns a mutable episode-state dictionary.
+00332:     """"""
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx[""planned_hover""].copy()
+00336:     displacement_kind = None
+00337: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,334,assignment,shift_m,0.0,shift_m = 0.0,"00330: 
+00331:     Returns a mutable episode-state dictionary.
+00332:     """"""
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx[""planned_hover""].copy()
+00336:     displacement_kind = None
+00337: 
+00338:     if ""POST_GRASP_OBJECT_LOSS"" in active:"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,336,assignment,displacement_kind,,displacement_kind = None,"00332:     """"""
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx[""planned_hover""].copy()
+00336:     displacement_kind = None
+00337: 
+00338:     if ""POST_GRASP_OBJECT_LOSS"" in active:
+00339:         # Establish pre-loss acquisition exactly as V26.18 does.
+00340:         acquire = mod.v24.execute_cartesian("
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,355,call,,,"RuntimeError(                 ""Could not establish pre-slip acquisition pose: ""                 f""{acquire_error:.6f} m""             )","00351:             )
+00352:         )
+00353: 
+00354:         if acquire_error > args.verify_tolerance:
+00355:             raise RuntimeError(
+00356:                 ""Could not establish pre-slip acquisition pose: ""
+00357:                 f""{acquire_error:.6f} m""
+00358:             )
+00359: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,360,assignment,"dropped_cell, shift_m",,"dropped_cell, shift_m = mod.sample_post_grasp_loss(             ctx[""cell_id""],             rng,             args,         )","00356:                 ""Could not establish pre-slip acquisition pose: ""
+00357:                 f""{acquire_error:.6f} m""
+00358:             )
+00359: 
+00360:         dropped_cell, shift_m = mod.sample_post_grasp_loss(
+00361:             ctx[""cell_id""],
+00362:             rng,
+00363:             args,
+00364:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,366,assignment,actual_hover,0.0;0.0,"actual_hover = (             np.asarray(dropped_cell, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00362:             rng,
+00363:             args,
+00364:         )
+00365: 
+00366:         actual_hover = (
+00367:             np.asarray(dropped_cell, dtype=float)
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS"""
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,370,assignment,displacement_kind,,"displacement_kind = ""POST_GRASP_OBJECT_LOSS""","00366:         actual_hover = (
+00367:             np.asarray(dropped_cell, dtype=float)
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,373,assignment,"actual_cell, shift_m",,"actual_cell, shift_m = mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],
+00375:             rng,
+00376:             args,
+00377:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,373,call,,,"mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],
+00375:             rng,
+00376:             args,
+00377:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,379,assignment,actual_hover,0.0;0.0,"actual_hover = (             np.asarray(actual_cell, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00375:             rng,
+00376:             args,
+00377:         )
+00378: 
+00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)
+00381:             + np.array([0.0, 0.0, args.hover_height])
+00382:         )
+00383:         displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT"""
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,383,assignment,displacement_kind,,"displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT""","00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)
+00381:             + np.array([0.0, 0.0, args.hover_height])
+00382:         )
+00383:         displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT""
+00384: 
+00385:     return {
+00386:         ""active_failures"": active,
+00387:         ""physical_shift_m"": float(shift_m),"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,inject_compound_faults,387,call,,,float(shift_m),"00383:         displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT""
+00384: 
+00385:     return {
+00386:         ""active_failures"": active,
+00387:         ""physical_shift_m"": float(shift_m),
+00388:         ""actual_hover"": np.asarray(actual_hover, dtype=float),
+00389:         ""displacement_kind"": displacement_kind,
+00390:     }
+00391: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,394,assignment,active,,"active = list(episode_state[""active_failures""])","00390:     }
+00391: 
+00392: 
+00393: def observe_state(mod, ctx, episode_state, features, args):
+00394:     active = list(episode_state[""active_failures""])
+00395: 
+00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,396,assignment,displacement_active,,"displacement_active = (         episode_state[""displacement_kind""] in active     )","00392: 
+00393: def observe_state(mod, ctx, episode_state, features, args):
+00394:     active = list(episode_state[""active_failures""])
+00395: 
+00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = ("
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,400,assignment,shift,0.0,"shift = (         float(episode_state[""physical_shift_m""])         if displacement_active         else 0.0     )","00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state[""physical_shift_m""])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,401,call,,,"float(episode_state[""physical_shift_m""])","00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state[""physical_shift_m""])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,406,assignment,no_progress,0,"no_progress = (         int(args.progress_patience)         if ""TRANSIENT_ACTUATOR_JAM"" in active         else 0     )","00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: 
+00406:     no_progress = (
+00407:         int(args.progress_patience)
+00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,412,assignment,state,,"state = mod.build_state(         features,         shift,         no_progress,     )","00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,412,call,,,"mod.build_state(         features,         shift,         no_progress,     )","00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,419,assignment,"state[""ik_failed""]",,"state[""ik_failed""] = float(             ""TRANSIENT_IK_FAILURE"" in active         )","00415:         no_progress,
+00416:     )
+00417: 
+00418:     if ""ik_failed"" in state:
+00419:         state[""ik_failed""] = float(
+00420:             ""TRANSIENT_IK_FAILURE"" in active
+00421:         )
+00422: 
+00423:     if ""no_progress_count"" in state:"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,427,assignment,"state[""same_action_count""]",0.0,"state[""same_action_count""] = 0.0","00423:     if ""no_progress_count"" in state:
+00424:         state[""no_progress_count""] = float(no_progress)
+00425: 
+00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,430,assignment,"state[""repeated_no_progress_flag""]",,"state[""repeated_no_progress_flag""] = float(             ""TRANSIENT_ACTUATOR_JAM"" in active         )","00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,435,assignment,"state[""last_action_changed_state""]",,"state[""last_action_changed_state""] = float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,435,call,,,"float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state,440,assignment,"state[""state_change_magnitude""]",0.0,"state[""state_change_magnitude""] = (             shift             if ""POST_GRASP_OBJECT_LOSS"" in active             else 0.0         )","00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:
+00440:         state[""state_change_magnitude""] = (
+00441:             shift
+00442:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00443:             else 0.0
+00444:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,573,assignment,active,,"active = list(episode_state[""active_failures""])","00569:     )
+00570: 
+00571: 
+00572: def observe_state_without_ctx(mod, episode_state, features, args):
+00573:     active = list(episode_state[""active_failures""])
+00574: 
+00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,575,assignment,displacement_active,,"displacement_active = (         episode_state[""displacement_kind""] in active     )","00571: 
+00572: def observe_state_without_ctx(mod, episode_state, features, args):
+00573:     active = list(episode_state[""active_failures""])
+00574: 
+00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = ("
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,579,assignment,shift,0.0,"shift = (         float(episode_state[""physical_shift_m""])         if displacement_active         else 0.0     )","00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state[""physical_shift_m""])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,580,call,,,"float(episode_state[""physical_shift_m""])","00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state[""physical_shift_m""])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,585,assignment,no_progress,0,"no_progress = (         int(args.progress_patience)         if ""TRANSIENT_ACTUATOR_JAM"" in active         else 0     )","00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: 
+00585:     no_progress = (
+00586:         int(args.progress_patience)
+00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,591,assignment,state,,"state = mod.build_state(         features,         shift,         no_progress,     )","00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,591,call,,,"mod.build_state(         features,         shift,         no_progress,     )","00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,598,assignment,"state[""ik_failed""]",,"state[""ik_failed""] = float(             ""TRANSIENT_IK_FAILURE"" in active         )","00594:         no_progress,
+00595:     )
+00596: 
+00597:     if ""ik_failed"" in state:
+00598:         state[""ik_failed""] = float(
+00599:             ""TRANSIENT_IK_FAILURE"" in active
+00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,604,assignment,"state[""same_action_count""]",0.0,"state[""same_action_count""] = 0.0","00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,606,assignment,"state[""repeated_no_progress_flag""]",,"state[""repeated_no_progress_flag""] = float(             ""TRANSIENT_ACTUATOR_JAM"" in active         )","00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float("
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,610,assignment,"state[""last_action_changed_state""]",,"state[""last_action_changed_state""] = float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = ("
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,610,call,,,"float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = ("
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,observe_state_without_ctx,614,assignment,"state[""state_change_magnitude""]",0.0,"state[""state_change_magnitude""] = (             shift             if ""POST_GRASP_OBJECT_LOSS"" in active             else 0.0         )","00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = (
+00615:             shift
+00616:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00617:             else 0.0
+00618:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,731,assignment,active,,"active = episode_state[""active_failures""]","00727: 
+00728:     If action does not match the recovery required by the first active failure,
+00729:     it is suppressed and the active-failure list does not advance.
+00730:     """"""
+00731:     active = episode_state[""active_failures""]
+00732: 
+00733:     if not active:
+00734:         return {
+00735:             ""action"": action,"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,743,assignment,first_failure,0,first_failure = active[0],"00739:             ""fault_cleared"": 0,
+00740:             ""task_error_m"": np.nan,
+00741:         }
+00742: 
+00743:     first_failure = active[0]
+00744:     expected = FAILURE_TO_ACTION[first_failure]
+00745: 
+00746:     if action != expected:
+00747:         result = no_op_result("
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,744,assignment,expected,,expected = FAILURE_TO_ACTION[first_failure],"00740:             ""task_error_m"": np.nan,
+00741:         }
+00742: 
+00743:     first_failure = active[0]
+00744:     expected = FAILURE_TO_ACTION[first_failure]
+00745: 
+00746:     if action != expected:
+00747:         result = no_op_result(
+00748:             mod,"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,766,assignment,target,,"target = np.asarray(             ctx[""planned_hover""],             dtype=float,         )","00762:     # Correct semantic action: execute its Stage 1 low-level primitive.
+00763:     if action == ""RETRY_MOTION"":
+00764:         # Retry the currently planned motion. If an object-displacement fault
+00765:         # remains second, this does NOT silently replan to the shifted object.
+00766:         target = np.asarray(
+00767:             ctx[""planned_hover""],
+00768:             dtype=float,
+00769:         )
+00770: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,771,assignment,result,,"result = mod.execute_shared_action(             ""RETRY_MOTION"",             ctx,             target,         )","00767:             ctx[""planned_hover""],
+00768:             dtype=float,
+00769:         )
+00770: 
+00771:         result = mod.execute_shared_action(
+00772:             ""RETRY_MOTION"",
+00773:             ctx,
+00774:             target,
+00775:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,771,call,,,"mod.execute_shared_action(             ""RETRY_MOTION"",             ctx,             target,         )","00767:             ctx[""planned_hover""],
+00768:             dtype=float,
+00769:         )
+00770: 
+00771:         result = mod.execute_shared_action(
+00772:             ""RETRY_MOTION"",
+00773:             ctx,
+00774:             target,
+00775:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,778,assignment,target,,"target = np.asarray(             episode_state[""actual_hover""],             dtype=float,         )","00774:             target,
+00775:         )
+00776: 
+00777:     elif action == ""REPLAN_ARM_TO_OBSERVED_OBJECT"":
+00778:         target = np.asarray(
+00779:             episode_state[""actual_hover""],
+00780:             dtype=float,
+00781:         )
+00782: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,783,assignment,result,,"result = mod.execute_shared_action(             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",             ctx,             target,         )","00779:             episode_state[""actual_hover""],
+00780:             dtype=float,
+00781:         )
+00782: 
+00783:         result = mod.execute_shared_action(
+00784:             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00785:             ctx,
+00786:             target,
+00787:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,783,call,,,"mod.execute_shared_action(             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",             ctx,             target,         )","00779:             episode_state[""actual_hover""],
+00780:             dtype=float,
+00781:         )
+00782: 
+00783:         result = mod.execute_shared_action(
+00784:             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00785:             ctx,
+00786:             target,
+00787:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,791,assignment,target,,"target = np.asarray(             ctx[""planned_hover""],             dtype=float,         )","00787:         )
+00788: 
+00789:     elif action == ""RETRY_ARM_IK"":
+00790:         # Re-run IK against the current plan only.
+00791:         target = np.asarray(
+00792:             ctx[""planned_hover""],
+00793:             dtype=float,
+00794:         )
+00795: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,796,assignment,result,,"result = mod.execute_ik_failure_recovery(             ""RETRY_ARM_IK"",             ctx,             target,         )","00792:             ctx[""planned_hover""],
+00793:             dtype=float,
+00794:         )
+00795: 
+00796:         result = mod.execute_ik_failure_recovery(
+00797:             ""RETRY_ARM_IK"",
+00798:             ctx,
+00799:             target,
+00800:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,796,call,,,"mod.execute_ik_failure_recovery(             ""RETRY_ARM_IK"",             ctx,             target,         )","00792:             ctx[""planned_hover""],
+00793:             dtype=float,
+00794:         )
+00795: 
+00796:         result = mod.execute_ik_failure_recovery(
+00797:             ""RETRY_ARM_IK"",
+00798:             ctx,
+00799:             target,
+00800:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,803,assignment,target,,"target = np.asarray(             episode_state[""actual_hover""],             dtype=float,         )","00799:             target,
+00800:         )
+00801: 
+00802:     elif action == ""REACQUIRE_OBJECT"":
+00803:         target = np.asarray(
+00804:             episode_state[""actual_hover""],
+00805:             dtype=float,
+00806:         )
+00807: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,808,assignment,result,,"result = mod.execute_reacquire_recovery(             ""REACQUIRE_OBJECT"",             ctx,             target,         )","00804:             episode_state[""actual_hover""],
+00805:             dtype=float,
+00806:         )
+00807: 
+00808:         result = mod.execute_reacquire_recovery(
+00809:             ""REACQUIRE_OBJECT"",
+00810:             ctx,
+00811:             target,
+00812:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,808,call,,,"mod.execute_reacquire_recovery(             ""REACQUIRE_OBJECT"",             ctx,             target,         )","00804:             episode_state[""actual_hover""],
+00805:             dtype=float,
+00806:         )
+00807: 
+00808:         result = mod.execute_reacquire_recovery(
+00809:             ""REACQUIRE_OBJECT"",
+00810:             ctx,
+00811:             target,
+00812:         )"
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,822,assignment,fault_cleared,1,fault_cleared = int(low_level_success == 1),"00818:     low_level_success = int(
+00819:         error <= args.verify_tolerance
+00820:     )
+00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: "
+experiments\07_live_compound_execution.py,POST_GRASP_OBJECT_LOSS,execute_credited_action,825,assignment,cleared_failure,0,cleared_failure = active.pop(0),"00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: 
+00827:         if cleared_failure in {
+00828:             ""POST_PLAN_TARGET_DISPLACEMENT"",
+00829:             ""POST_GRASP_OBJECT_LOSS"","
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,inject_single_cue,203,assignment,"dropped, shift",,"dropped, shift = mod.sample_post_grasp_loss(             ctx[""cell_id""],             rng,             args,         )","00199:             raise RuntimeError(
+00200:                 f""Pre-slip acquisition failed: {acquire_error:.6f}""
+00201:             )
+00202: 
+00203:         dropped, shift = mod.sample_post_grasp_loss(
+00204:             ctx[""cell_id""],
+00205:             rng,
+00206:             args,
+00207:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,inject_single_cue,211,call,,,float(shift),"00207:         )
+00208: 
+00209:         return {
+00210:             ""active_failures"": [failure],
+00211:             ""physical_shift_m"": float(shift),
+00212:             ""actual_hover"": (
+00213:                 np.asarray(dropped, dtype=float)
+00214:                 + np.array([0.0, 0.0, args.hover_height])
+00215:             ),"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,inject_single_cue,220,assignment,"actual_cell, shift",,"actual_cell, shift = mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00216:             ""displacement_kind"": failure,
+00217:         }
+00218: 
+00219:     if failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00220:         actual_cell, shift = mod.sample_target_displacement(
+00221:             ctx[""cell_id""],
+00222:             rng,
+00223:             args,
+00224:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,inject_single_cue,220,call,,,"mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00216:             ""displacement_kind"": failure,
+00217:         }
+00218: 
+00219:     if failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00220:         actual_cell, shift = mod.sample_target_displacement(
+00221:             ctx[""cell_id""],
+00222:             rng,
+00223:             args,
+00224:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,inject_single_cue,228,call,,,float(shift),"00224:         )
+00225: 
+00226:         return {
+00227:             ""active_failures"": [failure],
+00228:             ""physical_shift_m"": float(shift),
+00229:             ""actual_hover"": (
+00230:                 np.asarray(actual_cell, dtype=float)
+00231:                 + np.array([0.0, 0.0, args.hover_height])
+00232:             ),"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,260,assignment,active,,"active = list(first_state[""active_failures""])","00256:     """"""
+00257:     Extend an h1 single-failure state to a two-failure h2 state without
+00258:     resetting the PyBullet world.
+00259:     """"""
+00260:     active = list(first_state[""active_failures""])
+00261:     active.append(second_failure)
+00262: 
+00263:     result = {
+00264:         ""active_failures"": active,"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,263,assignment,result,,"result = {         ""active_failures"": active,         ""physical_shift_m"": float(first_state[""physical_shift_m""]),         ""actual_hover"": np.asarray(             first_state[""actual_hover""],             dtype=float,         ),         ""displacement_kind"": first_state[""displacement_kind""],     }","00259:     """"""
+00260:     active = list(first_state[""active_failures""])
+00261:     active.append(second_failure)
+00262: 
+00263:     result = {
+00264:         ""active_failures"": active,
+00265:         ""physical_shift_m"": float(first_state[""physical_shift_m""]),
+00266:         ""actual_hover"": np.asarray(
+00267:             first_state[""actual_hover""],"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,265,call,,,"float(first_state[""physical_shift_m""])","00261:     active.append(second_failure)
+00262: 
+00263:     result = {
+00264:         ""active_failures"": active,
+00265:         ""physical_shift_m"": float(first_state[""physical_shift_m""]),
+00266:         ""actual_hover"": np.asarray(
+00267:             first_state[""actual_hover""],
+00268:             dtype=float,
+00269:         ),"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,275,call,,,"RuntimeError(                 ""Incompatible displacement-family compound reached unexpectedly.""             )","00271:     }
+00272: 
+00273:     if second_failure == ""POST_GRASP_OBJECT_LOSS"":
+00274:         if result[""displacement_kind""] is not None:
+00275:             raise RuntimeError(
+00276:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00277:             )
+00278: 
+00279:         acquire = mod.v24.execute_cartesian("
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,298,assignment,"dropped, shift",,"dropped, shift = mod.sample_post_grasp_loss(             ctx[""cell_id""],             rng,             args,         )","00294:             raise RuntimeError(
+00295:                 f""Pre-slip acquisition failed: {acquire_error:.6f}""
+00296:             )
+00297: 
+00298:         dropped, shift = mod.sample_post_grasp_loss(
+00299:             ctx[""cell_id""],
+00300:             rng,
+00301:             args,
+00302:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,304,assignment,"result[""physical_shift_m""]",,"result[""physical_shift_m""] = float(shift)","00300:             rng,
+00301:             args,
+00302:         )
+00303: 
+00304:         result[""physical_shift_m""] = float(shift)
+00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,304,call,,,float(shift),"00300:             rng,
+00301:             args,
+00302:         )
+00303: 
+00304:         result[""physical_shift_m""] = float(shift)
+00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,305,assignment,"result[""actual_hover""]",0.0;0.0,"result[""actual_hover""] = (             np.asarray(dropped, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00301:             args,
+00302:         )
+00303: 
+00304:         result[""physical_shift_m""] = float(shift)
+00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )
+00309:         result[""displacement_kind""] = second_failure"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,309,assignment,"result[""displacement_kind""]",,"result[""displacement_kind""] = second_failure","00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )
+00309:         result[""displacement_kind""] = second_failure
+00310: 
+00311:     elif second_failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00312:         if result[""displacement_kind""] is not None:
+00313:             raise RuntimeError("
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,313,call,,,"RuntimeError(                 ""Incompatible displacement-family compound reached unexpectedly.""             )","00309:         result[""displacement_kind""] = second_failure
+00310: 
+00311:     elif second_failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00312:         if result[""displacement_kind""] is not None:
+00313:             raise RuntimeError(
+00314:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement("
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,317,assignment,"actual_cell, shift",,"actual_cell, shift = mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00313:             raise RuntimeError(
+00314:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement(
+00318:             ctx[""cell_id""],
+00319:             rng,
+00320:             args,
+00321:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,317,call,,,"mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00313:             raise RuntimeError(
+00314:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement(
+00318:             ctx[""cell_id""],
+00319:             rng,
+00320:             args,
+00321:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,323,assignment,"result[""physical_shift_m""]",,"result[""physical_shift_m""] = float(shift)","00319:             rng,
+00320:             args,
+00321:         )
+00322: 
+00323:         result[""physical_shift_m""] = float(shift)
+00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,323,call,,,float(shift),"00319:             rng,
+00320:             args,
+00321:         )
+00322: 
+00323:         result[""physical_shift_m""] = float(shift)
+00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,324,assignment,"result[""actual_hover""]",0.0;0.0,"result[""actual_hover""] = (             np.asarray(actual_cell, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00320:             args,
+00321:         )
+00322: 
+00323:         result[""physical_shift_m""] = float(shift)
+00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )
+00328:         result[""displacement_kind""] = second_failure"
+experiments\09_history_aware_search.py,POST_GRASP_OBJECT_LOSS,extend_to_compound,328,assignment,"result[""displacement_kind""]",,"result[""displacement_kind""] = second_failure","00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )
+00328:         result[""displacement_kind""] = second_failure
+00329: 
+00330:     return result
+00331: 
+00332: "
+experiments\01_kb_retrieval_baseline.py,POST_PLAN_TARGET_DISPLACEMENT,infer_failure_family,202,assignment,mapping,,"mapping = {         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",     }","00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,POST_PLAN_TARGET_DISPLACEMENT,normalized_failure,192,assignment,aliases,,"aliases = {             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",         }","00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"","
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,333,assignment,active,,active = list(ordered_failures),"00329:     ordered compound fault.
+00330: 
+00331:     Returns a mutable episode-state dictionary.
+00332:     """"""
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx[""planned_hover""].copy()
+00336:     displacement_kind = None
+00337: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,334,assignment,shift_m,0.0,shift_m = 0.0,"00330: 
+00331:     Returns a mutable episode-state dictionary.
+00332:     """"""
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx[""planned_hover""].copy()
+00336:     displacement_kind = None
+00337: 
+00338:     if ""POST_GRASP_OBJECT_LOSS"" in active:"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,336,assignment,displacement_kind,,displacement_kind = None,"00332:     """"""
+00333:     active = list(ordered_failures)
+00334:     shift_m = 0.0
+00335:     actual_hover = ctx[""planned_hover""].copy()
+00336:     displacement_kind = None
+00337: 
+00338:     if ""POST_GRASP_OBJECT_LOSS"" in active:
+00339:         # Establish pre-loss acquisition exactly as V26.18 does.
+00340:         acquire = mod.v24.execute_cartesian("
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,355,call,,,"RuntimeError(                 ""Could not establish pre-slip acquisition pose: ""                 f""{acquire_error:.6f} m""             )","00351:             )
+00352:         )
+00353: 
+00354:         if acquire_error > args.verify_tolerance:
+00355:             raise RuntimeError(
+00356:                 ""Could not establish pre-slip acquisition pose: ""
+00357:                 f""{acquire_error:.6f} m""
+00358:             )
+00359: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,360,assignment,"dropped_cell, shift_m",,"dropped_cell, shift_m = mod.sample_post_grasp_loss(             ctx[""cell_id""],             rng,             args,         )","00356:                 ""Could not establish pre-slip acquisition pose: ""
+00357:                 f""{acquire_error:.6f} m""
+00358:             )
+00359: 
+00360:         dropped_cell, shift_m = mod.sample_post_grasp_loss(
+00361:             ctx[""cell_id""],
+00362:             rng,
+00363:             args,
+00364:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,366,assignment,actual_hover,0.0;0.0,"actual_hover = (             np.asarray(dropped_cell, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00362:             rng,
+00363:             args,
+00364:         )
+00365: 
+00366:         actual_hover = (
+00367:             np.asarray(dropped_cell, dtype=float)
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS"""
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,370,assignment,displacement_kind,,"displacement_kind = ""POST_GRASP_OBJECT_LOSS""","00366:         actual_hover = (
+00367:             np.asarray(dropped_cell, dtype=float)
+00368:             + np.array([0.0, 0.0, args.hover_height])
+00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,373,assignment,"actual_cell, shift_m",,"actual_cell, shift_m = mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],
+00375:             rng,
+00376:             args,
+00377:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,373,call,,,"mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00369:         )
+00370:         displacement_kind = ""POST_GRASP_OBJECT_LOSS""
+00371: 
+00372:     elif ""POST_PLAN_TARGET_DISPLACEMENT"" in active:
+00373:         actual_cell, shift_m = mod.sample_target_displacement(
+00374:             ctx[""cell_id""],
+00375:             rng,
+00376:             args,
+00377:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,379,assignment,actual_hover,0.0;0.0,"actual_hover = (             np.asarray(actual_cell, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00375:             rng,
+00376:             args,
+00377:         )
+00378: 
+00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)
+00381:             + np.array([0.0, 0.0, args.hover_height])
+00382:         )
+00383:         displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT"""
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,383,assignment,displacement_kind,,"displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT""","00379:         actual_hover = (
+00380:             np.asarray(actual_cell, dtype=float)
+00381:             + np.array([0.0, 0.0, args.hover_height])
+00382:         )
+00383:         displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT""
+00384: 
+00385:     return {
+00386:         ""active_failures"": active,
+00387:         ""physical_shift_m"": float(shift_m),"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,inject_compound_faults,387,call,,,float(shift_m),"00383:         displacement_kind = ""POST_PLAN_TARGET_DISPLACEMENT""
+00384: 
+00385:     return {
+00386:         ""active_failures"": active,
+00387:         ""physical_shift_m"": float(shift_m),
+00388:         ""actual_hover"": np.asarray(actual_hover, dtype=float),
+00389:         ""displacement_kind"": displacement_kind,
+00390:     }
+00391: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,731,assignment,active,,"active = episode_state[""active_failures""]","00727: 
+00728:     If action does not match the recovery required by the first active failure,
+00729:     it is suppressed and the active-failure list does not advance.
+00730:     """"""
+00731:     active = episode_state[""active_failures""]
+00732: 
+00733:     if not active:
+00734:         return {
+00735:             ""action"": action,"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,743,assignment,first_failure,0,first_failure = active[0],"00739:             ""fault_cleared"": 0,
+00740:             ""task_error_m"": np.nan,
+00741:         }
+00742: 
+00743:     first_failure = active[0]
+00744:     expected = FAILURE_TO_ACTION[first_failure]
+00745: 
+00746:     if action != expected:
+00747:         result = no_op_result("
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,744,assignment,expected,,expected = FAILURE_TO_ACTION[first_failure],"00740:             ""task_error_m"": np.nan,
+00741:         }
+00742: 
+00743:     first_failure = active[0]
+00744:     expected = FAILURE_TO_ACTION[first_failure]
+00745: 
+00746:     if action != expected:
+00747:         result = no_op_result(
+00748:             mod,"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,766,assignment,target,,"target = np.asarray(             ctx[""planned_hover""],             dtype=float,         )","00762:     # Correct semantic action: execute its Stage 1 low-level primitive.
+00763:     if action == ""RETRY_MOTION"":
+00764:         # Retry the currently planned motion. If an object-displacement fault
+00765:         # remains second, this does NOT silently replan to the shifted object.
+00766:         target = np.asarray(
+00767:             ctx[""planned_hover""],
+00768:             dtype=float,
+00769:         )
+00770: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,771,assignment,result,,"result = mod.execute_shared_action(             ""RETRY_MOTION"",             ctx,             target,         )","00767:             ctx[""planned_hover""],
+00768:             dtype=float,
+00769:         )
+00770: 
+00771:         result = mod.execute_shared_action(
+00772:             ""RETRY_MOTION"",
+00773:             ctx,
+00774:             target,
+00775:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,771,call,,,"mod.execute_shared_action(             ""RETRY_MOTION"",             ctx,             target,         )","00767:             ctx[""planned_hover""],
+00768:             dtype=float,
+00769:         )
+00770: 
+00771:         result = mod.execute_shared_action(
+00772:             ""RETRY_MOTION"",
+00773:             ctx,
+00774:             target,
+00775:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,778,assignment,target,,"target = np.asarray(             episode_state[""actual_hover""],             dtype=float,         )","00774:             target,
+00775:         )
+00776: 
+00777:     elif action == ""REPLAN_ARM_TO_OBSERVED_OBJECT"":
+00778:         target = np.asarray(
+00779:             episode_state[""actual_hover""],
+00780:             dtype=float,
+00781:         )
+00782: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,783,assignment,result,,"result = mod.execute_shared_action(             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",             ctx,             target,         )","00779:             episode_state[""actual_hover""],
+00780:             dtype=float,
+00781:         )
+00782: 
+00783:         result = mod.execute_shared_action(
+00784:             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00785:             ctx,
+00786:             target,
+00787:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,783,call,,,"mod.execute_shared_action(             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",             ctx,             target,         )","00779:             episode_state[""actual_hover""],
+00780:             dtype=float,
+00781:         )
+00782: 
+00783:         result = mod.execute_shared_action(
+00784:             ""REPLAN_ARM_TO_OBSERVED_OBJECT"",
+00785:             ctx,
+00786:             target,
+00787:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,791,assignment,target,,"target = np.asarray(             ctx[""planned_hover""],             dtype=float,         )","00787:         )
+00788: 
+00789:     elif action == ""RETRY_ARM_IK"":
+00790:         # Re-run IK against the current plan only.
+00791:         target = np.asarray(
+00792:             ctx[""planned_hover""],
+00793:             dtype=float,
+00794:         )
+00795: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,796,assignment,result,,"result = mod.execute_ik_failure_recovery(             ""RETRY_ARM_IK"",             ctx,             target,         )","00792:             ctx[""planned_hover""],
+00793:             dtype=float,
+00794:         )
+00795: 
+00796:         result = mod.execute_ik_failure_recovery(
+00797:             ""RETRY_ARM_IK"",
+00798:             ctx,
+00799:             target,
+00800:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,796,call,,,"mod.execute_ik_failure_recovery(             ""RETRY_ARM_IK"",             ctx,             target,         )","00792:             ctx[""planned_hover""],
+00793:             dtype=float,
+00794:         )
+00795: 
+00796:         result = mod.execute_ik_failure_recovery(
+00797:             ""RETRY_ARM_IK"",
+00798:             ctx,
+00799:             target,
+00800:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,803,assignment,target,,"target = np.asarray(             episode_state[""actual_hover""],             dtype=float,         )","00799:             target,
+00800:         )
+00801: 
+00802:     elif action == ""REACQUIRE_OBJECT"":
+00803:         target = np.asarray(
+00804:             episode_state[""actual_hover""],
+00805:             dtype=float,
+00806:         )
+00807: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,808,assignment,result,,"result = mod.execute_reacquire_recovery(             ""REACQUIRE_OBJECT"",             ctx,             target,         )","00804:             episode_state[""actual_hover""],
+00805:             dtype=float,
+00806:         )
+00807: 
+00808:         result = mod.execute_reacquire_recovery(
+00809:             ""REACQUIRE_OBJECT"",
+00810:             ctx,
+00811:             target,
+00812:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,808,call,,,"mod.execute_reacquire_recovery(             ""REACQUIRE_OBJECT"",             ctx,             target,         )","00804:             episode_state[""actual_hover""],
+00805:             dtype=float,
+00806:         )
+00807: 
+00808:         result = mod.execute_reacquire_recovery(
+00809:             ""REACQUIRE_OBJECT"",
+00810:             ctx,
+00811:             target,
+00812:         )"
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,822,assignment,fault_cleared,1,fault_cleared = int(low_level_success == 1),"00818:     low_level_success = int(
+00819:         error <= args.verify_tolerance
+00820:     )
+00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: "
+experiments\07_live_compound_execution.py,POST_PLAN_TARGET_DISPLACEMENT,execute_credited_action,825,assignment,cleared_failure,0,cleared_failure = active.pop(0),"00821: 
+00822:     fault_cleared = int(low_level_success == 1)
+00823: 
+00824:     if fault_cleared:
+00825:         cleared_failure = active.pop(0)
+00826: 
+00827:         if cleared_failure in {
+00828:             ""POST_PLAN_TARGET_DISPLACEMENT"",
+00829:             ""POST_GRASP_OBJECT_LOSS"","
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,inject_single_cue,203,assignment,"dropped, shift",,"dropped, shift = mod.sample_post_grasp_loss(             ctx[""cell_id""],             rng,             args,         )","00199:             raise RuntimeError(
+00200:                 f""Pre-slip acquisition failed: {acquire_error:.6f}""
+00201:             )
+00202: 
+00203:         dropped, shift = mod.sample_post_grasp_loss(
+00204:             ctx[""cell_id""],
+00205:             rng,
+00206:             args,
+00207:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,inject_single_cue,211,call,,,float(shift),"00207:         )
+00208: 
+00209:         return {
+00210:             ""active_failures"": [failure],
+00211:             ""physical_shift_m"": float(shift),
+00212:             ""actual_hover"": (
+00213:                 np.asarray(dropped, dtype=float)
+00214:                 + np.array([0.0, 0.0, args.hover_height])
+00215:             ),"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,inject_single_cue,220,assignment,"actual_cell, shift",,"actual_cell, shift = mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00216:             ""displacement_kind"": failure,
+00217:         }
+00218: 
+00219:     if failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00220:         actual_cell, shift = mod.sample_target_displacement(
+00221:             ctx[""cell_id""],
+00222:             rng,
+00223:             args,
+00224:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,inject_single_cue,220,call,,,"mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00216:             ""displacement_kind"": failure,
+00217:         }
+00218: 
+00219:     if failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00220:         actual_cell, shift = mod.sample_target_displacement(
+00221:             ctx[""cell_id""],
+00222:             rng,
+00223:             args,
+00224:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,inject_single_cue,228,call,,,float(shift),"00224:         )
+00225: 
+00226:         return {
+00227:             ""active_failures"": [failure],
+00228:             ""physical_shift_m"": float(shift),
+00229:             ""actual_hover"": (
+00230:                 np.asarray(actual_cell, dtype=float)
+00231:                 + np.array([0.0, 0.0, args.hover_height])
+00232:             ),"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,260,assignment,active,,"active = list(first_state[""active_failures""])","00256:     """"""
+00257:     Extend an h1 single-failure state to a two-failure h2 state without
+00258:     resetting the PyBullet world.
+00259:     """"""
+00260:     active = list(first_state[""active_failures""])
+00261:     active.append(second_failure)
+00262: 
+00263:     result = {
+00264:         ""active_failures"": active,"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,263,assignment,result,,"result = {         ""active_failures"": active,         ""physical_shift_m"": float(first_state[""physical_shift_m""]),         ""actual_hover"": np.asarray(             first_state[""actual_hover""],             dtype=float,         ),         ""displacement_kind"": first_state[""displacement_kind""],     }","00259:     """"""
+00260:     active = list(first_state[""active_failures""])
+00261:     active.append(second_failure)
+00262: 
+00263:     result = {
+00264:         ""active_failures"": active,
+00265:         ""physical_shift_m"": float(first_state[""physical_shift_m""]),
+00266:         ""actual_hover"": np.asarray(
+00267:             first_state[""actual_hover""],"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,265,call,,,"float(first_state[""physical_shift_m""])","00261:     active.append(second_failure)
+00262: 
+00263:     result = {
+00264:         ""active_failures"": active,
+00265:         ""physical_shift_m"": float(first_state[""physical_shift_m""]),
+00266:         ""actual_hover"": np.asarray(
+00267:             first_state[""actual_hover""],
+00268:             dtype=float,
+00269:         ),"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,275,call,,,"RuntimeError(                 ""Incompatible displacement-family compound reached unexpectedly.""             )","00271:     }
+00272: 
+00273:     if second_failure == ""POST_GRASP_OBJECT_LOSS"":
+00274:         if result[""displacement_kind""] is not None:
+00275:             raise RuntimeError(
+00276:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00277:             )
+00278: 
+00279:         acquire = mod.v24.execute_cartesian("
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,298,assignment,"dropped, shift",,"dropped, shift = mod.sample_post_grasp_loss(             ctx[""cell_id""],             rng,             args,         )","00294:             raise RuntimeError(
+00295:                 f""Pre-slip acquisition failed: {acquire_error:.6f}""
+00296:             )
+00297: 
+00298:         dropped, shift = mod.sample_post_grasp_loss(
+00299:             ctx[""cell_id""],
+00300:             rng,
+00301:             args,
+00302:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,304,assignment,"result[""physical_shift_m""]",,"result[""physical_shift_m""] = float(shift)","00300:             rng,
+00301:             args,
+00302:         )
+00303: 
+00304:         result[""physical_shift_m""] = float(shift)
+00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,304,call,,,float(shift),"00300:             rng,
+00301:             args,
+00302:         )
+00303: 
+00304:         result[""physical_shift_m""] = float(shift)
+00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,305,assignment,"result[""actual_hover""]",0.0;0.0,"result[""actual_hover""] = (             np.asarray(dropped, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00301:             args,
+00302:         )
+00303: 
+00304:         result[""physical_shift_m""] = float(shift)
+00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )
+00309:         result[""displacement_kind""] = second_failure"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,309,assignment,"result[""displacement_kind""]",,"result[""displacement_kind""] = second_failure","00305:         result[""actual_hover""] = (
+00306:             np.asarray(dropped, dtype=float)
+00307:             + np.array([0.0, 0.0, args.hover_height])
+00308:         )
+00309:         result[""displacement_kind""] = second_failure
+00310: 
+00311:     elif second_failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00312:         if result[""displacement_kind""] is not None:
+00313:             raise RuntimeError("
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,313,call,,,"RuntimeError(                 ""Incompatible displacement-family compound reached unexpectedly.""             )","00309:         result[""displacement_kind""] = second_failure
+00310: 
+00311:     elif second_failure == ""POST_PLAN_TARGET_DISPLACEMENT"":
+00312:         if result[""displacement_kind""] is not None:
+00313:             raise RuntimeError(
+00314:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement("
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,317,assignment,"actual_cell, shift",,"actual_cell, shift = mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00313:             raise RuntimeError(
+00314:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement(
+00318:             ctx[""cell_id""],
+00319:             rng,
+00320:             args,
+00321:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,317,call,,,"mod.sample_target_displacement(             ctx[""cell_id""],             rng,             args,         )","00313:             raise RuntimeError(
+00314:                 ""Incompatible displacement-family compound reached unexpectedly.""
+00315:             )
+00316: 
+00317:         actual_cell, shift = mod.sample_target_displacement(
+00318:             ctx[""cell_id""],
+00319:             rng,
+00320:             args,
+00321:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,323,assignment,"result[""physical_shift_m""]",,"result[""physical_shift_m""] = float(shift)","00319:             rng,
+00320:             args,
+00321:         )
+00322: 
+00323:         result[""physical_shift_m""] = float(shift)
+00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,323,call,,,float(shift),"00319:             rng,
+00320:             args,
+00321:         )
+00322: 
+00323:         result[""physical_shift_m""] = float(shift)
+00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,324,assignment,"result[""actual_hover""]",0.0;0.0,"result[""actual_hover""] = (             np.asarray(actual_cell, dtype=float)             + np.array([0.0, 0.0, args.hover_height])         )","00320:             args,
+00321:         )
+00322: 
+00323:         result[""physical_shift_m""] = float(shift)
+00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )
+00328:         result[""displacement_kind""] = second_failure"
+experiments\09_history_aware_search.py,POST_PLAN_TARGET_DISPLACEMENT,extend_to_compound,328,assignment,"result[""displacement_kind""]",,"result[""displacement_kind""] = second_failure","00324:         result[""actual_hover""] = (
+00325:             np.asarray(actual_cell, dtype=float)
+00326:             + np.array([0.0, 0.0, args.hover_height])
+00327:         )
+00328:         result[""displacement_kind""] = second_failure
+00329: 
+00330:     return result
+00331: 
+00332: "
+experiments\01_kb_retrieval_baseline.py,TRANSIENT_ACTUATOR_JAM,infer_failure_family,202,assignment,mapping,,"mapping = {         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",     }","00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,TRANSIENT_ACTUATOR_JAM,normalized_failure,192,assignment,aliases,,"aliases = {             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",         }","00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"","
+experiments\03b_diagnose_live_result_semantics.py,TRANSIENT_ACTUATOR_JAM,main,36,assignment,jam,,"jam = df.loc[         df[""failure_family""].astype(str).eq(""TRANSIENT_ACTUATOR_JAM"")     ].copy()","00032:     print(""="" * 120)
+00033:     print(f""Input: {CSV}"")
+00034:     print()
+00035: 
+00036:     jam = df.loc[
+00037:         df[""failure_family""].astype(str).eq(""TRANSIENT_ACTUATOR_JAM"")
+00038:     ].copy()
+00039: 
+00040:     if jam.empty:"
+experiments\03b_diagnose_live_result_semantics.py,TRANSIENT_ACTUATOR_JAM,main,44,assignment,g,,"g = jam.loc[jam[""selector""].astype(str).eq(selector)]","00040:     if jam.empty:
+00041:         raise RuntimeError(""No TRANSIENT_ACTUATOR_JAM rows found."")
+00042: 
+00043:     for selector in [""stage1_xgb"", ""kb_nn1"", ""kb_weighted_topk""]:
+00044:         g = jam.loc[jam[""selector""].astype(str).eq(selector)]
+00045:         if g.empty:
+00046:             continue
+00047: 
+00048:         row = g.iloc[0]"
+experiments\03b_diagnose_live_result_semantics.py,TRANSIENT_ACTUATOR_JAM,main,48,assignment,row,0,row = g.iloc[0],"00044:         g = jam.loc[jam[""selector""].astype(str).eq(selector)]
+00045:         if g.empty:
+00046:             continue
+00047: 
+00048:         row = g.iloc[0]
+00049: 
+00050:         print(""-"" * 120)
+00051:         print(f""SELECTOR: {selector}"")
+00052:         print(f""selected_action column: {row.get('selected_action')}"")"
+experiments\03b_diagnose_live_result_semantics.py,TRANSIENT_ACTUATOR_JAM,main,68,assignment,keywords,,"keywords = [             ""action"", ""success"", ""teacher"", ""forced"", ""error"",             ""task"", ""state"", ""failure"", ""local"", ""final"",         ]","00064:             print(raw)
+00065:             continue
+00066: 
+00067:         interesting = {}
+00068:         keywords = [
+00069:             ""action"", ""success"", ""teacher"", ""forced"", ""error"",
+00070:             ""task"", ""state"", ""failure"", ""local"", ""final"",
+00071:         ]
+00072: "
+experiments\03b_diagnose_live_result_semantics.py,TRANSIENT_ACTUATOR_JAM,main,90,assignment,bad,0;1,"bad = jam.loc[         jam[""selection_correct""].eq(0)         & jam[""local_execution_success""].eq(1)     ]","00086:     print(""="" * 120)
+00087:     print(""DIAGNOSTIC CHECK"")
+00088:     print(""="" * 120)
+00089: 
+00090:     bad = jam.loc[
+00091:         jam[""selection_correct""].eq(0)
+00092:         & jam[""local_execution_success""].eq(1)
+00093:     ]
+00094: "
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,394,assignment,active,,"active = list(episode_state[""active_failures""])","00390:     }
+00391: 
+00392: 
+00393: def observe_state(mod, ctx, episode_state, features, args):
+00394:     active = list(episode_state[""active_failures""])
+00395: 
+00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,396,assignment,displacement_active,,"displacement_active = (         episode_state[""displacement_kind""] in active     )","00392: 
+00393: def observe_state(mod, ctx, episode_state, features, args):
+00394:     active = list(episode_state[""active_failures""])
+00395: 
+00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = ("
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,400,assignment,shift,0.0,"shift = (         float(episode_state[""physical_shift_m""])         if displacement_active         else 0.0     )","00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state[""physical_shift_m""])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,401,call,,,"float(episode_state[""physical_shift_m""])","00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state[""physical_shift_m""])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: "
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,406,assignment,no_progress,0,"no_progress = (         int(args.progress_patience)         if ""TRANSIENT_ACTUATOR_JAM"" in active         else 0     )","00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: 
+00406:     no_progress = (
+00407:         int(args.progress_patience)
+00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,412,assignment,state,,"state = mod.build_state(         features,         shift,         no_progress,     )","00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,412,call,,,"mod.build_state(         features,         shift,         no_progress,     )","00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,419,assignment,"state[""ik_failed""]",,"state[""ik_failed""] = float(             ""TRANSIENT_IK_FAILURE"" in active         )","00415:         no_progress,
+00416:     )
+00417: 
+00418:     if ""ik_failed"" in state:
+00419:         state[""ik_failed""] = float(
+00420:             ""TRANSIENT_IK_FAILURE"" in active
+00421:         )
+00422: 
+00423:     if ""no_progress_count"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,427,assignment,"state[""same_action_count""]",0.0,"state[""same_action_count""] = 0.0","00423:     if ""no_progress_count"" in state:
+00424:         state[""no_progress_count""] = float(no_progress)
+00425: 
+00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,430,assignment,"state[""repeated_no_progress_flag""]",,"state[""repeated_no_progress_flag""] = float(             ""TRANSIENT_ACTUATOR_JAM"" in active         )","00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,435,assignment,"state[""last_action_changed_state""]",,"state[""last_action_changed_state""] = float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,435,call,,,"float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state,440,assignment,"state[""state_change_magnitude""]",0.0,"state[""state_change_magnitude""] = (             shift             if ""POST_GRASP_OBJECT_LOSS"" in active             else 0.0         )","00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:
+00440:         state[""state_change_magnitude""] = (
+00441:             shift
+00442:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00443:             else 0.0
+00444:         )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,573,assignment,active,,"active = list(episode_state[""active_failures""])","00569:     )
+00570: 
+00571: 
+00572: def observe_state_without_ctx(mod, episode_state, features, args):
+00573:     active = list(episode_state[""active_failures""])
+00574: 
+00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,575,assignment,displacement_active,,"displacement_active = (         episode_state[""displacement_kind""] in active     )","00571: 
+00572: def observe_state_without_ctx(mod, episode_state, features, args):
+00573:     active = list(episode_state[""active_failures""])
+00574: 
+00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = ("
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,579,assignment,shift,0.0,"shift = (         float(episode_state[""physical_shift_m""])         if displacement_active         else 0.0     )","00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state[""physical_shift_m""])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,580,call,,,"float(episode_state[""physical_shift_m""])","00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state[""physical_shift_m""])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: "
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,585,assignment,no_progress,0,"no_progress = (         int(args.progress_patience)         if ""TRANSIENT_ACTUATOR_JAM"" in active         else 0     )","00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: 
+00585:     no_progress = (
+00586:         int(args.progress_patience)
+00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,591,assignment,state,,"state = mod.build_state(         features,         shift,         no_progress,     )","00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,591,call,,,"mod.build_state(         features,         shift,         no_progress,     )","00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,598,assignment,"state[""ik_failed""]",,"state[""ik_failed""] = float(             ""TRANSIENT_IK_FAILURE"" in active         )","00594:         no_progress,
+00595:     )
+00596: 
+00597:     if ""ik_failed"" in state:
+00598:         state[""ik_failed""] = float(
+00599:             ""TRANSIENT_IK_FAILURE"" in active
+00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,604,assignment,"state[""same_action_count""]",0.0,"state[""same_action_count""] = 0.0","00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )"
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,606,assignment,"state[""repeated_no_progress_flag""]",,"state[""repeated_no_progress_flag""] = float(             ""TRANSIENT_ACTUATOR_JAM"" in active         )","00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float("
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,610,assignment,"state[""last_action_changed_state""]",,"state[""last_action_changed_state""] = float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = ("
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,610,call,,,"float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = ("
+experiments\07_live_compound_execution.py,TRANSIENT_ACTUATOR_JAM,observe_state_without_ctx,614,assignment,"state[""state_change_magnitude""]",0.0,"state[""state_change_magnitude""] = (             shift             if ""POST_GRASP_OBJECT_LOSS"" in active             else 0.0         )","00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = (
+00615:             shift
+00616:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00617:             else 0.0
+00618:         )"
+experiments\01_kb_retrieval_baseline.py,TRANSIENT_IK_FAILURE,infer_failure_family,202,assignment,mapping,,"mapping = {         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"",     }","00198:     return None
+00199: 
+00200: 
+00201: def infer_failure_family(action: str) -> str:
+00202:     mapping = {
+00203:         ""RETRY_MOTION"": ""TRANSIENT_ACTUATOR_JAM"",
+00204:         ""REPLAN_ARM_TO_OBSERVED_OBJECT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00205:         ""RETRY_ARM_IK"": ""TRANSIENT_IK_FAILURE"",
+00206:         ""REACQUIRE_OBJECT"": ""POST_GRASP_OBJECT_LOSS"","
+experiments\02_execution_retrieval_vs_stage1_xgb.py,TRANSIENT_IK_FAILURE,normalized_failure,192,assignment,aliases,,"aliases = {             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",             ""IK_FAILURE"": ""TRANSIENT_IK_FAILURE"",             ""ACTUATOR_JAM"": ""TRANSIENT_ACTUATOR_JAM"",         }","00188: 
+00189: def normalized_failure(value: Any, action: str | None) -> str:
+00190:     if value is not None and not pd.isna(value):
+00191:         s = str(value).strip().upper()
+00192:         aliases = {
+00193:             ""POST_GRASP_OBJECT_LOSS_PROXY"": ""POST_GRASP_OBJECT_LOSS"",
+00194:             ""OBJECT_LOSS"": ""POST_GRASP_OBJECT_LOSS"",
+00195:             ""TARGET_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"",
+00196:             ""POST_PLAN_DISPLACEMENT"": ""POST_PLAN_TARGET_DISPLACEMENT"","
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,394,assignment,active,,"active = list(episode_state[""active_failures""])","00390:     }
+00391: 
+00392: 
+00393: def observe_state(mod, ctx, episode_state, features, args):
+00394:     active = list(episode_state[""active_failures""])
+00395: 
+00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,396,assignment,displacement_active,,"displacement_active = (         episode_state[""displacement_kind""] in active     )","00392: 
+00393: def observe_state(mod, ctx, episode_state, features, args):
+00394:     active = list(episode_state[""active_failures""])
+00395: 
+00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = ("
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,400,assignment,shift,0.0,"shift = (         float(episode_state[""physical_shift_m""])         if displacement_active         else 0.0     )","00396:     displacement_active = (
+00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state[""physical_shift_m""])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,401,call,,,"float(episode_state[""physical_shift_m""])","00397:         episode_state[""displacement_kind""] in active
+00398:     )
+00399: 
+00400:     shift = (
+00401:         float(episode_state[""physical_shift_m""])
+00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: "
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,406,assignment,no_progress,0,"no_progress = (         int(args.progress_patience)         if ""TRANSIENT_ACTUATOR_JAM"" in active         else 0     )","00402:         if displacement_active
+00403:         else 0.0
+00404:     )
+00405: 
+00406:     no_progress = (
+00407:         int(args.progress_patience)
+00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,412,assignment,state,,"state = mod.build_state(         features,         shift,         no_progress,     )","00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,412,call,,,"mod.build_state(         features,         shift,         no_progress,     )","00408:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00409:         else 0
+00410:     )
+00411: 
+00412:     state = mod.build_state(
+00413:         features,
+00414:         shift,
+00415:         no_progress,
+00416:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,419,assignment,"state[""ik_failed""]",,"state[""ik_failed""] = float(             ""TRANSIENT_IK_FAILURE"" in active         )","00415:         no_progress,
+00416:     )
+00417: 
+00418:     if ""ik_failed"" in state:
+00419:         state[""ik_failed""] = float(
+00420:             ""TRANSIENT_IK_FAILURE"" in active
+00421:         )
+00422: 
+00423:     if ""no_progress_count"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,427,assignment,"state[""same_action_count""]",0.0,"state[""same_action_count""] = 0.0","00423:     if ""no_progress_count"" in state:
+00424:         state[""no_progress_count""] = float(no_progress)
+00425: 
+00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,430,assignment,"state[""repeated_no_progress_flag""]",,"state[""repeated_no_progress_flag""] = float(             ""TRANSIENT_ACTUATOR_JAM"" in active         )","00426:     if ""same_action_count"" in state:
+00427:         state[""same_action_count""] = 0.0
+00428: 
+00429:     if ""repeated_no_progress_flag"" in state:
+00430:         state[""repeated_no_progress_flag""] = float(
+00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,435,assignment,"state[""last_action_changed_state""]",,"state[""last_action_changed_state""] = float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,435,call,,,"float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00431:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00432:         )
+00433: 
+00434:     if ""last_action_changed_state"" in state:
+00435:         state[""last_action_changed_state""] = float(
+00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state,440,assignment,"state[""state_change_magnitude""]",0.0,"state[""state_change_magnitude""] = (             shift             if ""POST_GRASP_OBJECT_LOSS"" in active             else 0.0         )","00436:             ""POST_GRASP_OBJECT_LOSS"" in active
+00437:         )
+00438: 
+00439:     if ""state_change_magnitude"" in state:
+00440:         state[""state_change_magnitude""] = (
+00441:             shift
+00442:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00443:             else 0.0
+00444:         )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,573,assignment,active,,"active = list(episode_state[""active_failures""])","00569:     )
+00570: 
+00571: 
+00572: def observe_state_without_ctx(mod, episode_state, features, args):
+00573:     active = list(episode_state[""active_failures""])
+00574: 
+00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,575,assignment,displacement_active,,"displacement_active = (         episode_state[""displacement_kind""] in active     )","00571: 
+00572: def observe_state_without_ctx(mod, episode_state, features, args):
+00573:     active = list(episode_state[""active_failures""])
+00574: 
+00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = ("
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,579,assignment,shift,0.0,"shift = (         float(episode_state[""physical_shift_m""])         if displacement_active         else 0.0     )","00575:     displacement_active = (
+00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state[""physical_shift_m""])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,580,call,,,"float(episode_state[""physical_shift_m""])","00576:         episode_state[""displacement_kind""] in active
+00577:     )
+00578: 
+00579:     shift = (
+00580:         float(episode_state[""physical_shift_m""])
+00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: "
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,585,assignment,no_progress,0,"no_progress = (         int(args.progress_patience)         if ""TRANSIENT_ACTUATOR_JAM"" in active         else 0     )","00581:         if displacement_active
+00582:         else 0.0
+00583:     )
+00584: 
+00585:     no_progress = (
+00586:         int(args.progress_patience)
+00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,591,assignment,state,,"state = mod.build_state(         features,         shift,         no_progress,     )","00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,591,call,,,"mod.build_state(         features,         shift,         no_progress,     )","00587:         if ""TRANSIENT_ACTUATOR_JAM"" in active
+00588:         else 0
+00589:     )
+00590: 
+00591:     state = mod.build_state(
+00592:         features,
+00593:         shift,
+00594:         no_progress,
+00595:     )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,598,assignment,"state[""ik_failed""]",,"state[""ik_failed""] = float(             ""TRANSIENT_IK_FAILURE"" in active         )","00594:         no_progress,
+00595:     )
+00596: 
+00597:     if ""ik_failed"" in state:
+00598:         state[""ik_failed""] = float(
+00599:             ""TRANSIENT_IK_FAILURE"" in active
+00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,604,assignment,"state[""same_action_count""]",0.0,"state[""same_action_count""] = 0.0","00600:         )
+00601:     if ""no_progress_count"" in state:
+00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )"
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,606,assignment,"state[""repeated_no_progress_flag""]",,"state[""repeated_no_progress_flag""] = float(             ""TRANSIENT_ACTUATOR_JAM"" in active         )","00602:         state[""no_progress_count""] = float(no_progress)
+00603:     if ""same_action_count"" in state:
+00604:         state[""same_action_count""] = 0.0
+00605:     if ""repeated_no_progress_flag"" in state:
+00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float("
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,610,assignment,"state[""last_action_changed_state""]",,"state[""last_action_changed_state""] = float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = ("
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,610,call,,,"float(             ""POST_GRASP_OBJECT_LOSS"" in active         )","00606:         state[""repeated_no_progress_flag""] = float(
+00607:             ""TRANSIENT_ACTUATOR_JAM"" in active
+00608:         )
+00609:     if ""last_action_changed_state"" in state:
+00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = ("
+experiments\07_live_compound_execution.py,TRANSIENT_IK_FAILURE,observe_state_without_ctx,614,assignment,"state[""state_change_magnitude""]",0.0,"state[""state_change_magnitude""] = (             shift             if ""POST_GRASP_OBJECT_LOSS"" in active             else 0.0         )","00610:         state[""last_action_changed_state""] = float(
+00611:             ""POST_GRASP_OBJECT_LOSS"" in active
+00612:         )
+00613:     if ""state_change_magnitude"" in state:
+00614:         state[""state_change_magnitude""] = (
+00615:             shift
+00616:             if ""POST_GRASP_OBJECT_LOSS"" in active
+00617:             else 0.0
+00618:         )"

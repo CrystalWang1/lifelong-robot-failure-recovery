@@ -1,0 +1,73 @@
+project:
+  name: robot_recovery_stage2_kb_value_search
+  stage: 2
+  random_seed: 62027
+
+paths:
+  data_dir: data
+  models_dir: models
+  results_dir: results
+
+knowledge_base:
+  backend: csv
+  file: data/validated_recovery_kb.csv
+  require_validated_success: true
+
+retrieval:
+  method: weighted_euclidean
+  top_k_cases: 5
+  top_k_skills: 4
+  normalize_features: true
+  max_distance: null
+
+value_model:
+  enabled: false
+  model_type: logistic_regression
+  model_file: models/recovery_value_model.joblib
+  min_training_rows: 100
+
+search:
+  enabled: false
+  strategy: greedy
+  max_depth: 1
+  beam_width: 4
+  success_threshold: 0.70
+  escalation_threshold: 0.35
+  action_cost: 0.02
+  teacher_cost: 0.20
+
+teacher:
+  enabled: false
+  model: qwen3:8b
+  endpoint: http://127.0.0.1:11434
+  timeout_seconds: 600
+  max_attempts: 2
+
+actions:
+  - REPLAN_BASE_PATH
+  - SEARCH_AND_REOBSERVE
+  - CORRECT_BASE_POSE
+  - REPLAN_ARM_TO_OBSERVED_OBJECT
+  - RETRY_ARM_IK
+  - RETRY_MOTION
+  - REACQUIRE_OBJECT
+
+features:
+  - front_min_clearance_m
+  - front_blockage_fraction
+  - lidar_best_heading_deg
+  - lidar_heading_span_deg
+  - lidar_best_margin_m
+  - lidar_confidence
+  - visibility_fraction
+  - valid_depth_fraction
+  - perception_confidence
+  - estimated_shift_m_filled
+  - shift_measurement_available
+  - observed_base_error_m
+  - ik_failed
+  - no_progress_count
+  - same_action_count
+  - last_action_changed_state
+  - state_change_magnitude
+  - repeated_no_progress_flag

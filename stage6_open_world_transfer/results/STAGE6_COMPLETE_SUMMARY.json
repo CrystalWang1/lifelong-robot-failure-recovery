@@ -1,0 +1,13 @@
+{
+  "status": "STAGE6_COMPLETE_FROZEN",
+  "stage6A": "STAGE6A_COMPLETE_QUALIFIED_NEGATIVE_TRANSFER",
+  "stage6B": "STAGE6B_COMPLETE_PASS_NOVEL_COMPOSITION_ADAPTATION",
+  "stage6C": "STAGE6C_COMPLETE_NULL_TRANSFER_REPRESENTATION_BOUNDARY",
+  "stage6D": "PASS_STAGE6D02_FINAL_PROSPECTIVE_OPEN_WORLD",
+  "stage6D_all_success_criteria_met": true,
+  "overall_final_success": 0.96,
+  "oracle_success": 0.96,
+  "teacher_call_rate": 0.06,
+  "memory_budget": 100,
+  "next_stage": "STAGE7"
+}

@@ -1,0 +1,7 @@
+scene,episodes,object_detection_accuracy,perception_confidence_accuracy,object_shift_accuracy,mean_visibility_fraction,mean_perception_confidence,llm_escalation_rate
+CLEAR,23,1.0,1.0,1.0,0.0,0.0,1.0
+FULL_OCCLUSION,18,1.0,1.0,1.0,0.0,0.0,1.0
+HEAVY_OCCLUSION,19,1.0,1.0,1.0,0.0,0.0,1.0
+PARTIAL_OCCLUSION,24,1.0,1.0,1.0,0.0,0.0,1.0
+SHIFTED_PARTIAL_OCCLUSION,19,1.0,1.0,0.0,0.0,0.0,1.0
+TARGET_SHIFTED,17,1.0,1.0,0.0,0.0,0.0,1.0

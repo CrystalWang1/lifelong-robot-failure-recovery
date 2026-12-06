@@ -1,0 +1,16 @@
+{
+  "merge_counts": {
+    "both": 300,
+    "left_only": 0,
+    "right_only": 0
+  },
+  "feature_audit": {
+    "local.best3.p -> dp_local_best3_p": 0,
+    "local.s2.state_change_magnitude -> dp_local_s2_state_change_magnitude": 0,
+    "local.s2.last_action_changed_state -> dp_local_s2_last_action_changed_state": 0,
+    "local.s2.ik_failed -> dp_local_s2_ik_failed": 0,
+    "local.s2.estimated_shift_m_filled -> dp_local_s2_estimated_shift_m_filled": 0
+  },
+  "first_action_mismatches": 0,
+  "correction_from_03A": "15J_step1 and 15K_v2_step1 are numeric step-outcome indicators, not action labels. Action labels are taken from local.best3.sequence[0:3]."
+}

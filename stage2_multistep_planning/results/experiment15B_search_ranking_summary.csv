@@ -1,0 +1,3 @@
+model,n,oracle_top1_rate,oracle_top3_rate,oracle_top5_rate,oracle_top10_rate,mean_oracle_rank,median_oracle_rank
+original_transition,60,0.08333333333333333,0.36666666666666664,0.45,0.6666666666666666,10.983333333333333,6.0
+rollout_adapted_transition,60,0.3333333333333333,0.7166666666666667,0.8,0.9666666666666667,3.0,2.0

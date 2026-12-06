@@ -1,0 +1,80 @@
+{
+  "experiment": "5A-04B",
+  "purpose": "Determine whether increasing post-grasp slip severity moves decision-time states away from the support of frozen Stage 4 memory.",
+  "stage4_decision_critical_memory_rows": 112,
+  "frozen_features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "raw_snapshot_feature_mapping": {
+    "best3_p": "local.best3.p",
+    "last_action_changed_state": "local.s2.last_action_changed_state",
+    "state_change_magnitude": "local.s2.state_change_magnitude",
+    "ik_failed": "local.s2.ik_failed",
+    "estimated_shift_m_filled": "local.s2.estimated_shift_m_filled"
+  },
+  "regimes": {
+    "moderate_0.13_0.17": {
+      "n": 180,
+      "nearest_distance_mean": 1.2956518891339786,
+      "nearest_distance_median": 1.0583834619578927,
+      "nearest_distance_p95": 2.878439038129357,
+      "nearest_distance_max": 3.220290019621084,
+      "k5_distance_mean": 1.3327088755561596,
+      "vote_confidence_mean": 1.0,
+      "prediction_counts": {
+        "REPLAN": 113,
+        "KEEP": 67
+      }
+    },
+    "strong_0.17_0.21": {
+      "n": 180,
+      "nearest_distance_mean": 1.6424983553283612,
+      "nearest_distance_median": 1.6222305835912787,
+      "nearest_distance_p95": 2.878439038129357,
+      "nearest_distance_max": 3.220290019621084,
+      "k5_distance_mean": 1.6818994547946533,
+      "vote_confidence_mean": 1.0,
+      "prediction_counts": {
+        "REPLAN": 113,
+        "KEEP": 67
+      }
+    }
+  },
+  "historical_feature_support": {
+    "best3_p": {
+      "min": 0.1998942769768457,
+      "max": 0.5885714285714285,
+      "mean": 0.39072517630905573,
+      "sd": 0.13779486096932952
+    },
+    "last_action_changed_state": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.6696428571428571,
+      "sd": 0.472455591261534
+    },
+    "state_change_magnitude": {
+      "min": 0.0,
+      "max": 0.1295407749438308,
+      "mean": 0.07368104010040936,
+      "sd": 0.053032397198097235
+    },
+    "ik_failed": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.7767857142857143,
+      "sd": 0.4182723245108831
+    },
+    "estimated_shift_m_filled": {
+      "min": 0.0,
+      "max": 0.1295407749438308,
+      "mean": 0.07368104010040936,
+      "sd": 0.053032397198097235
+    }
+  },
+  "status": "PASS_SHIFT_GEOMETRY_AUDIT"
+}

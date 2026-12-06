@@ -1,0 +1,67 @@
+{
+  "experiment": "Stage5 5A-11 final continual-learning rule freeze",
+  "created_utc": "2026-10-24T19:10:11.161463+00:00",
+  "status": "FINAL_RULE_FROZEN_BEFORE_PROSPECTIVE_TEST",
+  "development_evidence": {
+    "selected_shift_file": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5A06_selected_confidence_shift.json",
+    "selected_shift_sha256": "d5ca76b3016fc0a41c7c742c8d30547382031403e94a83a89b1b50166eb6abfa",
+    "selected_rule_file": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\config\\experiment5A10_selected_failure_override_rule.json",
+    "selected_rule_sha256": "1669e5d504771f077494a006eca22be4aaadcc91bc2401cb71fc9c84f1e1809f",
+    "development_results_file": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\results\\experiment5A10_failure_override_calibration.csv",
+    "development_results_sha256": "1fa7bf707d9215ecb5a9b624ac538dc4b3ddbb7c8a234c12d0ee173f0895fa2e",
+    "development_seed_bases": [
+      5030027,
+      5130027,
+      5230027
+    ],
+    "development_final_selected_rule": {
+      "best3_p_offset": -0.2,
+      "local_radius": 0.5,
+      "minimum_prior_verified_failures": 3
+    },
+    "development_result": {
+      "frozen_stage4_success": 0.8333333333333334,
+      "continual_rule_success": 0.8944444444444445,
+      "oracle_success": 0.9166666666666666,
+      "gain_vs_stage4_pp": 6.111111111111111,
+      "helpful_overrides": 11,
+      "harmful_overrides": 0
+    }
+  },
+  "frozen_rule": {
+    "selected_observation_shift": {
+      "feature": "best3_p",
+      "offset": -0.2,
+      "transform": "clip(original_best3_p - 0.20, 0, 1)"
+    },
+    "base_physical_regime": {
+      "post_grasp_object_loss_slip_min_m": 0.17,
+      "post_grasp_object_loss_slip_max_m": 0.21
+    },
+    "decision_features": [
+      "best3_p",
+      "last_action_changed_state",
+      "state_change_magnitude",
+      "ik_failed",
+      "estimated_shift_m_filled"
+    ],
+    "stage4_baseline": "frozen Experiment09 observable-only kNN5 memory policy",
+    "continual_override": {
+      "local_distance_space": "frozen Stage4 standardized 5-feature space",
+      "local_radius": 0.5,
+      "minimum_prior_verified_failures": 3,
+      "require_zero_prior_local_successes_for_baseline_action": true,
+      "require_alternate_failures_below_threshold": true,
+      "fallback": "frozen Stage4 decision"
+    },
+    "update_rule": "At episode t, decide using only deployment memories available before t. Execute the selected KEEP/REPLAN action. After outcome verification, append only the executed action and its observed binary success/failure. Never append the unexecuted counterfactual outcome.",
+    "prohibited_information": [
+      "future failures",
+      "full ordered failure sequence as a decision input",
+      "counterfactual outcome of unexecuted action",
+      "future deployment episodes",
+      "final-test outcomes for retuning"
+    ]
+  },
+  "no_more_tuning_rule": "No threshold, radius, observation-shift, feature, fallback, memory-update, or selection-rule changes after any final prospective outcome is viewed."
+}

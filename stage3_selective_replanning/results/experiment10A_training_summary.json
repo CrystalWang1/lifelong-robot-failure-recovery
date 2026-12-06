@@ -1,0 +1,15 @@
+{
+  "training_accuracy_sanity_check": 0.9896907216494846,
+  "training_balanced_accuracy_sanity_check": 0.9901960784313726,
+  "coefficients": {
+    "dp_local_best3_p": -1.8850069384854689,
+    "dp_local_s2_state_change_magnitude": -1.055821904986541,
+    "dp_local_s2_last_action_changed_state": -1.1374854626214919,
+    "dp_local_s2_ik_failed": 0.9667993536436889,
+    "dp_local_s2_estimated_shift_m_filled": -0.447968782080508
+  },
+  "intercept": 0.13919250692827512,
+  "model_sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939",
+  "manifest_sha256": "ca1773422756b6e2795d9d3ff842620b0b12fc6177e01862af58440b6e88ad3d",
+  "next_step": "Run a new untouched prospective seed benchmark using this frozen artifact. Do not refit or tune this model on prospective episodes."
+}

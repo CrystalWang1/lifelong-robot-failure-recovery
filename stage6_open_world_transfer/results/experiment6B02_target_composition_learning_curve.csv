@@ -1,0 +1,7 @@
+exposures_seen,stage4_cumulative_success,cold_stage5_cumulative_success,oracle_cumulative_success,overrides_so_far
+5,0.0,0.0,1.0,0
+10,0.0,0.5,1.0,5
+20,0.0,0.7,1.0,14
+30,0.0,0.8,1.0,24
+40,0.0,0.85,1.0,34
+50,0.0,0.88,1.0,44

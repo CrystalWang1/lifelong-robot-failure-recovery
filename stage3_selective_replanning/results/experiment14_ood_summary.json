@@ -1,0 +1,123 @@
+{
+  "experiment": "Stage 3 Experiment 10B \u2014 prospective frozen-gate validation",
+  "timestamp_utc": "2026-10-19T22:32:37.753590+00:00",
+  "prospective_seed_bases": [
+    1830027,
+    1930027,
+    2030027,
+    2130027,
+    2230027
+  ],
+  "n_episodes": 300,
+  "frozen_model_sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939",
+  "first_action_agreement": 1.0,
+  "results": {
+    "always_keep_success_rate": 0.8133333333333334,
+    "always_replan_success_rate": 0.88,
+    "frozen_gate_success_rate": 0.9966666666666667,
+    "oracle_success_rate": 0.9966666666666667,
+    "gain_vs_keep_pp": 18.333333333333336,
+    "gain_vs_replan_pp": 11.66666666666667,
+    "gap_to_oracle_pp": 0.0,
+    "gate_replan_rate": 0.5433333333333333
+  },
+  "paired_tests": [
+    {
+      "comparison": "frozen_gate_vs_always_keep",
+      "gate_only_success": 55,
+      "baseline_only_success": 0,
+      "discordant_pairs": 55,
+      "exact_two_sided_p": 5.551115123125783e-17
+    },
+    {
+      "comparison": "frozen_gate_vs_always_replan",
+      "gate_only_success": 35,
+      "baseline_only_success": 0,
+      "discordant_pairs": 35,
+      "exact_two_sided_p": 5.820766091346741e-11
+    }
+  ],
+  "per_seed": [
+    {
+      "seed_set": 1,
+      "seed_base": 1830027,
+      "n": 60,
+      "always_keep_success": 0.8166666666666667,
+      "always_replan_success": 0.8833333333333333,
+      "frozen_gate_success": 1.0,
+      "oracle_success": 1.0,
+      "gate_replan_rate": 0.5333333333333333
+    },
+    {
+      "seed_set": 2,
+      "seed_base": 1930027,
+      "n": 60,
+      "always_keep_success": 0.85,
+      "always_replan_success": 0.85,
+      "frozen_gate_success": 1.0,
+      "oracle_success": 1.0,
+      "gate_replan_rate": 0.5166666666666667
+    },
+    {
+      "seed_set": 3,
+      "seed_base": 2030027,
+      "n": 60,
+      "always_keep_success": 0.8166666666666667,
+      "always_replan_success": 0.9,
+      "frozen_gate_success": 0.9833333333333333,
+      "oracle_success": 0.9833333333333333,
+      "gate_replan_rate": 0.5333333333333333
+    },
+    {
+      "seed_set": 4,
+      "seed_base": 2130027,
+      "n": 60,
+      "always_keep_success": 0.7666666666666667,
+      "always_replan_success": 0.85,
+      "frozen_gate_success": 1.0,
+      "oracle_success": 1.0,
+      "gate_replan_rate": 0.5833333333333334
+    },
+    {
+      "seed_set": 5,
+      "seed_base": 2230027,
+      "n": 60,
+      "always_keep_success": 0.8166666666666667,
+      "always_replan_success": 0.9166666666666666,
+      "frozen_gate_success": 1.0,
+      "oracle_success": 1.0,
+      "gate_replan_rate": 0.55
+    }
+  ],
+  "integrity": {
+    "model_frozen_before_test": true,
+    "test_seeds_fixed_before_run": true,
+    "model_retuned_on_test": false,
+    "prospective_rows_used_for_training": false
+  },
+  "experiment14_ood": {
+    "experiment": "Stage 3 Experiment 14 \u2014 OOD slip-severity frozen-gate stress test",
+    "ood_fixed_before_outcomes": true,
+    "failure_family_stressed": "POST_GRASP_OBJECT_LOSS",
+    "in_distribution_slip_range_m": [
+      0.04,
+      0.08
+    ],
+    "ood_slip_range_m": [
+      0.09,
+      0.13
+    ],
+    "range_overlap": false,
+    "ood_seed_bases": [
+      1830027,
+      1930027,
+      2030027,
+      2130027,
+      2230027
+    ],
+    "frozen_gate_modified": false,
+    "stage2_planner_modified": false,
+    "only_private_clone_failure_severity_modified": true,
+    "created_utc": "2026-10-19T22:32:37.788730+00:00"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "experiment": "08A",
+  "title": "Observable-only episodic retrieval with leave-one-seed-base-out validation",
+  "created_at": "2026-10-21T08:25:47",
+  "critical_rows": 112,
+  "seed_bases": [
+    2530027,
+    2630027,
+    2730027,
+    2830027,
+    2930027
+  ],
+  "features": [
+    "dp_local_best3_p",
+    "dp_local_s2_state_change_magnitude",
+    "dp_local_s2_last_action_changed_state",
+    "dp_local_s2_ik_failed",
+    "dp_local_s2_estimated_shift_m_filled"
+  ],
+  "explicitly_excluded_from_retrieval": [
+    "failure1",
+    "failure2",
+    "failure3",
+    "full ordered failure sequence",
+    "future failure identity/order",
+    "oracle outcome"
+  ],
+  "overall": {
+    "1": {
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    },
+    "3": {
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    },
+    "5": {
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    },
+    "7": {
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    },
+    "11": {
+      "coverage": 1.0,
+      "accuracy": 1.0,
+      "balanced_accuracy": 1.0
+    }
+  },
+  "per_fold": {
+    "1": {
+      "2530027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2630027": {
+        "n": 21,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2730027": {
+        "n": 24,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2830027": {
+        "n": 23,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2930027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      }
+    },
+    "3": {
+      "2530027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2630027": {
+        "n": 21,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2730027": {
+        "n": 24,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2830027": {
+        "n": 23,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2930027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      }
+    },
+    "5": {
+      "2530027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2630027": {
+        "n": 21,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2730027": {
+        "n": 24,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2830027": {
+        "n": 23,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2930027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      }
+    },
+    "7": {
+      "2530027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2630027": {
+        "n": 21,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2730027": {
+        "n": 24,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2830027": {
+        "n": 23,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2930027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      }
+    },
+    "11": {
+      "2530027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2630027": {
+        "n": 21,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2730027": {
+        "n": 24,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2830027": {
+        "n": 23,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      },
+      "2930027": {
+        "n": 22,
+        "accuracy": 1.0,
+        "coverage": 1.0
+      }
+    }
+  },
+  "scientific_note": "This audit corrects a leakage risk in Experiment 06/07: the full ordered failure sequence is experimental metadata and should not be assumed observable at the post-Step-1 decision point. This experiment evaluates retrieval using only the five frozen Stage 3 decision features.",
+  "status": "PASS_OBSERVABILITY_SAFE_DIAGNOSTIC"
+}

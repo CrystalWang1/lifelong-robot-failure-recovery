@@ -1,0 +1,3 @@
+policy,episodes,exact_oracle_accuracy,admissible_accuracy,critical_violation_rate,ambiguous_admissible_accuracy,routine_admissible_accuracy,llm_called_subset_admissible_accuracy
+LIGHTWEIGHT,24,0.875,1.0,0.0,1.0,1.0,1.0
+SELECTIVE_LLM,24,0.8333333333333334,0.9583333333333334,0.041666666666666664,0.9411764705882353,1.0,0.875

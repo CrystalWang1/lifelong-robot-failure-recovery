@@ -1,0 +1,2 @@
+round,validated_memory_total,replay_n,replay_agreement,teaching_fit,jam_probe_retention_diagnostic,jam_execution_retention,jam_execution_retry_motion_rate,prior_validated_retention,gate_pass,promoted,candidate_model_path
+1,12,427,1.0,1.0,0.0,1.0,0.0,1.0,1,1,C:\robot_research\pybullet_failure_recover_mir250_ur5\models\research_v26_9_student_round_01.joblib

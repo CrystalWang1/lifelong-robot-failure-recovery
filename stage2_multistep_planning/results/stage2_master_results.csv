@@ -1,0 +1,101 @@
+experiment,condition,metric,value,n,note
+Exp03,kb_nn1,selection_accuracy,0.75,100,Matched new PyBullet execution baseline.
+Exp03,kb_weighted_topk,selection_accuracy,0.75,100,Matched new PyBullet execution baseline.
+Exp03,stage1_xgb,selection_accuracy,1.0,100,Matched new PyBullet execution baseline.
+Exp04,kb_nn1,selection_accuracy,0.75,28,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_weighted_topk,selection_accuracy,0.75,28,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage1_xgb,selection_accuracy,1.0,28,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage2_value,selection_accuracy,1.0,28,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_nn1,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_nn1,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_nn1,selection_accuracy,0.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_nn1,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_weighted_topk,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_weighted_topk,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_weighted_topk,selection_accuracy,0.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,kb_weighted_topk,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage1_xgb,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage1_xgb,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage1_xgb,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage1_xgb,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage2_value,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage2_value,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage2_value,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp04,stage2_value,selection_accuracy,1.0,7,Held-out recovery-value/compatibility evaluation; negatives ontology-derived.
+Exp05,kb_nn1_sequential,exact_sequence_accuracy,0.5,84,"Zero-shot composition benchmark; composability, not search advantage."
+Exp05,kb_weighted_topk_sequential,exact_sequence_accuracy,0.5,84,"Zero-shot composition benchmark; composability, not search advantage."
+Exp05,random_depth2,exact_sequence_accuracy,0.0952380952380952,84,"Zero-shot composition benchmark; composability, not search advantage."
+Exp05,stage1_xgb_sequential,exact_sequence_accuracy,1.0,84,"Zero-shot composition benchmark; composability, not search advantage."
+Exp05,stage2_value_search_depth2,exact_sequence_accuracy,1.0,84,"Zero-shot composition benchmark; composability, not search advantage."
+Exp05,stage2_value_sequential_greedy,exact_sequence_accuracy,1.0,84,"Zero-shot composition benchmark; composability, not search advantage."
+Exp06,kb_nn1_greedy,exact_sequence_accuracy,0.2738095238095238,84,Controlled symbolic transition benchmark.
+Exp06,kb_nn1_greedy,terminal_goal_rate,0.2738095238095238,84,Controlled symbolic transition benchmark.
+Exp06,kb_nn1_greedy,execution_supported_planning_success,0.2738095238095238,84,Controlled symbolic transition benchmark.
+Exp06,kb_weighted_topk_greedy,exact_sequence_accuracy,0.2619047619047619,84,Controlled symbolic transition benchmark.
+Exp06,kb_weighted_topk_greedy,terminal_goal_rate,0.2619047619047619,84,Controlled symbolic transition benchmark.
+Exp06,kb_weighted_topk_greedy,execution_supported_planning_success,0.2619047619047619,84,Controlled symbolic transition benchmark.
+Exp06,random_depth2,exact_sequence_accuracy,0.0119047619047619,84,Controlled symbolic transition benchmark.
+Exp06,random_depth2,terminal_goal_rate,0.0119047619047619,84,Controlled symbolic transition benchmark.
+Exp06,random_depth2,execution_supported_planning_success,0.0119047619047619,84,Controlled symbolic transition benchmark.
+Exp06,stage1_xgb_greedy,exact_sequence_accuracy,0.2857142857142857,84,Controlled symbolic transition benchmark.
+Exp06,stage1_xgb_greedy,terminal_goal_rate,0.2857142857142857,84,Controlled symbolic transition benchmark.
+Exp06,stage1_xgb_greedy,execution_supported_planning_success,0.2857142857142857,84,Controlled symbolic transition benchmark.
+Exp06,stage2_myopic_value_greedy,exact_sequence_accuracy,0.4166666666666667,84,Controlled symbolic transition benchmark.
+Exp06,stage2_myopic_value_greedy,terminal_goal_rate,0.4166666666666667,84,Controlled symbolic transition benchmark.
+Exp06,stage2_myopic_value_greedy,execution_supported_planning_success,0.4166666666666667,84,Controlled symbolic transition benchmark.
+Exp06,stage2_transition_aware_search,exact_sequence_accuracy,1.0,84,Controlled symbolic transition benchmark.
+Exp06,stage2_transition_aware_search,terminal_goal_rate,1.0,84,Controlled symbolic transition benchmark.
+Exp06,stage2_transition_aware_search,execution_supported_planning_success,1.0,84,Controlled symbolic transition benchmark.
+Exp07,kb_nn1_greedy,live_compound_success,0.1,100,Continuous PyBullet compound-recovery execution.
+Exp07,kb_nn1_greedy,step1_clear_rate,0.5,100,Continuous PyBullet compound-recovery execution.
+Exp07,kb_nn1_greedy,step2_clear_rate,0.1,100,Continuous PyBullet compound-recovery execution.
+Exp07,kb_weighted_topk_greedy,live_compound_success,0.1,100,Continuous PyBullet compound-recovery execution.
+Exp07,kb_weighted_topk_greedy,step1_clear_rate,0.5,100,Continuous PyBullet compound-recovery execution.
+Exp07,kb_weighted_topk_greedy,step2_clear_rate,0.1,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage1_xgb_greedy,live_compound_success,0.18,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage1_xgb_greedy,step1_clear_rate,0.48,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage1_xgb_greedy,step2_clear_rate,0.18,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage2_myopic_value_greedy,live_compound_success,0.4,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage2_myopic_value_greedy,step1_clear_rate,0.5,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage2_myopic_value_greedy,step2_clear_rate,0.4,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage2_transition_aware_search,live_compound_success,1.0,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage2_transition_aware_search,step1_clear_rate,1.0,100,Continuous PyBullet compound-recovery execution.
+Exp07,stage2_transition_aware_search,step2_clear_rate,1.0,100,Continuous PyBullet compound-recovery execution.
+Exp08,myopic_value_greedy,live_compound_success,0.4,100,Oracle-order ablation.
+Exp08,myopic_value_greedy,step1_clear_rate,0.5,100,Oracle-order ablation.
+Exp08,myopic_value_greedy,step2_clear_rate,0.4,100,Oracle-order ablation.
+Exp08,observation_only_search,live_compound_success,0.51,100,Oracle-order ablation.
+Exp08,observation_only_search,step1_clear_rate,0.51,100,Oracle-order ablation.
+Exp08,observation_only_search,step2_clear_rate,1.0,100,Oracle-order ablation.
+Exp08,oracle_order_search,live_compound_success,1.0,100,Oracle-order ablation.
+Exp08,oracle_order_search,step1_clear_rate,1.0,100,Oracle-order ablation.
+Exp08,oracle_order_search,step2_clear_rate,1.0,100,Oracle-order ablation.
+Exp09,history_aware_search,live_compound_success,0.8,60,History-aware latent-order estimation.
+Exp09,history_aware_search,step1_clear_rate,1.0,60,History-aware latent-order estimation.
+Exp09,history_aware_search,step2_clear_rate,0.8,60,History-aware latent-order estimation.
+Exp09,myopic_value_greedy,live_compound_success,0.4,60,History-aware latent-order estimation.
+Exp09,myopic_value_greedy,step1_clear_rate,0.5,60,History-aware latent-order estimation.
+Exp09,myopic_value_greedy,step2_clear_rate,0.4,60,History-aware latent-order estimation.
+Exp09,observation_only_search,live_compound_success,0.5166666666666667,60,History-aware latent-order estimation.
+Exp09,observation_only_search,step1_clear_rate,0.5166666666666667,60,History-aware latent-order estimation.
+Exp09,observation_only_search,step2_clear_rate,1.0,60,History-aware latent-order estimation.
+Exp09,oracle_order_search,live_compound_success,1.0,60,History-aware latent-order estimation.
+Exp09,oracle_order_search,step1_clear_rate,1.0,60,History-aware latent-order estimation.
+Exp09,oracle_order_search,step2_clear_rate,1.0,60,History-aware latent-order estimation.
+Exp10,history_aware_adapted_value,live_compound_success,1.0,60,Transition-adapted history-aware recovery.
+Exp10,history_aware_adapted_value,step1_clear_rate,1.0,60,Transition-adapted history-aware recovery.
+Exp10,history_aware_adapted_value,step2_clear_rate,1.0,60,Transition-adapted history-aware recovery.
+Exp10,history_aware_original_value,live_compound_success,0.8,60,Transition-adapted history-aware recovery.
+Exp10,history_aware_original_value,step1_clear_rate,1.0,60,Transition-adapted history-aware recovery.
+Exp10,history_aware_original_value,step2_clear_rate,0.8,60,Transition-adapted history-aware recovery.
+Exp10,myopic_value_greedy,live_compound_success,0.4,60,Transition-adapted history-aware recovery.
+Exp10,myopic_value_greedy,step1_clear_rate,0.5,60,Transition-adapted history-aware recovery.
+Exp10,myopic_value_greedy,step2_clear_rate,0.4,60,Transition-adapted history-aware recovery.
+Exp10,observation_only_search,live_compound_success,0.5166666666666667,60,Transition-adapted history-aware recovery.
+Exp10,observation_only_search,step1_clear_rate,0.5166666666666667,60,Transition-adapted history-aware recovery.
+Exp10,observation_only_search,step2_clear_rate,1.0,60,Transition-adapted history-aware recovery.
+Exp10,oracle_order_search,live_compound_success,1.0,60,Transition-adapted history-aware recovery.
+Exp10,oracle_order_search,step1_clear_rate,1.0,60,Transition-adapted history-aware recovery.
+Exp10,oracle_order_search,step2_clear_rate,1.0,60,Transition-adapted history-aware recovery.
+Exp10,original_value,primitive_retention_accuracy,1.0,28,Replay over previously validated primitive states.
+Exp10,transition_adapted_value,primitive_retention_accuracy,1.0,28,Promotion gate requires 100% primitive replay accuracy.

@@ -1,0 +1,7 @@
+hard_exposures_seen,stage4_cumulative_success,first_cumulative_success,final_cumulative_success,oracle_cumulative_success,teacher_calls
+5,0.0,0.4,1.0,1.0,3
+10,0.0,0.6,1.0,1.0,4
+20,0.0,0.75,1.0,1.0,5
+30,0.0,0.8333333333333334,1.0,1.0,5
+40,0.0,0.85,1.0,1.0,6
+50,0.0,0.88,1.0,1.0,6

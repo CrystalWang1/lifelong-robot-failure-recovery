@@ -1,0 +1,25 @@
+{
+  "experiment": "Stage 3 Experiment 12 \u2014 failure-triple stratified robustness audit",
+  "timestamp_utc": "2026-10-19T20:09:45.583512+00:00",
+  "n_prospective_episodes": 300,
+  "n_unique_failure_triples": 12,
+  "total_gate_errors": 3,
+  "total_oracle_failures": 2,
+  "n_triples_with_any_gate_error": 1,
+  "n_triples_with_any_oracle_failure": 1,
+  "n_clean_triples_no_gate_or_oracle_failure": 11,
+  "worst_triple": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+  "worst_triple_gate_success": 0.8,
+  "problematic_triples": [
+    {
+      "failure_group": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+      "n": 25,
+      "gate_errors": 3,
+      "both_fail": 2,
+      "frozen_gate_success": 0.8,
+      "oracle_success": 0.92,
+      "critical_gate_accuracy": 0.8
+    }
+  ],
+  "interpretation": "This audit is descriptive only. It should be used to characterize structural concentration of failures, not to tune the frozen gate."
+}

@@ -1,0 +1,2 @@
+﻿condition,min_slip,max_slip,n,stage3_success,stage4_fixed_memory_success,oracle_success,headroom_pp,decision_change_rate,mean_nearest_memory_distance,qualifies
+strong_shift,0.17,0.21,180,0.8333333333333334,0.9166666666666666,0.9166666666666666,0.0,0.2222222222222222,1.6424983553283612,False

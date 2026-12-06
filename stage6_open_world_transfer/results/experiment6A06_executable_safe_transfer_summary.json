@@ -1,0 +1,58 @@
+{
+  "experiment": "Stage6 6A-06 executable source-aware safe transfer",
+  "created_utc": "2026-10-27T20:13:40.363099+00:00",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "selected_context": "JAM_FIRST_X3",
+  "status": "SAFE_TRANSFER_RULE_DID_NOT_QUALIFY",
+  "frozen_stage5_parameters_unchanged": {
+    "best3_p_offset": -0.2,
+    "local_radius_standardized": 0.5,
+    "minimum_verified_failures": 3,
+    "memory_budget": 100
+  },
+  "new_stage6_transfer_rule": {
+    "name": "SOURCE_GATED_PRIOR_FAILURES",
+    "rule": "Prior Stage5 failures remain stored but do not count toward the >=3 local verified-failure override trigger. Only verified failures observed in the current Stage6 context count toward that trigger. Prior successes remain usable as conservative evidence that suppresses unsupported overrides."
+  },
+  "results": [
+    {
+      "policy": "COLD_START",
+      "n": 300,
+      "success_rate": 0.93,
+      "stage4_success_rate": 0.8,
+      "oracle_success_rate": 0.95,
+      "overrides": 39
+    },
+    {
+      "policy": "DIRECT_TRANSFER",
+      "n": 300,
+      "success_rate": 0.9233333333333333,
+      "stage4_success_rate": 0.8,
+      "oracle_success_rate": 0.95,
+      "overrides": 42
+    },
+    {
+      "policy": "SAFE_TRANSFER",
+      "n": 300,
+      "success_rate": 0.9233333333333333,
+      "stage4_success_rate": 0.8,
+      "oracle_success_rate": 0.95,
+      "overrides": 42
+    }
+  ],
+  "paired_safe_vs_cold": {
+    "a_only_success": 2,
+    "b_only_success": 0,
+    "discordant_pairs": 2,
+    "mcnemar_exact_two_sided_p": 0.5
+  },
+  "paired_direct_vs_cold": {
+    "a_only_success": 2,
+    "b_only_success": 0,
+    "discordant_pairs": 2,
+    "mcnemar_exact_two_sided_p": 0.5
+  },
+  "selection_criterion": "Safe transfer must have success >= cold start and zero harmful paired outcomes versus cold start.",
+  "safe_transfer_qualifies": false
+}

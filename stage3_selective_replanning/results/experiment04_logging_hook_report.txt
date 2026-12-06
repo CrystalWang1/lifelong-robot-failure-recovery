@@ -1,0 +1,273 @@
+STAGE 3 EXPERIMENT 04 — LOGGING HOOK AUDIT
+==============================================================================
+
+TARGET SCRIPTS
+  C:\robot_research\robot_recovery_stage2_kb_value_search\experiments\15J_direct_sequence_outcome_model.py
+  C:\robot_research\robot_recovery_stage2_kb_value_search\experiments\15K_v2_context_preserving_direct_outcome_replanning.py
+  C:\robot_research\robot_recovery_stage2_kb_value_search\experiments\15L_final_multiseed_robustness_validation.py
+
+TOP CANDIDATE FUNCTIONS / MODULE BLOCKS
+------------------------------------------------------------------------------
+15K_v2_context_preserving_direct_outcome_replanning.py :: main [score=108, decision=12, write=7, identity=6]
+    L259: meta.to_csv(RESULTS/"experiment15K_v2_training_sequence_labels.csv",index=False)
+    L273: sdf.to_csv(RESULTS/"experiment15K_v2_live_steps.csv",index=False)
+    L268: for s in steps: step_rows.append({"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],**s})
+    L272: df.to_csv(RESULTS/"experiment15K_v2_live_episodes.csv",index=False)
+    L274: errs.to_csv(RESULTS/"experiment15K_v2_live_errors.csv",index=False)
+15L_final_multiseed_robustness_validation.py :: main [score=79, decision=1, write=5, identity=18]
+    L449: per_seed.to_csv(per_seed_path, index=False)
+    L431: df.to_csv(detail_path, index=False)
+    L432: errors.to_csv(errors_path, index=False)
+    L450: aggregate.to_csv(aggregate_path, index=False)
+    L451: paired.to_csv(paired_path, index=False)
+15K_v2_context_preserving_direct_outcome_replanning.py :: run_episode [score=59, decision=7, write=4, identity=6]
+    L206: steps.append({"step":1,"horizon":3,"selected_action":a1,"predicted_sequence":"|".join(best3["sequence"]),
+    L215: steps.append({"step":2,"horizon":2,"selected_action":a2,"predicted_sequence":"|".join(best2["sequence"]),
+    L223: steps.append({"step":3,"horizon":1,"selected_action":a3,"predicted_sequence":"|".join(best1["sequence"]),
+    L196: ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+    L217: executed.append(a2)
+15J_direct_sequence_outcome_model.py :: main [score=51, decision=5, write=4, identity=2]
+    L249: train_path=RESULTS/"experiment15J_training_sequence_labels.csv"; meta.to_csv(train_path,index=False)
+    L252: rd.to_csv(rdp,index=False); rs.to_csv(rsp,index=False); re.to_csv(rep,index=False)
+    L256: ld.to_csv(lp,index=False); ls.to_csv(lsp,index=False); le.to_csv(lep,index=False)
+    L260: comp=pd.concat([pg,ph,pi,cur],ignore_index=True,sort=False); cp=RESULTS/"experiment15J_comparison_summary.csv"; comp.to_csv(cp,index=False)
+    L246: joblib.dump({"experiment":"15J","model":model,"horizon":3,"train_seed_base":cli.train_seed_base,
+15L_final_multiseed_robustness_validation.py :: run_all [score=42, decision=0, write=2, identity=16]
+    L244: errors.append(
+    L259: rows.append(
+15K_v2_context_preserving_direct_outcome_replanning.py :: build_h2_h1_training [score=39, decision=3, write=4, identity=5]
+    L149: meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+    L155: meta.append({"horizon":1,"seed":seed,"candidate":"|".join(seq),"label":label})
+    L142: ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+    L148: X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+    L154: X1.append(candidate_sample(bf1,seq,1)); y1.append(label)
+15J_direct_sequence_outcome_model.py :: live_one [score=29, decision=4, write=1, identity=5]
+    L192: clears.append(int(e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a,args)["fault_cleared"]))
+    L188: ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+15J_direct_sequence_outcome_model.py :: eval_rank [score=28, decision=2, write=2, identity=6]
+    L165: rows.append({"selector":"direct_outcome_exp15J","seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+    L170: errs.append({"seed":seed,"error":f"{type(ex).__name__}: {ex}","traceback":traceback.format_exc()})
+    L156: actions=list(base.ACTIONS); rows=[]; errs=[]; total=len(triples)*trials; done=0
+    L162: ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+15J_direct_sequence_outcome_model.py :: build_training_data [score=27, decision=3, write=2, identity=4]
+    L121: X.append(sequence_sample(bf,seq)); y.append(label)
+    L122: meta.append({"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+    L117: ep=base.build_triple_episode(e07,e09,mod,args,M["features"],triple,seed)
+15L_final_multiseed_robustness_validation.py :: <module> [score=27, decision=3, write=0, identity=7]
+    L11: Exp15K-v2: context-preserving direct outcome scoring + VERIFIED REPLANNING
+15K_v2_context_preserving_direct_outcome_replanning.py :: score_sequences [score=17, decision=5, write=0, identity=0]
+    L117: def score_sequences(model,bf,actions,horizon):
+15J_direct_sequence_outcome_model.py :: eval_live [score=11, decision=0, write=1, identity=3]
+    L210: rows.append(live_one(model,base,e07,e09,v4,mod,args,M,triple,seed_base+ti*10000+k))
+15K_v2_context_preserving_direct_outcome_replanning.py :: score_h3_exact_15j [score=11, decision=2, write=1, identity=0]
+    L186: X.append(d)
+15K_v2_context_preserving_direct_outcome_replanning.py :: native_vec [score=10, decision=2, write=0, identity=0]
+    L61: def native_vec(v4,state,fn):
+    L62: return np.asarray([v4.get_feature(state,f,i,fn) for i,f in enumerate(fn)],dtype=float)
+15K_v2_context_preserving_direct_outcome_replanning.py :: load_15j_first_actions [score=10, decision=2, write=0, identity=2]
+    L174: if not {"seed","selected_action1"}.issubset(df.columns): return {}
+    L175: return {int(r.seed):str(r.selected_action1) for r in df.itertuples()}
+
+LIKELY FIELDS SEEN
+------------------------------------------------------------------------------
+  CONTEXT
+  PLAN
+  SEED
+  Seed
+  action
+  context
+  failure1
+  failure2
+  failure3
+  history
+  horizon
+  plan
+  prob
+  seed
+  seed_base
+  seed_set
+  sequence
+  state
+  trial
+
+RECOMMENDED NEXT STEP
+------------------------------------------------------------------------------
+Build a Stage 3-only instrumented rerun. Keep Stage 2 policy logic frozen. Add logging immediately after verified action 1 and before the KEEP/REPLAN branch. Log episode identity, failure order, observed post-action state/history, current remaining plan, candidate replan, plan scores/probabilities/margins if available, and eventual outcomes.
+
+TOP SOURCE CONTEXT
+------------------------------------------------------------------------------
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: main :: L259 (score=11)
+0257:     h1=train_rf(X1,y1,cli.n_estimators,152001)
+0258:     joblib.dump({"experiment":"15K-v2","h3_model_source":"frozen_15J","h3_model":h3,"h2_model":h2,"h1_model":h1},OUT_MODEL)
+0259:     meta.to_csv(RESULTS/"experiment15K_v2_training_sequence_labels.csv",index=False)
+0260: 
+0261:     expected=load_15j_first_actions()
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: main :: L273 (score=11)
+0271:     df=pd.DataFrame(rows); sdf=pd.DataFrame(step_rows); errs=df[~df["run_ok"].eq(1)]
+0272:     df.to_csv(RESULTS/"experiment15K_v2_live_episodes.csv",index=False)
+0273:     sdf.to_csv(RESULTS/"experiment15K_v2_live_steps.csv",index=False)
+0274:     errs.to_csv(RESULTS/"experiment15K_v2_live_errors.csv",index=False)
+0275:     if len(errs):
+
+15J_direct_sequence_outcome_model.py :: main :: L249 (score=11)
+0247:                  "test_seed_base":cli.test_seed_base,"uses_transition_rollout_at_inference":False,
+0248:                  "target":"full_recovery_within_3_actions"},OUT_MODEL)
+0249:     train_path=RESULTS/"experiment15J_training_sequence_labels.csv"; meta.to_csv(train_path,index=False)
+0250:     rd,re=eval_rank(model,base,e07,e09,v4,mod,args,M,triples,cli.test_trials_per_triple,cli.test_seed_base); rs=rank_summary(rd)
+0251:     rdp=RESULTS/"experiment15J_depth3_ranking_detail.csv"; rsp=RESULTS/"experiment15J_depth3_ranking_summary.csv"; rep=RESULTS/"experiment15J_depth3_ranking_errors.csv"
+
+15L_final_multiseed_robustness_validation.py :: main :: L449 (score=10)
+0447:     paired = paired_summary(df)
+0448: 
+0449:     per_seed.to_csv(per_seed_path, index=False)
+0450:     aggregate.to_csv(aggregate_path, index=False)
+0451:     paired.to_csv(paired_path, index=False)
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: build_h2_h1_training :: L149 (score=10)
+0147:                     label=int(tuple(seq)==oracle[1:])
+0148:                     X2.append(candidate_sample(bf2,seq,2)); y2.append(label)
+0149:                     meta.append({"horizon":2,"seed":seed,"candidate":"|".join(seq),"label":label})
+0150:                 s1=copy.deepcopy(exact[(oracle[0],oracle[1])][1])
+0151:                 bf1=base_features_like_15J(v4,ep,M,state_override=s1,executed_prefix=(oracle[0],oracle[1]))
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: build_h2_h1_training :: L155 (score=10)
+0153:                     label=int(tuple(seq)==oracle[2:])
+0154:                     X1.append(candidate_sample(bf1,seq,1)); y1.append(label)
+0155:                     meta.append({"horizon":1,"seed":seed,"candidate":"|".join(seq),"label":label})
+0156:             finally:
+0157:                 e07.safe_disconnect()
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: run_episode :: L206 (score=10)
+0204:         s2=get_exact_next(base,e07,v4,mod,args,M,ep["episode_state"],a1)
+0205:         r1=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a1,args)
+0206:         steps.append({"step":1,"horizon":3,"selected_action":a1,"predicted_sequence":"|".join(best3["sequence"]),
+0207:                       "p":best3["p"],"fault_cleared":int(r1["fault_cleared"])})
+0208:         executed=[a1]
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: run_episode :: L215 (score=10)
+0213:         s1=get_exact_next(base,e07,v4,mod,args,M,ep["episode_state"],a2)
+0214:         r2=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a2,args)
+0215:         steps.append({"step":2,"horizon":2,"selected_action":a2,"predicted_sequence":"|".join(best2["sequence"]),
+0216:                       "p":best2["p"],"fault_cleared":int(r2["fault_cleared"])})
+0217:         executed.append(a2)
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: run_episode :: L223 (score=10)
+0221:         a3=best1["sequence"][0]
+0222:         r3=e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a3,args)
+0223:         steps.append({"step":3,"horizon":1,"selected_action":a3,"predicted_sequence":"|".join(best1["sequence"]),
+0224:                       "p":best1["p"],"fault_cleared":int(r3["fault_cleared"])})
+0225: 
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: main :: L268 (score=10)
+0266:             row,steps=run_episode(h3,h2,h1,base,e07,e09,v4,mod,args,M,triple,seed,expected.get(seed))
+0267:             rows.append(row)
+0268:             for s in steps: step_rows.append({"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],**s})
+0269:             done+=1; print(f"15K-v2 held-out live: {done}/{total}",flush=True)
+0270: 
+
+15J_direct_sequence_outcome_model.py :: live_one :: L192 (score=10)
+0190:         best=ranked[0]; plan=[best["a1"],best["a2"],best["a3"]]; clears=[]
+0191:         for a in plan:
+0192:             clears.append(int(e07.execute_credited_action(mod,ep["ctx"],ep["episode_state"],a,args)["fault_cleared"]))
+0193:         return {"run_ok":1,"error":"","selector":"direct_outcome_exp15J","seed":seed,
+0194:                 "failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+
+15L_final_multiseed_robustness_validation.py :: exact_two_sided_binomial_pvalue :: L144 (score=8)
+0142:         pi = math.comb(n, i) * (p ** i) * ((1 - p) ** (n - i))
+0143:         if pi <= pk + tol:
+0144:             probs.append(pi)
+0145: 
+0146:     return min(1.0, float(sum(probs)))
+
+15L_final_multiseed_robustness_validation.py :: main :: L431 (score=8)
+0429:     paired_path = RESULTS / "experiment15L_multiseed_paired_comparison.csv"
+0430: 
+0431:     df.to_csv(detail_path, index=False)
+0432:     errors.to_csv(errors_path, index=False)
+0433: 
+
+15L_final_multiseed_robustness_validation.py :: main :: L432 (score=8)
+0430: 
+0431:     df.to_csv(detail_path, index=False)
+0432:     errors.to_csv(errors_path, index=False)
+0433: 
+0434:     if len(errors):
+
+15L_final_multiseed_robustness_validation.py :: main :: L450 (score=8)
+0448: 
+0449:     per_seed.to_csv(per_seed_path, index=False)
+0450:     aggregate.to_csv(aggregate_path, index=False)
+0451:     paired.to_csv(paired_path, index=False)
+0452: 
+
+15L_final_multiseed_robustness_validation.py :: main :: L451 (score=8)
+0449:     per_seed.to_csv(per_seed_path, index=False)
+0450:     aggregate.to_csv(aggregate_path, index=False)
+0451:     paired.to_csv(paired_path, index=False)
+0452: 
+0453:     print("\n" + "=" * 150)
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: main :: L272 (score=8)
+0270: 
+0271:     df=pd.DataFrame(rows); sdf=pd.DataFrame(step_rows); errs=df[~df["run_ok"].eq(1)]
+0272:     df.to_csv(RESULTS/"experiment15K_v2_live_episodes.csv",index=False)
+0273:     sdf.to_csv(RESULTS/"experiment15K_v2_live_steps.csv",index=False)
+0274:     errs.to_csv(RESULTS/"experiment15K_v2_live_errors.csv",index=False)
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: main :: L274 (score=8)
+0272:     df.to_csv(RESULTS/"experiment15K_v2_live_episodes.csv",index=False)
+0273:     sdf.to_csv(RESULTS/"experiment15K_v2_live_steps.csv",index=False)
+0274:     errs.to_csv(RESULTS/"experiment15K_v2_live_errors.csv",index=False)
+0275:     if len(errs):
+0276:         print(errs[["seed","error"]].to_string(index=False)); raise RuntimeError("15K-v2 execution errors")
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: main :: L289 (score=8)
+0287:         mean_runtime_s=("runtime_s","mean"),
+0288:     ).reset_index()
+0289:     summary.to_csv(RESULTS/"experiment15K_v2_live_summary.csv",index=False)
+0290: 
+0291:     print("\n"+"="*150); print("EXPERIMENT 15K-v2 SUMMARY"); print("="*150)
+
+15J_direct_sequence_outcome_model.py :: build_training_data :: L121 (score=8)
+0119:                 for seq in seqs:
+0120:                     label=int(tuple(seq)==oracle)
+0121:                     X.append(sequence_sample(bf,seq)); y.append(label)
+0122:                     meta.append({"seed":seed,"failure1":triple[0],"failure2":triple[1],"failure3":triple[2],
+0123:                                  "a1":seq[0],"a2":seq[1],"a3":seq[2],"full_recovery":label})
+
+15J_direct_sequence_outcome_model.py :: main :: L252 (score=8)
+0250:     rd,re=eval_rank(model,base,e07,e09,v4,mod,args,M,triples,cli.test_trials_per_triple,cli.test_seed_base); rs=rank_summary(rd)
+0251:     rdp=RESULTS/"experiment15J_depth3_ranking_detail.csv"; rsp=RESULTS/"experiment15J_depth3_ranking_summary.csv"; rep=RESULTS/"experiment15J_depth3_ranking_errors.csv"
+0252:     rd.to_csv(rdp,index=False); rs.to_csv(rsp,index=False); re.to_csv(rep,index=False)
+0253:     if len(re): raise RuntimeError("15J ranking errors; inspect CSV")
+0254:     ld=eval_live(model,base,e07,e09,v4,mod,args,M,triples,cli.test_trials_per_triple,cli.test_seed_base); le=ld[~ld["run_ok"].eq(1)]; ls=live_summary(ld)
+
+15J_direct_sequence_outcome_model.py :: main :: L256 (score=8)
+0254:     ld=eval_live(model,base,e07,e09,v4,mod,args,M,triples,cli.test_trials_per_triple,cli.test_seed_base); le=ld[~ld["run_ok"].eq(1)]; ls=live_summary(ld)
+0255:     lp=RESULTS/"experiment15J_live_depth3_episodes.csv"; lsp=RESULTS/"experiment15J_live_depth3_summary.csv"; lep=RESULTS/"experiment15J_live_depth3_errors.csv"
+0256:     ld.to_csv(lp,index=False); ls.to_csv(lsp,index=False); le.to_csv(lep,index=False)
+0257:     if len(le): raise RuntimeError("15J live errors; inspect CSV")
+0258:     pg=prior_summary(EXP15G_LIVE_PATH,"15G_open_loop"); ph=prior_summary(EXP15H_LIVE_PATH,"15H_closed_loop"); pi=prior_summary(EXP15I_LIVE_PATH,"15I_history_closed_loop")
+
+15J_direct_sequence_outcome_model.py :: main :: L260 (score=8)
+0258:     pg=prior_summary(EXP15G_LIVE_PATH,"15G_open_loop"); ph=prior_summary(EXP15H_LIVE_PATH,"15H_closed_loop"); pi=prior_summary(EXP15I_LIVE_PATH,"15I_history_closed_loop")
+0259:     cur=ls.copy(); cur["source_experiment"]="15J_direct_outcome"
+0260:     comp=pd.concat([pg,ph,pi,cur],ignore_index=True,sort=False); cp=RESULTS/"experiment15J_comparison_summary.csv"; comp.to_csv(cp,index=False)
+0261:     print("\n"+"="*150); print("EXPERIMENT 15J SUMMARY"); print("="*150)
+0262:     print(f"\n1) TRAINING\ntraining worlds = {len(triples)*cli.train_seeds_per_triple}\nsequence rows = {len(meta)}\npositive rows = {int(y.sum())}\nnegative rows = {int((1-y).sum())}")
+
+15L_final_multiseed_robustness_validation.py :: None :: L11 (score=7)
+0009: 
+0010:     Exp15J   : direct whole-plan outcome scoring, OPEN LOOP
+0011:     Exp15K-v2: context-preserving direct outcome scoring + VERIFIED REPLANNING
+0012: 
+0013: Default design
+
+15K_v2_context_preserving_direct_outcome_replanning.py :: train_rf :: L129 (score=7)
+0127:     m=Pipeline([
+0128:         ("vec",DictVectorizer(sparse=True)),
+0129:         ("rf",RandomForestClassifier(n_estimators=n,random_state=seed,n_jobs=-1,
+0130:                                      class_weight="balanced_subsample",min_samples_leaf=1,max_features="sqrt"))
+0131:     ])

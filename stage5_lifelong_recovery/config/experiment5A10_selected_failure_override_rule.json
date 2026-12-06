@@ -1,0 +1,69 @@
+{
+  "experiment": "Stage5 5A-10 local verified-failure override calibration",
+  "development_only": true,
+  "final_stage5_seeds_used": false,
+  "selected_shift": {
+    "feature": "best3_p",
+    "offset": -0.2
+  },
+  "decision_inputs": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "prohibited_decision_input": "full ordered failure sequence",
+  "local_radius_standardized": 0.5,
+  "candidate_min_verified_failures": [
+    3,
+    2,
+    1
+  ],
+  "update_rule": "Append only executed action and verified binary outcome after each episode.",
+  "override_rule": "Start from frozen Stage4 choice. Switch only when baseline action has at least N prior local verified failures within radius 0.50, zero local verified successes, and alternate action has fewer than N local failures.",
+  "selection_rule": "Choose the most conservative qualifying rule, i.e. largest N.",
+  "selected_min_verified_failures": 3,
+  "results": [
+    {
+      "min_verified_failures": 3,
+      "local_radius_standardized": 0.5,
+      "success_rate": 0.8944444444444445,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "gain_vs_stage4_pp": 6.111111111111112,
+      "gap_to_oracle_pp": 2.2222222222222143,
+      "n_overrides": 11,
+      "helpful_overrides": 11,
+      "harmful_overrides": 0,
+      "qualifies": true
+    },
+    {
+      "min_verified_failures": 2,
+      "local_radius_standardized": 0.5,
+      "success_rate": 0.9,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "gain_vs_stage4_pp": 6.666666666666665,
+      "gap_to_oracle_pp": 1.6666666666666607,
+      "n_overrides": 12,
+      "helpful_overrides": 12,
+      "harmful_overrides": 0,
+      "qualifies": true
+    },
+    {
+      "min_verified_failures": 1,
+      "local_radius_standardized": 0.5,
+      "success_rate": 0.9055555555555556,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "gain_vs_stage4_pp": 7.222222222222219,
+      "gap_to_oracle_pp": 1.1111111111111072,
+      "n_overrides": 13,
+      "helpful_overrides": 13,
+      "harmful_overrides": 0,
+      "qualifies": true
+    }
+  ],
+  "status": "SELECTED_FAILURE_OVERRIDE_RULE"
+}

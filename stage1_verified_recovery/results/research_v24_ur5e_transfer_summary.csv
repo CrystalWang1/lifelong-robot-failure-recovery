@@ -1,0 +1,2 @@
+n,mean_target_shift_m,v22_replan_arm_rate,v22_transfer_success_rate,llm_fallback_rate,llm_success_rate_when_called,overall_verified_success_rate,mean_final_task_error_m
+10,0.08108723839485862,1.0,1.0,0.0,,1.0,0.0035129124521783178

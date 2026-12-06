@@ -1,0 +1,9 @@
+{
+  "experiment": "Stage6 6A-05 selected transfer rule",
+  "status": "STAGE6A_TRANSFER_RULE_SELECTED_DEVELOPMENT",
+  "selected_rule": "SAFE_TRANSFER_CURRENT_FAILURE_TRIGGER",
+  "safe_transfer_qualified": true,
+  "selection_rule": "Select SAFE_TRANSFER only if development success >= cold start and paired harmful outcomes versus cold start = 0. Otherwise select cold start/no prior-memory initialization.",
+  "no_stage5_parameter_retuning": true,
+  "final_stage6_seeds_used": false
+}

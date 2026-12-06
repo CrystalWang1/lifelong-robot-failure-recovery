@@ -1,0 +1,9 @@
+feature_set,model,comparison,a_only_success,b_only_success,discordant_pairs,exact_two_sided_p
+verified_state,logistic,learned_vs_always_keep,47,0,47,1.4210854715202004e-14
+verified_state,logistic,learned_vs_always_replan,46,4,50,4.461782054931973e-10
+verified_state,random_forest,learned_vs_always_keep,47,2,49,4.355626970209414e-12
+verified_state,random_forest,learned_vs_always_replan,44,4,48,1.5138326148189662e-09
+state_plus_plan,logistic,learned_vs_always_keep,48,0,48,7.105427357601002e-15
+state_plus_plan,logistic,learned_vs_always_replan,46,3,49,6.981082378842984e-11
+state_plus_plan,random_forest,learned_vs_always_keep,47,0,47,1.4210854715202004e-14
+state_plus_plan,random_forest,learned_vs_always_replan,46,4,50,4.461782054931973e-10

@@ -1,0 +1,37 @@
+{
+  "experiment": "09",
+  "created_at": "2026-10-21T08:29:33",
+  "status": "FROZEN_BEFORE_NEW_PROSPECTIVE_TEST",
+  "features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "k": 5,
+  "training_rows": 112,
+  "label_counts": {
+    "REPLAN": 62,
+    "KEEP": 50
+  },
+  "excluded_from_training": {
+    "EQUIVALENT": 177,
+    "BOTH_FAIL": 11
+  },
+  "explicitly_not_used": [
+    "failure1",
+    "failure2",
+    "failure3",
+    "failure_sequence",
+    "future failure identity/order",
+    "Experiment 07B prospective outcomes"
+  ],
+  "base_policy": "Frozen Stage 3 gate",
+  "tie_behavior": "FALLBACK_TO_STAGE3_GATE",
+  "memory_source_sha256": "65cb692983b4eef3c8ee8843c66c824d84b6e4613447caa6cf1cafe6b0720c09",
+  "model_path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\models\\experiment09_frozen_observable_knn5.joblib",
+  "model_sha256": "e6ba82b87162fa6e0c302033038a59c312650e613d303e755e02bcf88c6b5efd",
+  "prospective_rule": "At the post-Step-1 decision point, standardize the five frozen Stage 3 observable features using the frozen scaler, retrieve the 5 nearest decision-critical historical episodes, and use inverse-distance weighted voting for KEEP vs REPLAN. If the weighted vote ties, use the unchanged frozen Stage 3 gate.",
+  "no_changes_after_new_test": true
+}

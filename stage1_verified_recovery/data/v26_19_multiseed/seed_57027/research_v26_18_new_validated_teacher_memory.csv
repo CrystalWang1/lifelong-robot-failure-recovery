@@ -1,0 +1,25 @@
+front_min_clearance_m,front_blockage_fraction,lidar_best_heading_deg,lidar_heading_span_deg,lidar_best_margin_m,lidar_confidence,visibility_fraction,valid_depth_fraction,perception_confidence,estimated_shift_m_filled,shift_measurement_available,observed_base_error_m,ik_failed,no_progress_count,same_action_count,last_action_changed_state,state_change_magnitude,repeated_no_progress_flag,round,episode,failure_family,validated_action,physical_shift_m,teacher_latency_s,teacher_numeric_choice,teacher_reason,teacher_raw_response,validated_success
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0600742393261423,1.0,0.0,0.0,0.0,0.0,1.0,0.0600742393261423,0.0,1,1,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.0600742393261423,119.00170330004767,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06674468502807937,1.0,0.0,0.0,0.0,0.0,1.0,0.06674468502807937,0.0,1,2,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.06674468502807937,55.90436350007076,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0515569621649154,1.0,0.0,0.0,0.0,0.0,1.0,0.0515569621649154,0.0,1,3,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.0515569621649154,51.7143210999202,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.04442070954093547,1.0,0.0,0.0,0.0,0.0,1.0,0.04442070954093547,0.0,1,4,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.04442070954093547,69.52088740002364,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06239283771651274,1.0,0.0,0.0,0.0,0.0,1.0,0.06239283771651274,0.0,1,5,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.06239283771651274,63.648597500054166,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07776107217239282,1.0,0.0,0.0,0.0,0.0,1.0,0.07776107217239282,0.0,1,6,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.07776107217239282,50.997309600003064,7,,"ANSWER: 7
+Reacquire the object that was previously grasped but lost.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0684297296257953,1.0,0.0,0.0,0.0,0.0,1.0,0.0684297296257953,0.0,1,7,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.0684297296257953,62.33846669993363,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.04225569049482218,1.0,0.0,0.0,0.0,0.0,1.0,0.04225569049482218,0.0,1,8,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.04225569049482218,75.49662550003268,7,,"ANSWER: 7
+The object was previously grasped but is now lost, so reacquiring the object is the appropriate recovery action.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.05402628010220748,1.0,0.0,0.0,0.0,0.0,1.0,0.05402628010220748,0.0,1,9,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.05402628010220748,60.699349600006826,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07522503405342723,1.0,0.0,0.0,0.0,0.0,1.0,0.07522503405342723,0.0,1,10,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.07522503405342723,133.01350329990964,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.05046953869775816,1.0,0.0,0.0,0.0,0.0,1.0,0.05046953869775816,0.0,1,11,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.05046953869775816,100.98858939995989,7,,"ANSWER: 7
+Reacquire the object that was previously grasped but lost.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07809118677593567,1.0,0.0,0.0,0.0,0.0,1.0,0.07809118677593567,0.0,1,12,POST_GRASP_OBJECT_LOSS,REACQUIRE_OBJECT,0.07809118677593567,100.54676290007774,7,,"ANSWER: 7
+The object was grasped but then lost, so reacquiring the object is the best recovery option.",1

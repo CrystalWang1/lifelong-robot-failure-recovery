@@ -1,0 +1,22 @@
+{
+  "experiment": "Stage 3 Experiment 01 v2",
+  "timestamp_utc": "2026-10-19T17:48:23.218735+00:00",
+  "stage2_root": "C:\\robot_research\\robot_recovery_stage2_kb_value_search",
+  "aggregate_file": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\results\\experiment15L_multiseed_paired_comparison.csv",
+  "aggregate_sha256": "8a19048e3e4fc20f1ace02a2a012acbc49ac022bac2347297f7bbef30bc22f92",
+  "reference_match": true,
+  "csv_files_scanned": 181,
+  "episode_level_candidates_found": 1,
+  "dataset_built": true,
+  "selected_source": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\results\\experiment15L_multiseed_paired_episodes.csv",
+  "selected_source_sha256": "28516ee966eb1a345903aa42f8289267bcb7272432052df42ac4597210f666cd",
+  "oracle_counts": {
+    "n": 300,
+    "both_success": 203,
+    "keep_only": 46,
+    "replan_only": 51,
+    "both_fail": 0
+  },
+  "oracle_dataset": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment01_selective_replanning_oracle.csv",
+  "decision_critical_dataset": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment01_decision_critical_episodes.csv"
+}

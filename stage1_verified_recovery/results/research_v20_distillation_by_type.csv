@@ -1,0 +1,5 @@
+fault_type,n,lightweight_resolution_rate,distilled_outcome_memory_rate,residual_llm_rate,mean_steps
+CROSS_MODAL_DISAGREEMENT,40,1.0,0.0,0.0,1.0
+LIDAR_CONTAMINATION,40,1.0,0.0,0.0,1.075
+RGBD_PHYSICAL_OCCLUSION,40,1.0,0.0,0.0,1.2
+TRANSIENT_ACTUATOR_JAM,40,1.0,0.65,0.0,3.3

@@ -1,0 +1,987 @@
+STAGE 2 EXPERIMENT 03 — MATCHED LIVE EXECUTION BACKEND PROBE
+========================================================================================================================
+Stage 1 root: C:\robot_research\pybullet_failure_recover_mir250_ur5
+Relevant scripts inspected: 21
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=True all_four_failures=True main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|execute_ik_failure_recovery|ik_execution_retention|jam_execution_retention|jam_probe_retention|post_grasp_object_loss_episode|sample_post_grasp_loss|sample_target_displacement|target_displacement_episode|target_displacement_joint_retention|transient_ik_failure_episode
+  state observation: build_state
+  recovery execution: execute_ik_failure_recovery|execute_reacquire_recovery|execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_18_fourth_skill_post_grasp_object_loss.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=True all_four_failures=True main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|execute_ik_failure_recovery|ik_execution_retention|jam_execution_retention|jam_probe_retention|post_grasp_object_loss_episode|sample_post_grasp_loss|sample_target_displacement|target_displacement_episode|target_displacement_joint_retention|transient_ik_failure_episode
+  state observation: build_state
+  recovery execution: execute_ik_failure_recovery|execute_reacquire_recovery|execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_17_multiseed_v26_16_replication.py
+  parse_ok=True pybullet=False lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: 
+  failure generation: 
+  state observation: 
+  recovery execution: 
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_16_invariant_preserving_memory_expansion.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|execute_ik_failure_recovery|jam_execution_retention|jam_probe_retention|sample_target_displacement|target_displacement_episode|target_displacement_joint_retention|transient_ik_failure_episode
+  state observation: build_state
+  recovery execution: execute_ik_failure_recovery|execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v25_multiseed_ur5e_transfer_validation.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: 
+  failure generation: displacement_bin
+  state observation: 
+  recovery execution: 
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v24_ur5e_workcell_transfer.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: setup_workcell
+  failure generation: 
+  state observation: make_v22_feature_state
+  recovery execution: call_llm_recovery|execute_cartesian_target|execute_recovery_action
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v24_ur5e_workcell_transfer_OWN_REPO.py
+  parse_ok=True pybullet=True lab_ur5e=True all_four_actions=False all_four_failures=False main_guard=True
+  world setup: connect_world|spawn_robot
+  failure generation: 
+  state observation: feature_state
+  recovery execution: execute_cartesian|execute_recovery
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_10_joint_retention_gate.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_execution_retention|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_12_second_novel_skill_ik_failure.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|execute_ik_failure_recovery|jam_execution_retention|jam_probe_retention|sample_target_displacement|target_displacement_episode|target_displacement_joint_retention|transient_ik_failure_episode
+  state observation: build_state
+  recovery execution: execute_ik_failure_recovery|execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_13_semantics_preserving_balanced_learning.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|execute_ik_failure_recovery|jam_execution_retention|jam_probe_retention|sample_target_displacement|target_displacement_episode|target_displacement_joint_retention|transient_ik_failure_episode
+  state observation: build_state
+  recovery execution: execute_ik_failure_recovery|execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_14_stored_vs_fresh_jam_diagnostic.py
+  parse_ok=True pybullet=False lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: 
+  failure generation: feature_shift_summary|make_fresh_jam_states
+  state observation: feature_shift_summary|make_fresh_jam_states|numeric_feature_frame
+  recovery execution: 
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_15_memory_safe_per_skill_retention.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|execute_ik_failure_recovery|jam_execution_retention|jam_probe_retention|sample_target_displacement|target_displacement_episode|target_displacement_joint_retention|transient_ik_failure_episode
+  state observation: build_state
+  recovery execution: execute_ik_failure_recovery|execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_1_continual_teacher_student_flywheel.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_2_continual_teacher_student_flywheel.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_3_teacher_execution_diagnostic.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_4_numeric_teacher_diagnostic.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_5_concise_teacher_diagnostic.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_6_answer_first_teacher_diagnostic.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: 
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_7_cumulative_validated_memory.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_9_robust_continual_recovery.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_cumulative_kb|build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_execution_retention|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: balanced_validated_training|load_prior_validated_memory
+
+FILE: C:\robot_research\pybullet_failure_recover_mir250_ur5\experiments\research_v26_continual_teacher_student_flywheel.py
+  parse_ok=True pybullet=True lab_ur5e=False all_four_actions=False all_four_failures=False main_guard=True
+  world setup: build_state|setup_episode
+  failure generation: actuator_jam_episode|choose_failure|jam_probe_retention|sample_target_displacement|target_displacement_episode
+  state observation: build_state
+  recovery execution: execute_shared_action
+  validation: 
+
+========================================================================================================================
+MOST RELEVANT FUNCTION SIGNATURES
+========================================================================================================================
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:691  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:726  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:749  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:757  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:772  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1003  execute_ik_failure_recovery(action, ctx, actual_hover)
+  groups: failure_generation|recovery_execution
+  preview: def execute_ik_failure_recovery(action, ctx, actual_hover): """ Fault-injection semantics for a transient IK-solver failure. The target itself is valid and unchanged, but the previous attempt failed at inverse kinematics. RETRY_ARM_IK explicitly re-invokes the IK/planning path and is allowed to execute. Other recovery actions do not clear the injected IK-failure latch in this episode.
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1036  transient_ik_failure_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def transient_ik_failure_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1254  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1411  sample_post_grasp_loss(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_post_grasp_loss(cell_id, rng, args): """ Move the previously acquired object to a nearby dropped/lost location. This is deliberately a post-acquisition failure: the object had already been reached before the disturbance. The displacement is therefore not treated as an ordinary pre-grasp stale-target event. """
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1453  execute_reacquire_recovery(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_reacquire_recovery(action, ctx, actual_hover): """ Fault-injection semantics for post-grasp object loss. REACQUIRE_OBJECT clears the lost-object condition by moving back to the object's newly observed reacquisition pose. Other ontology actions are intentionally not credited as recovery for this post-grasp failure family. """
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1483  post_grasp_object_loss_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def post_grasp_object_loss_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1748  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): # V26.18 acquisition stream focuses on the fourth genuinely new skill. # Skills 1-3 are protected by memory + held-out execution gates. return "POST_GRASP_OBJECT_LOSS"
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1776  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): """ Load an already execution-validated recovery KB without deleting legacy rows just because a later-added success-status column is missing. Keep a row when: - any available success flag explicitly equals 1, OR - all available success flags are missing/NaN.
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:1917  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.18_CURRENT_RUN" frames.append(n)
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:2100  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ V26.18 invariant-preserving recovery-memory expansion. 1) Equalize base case count across validated recovery skills. 2) Keep each exact validated example. 3) Expand only nuisance dimensions across broad predeclared operating envelopes.
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:2398  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:2427  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:2486  target_displacement_joint_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def target_displacement_joint_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py:2609  ik_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def ik_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:691  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:726  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:749  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:757  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:772  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1003  execute_ik_failure_recovery(action, ctx, actual_hover)
+  groups: failure_generation|recovery_execution
+  preview: def execute_ik_failure_recovery(action, ctx, actual_hover): """ Fault-injection semantics for a transient IK-solver failure. The target itself is valid and unchanged, but the previous attempt failed at inverse kinematics. RETRY_ARM_IK explicitly re-invokes the IK/planning path and is allowed to execute. Other recovery actions do not clear the injected IK-failure latch in this episode.
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1036  transient_ik_failure_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def transient_ik_failure_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1254  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1411  sample_post_grasp_loss(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_post_grasp_loss(cell_id, rng, args): """ Move the previously acquired object to a nearby dropped/lost location. This is deliberately a post-acquisition failure: the object had already been reached before the disturbance. The displacement is therefore not treated as an ordinary pre-grasp stale-target event. """
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1453  execute_reacquire_recovery(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_reacquire_recovery(action, ctx, actual_hover): """ Fault-injection semantics for post-grasp object loss. REACQUIRE_OBJECT clears the lost-object condition by moving back to the object's newly observed reacquisition pose. Other ontology actions are intentionally not credited as recovery for this post-grasp failure family. """
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1483  post_grasp_object_loss_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def post_grasp_object_loss_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1738  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): # V26.18 acquisition stream focuses on the fourth genuinely new skill. # Skills 1-3 are protected by memory + held-out execution gates. return "POST_GRASP_OBJECT_LOSS"
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1766  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): """ Load an already execution-validated recovery KB without deleting legacy rows just because a later-added success-status column is missing. Keep a row when: - any available success flag explicitly equals 1, OR - all available success flags are missing/NaN.
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:1907  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.18_CURRENT_RUN" frames.append(n)
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:2090  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ V26.18 invariant-preserving recovery-memory expansion. 1) Equalize base case count across validated recovery skills. 2) Keep each exact validated example. 3) Expand only nuisance dimensions across broad predeclared operating envelopes.
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:2388  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:2417  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:2476  target_displacement_joint_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def target_displacement_joint_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_18_fourth_skill_post_grasp_object_loss.py:2599  ik_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def ik_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_16_invariant_preserving_memory_expansion.py:642  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_16_invariant_preserving_memory_expansion.py:677  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_16_invariant_preserving_memory_expansion.py:700  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_16_invariant_preserving_memory_expansion.py:708  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_16_invariant_preserving_memory_expansion.py:723  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_16_invariant_preserving_memory_expansion.py:954  execute_ik_failure_recovery(action, ctx, actual_hover)
+  groups: failure_generation|recovery_execution
+  preview: def execute_ik_failure_recovery(action, ctx, actual_hover): """ Fault-injection semantics for a transient IK-solver failure. The target itself is valid and unchanged, but the previous attempt failed at inverse kinematics. RETRY_ARM_IK explicitly re-invokes the IK/planning path and is allowed to execute. Other recovery actions do not clear the injected IK-failure latch in this episode.
+
+research_v26_16_invariant_preserving_memory_expansion.py:987  transient_ik_failure_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def transient_ik_failure_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_16_invariant_preserving_memory_expansion.py:1205  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_16_invariant_preserving_memory_expansion.py:1361  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): # V26.16 acquisition stream focuses on one genuinely new failure family. # Old skills are tested separately through held-out promotion gates. return "TRANSIENT_IK_FAILURE"
+
+research_v26_16_invariant_preserving_memory_expansion.py:1389  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): """ Load an already execution-validated recovery KB without deleting legacy rows just because a later-added success-status column is missing. Keep a row when: - any available success flag explicitly equals 1, OR - all available success flags are missing/NaN.
+
+research_v26_16_invariant_preserving_memory_expansion.py:1511  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.16_CURRENT_RUN" frames.append(n)
+
+research_v26_16_invariant_preserving_memory_expansion.py:1694  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ V26.16 invariant-preserving recovery-memory expansion. 1) Equalize base case count across validated recovery skills. 2) Keep each exact validated example. 3) Expand only nuisance dimensions across broad predeclared operating envelopes.
+
+research_v26_16_invariant_preserving_memory_expansion.py:1992  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_16_invariant_preserving_memory_expansion.py:2021  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_16_invariant_preserving_memory_expansion.py:2080  target_displacement_joint_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def target_displacement_joint_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v25_multiseed_ur5e_transfer_validation.py:191  displacement_bin(x)
+  groups: failure_generation
+  preview: def displacement_bin(x): if x < 0.08: return "SMALL_5_TO_8_CM" if x < 0.11: return "MEDIUM_8_TO_11_CM" return "LARGE_11_TO_14_CM"
+
+research_v24_ur5e_workcell_transfer.py:238  setup_workcell(gui)
+  groups: world_setup
+  preview: def setup_workcell(gui): env = WorkcellEnvironment(gui=gui) scene = SceneBuilder(table_base=(0.6, 0.0, 0.0)) # Cell 1 location from Kristen's baseline. cell_id, cell_pos = scene.spawn_battery_cell( [0.40, 0.20], color=(0.1, 0.8, 0.2),
+
+research_v24_ur5e_workcell_transfer.py:323  execute_cartesian_target(robot, planner, target_pos, target_quat, path_step_label)
+  groups: recovery_execution
+  preview: def execute_cartesian_target( robot, planner, target_pos, target_quat, path_step_label="", ): """
+
+research_v24_ur5e_workcell_transfer.py:365  make_v22_feature_state(features, physical_shift_m, no_progress_count, state_change_magnitude)
+  groups: state_observation
+  preview: def make_v22_feature_state( features, physical_shift_m, no_progress_count, state_change_magnitude, ): """ Translate the lab workcell observation into the same structured feature
+
+research_v24_ur5e_workcell_transfer.py:441  call_llm_recovery(args, physical_shift_m, no_progress_count, previous_action)
+  groups: recovery_execution
+  preview: def call_llm_recovery( args, physical_shift_m, no_progress_count, previous_action, ): prompt = f"""You are the exception-recovery reasoner for a UR5e robot.
+
+research_v24_ur5e_workcell_transfer.py:560  execute_recovery_action(action, robot, planner, target_quat, planned_hover, actual_hover)
+  groups: recovery_execution
+  preview: def execute_recovery_action( action, robot, planner, target_quat, planned_hover, actual_hover, ):
+
+research_v24_ur5e_workcell_transfer_OWN_REPO.py:114  connect_world(gui)
+  groups: world_setup
+  preview: def connect_world(gui): p.connect(p.GUI if gui else p.DIRECT) p.setAdditionalSearchPath(pybullet_data.getDataPath()) p.resetSimulation() p.setGravity(0, 0, -9.81) p.setTimeStep(1 / 240) p.loadURDF("plane.urdf")
+
+research_v24_ur5e_workcell_transfer_OWN_REPO.py:160  spawn_robot(table_top_z)
+  groups: world_setup
+  preview: def spawn_robot(table_top_z): if not URDF_PATH.exists(): raise FileNotFoundError(f"Missing vendored URDF: {URDF_PATH}") # Preserve the URDF's relative ../meshes/... structure. p.setAdditionalSearchPath(str(URDF_PATH.parent)) p.setAdditionalSearchPath(str(ASSET_ROOT / "robots")) p.setAdditionalSearchPath(str(ASSET_ROOT))
+
+research_v24_ur5e_workcell_transfer_OWN_REPO.py:237  execute_cartesian(robot, planner, target_pos, target_quat)
+  groups: recovery_execution
+  preview: def execute_cartesian(robot, planner, target_pos, target_quat): start_tcp, _ = get_tcp(robot) dense = planner.generate_dense_path( [tuple(start_tcp), tuple(np.asarray(target_pos, dtype=float))] ) reached = False pe = np.nan
+
+research_v24_ur5e_workcell_transfer_OWN_REPO.py:267  feature_state(features, shift_m, no_progress_count)
+  groups: state_observation
+  preview: def feature_state(features, shift_m, no_progress_count): s = { "front_min_clearance_m": 2.5, "front_blockage_fraction": 0.0, "lidar_best_heading_deg": 0.0, "lidar_heading_span_deg": 180.0, "lidar_best_margin_m": 1.85, "lidar_confidence": 1.0,
+
+research_v24_ur5e_workcell_transfer_OWN_REPO.py:378  execute_recovery(action, robot, planner, quat, stale_hover, actual_hover)
+  groups: recovery_execution
+  preview: def execute_recovery(action, robot, planner, quat, stale_hover, actual_hover): if action == "REPLAN_ARM_TO_OBSERVED_OBJECT": move = execute_cartesian(robot, planner, actual_hover, quat) elif action in ("RETRY_MOTION", "RETRY_ARM_IK"): move = execute_cartesian(robot, planner, stale_hover, quat) else: tcp, _ = get_tcp(robot) move = {
+
+research_v26_10_joint_retention_gate.py:581  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_10_joint_retention_gate.py:616  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_10_joint_retention_gate.py:639  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_10_joint_retention_gate.py:647  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_10_joint_retention_gate.py:662  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_10_joint_retention_gate.py:892  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_10_joint_retention_gate.py:1048  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_10_joint_retention_gate.py:1076  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): path = Path(path) if not path.exists(): raise FileNotFoundError( f"Prior validated-memory file not found: {path}\n" "V26.10 requires real execution-validated prior recovery cases." ) raw = pd.read_csv(path)
+
+research_v26_10_joint_retention_gate.py:1121  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.10_CURRENT_RUN" frames.append(n)
+
+research_v26_10_joint_retention_gate.py:1140  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ Equalize effective mass across validated recovery skills before augmentation. This is the anti-forgetting mechanism for the adaptive student. """ groups = list(kb.groupby("validated_action")) target_n = max(len(g) for _, g in groups) pieces = []
+
+research_v26_10_joint_retention_gate.py:1290  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_10_joint_retention_gate.py:1319  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_12_second_novel_skill_ik_failure.py:596  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_12_second_novel_skill_ik_failure.py:631  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_12_second_novel_skill_ik_failure.py:654  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_12_second_novel_skill_ik_failure.py:662  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_12_second_novel_skill_ik_failure.py:677  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_12_second_novel_skill_ik_failure.py:908  execute_ik_failure_recovery(action, ctx, actual_hover)
+  groups: failure_generation|recovery_execution
+  preview: def execute_ik_failure_recovery(action, ctx, actual_hover): """ Fault-injection semantics for a transient IK-solver failure. The target itself is valid and unchanged, but the previous attempt failed at inverse kinematics. RETRY_ARM_IK explicitly re-invokes the IK/planning path and is allowed to execute. Other recovery actions do not clear the injected IK-failure latch in this episode.
+
+research_v26_12_second_novel_skill_ik_failure.py:941  transient_ik_failure_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def transient_ik_failure_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_12_second_novel_skill_ik_failure.py:1159  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_12_second_novel_skill_ik_failure.py:1315  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): # V26.12 acquisition stream focuses on one genuinely new failure family. # Old skills are tested separately through held-out promotion gates. return "TRANSIENT_IK_FAILURE"
+
+research_v26_12_second_novel_skill_ik_failure.py:1343  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): path = Path(path) if not path.exists(): raise FileNotFoundError( f"Prior validated-memory file not found: {path}\n" "V26.12 requires real execution-validated prior recovery cases." ) raw = pd.read_csv(path)
+
+research_v26_12_second_novel_skill_ik_failure.py:1388  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.12_CURRENT_RUN" frames.append(n)
+
+research_v26_12_second_novel_skill_ik_failure.py:1407  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ Equalize effective mass across validated recovery skills before augmentation. This is the anti-forgetting mechanism for the adaptive student. """ groups = list(kb.groupby("validated_action")) target_n = max(len(g) for _, g in groups) pieces = []
+
+research_v26_12_second_novel_skill_ik_failure.py:1557  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_12_second_novel_skill_ik_failure.py:1586  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_12_second_novel_skill_ik_failure.py:1645  target_displacement_joint_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def target_displacement_joint_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_13_semantics_preserving_balanced_learning.py:597  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_13_semantics_preserving_balanced_learning.py:632  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_13_semantics_preserving_balanced_learning.py:655  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_13_semantics_preserving_balanced_learning.py:663  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_13_semantics_preserving_balanced_learning.py:678  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_13_semantics_preserving_balanced_learning.py:909  execute_ik_failure_recovery(action, ctx, actual_hover)
+  groups: failure_generation|recovery_execution
+  preview: def execute_ik_failure_recovery(action, ctx, actual_hover): """ Fault-injection semantics for a transient IK-solver failure. The target itself is valid and unchanged, but the previous attempt failed at inverse kinematics. RETRY_ARM_IK explicitly re-invokes the IK/planning path and is allowed to execute. Other recovery actions do not clear the injected IK-failure latch in this episode.
+
+research_v26_13_semantics_preserving_balanced_learning.py:942  transient_ik_failure_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def transient_ik_failure_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_13_semantics_preserving_balanced_learning.py:1160  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_13_semantics_preserving_balanced_learning.py:1316  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): # V26.13 acquisition stream focuses on one genuinely new failure family. # Old skills are tested separately through held-out promotion gates. return "TRANSIENT_IK_FAILURE"
+
+research_v26_13_semantics_preserving_balanced_learning.py:1344  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): path = Path(path) if not path.exists(): raise FileNotFoundError( f"Prior validated-memory file not found: {path}\n" "V26.13 requires real execution-validated prior recovery cases." ) raw = pd.read_csv(path)
+
+research_v26_13_semantics_preserving_balanced_learning.py:1389  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.13_CURRENT_RUN" frames.append(n)
+
+research_v26_13_semantics_preserving_balanced_learning.py:1459  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ V26.13 semantics-preserving balanced validated-memory training. Step 1: balance every validated recovery skill to the same base count. Step 2: keep every original balanced row exactly. Step 3: create local augmentation that changes ONLY benign sensor-quality variables and preserves recovery-defining causal/history features.
+
+research_v26_13_semantics_preserving_balanced_learning.py:1728  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_13_semantics_preserving_balanced_learning.py:1757  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_13_semantics_preserving_balanced_learning.py:1816  target_displacement_joint_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def target_displacement_joint_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_14_stored_vs_fresh_jam_diagnostic.py:144  numeric_feature_frame(df, features, defaults)
+  groups: state_observation
+  preview: def numeric_feature_frame(df, features, defaults): out = pd.DataFrame(index=df.index) for f in features: if f in df.columns: out[f] = pd.to_numeric(df[f], errors="coerce").fillna( defaults.get(f, 0.0) ) else:
+
+research_v26_14_stored_vs_fresh_jam_diagnostic.py:156  make_fresh_jam_states(v24, features, defaults, n, patience)
+  groups: failure_generation|state_observation
+  preview: def make_fresh_jam_states(v24, features, defaults, n, patience): state = v24.feature_state( features, 0.0, int(patience), ) base = { f: float(state.get(f, defaults.get(f, 0.0)))
+
+research_v26_14_stored_vs_fresh_jam_diagnostic.py:177  feature_shift_summary(stored_jam, fresh_jam, ik_rows, features)
+  groups: failure_generation|state_observation
+  preview: def feature_shift_summary(stored_jam, fresh_jam, ik_rows, features): records = [] for f in features: a = stored_jam[f].astype(float) b = fresh_jam[f].astype(float) c = ik_rows[f].astype(float) if len(ik_rows) else pd.Series(dtype=float)
+
+research_v26_15_memory_safe_per_skill_retention.py:609  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_15_memory_safe_per_skill_retention.py:644  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_15_memory_safe_per_skill_retention.py:667  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_15_memory_safe_per_skill_retention.py:675  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_15_memory_safe_per_skill_retention.py:690  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_15_memory_safe_per_skill_retention.py:921  execute_ik_failure_recovery(action, ctx, actual_hover)
+  groups: failure_generation|recovery_execution
+  preview: def execute_ik_failure_recovery(action, ctx, actual_hover): """ Fault-injection semantics for a transient IK-solver failure. The target itself is valid and unchanged, but the previous attempt failed at inverse kinematics. RETRY_ARM_IK explicitly re-invokes the IK/planning path and is allowed to execute. Other recovery actions do not clear the injected IK-failure latch in this episode.
+
+research_v26_15_memory_safe_per_skill_retention.py:954  transient_ik_failure_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def transient_ik_failure_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_15_memory_safe_per_skill_retention.py:1172  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_15_memory_safe_per_skill_retention.py:1328  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): # V26.15 acquisition stream focuses on one genuinely new failure family. # Old skills are tested separately through held-out promotion gates. return "TRANSIENT_IK_FAILURE"
+
+research_v26_15_memory_safe_per_skill_retention.py:1356  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): """ Load an already execution-validated recovery KB without deleting legacy rows just because a later-added success-status column is missing. Keep a row when: - any available success flag explicitly equals 1, OR - all available success flags are missing/NaN.
+
+research_v26_15_memory_safe_per_skill_retention.py:1478  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.15_CURRENT_RUN" frames.append(n)
+
+research_v26_15_memory_safe_per_skill_retention.py:1548  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ V26.15 semantics-preserving balanced validated-memory training. Step 1: balance every validated recovery skill to the same base count. Step 2: keep every original balanced row exactly. Step 3: create local augmentation that changes ONLY benign sensor-quality variables and preserves recovery-defining causal/history features.
+
+research_v26_15_memory_safe_per_skill_retention.py:1817  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_15_memory_safe_per_skill_retention.py:1846  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_15_memory_safe_per_skill_retention.py:1905  target_displacement_joint_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def target_displacement_joint_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_1_continual_teacher_student_flywheel.py:396  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_1_continual_teacher_student_flywheel.py:431  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_1_continual_teacher_student_flywheel.py:454  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_1_continual_teacher_student_flywheel.py:462  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_1_continual_teacher_student_flywheel.py:477  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_1_continual_teacher_student_flywheel.py:655  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_1_continual_teacher_student_flywheel.py:797  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_1_continual_teacher_student_flywheel.py:917  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_2_continual_teacher_student_flywheel.py:432  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_2_continual_teacher_student_flywheel.py:467  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_2_continual_teacher_student_flywheel.py:490  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_2_continual_teacher_student_flywheel.py:498  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_2_continual_teacher_student_flywheel.py:513  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_2_continual_teacher_student_flywheel.py:695  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_2_continual_teacher_student_flywheel.py:841  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_2_continual_teacher_student_flywheel.py:961  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_3_teacher_execution_diagnostic.py:432  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_3_teacher_execution_diagnostic.py:467  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_3_teacher_execution_diagnostic.py:490  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_3_teacher_execution_diagnostic.py:498  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_3_teacher_execution_diagnostic.py:513  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_3_teacher_execution_diagnostic.py:733  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_3_teacher_execution_diagnostic.py:879  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_3_teacher_execution_diagnostic.py:999  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_4_numeric_teacher_diagnostic.py:445  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_4_numeric_teacher_diagnostic.py:480  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_4_numeric_teacher_diagnostic.py:503  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_4_numeric_teacher_diagnostic.py:511  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_4_numeric_teacher_diagnostic.py:526  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_4_numeric_teacher_diagnostic.py:750  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_4_numeric_teacher_diagnostic.py:900  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_4_numeric_teacher_diagnostic.py:1020  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_5_concise_teacher_diagnostic.py:486  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_5_concise_teacher_diagnostic.py:521  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_5_concise_teacher_diagnostic.py:544  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_5_concise_teacher_diagnostic.py:552  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_5_concise_teacher_diagnostic.py:567  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_5_concise_teacher_diagnostic.py:791  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_5_concise_teacher_diagnostic.py:941  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_5_concise_teacher_diagnostic.py:1061  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_6_answer_first_teacher_diagnostic.py:507  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_6_answer_first_teacher_diagnostic.py:542  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_6_answer_first_teacher_diagnostic.py:565  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_6_answer_first_teacher_diagnostic.py:573  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_6_answer_first_teacher_diagnostic.py:588  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_6_answer_first_teacher_diagnostic.py:812  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_6_answer_first_teacher_diagnostic.py:962  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_6_answer_first_teacher_diagnostic.py:1082  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_7_cumulative_validated_memory.py:520  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_7_cumulative_validated_memory.py:555  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_7_cumulative_validated_memory.py:578  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_7_cumulative_validated_memory.py:586  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_7_cumulative_validated_memory.py:601  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_7_cumulative_validated_memory.py:825  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_7_cumulative_validated_memory.py:975  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_7_cumulative_validated_memory.py:1003  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): path = Path(path) if not path.exists(): raise FileNotFoundError( f"Prior validated-memory file not found: {path}\n" "V26.7 requires real execution-validated prior recovery cases." ) raw = pd.read_csv(path)
+
+research_v26_7_cumulative_validated_memory.py:1048  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.7_CURRENT_RUN" frames.append(n)
+
+research_v26_7_cumulative_validated_memory.py:1067  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ Equalize effective mass across validated recovery skills before augmentation. This is the anti-forgetting mechanism for the adaptive student. """ groups = list(kb.groupby("validated_action")) target_n = max(len(g) for _, g in groups) pieces = []
+
+research_v26_7_cumulative_validated_memory.py:1217  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_9_robust_continual_recovery.py:578  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_9_robust_continual_recovery.py:613  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_9_robust_continual_recovery.py:636  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_9_robust_continual_recovery.py:644  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_9_robust_continual_recovery.py:659  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_9_robust_continual_recovery.py:889  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_9_robust_continual_recovery.py:1045  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_9_robust_continual_recovery.py:1073  load_prior_validated_memory(path, features, min_per_skill)
+  groups: validation
+  preview: def load_prior_validated_memory(path, features, min_per_skill): path = Path(path) if not path.exists(): raise FileNotFoundError( f"Prior validated-memory file not found: {path}\n" "V26.9 requires real execution-validated prior recovery cases." ) raw = pd.read_csv(path)
+
+research_v26_9_robust_continual_recovery.py:1118  build_cumulative_kb(prior_memory, new_memory, features)
+  groups: world_setup
+  preview: def build_cumulative_kb(prior_memory, new_memory, features): frames = [prior_memory.copy()] if len(new_memory): n = new_memory.copy() n["memory_source"] = "NEW_TEACHER_EXECUTION_VALIDATED" n["source_file"] = "V26.9_CURRENT_RUN" frames.append(n)
+
+research_v26_9_robust_continual_recovery.py:1137  balanced_validated_training(kb, replay, features, action_map, rng, args)
+  groups: validation
+  preview: def balanced_validated_training(kb, replay, features, action_map, rng, args): """ Equalize effective mass across validated recovery skills before augmentation. This is the anti-forgetting mechanism for the adaptive student. """ groups = list(kb.groupby("validated_action")) target_n = max(len(g) for _, g in groups) pieces = []
+
+research_v26_9_robust_continual_recovery.py:1287  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):
+
+research_v26_9_robust_continual_recovery.py:1316  jam_execution_retention(candidate, features, inv, args, seed, round_id)
+  groups: failure_generation
+  preview: def jam_execution_retention( candidate, features, inv, args, seed, round_id, ):
+
+research_v26_continual_teacher_student_flywheel.py:387  sample_target_displacement(cell_id, rng, args)
+  groups: failure_generation
+  preview: def sample_target_displacement(cell_id, rng, args): old_pos, old_orn = p.getBasePositionAndOrientation(cell_id) old_pos = np.asarray(old_pos, dtype=float) for _ in range(100): radius = float( rng.uniform(args.min_displacement, args.max_displacement) )
+
+research_v26_continual_teacher_student_flywheel.py:422  setup_episode(args)
+  groups: world_setup
+  preview: def setup_episode(args): _, table_top_z = v24.connect_world(args.gui) cell_id, initial_cell = v24.spawn_cell(table_top_z) robot = v24.spawn_robot(table_top_z) planner = v24.CartesianPathPlanner(path_step=args.path_step) _, quat = v24.get_tcp(robot)
+
+research_v26_continual_teacher_student_flywheel.py:445  build_state(features, shift_m, no_progress_count)
+  groups: world_setup|state_observation
+  preview: def build_state(features, shift_m, no_progress_count): return v24.feature_state( features, shift_m, no_progress_count, )
+
+research_v26_continual_teacher_student_flywheel.py:453  execute_shared_action(action, ctx, actual_hover)
+  groups: recovery_execution
+  preview: def execute_shared_action( action, ctx, actual_hover, ): return v24.execute_recovery( action, ctx["robot"],
+
+research_v26_continual_teacher_student_flywheel.py:468  target_displacement_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def target_displacement_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_continual_teacher_student_flywheel.py:643  actuator_jam_episode(round_id, episode_id, rng, args, model, features, inv)
+  groups: failure_generation
+  preview: def actuator_jam_episode( round_id, episode_id, rng, args, model, features, inv,
+
+research_v26_continual_teacher_student_flywheel.py:782  choose_failure(rng, args)
+  groups: failure_generation
+  preview: def choose_failure(rng, args): if rng.random() < args.target_fraction: return "POST_PLAN_TARGET_DISPLACEMENT" return "TRANSIENT_ACTUATOR_JAM"
+
+research_v26_continual_teacher_student_flywheel.py:902  jam_probe_retention(candidate, features, inv, n)
+  groups: failure_generation
+  preview: def jam_probe_retention(candidate, features, inv, n=40): """ Lightweight retention probe. Physical jam retention is also measured in the next stream rounds, but this gate prevents obviously destructive promotion. """ correct = 0 for i in range(n):

@@ -1,0 +1,76 @@
+{
+  "experiment": "Stage 3 Experiment 10B \u2014 prospective frozen-gate validation",
+  "timestamp_utc": "2026-10-24T16:17:47.233500+00:00",
+  "prospective_seed_bases": [
+    5030027,
+    5130027,
+    5230027
+  ],
+  "n_episodes": 300,
+  "frozen_model_sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939",
+  "first_action_agreement": 1.0,
+  "results": {
+    "always_keep_success_rate": 0.7388888888888889,
+    "always_replan_success_rate": 0.75,
+    "frozen_gate_success_rate": 0.8333333333333334,
+    "oracle_success_rate": 0.9166666666666666,
+    "gain_vs_keep_pp": 9.444444444444445,
+    "gain_vs_replan_pp": 8.333333333333337,
+    "gap_to_oracle_pp": 8.333333333333325,
+    "gate_replan_rate": 0.40555555555555556
+  },
+  "paired_tests": [
+    {
+      "comparison": "frozen_gate_vs_always_keep",
+      "gate_only_success": 17,
+      "baseline_only_success": 0,
+      "discordant_pairs": 17,
+      "exact_two_sided_p": 1.52587890625e-05
+    },
+    {
+      "comparison": "frozen_gate_vs_always_replan",
+      "gate_only_success": 30,
+      "baseline_only_success": 15,
+      "discordant_pairs": 45,
+      "exact_two_sided_p": 0.035697803555194696
+    }
+  ],
+  "per_seed": [
+    {
+      "seed_set": 1,
+      "seed_base": 5030027,
+      "n": 60,
+      "always_keep_success": 0.7666666666666667,
+      "always_replan_success": 0.75,
+      "frozen_gate_success": 0.8333333333333334,
+      "oracle_success": 0.9166666666666666,
+      "gate_replan_rate": 0.4166666666666667
+    },
+    {
+      "seed_set": 2,
+      "seed_base": 5130027,
+      "n": 60,
+      "always_keep_success": 0.7666666666666667,
+      "always_replan_success": 0.75,
+      "frozen_gate_success": 0.8333333333333334,
+      "oracle_success": 0.9166666666666666,
+      "gate_replan_rate": 0.43333333333333335
+    },
+    {
+      "seed_set": 3,
+      "seed_base": 5230027,
+      "n": 60,
+      "always_keep_success": 0.6833333333333333,
+      "always_replan_success": 0.75,
+      "frozen_gate_success": 0.8333333333333334,
+      "oracle_success": 0.9166666666666666,
+      "gate_replan_rate": 0.36666666666666664
+    }
+  ],
+  "integrity": {
+    "model_frozen_before_test": true,
+    "test_seeds_fixed_before_run": true,
+    "model_retuned_on_test": false,
+    "prospective_rows_used_for_training": false
+  }
+}

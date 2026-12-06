@@ -1,0 +1,6 @@
+evaluation,scope,n,exact_coverage,exact_accuracy_when_covered,nn1_accuracy,weighted_topk_accuracy
+leave_one_out_validated_cases,OVERALL,41,0.4146341463414634,1.0,1.0,1.0
+leave_one_out_validated_cases,REACQUIRE_OBJECT,12,0.0,,1.0,1.0
+leave_one_out_validated_cases,REPLAN_ARM_TO_OBSERVED_OBJECT,12,0.0,,1.0,1.0
+leave_one_out_validated_cases,RETRY_ARM_IK,12,1.0,1.0,1.0,1.0
+leave_one_out_validated_cases,RETRY_MOTION,5,1.0,1.0,1.0,1.0

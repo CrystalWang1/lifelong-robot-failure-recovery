@@ -1,0 +1,2 @@
+n,overall_lightweight_resolution_rate,distilled_outcome_memory_episode_rate,residual_llm_episode_rate,replay_agreement_v13_vs_v20,independent_validated_v19_examples,augmented_teaching_rows
+160,1.0,0.1625,0.0,1.0,5,105

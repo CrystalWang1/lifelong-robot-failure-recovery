@@ -1,0 +1,42 @@
+{
+  "experiment": "Stage 6C complete freeze",
+  "created_utc": "2026-11-22T03:28:45.754049+00:00",
+  "status": "STAGE6C_COMPLETE_NULL_TRANSFER_REPRESENTATION_BOUNDARY",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "source_composition": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+  "target_composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "source_target_relationship": {
+    "same_failure_families": true,
+    "same_first_failure": true,
+    "source_dominant_action": "REPLAN",
+    "target_dominant_action": "KEEP",
+    "opposite_dominant_action": true
+  },
+  "target_results": {
+    "stage4_success": 0.0,
+    "cold_start_stage5_success": 0.88,
+    "source_memory_transfer_success": 0.88,
+    "oracle_success": 1.0,
+    "transfer_minus_cold_pp": 0.0
+  },
+  "visibility_diagnostic": {
+    "frozen_local_radius": 0.5,
+    "target_rows_with_any_source_support": 0,
+    "target_rows": 50,
+    "target_visibility_rate": 0.0,
+    "nearest_source_distance_mean": 1.874564917784872,
+    "nearest_source_distance_min": 1.8745151991426479
+  },
+  "transfer_classification": "NO_OPERATIONAL_TRANSFER_DUE_TO_LOCAL_SUPPORT_SEPARATION",
+  "frozen_interpretation": "Verified source-composition experience neither improved nor harmed target adaptation because no target decision state had source-memory support within the frozen Stage5 local radius. The null transfer is therefore a representation/local-support boundary rather than evidence that source experience was behaviorally beneficial or harmful.",
+  "scientific_contribution": "The result distinguishes adaptation of the recovery architecture from transfer of accumulated episodic experience: the architecture adapts strongly after a composition change, while raw local episodic memory does not automatically transfer when the observable-state geometry places the new composition outside prior local support.",
+  "claim_limits": [
+    "Do not claim positive episodic-memory transfer.",
+    "Do not claim negative behavioral transfer in 6C.",
+    "Do not retune the frozen Stage5 radius to force transfer.",
+    "Do not generalize this representation boundary to every possible composition shift."
+  ],
+  "no_more_stage6C_tuning": true,
+  "next_stage": "6D_FINAL_PROSPECTIVE_OPEN_WORLD_VALIDATION"
+}

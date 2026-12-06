@@ -1,0 +1,11 @@
+feature,mean_abs_error
+ik_failed,0.4217833333333333
+last_action_changed_state,0.19318333333333332
+estimated_shift_m_filled,0.04584250685634806
+no_progress_count,0.015474999999999994
+state_change_magnitude,0.011362557191434123
+repeated_no_progress_flag,0.005158333333333338
+lidar_best_margin_m,1.509903313490213e-14
+perception_confidence,6.439293542825908e-15
+front_blockage_fraction,0.0
+front_min_clearance_m,0.0

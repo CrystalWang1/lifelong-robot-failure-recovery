@@ -1,0 +1,7 @@
+context,description,weighted_always_keep,weighted_always_replan,weighted_stage3,weighted_stage4,weighted_oracle,stage4_to_oracle_headroom_pp,effective_n,max_weight,qualifies
+BASELINE_EQUAL,Original development distribution; every episode weight = 1.,0.7777777777777778,0.75,0.8333333333333334,0.8333333333333334,0.9166666666666666,8.333333333333325,180.0,1.0,True
+JAM_FIRST_X3,Episodes with TRANSIENT_ACTUATOR_JAM first receive 3x weight.,0.7533333333333333,0.75,0.8,0.8,0.95,14.999999999999991,136.36363636363637,3.0,True
+IK_FIRST_X3,Episodes with TRANSIENT_IK_FAILURE first receive 3x weight.,0.8666666666666667,0.75,0.9,0.9,0.95,4.999999999999993,136.36363636363637,3.0,False
+OBJECT_LOSS_FIRST_X3,Episodes with POST_GRASP_OBJECT_LOSS first receive 3x weight.,0.7083333333333334,0.6875,0.75,0.75,0.8125,6.25,137.14285714285714,3.0,False
+JAM_THEN_IK_X5,Episodes beginning JAM -> IK receive 5x weight.,0.64,0.85,0.7,0.9,0.95,4.999999999999993,100.0,5.0,False
+IK_THEN_JAM_X5,Episodes beginning IK -> JAM receive 5x weight.,0.8666666666666667,0.65,0.9,0.9,0.95,4.999999999999993,100.0,5.0,False

@@ -1,0 +1,4 @@
+selector,n,oracle_top1_rate,oracle_top3_rate,oracle_top5_rate,oracle_top10_rate,mean_oracle_rank,median_oracle_rank,mean_oracle_b3,mean_chosen_b3,mean_oracle_value_log_score,mean_chosen_value_log_score
+exact_semantic_transition__adapted_exp15A_burden,60,1.0,1.0,1.0,1.0,1.0,1.0,0.0,0.0,-1.9629293959871628,-1.9629293959871628
+learned15B_transition__adapted_exp15A_burden,60,0.3333333333333333,0.7166666666666667,0.7833333333333333,0.9666666666666667,3.033333333333333,2.0,0.03333333333333333,0.0,-1.962707341369262,-2.363609183236943
+learned15B_transition__original_exp12_burden,60,0.3333333333333333,0.7166666666666667,0.8,0.9666666666666667,3.0,2.0,0.03333333333333333,0.0,-1.962707341369262,-2.363609183236943

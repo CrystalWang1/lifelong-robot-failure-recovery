@@ -1,0 +1,77 @@
+{
+  "experiment": "Stage 6A-01 Open-World Recovery Transfer Protocol",
+  "created_utc": "2026-10-27T15:21:46.210304+00:00",
+  "status": "STAGE6_OPEN_WORLD_PROTOCOL_PREREGISTERED",
+  "research_question": "Can a frozen lifelong recovery architecture transfer previously verified recovery knowledge to changed deployment contexts, reducing relearning and external assistance while avoiding harmful negative transfer?",
+  "stage6_scope": {
+    "known_recovery_actions_only": true,
+    "new_failure_skill_learning_in_6A": false,
+    "underlying_stage1_to_stage5_models_frozen": true,
+    "context_distribution_may_change": true,
+    "deployment_memory_initialization_may_be_compared": true
+  },
+  "development_seeds": [
+    8030027,
+    8130027,
+    8230027
+  ],
+  "reserved_final_prospective_seeds": [
+    9030027,
+    9130027,
+    9230027,
+    9330027,
+    9430027,
+    9530027,
+    9630027,
+    9730027,
+    9830027,
+    9930027
+  ],
+  "seed_integrity": {
+    "development_seeds_may_be_used_for_calibration": true,
+    "final_seeds_must_remain_unused_until_transfer_rule_frozen": true
+  },
+  "planned_stage6_arc": {
+    "6A": "Context-shift generalization using known failure families.",
+    "6B": "Novel compositions/orderings of known failures.",
+    "6C": "Recovery-knowledge transfer: compare cold-start versus prior-memory initialization and quantify adaptation speed.",
+    "6D": "Fresh prospective open-world validation after all Stage 6 transfer rules are frozen."
+  },
+  "initial_6A_comparisons": [
+    "Frozen Stage 4 baseline",
+    "Frozen Stage 5 with empty deployment memory",
+    "Frozen Stage 5 initialized with prior verified deployment memory",
+    "Frozen Stage 5 with selective teacher assistance",
+    "Oracle evaluation-only upper bound"
+  ],
+  "primary_stage6_outcomes": [
+    "recovery success",
+    "adaptation speed after context shift",
+    "teacher call rate",
+    "memory utilization",
+    "retention of prior-context performance",
+    "negative transfer"
+  ],
+  "allowed_stage6_changes": [
+    "failure-family frequency distribution",
+    "failure-sequence composition distribution",
+    "observable context distribution",
+    "physical disturbance severity within explicitly declared new regimes",
+    "initialization of deployment memory for transfer comparisons"
+  ],
+  "prohibited_changes": [
+    "retuning Stage 5 best3_p offset",
+    "retuning Stage 5 local radius",
+    "retuning Stage 5 verified-failure threshold",
+    "retuning Stage 5 memory budget",
+    "changing Stage 5 bounded-memory eviction strategy",
+    "changing Stage 5 teacher trigger",
+    "using future failures as decision inputs",
+    "using unexecuted counterfactual outcomes for online learning",
+    "using final Stage 6 prospective seeds during development"
+  ],
+  "first_next_experiment": {
+    "name": "6A-02 Context-Shift Headroom Audit",
+    "purpose": "Identify a meaningful but solvable distribution shift among known failure families using development seeds only. The shift must create measurable degradation without introducing a new recovery skill."
+  }
+}

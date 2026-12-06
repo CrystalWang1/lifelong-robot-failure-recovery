@@ -1,0 +1,157 @@
+front_min_clearance_m,front_blockage_fraction,lidar_best_heading_deg,lidar_heading_span_deg,lidar_best_margin_m,lidar_confidence,visibility_fraction,valid_depth_fraction,perception_confidence,estimated_shift_m_filled,shift_measurement_available,observed_base_error_m,ik_failed,no_progress_count,same_action_count,last_action_changed_state,state_change_magnitude,repeated_no_progress_flag,validated_action,memory_source,source_file,round,episode,failure_family,physical_shift_m,teacher_latency_s,teacher_numeric_choice,teacher_reason,teacher_raw_response,validated_success
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.099601052790747,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1398990742659533,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0944843334143217,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1106069522608518,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1335549296850691,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1379782594085383,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0918827296967516,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1070251822756857,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0661902723620312,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1252981878325352,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1388669496872435,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.076241143953496,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,REPLAN_ARM_TO_OBSERVED_OBJECT,PRIOR_EXECUTION_VALIDATED,C:\robot_research\pybullet_failure_recover_mir250_ur5\data\research_v26_10_validated_recovery_kb.csv,,,,,,,,,
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,1.0,TRANSIENT_IK_FAILURE,0.0,63.922305200016126,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,2.0,TRANSIENT_IK_FAILURE,0.0,15.440618799999356,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,3.0,TRANSIENT_IK_FAILURE,0.0,16.832751899957657,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,4.0,TRANSIENT_IK_FAILURE,0.0,20.09864180011209,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,5.0,TRANSIENT_IK_FAILURE,0.0,18.0737894999329,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,6.0,TRANSIENT_IK_FAILURE,0.0,17.107627000077628,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,7.0,TRANSIENT_IK_FAILURE,0.0,16.43965999991633,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,8.0,TRANSIENT_IK_FAILURE,0.0,48.625710600055754,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,9.0,TRANSIENT_IK_FAILURE,0.0,16.95256430003792,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,10.0,TRANSIENT_IK_FAILURE,0.0,25.442454100004397,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,11.0,TRANSIENT_IK_FAILURE,0.0,25.699284399976023,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,1.0,12.0,TRANSIENT_IK_FAILURE,0.0,65.28481219999958,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,13.0,TRANSIENT_IK_FAILURE,0.0,91.56350910000037,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,14.0,TRANSIENT_IK_FAILURE,0.0,35.795222599990666,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,15.0,TRANSIENT_IK_FAILURE,0.0,52.46891900000628,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,16.0,TRANSIENT_IK_FAILURE,0.0,49.46844089997467,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,17.0,TRANSIENT_IK_FAILURE,0.0,24.344378000008874,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,18.0,TRANSIENT_IK_FAILURE,0.0,22.681944599957205,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,19.0,TRANSIENT_IK_FAILURE,0.0,21.145616499939933,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,20.0,TRANSIENT_IK_FAILURE,0.0,26.967561300029047,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,21.0,TRANSIENT_IK_FAILURE,0.0,27.926878200029023,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,22.0,TRANSIENT_IK_FAILURE,0.0,18.952503800042905,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,23.0,TRANSIENT_IK_FAILURE,0.0,23.405982399941422,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,2.0,24.0,TRANSIENT_IK_FAILURE,0.0,14.88326130004134,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,25.0,TRANSIENT_IK_FAILURE,0.0,19.32308570004534,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,26.0,TRANSIENT_IK_FAILURE,0.0,16.873391599976458,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,27.0,TRANSIENT_IK_FAILURE,0.0,14.832096199970692,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,28.0,TRANSIENT_IK_FAILURE,0.0,18.12484060006682,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,29.0,TRANSIENT_IK_FAILURE,0.0,17.06648389995098,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,30.0,TRANSIENT_IK_FAILURE,0.0,13.537194499978796,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,31.0,TRANSIENT_IK_FAILURE,0.0,14.261326899984851,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,32.0,TRANSIENT_IK_FAILURE,0.0,26.089496699976735,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,33.0,TRANSIENT_IK_FAILURE,0.0,13.681241999962367,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,34.0,TRANSIENT_IK_FAILURE,0.0,20.703849000041373,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,35.0,TRANSIENT_IK_FAILURE,0.0,18.434564299997874,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,3.0,36.0,TRANSIENT_IK_FAILURE,0.0,19.22698339994531,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,37.0,TRANSIENT_IK_FAILURE,0.0,42.79928879998624,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,38.0,TRANSIENT_IK_FAILURE,0.0,21.676821299945004,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,39.0,TRANSIENT_IK_FAILURE,0.0,40.63722589996178,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,40.0,TRANSIENT_IK_FAILURE,0.0,57.835096599999815,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,41.0,TRANSIENT_IK_FAILURE,0.0,13.002309700008482,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,42.0,TRANSIENT_IK_FAILURE,0.0,14.606868700007908,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,43.0,TRANSIENT_IK_FAILURE,0.0,18.51761360000819,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,44.0,TRANSIENT_IK_FAILURE,0.0,16.534375199931674,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,45.0,TRANSIENT_IK_FAILURE,0.0,18.259274100069888,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,46.0,TRANSIENT_IK_FAILURE,0.0,31.44232400006149,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,47.0,TRANSIENT_IK_FAILURE,0.0,14.542379599995911,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,RETRY_ARM_IK,NEW_TEACHER_EXECUTION_VALIDATED,V26.13_CURRENT_RUN,4.0,48.0,TRANSIENT_IK_FAILURE,0.0,22.919748300104402,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1.0

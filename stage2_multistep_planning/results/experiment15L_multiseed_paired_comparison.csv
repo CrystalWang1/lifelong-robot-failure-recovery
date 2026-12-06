@@ -1,0 +1,2 @@
+n_paired_episodes,15J_success_rate,15K_v2_success_rate,absolute_improvement,relative_failure_reduction,both_success,both_fail,15J_only_success,15K_v2_only_success,discordant_pairs,mcnemar_exact_two_sided_p
+300,0.83,0.8466666666666667,0.01666666666666672,0.09803921568627479,203,0,46,51,97,0.6848587772144034

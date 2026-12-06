@@ -1,0 +1,103 @@
+cv_scheme,model_spec,heldout_group,n_test,n_test_critical,critical_accuracy,critical_balanced_accuracy,policy_success_rate,replan_rate,fit_note
+leave_one_seed_set_out,confidence_threshold,1,60,20,0.95,0.9545454545454546,0.9833333333333333,0.4,threshold_fit
+leave_one_seed_set_out,confidence_threshold,2,60,12,0.75,0.75,0.95,0.36666666666666664,threshold_fit
+leave_one_seed_set_out,confidence_threshold,3,60,24,0.9166666666666666,0.9166666666666667,0.9666666666666667,0.4166666666666667,threshold_fit
+leave_one_seed_set_out,confidence_threshold,4,60,20,0.85,0.8636363636363636,0.95,0.48333333333333334,threshold_fit
+leave_one_seed_set_out,confidence_threshold,5,60,21,0.9523809523809523,0.9375,0.9833333333333333,0.5833333333333334,threshold_fit
+leave_one_seed_set_out,confidence_logistic,1,60,20,0.9,0.898989898989899,0.9666666666666667,0.35,logistic_fit
+leave_one_seed_set_out,confidence_logistic,2,60,12,0.9166666666666666,0.875,0.9833333333333333,0.4,logistic_fit
+leave_one_seed_set_out,confidence_logistic,3,60,24,0.9166666666666666,0.9166666666666667,0.9666666666666667,0.4166666666666667,logistic_fit
+leave_one_seed_set_out,confidence_logistic,4,60,20,0.85,0.8636363636363636,0.95,0.4666666666666667,logistic_fit
+leave_one_seed_set_out,confidence_logistic,5,60,21,0.9523809523809523,0.9375,0.9833333333333333,0.5666666666666667,logistic_fit
+leave_one_seed_set_out,confidence_plus_key_state,1,60,20,1.0,1.0,1.0,0.5,logistic_fit
+leave_one_seed_set_out,confidence_plus_key_state,2,60,12,1.0,1.0,1.0,0.5333333333333333,logistic_fit
+leave_one_seed_set_out,confidence_plus_key_state,3,60,24,0.875,0.875,0.95,0.5166666666666667,logistic_fit
+leave_one_seed_set_out,confidence_plus_key_state,4,60,20,1.0,1.0,1.0,0.5,logistic_fit
+leave_one_seed_set_out,confidence_plus_key_state,5,60,21,1.0,1.0,1.0,0.5666666666666667,logistic_fit
+leave_one_seed_set_out,key_state_only,1,60,20,0.95,0.9444444444444444,0.9833333333333333,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,key_state_only,2,60,12,1.0,1.0,1.0,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,key_state_only,3,60,24,0.875,0.875,0.95,0.65,logistic_fit
+leave_one_seed_set_out,key_state_only,4,60,20,1.0,1.0,1.0,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,key_state_only,5,60,21,1.0,1.0,1.0,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,verified_state,1,60,20,0.95,0.9444444444444444,0.9833333333333333,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,verified_state,2,60,12,1.0,1.0,1.0,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,verified_state,3,60,24,0.875,0.875,0.95,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,verified_state,4,60,20,1.0,1.0,1.0,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,verified_state,5,60,21,1.0,1.0,1.0,0.6666666666666666,logistic_fit
+leave_one_seed_set_out,state_plus_plan,1,60,20,1.0,1.0,1.0,0.5333333333333333,logistic_fit
+leave_one_seed_set_out,state_plus_plan,2,60,12,1.0,1.0,1.0,0.5333333333333333,logistic_fit
+leave_one_seed_set_out,state_plus_plan,3,60,24,0.875,0.875,0.95,0.5166666666666667,logistic_fit
+leave_one_seed_set_out,state_plus_plan,4,60,20,1.0,1.0,1.0,0.5,logistic_fit
+leave_one_seed_set_out,state_plus_plan,5,60,21,1.0,1.0,1.0,0.5666666666666667,logistic_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT,25,4,1.0,1.0,1.0,0.72,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE,25,0,,,1.0,0.32,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT,25,0,,,1.0,0.28,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM,25,0,,,1.0,0.24,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,7,1.0,1.0,1.0,0.48,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,11,1.0,1.0,1.0,0.6,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS,25,17,0.8823529411764706,0.9375,0.92,0.44,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE,25,18,1.0,1.0,1.0,0.24,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS,25,10,0.6,0.6,0.84,0.76,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM,25,5,0.6,0.6,0.92,0.16,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,13,0.7692307692307693,0.7692307692307693,0.88,0.64,threshold_fit
+leave_one_failure_triple_out,confidence_threshold,POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,12,1.0,1.0,1.0,0.56,threshold_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT,25,4,1.0,1.0,1.0,0.72,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE,25,0,,,1.0,0.32,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT,25,0,,,1.0,0.28,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM,25,0,,,1.0,0.12,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,7,1.0,1.0,1.0,0.48,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,11,1.0,1.0,1.0,0.6,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS,25,17,0.8823529411764706,0.9375,0.92,0.44,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE,25,18,1.0,1.0,1.0,0.16,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS,25,10,0.6,0.6,0.84,0.76,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM,25,5,0.6,0.6,0.92,0.16,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,13,0.7692307692307693,0.7692307692307693,0.88,0.64,logistic_fit
+leave_one_failure_triple_out,confidence_logistic,POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,12,1.0,1.0,1.0,0.52,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT,25,4,1.0,1.0,1.0,0.72,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE,25,0,,,1.0,0.8,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT,25,0,,,1.0,0.28,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM,25,0,,,1.0,0.12,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,7,1.0,1.0,1.0,0.92,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,11,1.0,1.0,1.0,0.96,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS,25,17,0.9411764705882353,0.5,0.96,0.24,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE,25,18,0.8333333333333334,0.5,0.88,0.0,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS,25,10,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM,25,5,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,13,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,confidence_plus_key_state,POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,12,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT,25,4,0.0,0.0,0.84,0.8,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE,25,0,,,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT,25,0,,,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM,25,0,,,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,7,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,11,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS,25,17,0.9411764705882353,0.5,0.96,0.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE,25,18,0.8333333333333334,0.5,0.88,0.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS,25,10,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM,25,5,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,13,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,key_state_only,POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,12,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT,25,4,0.0,0.0,0.84,0.56,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE,25,0,,,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT,25,0,,,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM,25,0,,,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,verified_state,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,7,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,verified_state,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,11,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS,25,17,0.9411764705882353,0.5,0.96,0.0,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE,25,18,0.8333333333333334,0.5,0.88,0.0,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS,25,10,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,verified_state,TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM,25,5,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,verified_state,POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,13,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,verified_state,POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,12,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT,25,4,1.0,1.0,1.0,0.72,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE,25,0,,,1.0,0.8,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_PLAN_TARGET_DISPLACEMENT,25,0,,,1.0,0.24,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_IK_FAILURE -> POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM,25,0,,,1.0,0.12,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,7,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,POST_PLAN_TARGET_DISPLACEMENT -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,11,1.0,1.0,1.0,0.96,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS,25,17,0.8235294117647058,0.4375,0.88,0.4,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE,25,18,0.8333333333333334,0.5,0.88,0.04,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS,25,10,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM,25,5,1.0,1.0,1.0,0.0,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,POST_GRASP_OBJECT_LOSS -> TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE,25,13,1.0,1.0,1.0,1.0,logistic_fit
+leave_one_failure_triple_out,state_plus_plan,POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM,25,12,1.0,1.0,1.0,1.0,logistic_fit

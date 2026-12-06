@@ -1,0 +1,21 @@
+round,episode,failure_family,physical_shift_m,no_progress_count,local_action,local_confidence,local_success,teacher_called,teacher_action,teacher_numeric_choice,teacher_success,teacher_latency_s,teacher_reason,teacher_raw_response,teacher_error,teacher_task_error_m,forced_replan_control_success,forced_replan_control_error_m,final_success
+1,1,POST_PLAN_TARGET_DISPLACEMENT,0.10041026758639834,3,RETRY_MOTION,0.86533522605896,0,1,,,0,182.16606329998467,,,"HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=180)",,1,0.0036756945974359087,0
+1,2,POST_PLAN_TARGET_DISPLACEMENT,0.13881293944685602,3,RETRY_MOTION,0.8653320670127869,0,1,REPLAN_ARM_TO_OBSERVED_OBJECT,4,1,153.68328610004392,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",,0.0035885355639354776,0,,1
+1,3,POST_PLAN_TARGET_DISPLACEMENT,0.10027906424988563,3,RETRY_MOTION,0.86533522605896,0,1,,,0,182.30368479999015,,,"HTTPConnectionPool(host='localhost', port=11434): Read timed out. (read timeout=180)",,1,0.0036357217544386498,0
+1,4,POST_PLAN_TARGET_DISPLACEMENT,0.06252461902649474,3,RETRY_MOTION,0.9061663150787354,0,1,REPLAN_ARM_TO_OBSERVED_OBJECT,4,1,112.74481259996537,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",,0.003178404247740193,0,,1
+1,5,POST_PLAN_TARGET_DISPLACEMENT,0.11070386488281136,3,RETRY_MOTION,0.86533522605896,0,1,REPLAN_ARM_TO_OBSERVED_OBJECT,4,1,57.806119000015315,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed position of the object.",,0.0032326990894429673,0,,1
+1,6,POST_PLAN_TARGET_DISPLACEMENT,0.1337278963487558,3,RETRY_MOTION,0.8653320670127869,0,1,REPLAN_ARM_TO_OBSERVED_OBJECT,4,1,120.6989651999902,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",,0.0035767357831265334,0,,1
+1,7,POST_PLAN_TARGET_DISPLACEMENT,0.10283914645652945,3,RETRY_MOTION,0.86533522605896,0,1,REPLAN_ARM_TO_OBSERVED_OBJECT,4,1,121.05057340004714,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",,0.003558988820821959,0,,1
+1,8,POST_PLAN_TARGET_DISPLACEMENT,0.07760500606769462,3,RETRY_MOTION,0.8767104148864746,0,1,REPLAN_ARM_TO_OBSERVED_OBJECT,4,1,63.72790649998933,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the observed object position.",,0.0035647448551157273,0,,1

@@ -1,0 +1,609 @@
+repo,file,function,line_start,line_end,args_attributes,numeric_literals,source
+Stage1,experiments\research_v26_10_joint_retention_gate.py,sample_target_displacement,581,613,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_12_second_novel_skill_ik_failure.py,sample_target_displacement,596,628,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_13_semantics_preserving_balanced_learning.py,sample_target_displacement,597,629,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_15_memory_safe_per_skill_retention.py,sample_target_displacement,609,641,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_16_invariant_preserving_memory_expansion.py,sample_target_displacement,642,674,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_18_fourth_skill_post_grasp_object_loss.py,sample_target_displacement,691,723,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_18_fourth_skill_post_grasp_object_loss.py,sample_post_grasp_loss,1411,1450,max_slip;min_slip,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_post_grasp_loss(cell_id, rng, args):
+    """"""
+    Move the previously acquired object to a nearby dropped/lost location.
+
+    This is deliberately a post-acquisition failure: the object had already
+    been reached before the disturbance. The displacement is therefore not
+    treated as an ordinary pre-grasp stale-target event.
+    """"""
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(rng.uniform(args.min_slip, args.max_slip))
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(
+        ""Could not sample a valid post-grasp object-loss displacement.""
+    )"
+Stage1,experiments\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py,sample_target_displacement,691,723,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py,sample_post_grasp_loss,1411,1450,max_slip;min_slip,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_post_grasp_loss(cell_id, rng, args):
+    """"""
+    Move the previously acquired object to a nearby dropped/lost location.
+
+    This is deliberately a post-acquisition failure: the object had already
+    been reached before the disturbance. The displacement is therefore not
+    treated as an ordinary pre-grasp stale-target event.
+    """"""
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(rng.uniform(args.min_slip, args.max_slip))
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(
+        ""Could not sample a valid post-grasp object-loss displacement.""
+    )"
+Stage1,experiments\research_v26_1_continual_teacher_student_flywheel.py,sample_target_displacement,396,428,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_2_continual_teacher_student_flywheel.py,sample_target_displacement,432,464,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_3_teacher_execution_diagnostic.py,sample_target_displacement,432,464,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_4_numeric_teacher_diagnostic.py,sample_target_displacement,445,477,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_5_concise_teacher_diagnostic.py,sample_target_displacement,486,518,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_6_answer_first_teacher_diagnostic.py,sample_target_displacement,507,539,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_7_cumulative_validated_memory.py,sample_target_displacement,520,552,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_9_robust_continual_recovery.py,sample_target_displacement,578,610,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"
+Stage1,experiments\research_v26_continual_teacher_student_flywheel.py,sample_target_displacement,387,419,max_displacement;min_displacement,100;0;1;0.84;1.14;0.04;0.36;12;0;1;2;2,"def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError(""Could not sample a valid target displacement."")"

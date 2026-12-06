@@ -1,0 +1,11 @@
+{
+  "experiment": "Stage6 6A-06 transfer rule freeze",
+  "created_utc": "2026-10-27T20:13:40.363099+00:00",
+  "status": "NO_STAGE6_SAFE_TRANSFER_RULE_FROZEN",
+  "selected_context": "JAM_FIRST_X3",
+  "selected_rule": "COLD_START_NO_PRIOR_MEMORY",
+  "rule_definition": "Prior Stage5 failures remain stored but do not count toward the >=3 local verified-failure override trigger. Only verified failures observed in the current Stage6 context count toward that trigger. Prior successes remain usable as conservative evidence that suppresses unsupported overrides.",
+  "stage5_parameters_retuned": false,
+  "final_stage6_seeds_used": false,
+  "no_more_development_tuning_after_freeze": false
+}

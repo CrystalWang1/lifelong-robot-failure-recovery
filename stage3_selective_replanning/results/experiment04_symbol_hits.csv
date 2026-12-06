@@ -1,0 +1,187 @@
+file,line,matched_terms,categories,source,hook_score,containing_function
+15K_v2_context_preserving_direct_outcome_replanning.py,259,csv | to_csv,DECISION_SIGNAL | WRITE_OR_RECORD,"meta.to_csv(RESULTS/""experiment15K_v2_training_sequence_labels.csv"",index=False)",11,main
+15K_v2_context_preserving_direct_outcome_replanning.py,273,csv | to_csv,DECISION_SIGNAL | WRITE_OR_RECORD,"sdf.to_csv(RESULTS/""experiment15K_v2_live_steps.csv"",index=False)",11,main
+15J_direct_sequence_outcome_model.py,249,csv | to_csv,DECISION_SIGNAL | WRITE_OR_RECORD,"train_path=RESULTS/""experiment15J_training_sequence_labels.csv""; meta.to_csv(train_path,index=False)",11,main
+15L_final_multiseed_robustness_validation.py,449,to_csv,WRITE_OR_RECORD | IDENTITY,"per_seed.to_csv(per_seed_path, index=False)",10,main
+15K_v2_context_preserving_direct_outcome_replanning.py,149,append | horizon | seed,DECISION_SIGNAL | WRITE_OR_RECORD | IDENTITY,"meta.append({""horizon"":2,""seed"":seed,""candidate"":""|"".join(seq),""label"":label})",10,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,155,append | horizon | seed,DECISION_SIGNAL | WRITE_OR_RECORD | IDENTITY,"meta.append({""horizon"":1,""seed"":seed,""candidate"":""|"".join(seq),""label"":label})",10,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,206,append | horizon | sequence | step,DECISION_SIGNAL | WRITE_OR_RECORD,"steps.append({""step"":1,""horizon"":3,""selected_action"":a1,""predicted_sequence"":""|"".join(best3[""sequence""]),",10,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,215,append | horizon | sequence | step,DECISION_SIGNAL | WRITE_OR_RECORD,"steps.append({""step"":2,""horizon"":2,""selected_action"":a2,""predicted_sequence"":""|"".join(best2[""sequence""]),",10,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,223,append | horizon | sequence | step,DECISION_SIGNAL | WRITE_OR_RECORD,"steps.append({""step"":3,""horizon"":1,""selected_action"":a3,""predicted_sequence"":""|"".join(best1[""sequence""]),",10,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,268,append | failure1 | failure2 | failure3 | seed,DECISION_SIGNAL | WRITE_OR_RECORD | IDENTITY,"for s in steps: step_rows.append({""seed"":seed,""failure1"":triple[0],""failure2"":triple[1],""failure3"":triple[2],**s})",10,main
+15J_direct_sequence_outcome_model.py,192,append,DECISION_SIGNAL | WRITE_OR_RECORD,"clears.append(int(e07.execute_credited_action(mod,ep[""ctx""],ep[""episode_state""],a,args)[""fault_cleared""]))",10,live_one
+15L_final_multiseed_robustness_validation.py,144,append,DECISION_SIGNAL | WRITE_OR_RECORD,probs.append(pi),8,exact_two_sided_binomial_pvalue
+15L_final_multiseed_robustness_validation.py,431,to_csv,WRITE_OR_RECORD,"df.to_csv(detail_path, index=False)",8,main
+15L_final_multiseed_robustness_validation.py,432,to_csv,WRITE_OR_RECORD,"errors.to_csv(errors_path, index=False)",8,main
+15L_final_multiseed_robustness_validation.py,450,to_csv,WRITE_OR_RECORD,"aggregate.to_csv(aggregate_path, index=False)",8,main
+15L_final_multiseed_robustness_validation.py,451,to_csv,WRITE_OR_RECORD,"paired.to_csv(paired_path, index=False)",8,main
+15K_v2_context_preserving_direct_outcome_replanning.py,272,csv | to_csv,WRITE_OR_RECORD,"df.to_csv(RESULTS/""experiment15K_v2_live_episodes.csv"",index=False)",8,main
+15K_v2_context_preserving_direct_outcome_replanning.py,274,csv | to_csv,WRITE_OR_RECORD,"errs.to_csv(RESULTS/""experiment15K_v2_live_errors.csv"",index=False)",8,main
+15K_v2_context_preserving_direct_outcome_replanning.py,289,csv | to_csv,WRITE_OR_RECORD,"summary.to_csv(RESULTS/""experiment15K_v2_live_summary.csv"",index=False)",8,main
+15J_direct_sequence_outcome_model.py,121,append,DECISION_SIGNAL | WRITE_OR_RECORD,"X.append(sequence_sample(bf,seq)); y.append(label)",8,build_training_data
+15J_direct_sequence_outcome_model.py,252,to_csv,WRITE_OR_RECORD,"rd.to_csv(rdp,index=False); rs.to_csv(rsp,index=False); re.to_csv(rep,index=False)",8,main
+15J_direct_sequence_outcome_model.py,256,to_csv,WRITE_OR_RECORD,"ld.to_csv(lp,index=False); ls.to_csv(lsp,index=False); le.to_csv(lep,index=False)",8,main
+15J_direct_sequence_outcome_model.py,260,csv | to_csv,WRITE_OR_RECORD,"comp=pd.concat([pg,ph,pi,cur],ignore_index=True,sort=False); cp=RESULTS/""experiment15J_comparison_summary.csv""; comp.to_csv(cp,index=False)",8,main
+15L_final_multiseed_robustness_validation.py,11,context,DECISION_SIGNAL,Exp15K-v2: context-preserving direct outcome scoring + VERIFIED REPLANNING,7,
+15K_v2_context_preserving_direct_outcome_replanning.py,129,seed,DECISION_SIGNAL | IDENTITY,"(""rf"",RandomForestClassifier(n_estimators=n,random_state=seed,n_jobs=-1,",7,train_rf
+15K_v2_context_preserving_direct_outcome_replanning.py,249,context,DECISION_SIGNAL,"print(""=""*150); print(""STAGE 2 — EXPERIMENT 15K-v2: CONTEXT-PRESERVING DIRECT OUTCOME REPLANNING""); print(""=""*150)",7,main
+15K_v2_context_preserving_direct_outcome_replanning.py,299,context,DECISION_SIGNAL,"print(""\nInterpretation: Step1 should reproduce Exp15J. Any later gain/loss is attributable to H=2/H=1 context-preserving replanning."")",7,main
+15J_direct_sequence_outcome_model.py,122,append | failure1 | failure2 | failure3 | seed,WRITE_OR_RECORD | IDENTITY,"meta.append({""seed"":seed,""failure1"":triple[0],""failure2"":triple[1],""failure3"":triple[2],",7,build_training_data
+15J_direct_sequence_outcome_model.py,165,append | failure1 | failure2 | failure3 | rows | seed,WRITE_OR_RECORD | IDENTITY,"rows.append({""selector"":""direct_outcome_exp15J"",""seed"":seed,""failure1"":triple[0],""failure2"":triple[1],""failure3"":triple[2],",7,eval_rank
+15J_direct_sequence_outcome_model.py,170,append | seed,WRITE_OR_RECORD | IDENTITY,"errs.append({""seed"":seed,""error"":f""{type(ex).__name__}: {ex}"",""traceback"":traceback.format_exc()})",7,eval_rank
+15J_direct_sequence_outcome_model.py,210,append | rows | seed_base,WRITE_OR_RECORD | IDENTITY,"rows.append(live_one(model,base,e07,e09,v4,mod,args,M,triple,seed_base+ti*10000+k))",7,eval_live
+15L_final_multiseed_robustness_validation.py,244,append,WRITE_OR_RECORD,errors.append(,5,run_all
+15L_final_multiseed_robustness_validation.py,259,append | rows,WRITE_OR_RECORD,rows.append(,5,run_all
+15L_final_multiseed_robustness_validation.py,298,append,WRITE_OR_RECORD,out_rows.append(,5,per_seed_summary
+15L_final_multiseed_robustness_validation.py,473,seed | step,DECISION_SIGNAL | IDENTITY,"print(""\n4) STEP CLEAR RATES BY SEED SET"")",5,main
+15K_v2_context_preserving_direct_outcome_replanning.py,61,state,DECISION_SIGNAL,"def native_vec(v4,state,fn):",5,native_vec
+15K_v2_context_preserving_direct_outcome_replanning.py,62,state,DECISION_SIGNAL,"return np.asarray([v4.get_feature(state,f,i,fn) for i,f in enumerate(fn)],dtype=float)",5,native_vec
+15K_v2_context_preserving_direct_outcome_replanning.py,117,horizon,DECISION_SIGNAL,"def score_sequences(model,bf,actions,horizon):",5,score_sequences
+15K_v2_context_preserving_direct_outcome_replanning.py,142,seed,DECISION_SIGNAL | IDENTITY,"ep=base.build_triple_episode(e07,e09,mod,args,M[""features""],triple,seed)",5,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,148,append,WRITE_OR_RECORD,"X2.append(candidate_sample(bf2,seq,2)); y2.append(label)",5,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,154,append,WRITE_OR_RECORD,"X1.append(candidate_sample(bf1,seq,1)); y1.append(label)",5,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,161,action,DECISION_SIGNAL,"def get_exact_next(base,e07,v4,mod,args,M,episode_state,action):",5,get_exact_next
+15K_v2_context_preserving_direct_outcome_replanning.py,174,seed,DECISION_SIGNAL | IDENTITY,"if not {""seed"",""selected_action1""}.issubset(df.columns): return {}",5,load_15j_first_actions
+15K_v2_context_preserving_direct_outcome_replanning.py,175,seed,DECISION_SIGNAL | IDENTITY,return {int(r.seed):str(r.selected_action1) for r in df.itertuples()},5,load_15j_first_actions
+15K_v2_context_preserving_direct_outcome_replanning.py,186,append,WRITE_OR_RECORD,X.append(d),5,score_h3_exact_15j
+15K_v2_context_preserving_direct_outcome_replanning.py,196,seed,DECISION_SIGNAL | IDENTITY,"ep=base.build_triple_episode(e07,e09,mod,args,M[""features""],triple,seed)",5,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,217,append,WRITE_OR_RECORD,executed.append(a2),5,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,251,context | history | state,DECISION_SIGNAL,"print(""H=2/H=1: Exp15J context/history + verified state + executed prefix"")",5,main
+15K_v2_context_preserving_direct_outcome_replanning.py,252,action,DECISION_SIGNAL | IDENTITY,"print(""Sanity gate: H=3 first action must match Exp15J on same held-out seeds\n"")",5,main
+15K_v2_context_preserving_direct_outcome_replanning.py,262,rows,DECISION_SIGNAL | IDENTITY,rows=[]; step_rows=[]; total=len(triples)*cli.test_trials_per_triple; done=0,5,main
+15K_v2_context_preserving_direct_outcome_replanning.py,266,run_episode | seed,DECISION_SIGNAL | IDENTITY,"row,steps=run_episode(h3,h2,h1,base,e07,e09,v4,mod,args,M,triple,seed,expected.get(seed))",5,main
+15K_v2_context_preserving_direct_outcome_replanning.py,267,append | rows,WRITE_OR_RECORD,rows.append(row),5,main
+15J_direct_sequence_outcome_model.py,26,csv,DECISION_SIGNAL,"EXP15I_LIVE_PATH=RESULTS/""experiment15I_history_consistent_episodes.csv""",5,
+15J_direct_sequence_outcome_model.py,62,state,DECISION_SIGNAL,"def native_vec(v4,state,fn):",5,native_vec
+15J_direct_sequence_outcome_model.py,63,state,DECISION_SIGNAL,"return np.asarray([v4.get_feature(state,f,i,fn) for i,f in enumerate(fn)],dtype=float)",5,native_vec
+15J_direct_sequence_outcome_model.py,117,seed,DECISION_SIGNAL | IDENTITY,"ep=base.build_triple_episode(e07,e09,mod,args,M[""features""],triple,seed)",5,build_training_data
+15J_direct_sequence_outcome_model.py,156,rows,DECISION_SIGNAL | IDENTITY,actions=list(base.ACTIONS); rows=[]; errs=[]; total=len(triples)*trials; done=0,5,eval_rank
+15J_direct_sequence_outcome_model.py,162,seed,DECISION_SIGNAL | IDENTITY,"ep=base.build_triple_episode(e07,e09,mod,args,M[""features""],triple,seed)",5,eval_rank
+15J_direct_sequence_outcome_model.py,188,seed,DECISION_SIGNAL | IDENTITY,"ep=base.build_triple_episode(e07,e09,mod,args,M[""features""],triple,seed)",5,live_one
+15J_direct_sequence_outcome_model.py,246,horizon,DECISION_SIGNAL | IDENTITY,"joblib.dump({""experiment"":""15J"",""model"":model,""horizon"":3,""train_seed_base"":cli.train_seed_base,",5,main
+15J_direct_sequence_outcome_model.py,262,rows,DECISION_SIGNAL | IDENTITY,"print(f""\n1) TRAINING\ntraining worlds = {len(triples)*cli.train_seeds_per_triple}\nsequence rows = {len(meta)}\npositive rows = {int(y.sum())}\nnegative rows = {int((1-y).sum())}"")",5,main
+15L_final_multiseed_robustness_validation.py,10,plan,DECISION_SIGNAL,"Exp15J   : direct whole-plan outcome scoring, OPEN LOOP",3,
+15L_final_multiseed_robustness_validation.py,29,step,DECISION_SIGNAL,- first-step and per-step clear rates,3,
+15L_final_multiseed_robustness_validation.py,88,action,DECISION_SIGNAL,"p.add_argument(""--gui"", action=""store_true"")",3,parse_args
+15K_v2_context_preserving_direct_outcome_replanning.py,35,action,DECISION_SIGNAL,"p.add_argument(""--gui"",action=""store_true"")",3,parse_args
+15K_v2_context_preserving_direct_outcome_replanning.py,107,horizon,DECISION_SIGNAL,"def candidate_sample(base_features,seq,horizon):",3,candidate_sample
+15K_v2_context_preserving_direct_outcome_replanning.py,109,horizon,DECISION_SIGNAL,"d[""horizon""]=float(horizon)",3,candidate_sample
+15K_v2_context_preserving_direct_outcome_replanning.py,118,horizon,DECISION_SIGNAL,"seqs=list(itertools.product(actions,repeat=horizon))",3,score_sequences
+15K_v2_context_preserving_direct_outcome_replanning.py,119,horizon,DECISION_SIGNAL,"X=[candidate_sample(bf,s,horizon) for s in seqs]",3,score_sequences
+15K_v2_context_preserving_direct_outcome_replanning.py,122,rows | sequence,DECISION_SIGNAL,"rows=[{""sequence"":tuple(s),""p"":float(v)} for s,v in zip(seqs,proba[:,pos])]",3,score_sequences
+15K_v2_context_preserving_direct_outcome_replanning.py,123,rows | sequence,DECISION_SIGNAL,"rows.sort(key=lambda r:(-r[""p""],*r[""sequence""]))",3,score_sequences
+15K_v2_context_preserving_direct_outcome_replanning.py,163,action,DECISION_SIGNAL,"return copy.deepcopy(tree[(action,)][1])",3,get_exact_next
+15K_v2_context_preserving_direct_outcome_replanning.py,189,rows | sequence,DECISION_SIGNAL,"rows=[{""sequence"":tuple(s),""p"":float(v)} for s,v in zip(seqs,proba[:,pos])]",3,score_h3_exact_15j
+15K_v2_context_preserving_direct_outcome_replanning.py,190,rows | sequence,DECISION_SIGNAL,"rows.sort(key=lambda r:(-r[""p""],*r[""sequence""]))",3,score_h3_exact_15j
+15K_v2_context_preserving_direct_outcome_replanning.py,201,sequence,DECISION_SIGNAL,"a1=best3[""sequence""][0]",3,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,212,sequence,DECISION_SIGNAL,"a2=best2[""sequence""][0]",3,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,221,sequence,DECISION_SIGNAL,"a3=best1[""sequence""][0]",3,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,250,feature,DECISION_SIGNAL,"print(""H=3: frozen Exp15J model + exact Exp15J feature construction"")",3,main
+15K_v2_context_preserving_direct_outcome_replanning.py,271,DataFrame | rows,DECISION_SIGNAL,"df=pd.DataFrame(rows); sdf=pd.DataFrame(step_rows); errs=df[~df[""run_ok""].eq(1)]",3,main
+15K_v2_context_preserving_direct_outcome_replanning.py,297,action,DECISION_SIGNAL,"print(f""\nSANITY GATE — first-action agreement with frozen Exp15J: {match:.6f}"")",3,main
+15J_direct_sequence_outcome_model.py,36,action,DECISION_SIGNAL,"p.add_argument(""--gui"",action=""store_true"")",3,parse_args
+15J_direct_sequence_outcome_model.py,127,rows | sequence,DECISION_SIGNAL,"print(f""15J training worlds: {done}/{total} (sequence rows={len(X)})"",flush=True)",3,build_training_data
+15J_direct_sequence_outcome_model.py,145,prob | rows,DECISION_SIGNAL,"rows=[{""a1"":s[0],""a2"":s[1],""a3"":s[2],""p_full_recovery"":float(prob)}",3,score_sequences
+15J_direct_sequence_outcome_model.py,146,prob,DECISION_SIGNAL,"for s,prob in zip(seqs,p[:,pos])]",3,score_sequences
+15J_direct_sequence_outcome_model.py,153,sequence,DECISION_SIGNAL,"raise RuntimeError(""Oracle sequence not found"")",3,find_rank
+15J_direct_sequence_outcome_model.py,190,plan,DECISION_SIGNAL,"best=ranked[0]; plan=[best[""a1""],best[""a2""],best[""a3""]]; clears=[]",3,live_one
+15J_direct_sequence_outcome_model.py,191,plan,DECISION_SIGNAL,for a in plan:,3,live_one
+15J_direct_sequence_outcome_model.py,240,step,DECISION_SIGNAL,"print(""=""*150); print(""STAGE 2 — EXPERIMENT 15J: DIRECT MULTI-STEP RECOVERY OUTCOME MODEL""); print(""=""*150)",3,main
+15J_direct_sequence_outcome_model.py,263,plan,DECISION_SIGNAL,"print(""\n2) HELD-OUT DEPTH-3 ORACLE-PLAN RANKING""); print(rs.to_string(index=False))",3,main
+15L_final_multiseed_robustness_validation.py,3,seed,IDENTITY,Stage 2 Experiment 15L — Final Multi-Seed Robustness Validation,2,
+15L_final_multiseed_robustness_validation.py,15,seed,IDENTITY,5 NEW independent seed bases,2,
+15L_final_multiseed_robustness_validation.py,17,seed,IDENTITY,5 trials per triple per seed base,2,
+15L_final_multiseed_robustness_validation.py,18,seed,IDENTITY,= 60 episodes per seed base,2,
+15L_final_multiseed_robustness_validation.py,21,seed,IDENTITY,Default test seed bases intentionally avoid the 15J and 15K-v2 training bases.,2,
+15L_final_multiseed_robustness_validation.py,25,seed,IDENTITY,- success rate by seed set and method,2,
+15L_final_multiseed_robustness_validation.py,26,seed,IDENTITY,- mean and SD across seed sets,2,
+15L_final_multiseed_robustness_validation.py,81,seed,IDENTITY,"""--seed-bases"",",2,parse_args
+15L_final_multiseed_robustness_validation.py,85,seed,IDENTITY,"help=""Independent held-out seed bases. Default: 230027 330027 530027 730027 830027"",",2,parse_args
+15L_final_multiseed_robustness_validation.py,193,seed_base,IDENTITY,"for set_index, seed_base in enumerate(seed_bases, 1):",2,run_all
+15L_final_multiseed_robustness_validation.py,195,trial,IDENTITY,for trial in range(trials_per_triple):,2,run_all
+15L_final_multiseed_robustness_validation.py,196,seed | seed_base | trial,IDENTITY,seed = seed_base + ti * 10000 + trial,2,run_all
+15L_final_multiseed_robustness_validation.py,210,seed,IDENTITY,"seed,",2,run_all
+15L_final_multiseed_robustness_validation.py,233,seed,IDENTITY,"seed,",2,run_all
+15L_final_multiseed_robustness_validation.py,247,seed_base,IDENTITY,"""seed_base"": seed_base,",2,run_all
+15L_final_multiseed_robustness_validation.py,248,seed,IDENTITY,"""seed"": seed,",2,run_all
+15L_final_multiseed_robustness_validation.py,249,failure1,IDENTITY,"""failure1"": triple[0],",2,run_all
+15L_final_multiseed_robustness_validation.py,250,failure2,IDENTITY,"""failure2"": triple[1],",2,run_all
+15L_final_multiseed_robustness_validation.py,251,failure3,IDENTITY,"""failure3"": triple[2],",2,run_all
+15L_final_multiseed_robustness_validation.py,262,seed_base,IDENTITY,"""seed_base"": seed_base,",2,run_all
+15L_final_multiseed_robustness_validation.py,263,seed,IDENTITY,"""seed"": seed,",2,run_all
+15L_final_multiseed_robustness_validation.py,264,trial,IDENTITY,"""trial"": trial,",2,run_all
+15L_final_multiseed_robustness_validation.py,265,failure1,IDENTITY,"""failure1"": triple[0],",2,run_all
+15L_final_multiseed_robustness_validation.py,266,failure2,IDENTITY,"""failure2"": triple[1],",2,run_all
+15L_final_multiseed_robustness_validation.py,267,failure3,IDENTITY,"""failure3"": triple[2],",2,run_all
+15L_final_multiseed_robustness_validation.py,295,seed_base,IDENTITY,"seed_base = int(g[""seed_base""].iloc[0])",2,per_seed_summary
+15L_final_multiseed_robustness_validation.py,301,seed_base,IDENTITY,"""seed_base"": seed_base,",2,per_seed_summary
+15L_final_multiseed_robustness_validation.py,392,seed,IDENTITY,"print(""STAGE 2 — EXPERIMENT 15L: FINAL MULTI-SEED ROBUSTNESS VALIDATION"")",2,main
+15L_final_multiseed_robustness_validation.py,394,seed,IDENTITY,"print(f""Seed bases:              {cli.seed_bases}"")",2,main
+15L_final_multiseed_robustness_validation.py,395,seed,IDENTITY,"print(f""Seed sets:               {len(cli.seed_bases)}"")",2,main
+15L_final_multiseed_robustness_validation.py,425,csv,IDENTITY,"detail_path = RESULTS / ""experiment15L_multiseed_paired_episodes.csv""",2,main
+15L_final_multiseed_robustness_validation.py,426,csv,IDENTITY,"errors_path = RESULTS / ""experiment15L_multiseed_errors.csv""",2,main
+15L_final_multiseed_robustness_validation.py,427,csv,IDENTITY,"per_seed_path = RESULTS / ""experiment15L_multiseed_per_seed_summary.csv""",2,main
+15L_final_multiseed_robustness_validation.py,428,csv,IDENTITY,"aggregate_path = RESULTS / ""experiment15L_multiseed_aggregate_summary.csv""",2,main
+15L_final_multiseed_robustness_validation.py,429,csv,IDENTITY,"paired_path = RESULTS / ""experiment15L_multiseed_paired_comparison.csv""",2,main
+15L_final_multiseed_robustness_validation.py,438,seed,IDENTITY,"[""seed_set"", ""seed"", ""15J_error"", ""15K_v2_error""]",2,main
+15L_final_multiseed_robustness_validation.py,442,csv,IDENTITY,"""15L had execution errors. Inspect experiment15L_multiseed_errors.csv.""",2,main
+15L_final_multiseed_robustness_validation.py,457,seed,IDENTITY,"print(""\n1) SUCCESS BY INDEPENDENT SEED SET"")",2,main
+15L_final_multiseed_robustness_validation.py,459,seed_base,IDENTITY,"index=[""seed_set"", ""seed_base""],",2,main
+15L_final_multiseed_robustness_validation.py,467,seed,IDENTITY,"print(""\n2) ACROSS-SEED ROBUSTNESS"")",2,main
+15L_final_multiseed_robustness_validation.py,476,seed_base,IDENTITY,"""seed_base"",",2,main
+15L_final_multiseed_robustness_validation.py,498,seed,IDENTITY,"""independent seed sets and beats 15J on most/all sets.\n""",2,main
+15L_final_multiseed_robustness_validation.py,501,seed,IDENTITY,"""seed-specific fluctuation.\n""",2,main
+15K_v2_context_preserving_direct_outcome_replanning.py,31,seed,IDENTITY,"p.add_argument(""--train-seed-base"",type=int,default=610027)",2,parse_args
+15K_v2_context_preserving_direct_outcome_replanning.py,33,seed,IDENTITY,"p.add_argument(""--test-seed-base"",type=int,default=130027)",2,parse_args
+15K_v2_context_preserving_direct_outcome_replanning.py,126,seed,IDENTITY,"def train_rf(X,y,n,seed):",2,train_rf
+15K_v2_context_preserving_direct_outcome_replanning.py,134,seed_base,IDENTITY,"def build_h2_h1_training(base,e07,e09,v4,mod,args,M,triples,seeds_per,seed_base):",2,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,140,seed | seed_base,IDENTITY,seed=seed_base+ti*10000+si; e07.safe_disconnect(),2,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,193,run_episode | seed,IDENTITY,"def run_episode(h3,h2,h1,base,e07,e09,v4,mod,args,M,triple,seed,expected_first=None):",2,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,227,seed,IDENTITY,"""run_ok"":1,""error"":"""",""selector"":""context_preserving_direct_outcome_exp15K_v2"",""seed"":seed,",2,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,228,failure1 | failure2 | failure3,IDENTITY,"""failure1"":triple[0],""failure2"":triple[1],""failure3"":triple[2],",2,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,238,seed,IDENTITY,"""selector"":""context_preserving_direct_outcome_exp15K_v2"",""seed"":seed,",2,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,239,failure1 | failure2 | failure3,IDENTITY,"""failure1"":triple[0],""failure2"":triple[1],""failure3"":triple[2],",2,run_episode
+15K_v2_context_preserving_direct_outcome_replanning.py,265,seed,IDENTITY,seed=cli.test_seed_base+ti*10000+k,2,main
+15K_v2_context_preserving_direct_outcome_replanning.py,276,seed,IDENTITY,"print(errs[[""seed"",""error""]].to_string(index=False)); raise RuntimeError(""15K-v2 execution errors"")",2,main
+15J_direct_sequence_outcome_model.py,32,seed,IDENTITY,"p.add_argument(""--train-seed-base"",type=int,default=410027)",2,parse_args
+15J_direct_sequence_outcome_model.py,34,seed,IDENTITY,"p.add_argument(""--test-seed-base"",type=int,default=130027)",2,parse_args
+15J_direct_sequence_outcome_model.py,109,seed_base,IDENTITY,"def build_training_data(base,e07,e09,v4,mod,args,M,triples,seeds_per,seed_base):",2,build_training_data
+15J_direct_sequence_outcome_model.py,115,seed | seed_base,IDENTITY,seed=seed_base+ti*10000+si; e07.safe_disconnect(),2,build_training_data
+15J_direct_sequence_outcome_model.py,155,seed_base,IDENTITY,"def eval_rank(model,base,e07,e09,v4,mod,args,M,triples,trials,seed_base):",2,eval_rank
+15J_direct_sequence_outcome_model.py,160,seed | seed_base,IDENTITY,seed=seed_base+ti*10000+k; e07.safe_disconnect(),2,eval_rank
+15J_direct_sequence_outcome_model.py,185,seed,IDENTITY,"def live_one(model,base,e07,e09,v4,mod,args,M,triple,seed):",2,live_one
+15J_direct_sequence_outcome_model.py,193,seed,IDENTITY,"return {""run_ok"":1,""error"":"""",""selector"":""direct_outcome_exp15J"",""seed"":seed,",2,live_one
+15J_direct_sequence_outcome_model.py,194,failure1 | failure2 | failure3,IDENTITY,"""failure1"":triple[0],""failure2"":triple[1],""failure3"":triple[2],",2,live_one
+15J_direct_sequence_outcome_model.py,201,failure1 | failure2 | failure3 | seed,IDENTITY,"""selector"":""direct_outcome_exp15J"",""seed"":seed,""failure1"":triple[0],""failure2"":triple[1],""failure3"":triple[2],",2,live_one
+15J_direct_sequence_outcome_model.py,206,seed_base,IDENTITY,"def eval_live(model,base,e07,e09,v4,mod,args,M,triples,trials,seed_base):",2,eval_live
+15J_direct_sequence_outcome_model.py,207,rows,IDENTITY,rows=[]; total=len(triples)*trials; done=0,2,eval_live
+15L_final_multiseed_robustness_validation.py,27,episode,,- paired episode-level win/loss table,0,
+15L_final_multiseed_robustness_validation.py,187,rows,,rows = [],0,run_all
+15L_final_multiseed_robustness_validation.py,221,run_episode,,"krow, _ = k2mod.run_episode(",0,run_all
+15L_final_multiseed_robustness_validation.py,289,DataFrame | rows,,"return pd.DataFrame(rows), pd.DataFrame(errors)",0,run_all
+15L_final_multiseed_robustness_validation.py,312,DataFrame,,return pd.DataFrame(out_rows),0,per_seed_summary
+15L_final_multiseed_robustness_validation.py,349,DataFrame,,return pd.DataFrame(,0,paired_summary
+15L_final_multiseed_robustness_validation.py,470,episode,,"print(""\n3) PAIRED EPISODE-LEVEL COMPARISON"")",0,main
+15K_v2_context_preserving_direct_outcome_replanning.py,25,csv,,"EXP15J_LIVE=RESULTS/""experiment15J_live_depth3_episodes.csv""",0,
+15K_v2_context_preserving_direct_outcome_replanning.py,92,context,,"flatten_numeric(ep.get(""context""),""context"",d)",0,base_features_like_15J
+15K_v2_context_preserving_direct_outcome_replanning.py,124,rows,,return rows,0,score_sequences
+15K_v2_context_preserving_direct_outcome_replanning.py,159,DataFrame,,"return X2,np.asarray(y2),X1,np.asarray(y1),pd.DataFrame(meta)",0,build_h2_h1_training
+15K_v2_context_preserving_direct_outcome_replanning.py,191,rows,,return rows,0,score_h3_exact_15j
+15K_v2_context_preserving_direct_outcome_replanning.py,292,rows,,"print(f""\nTraining H=2: rows={len(X2)}, positive={int(y2.sum())}, negative={int((1-y2).sum())}"")",0,main
+15K_v2_context_preserving_direct_outcome_replanning.py,293,rows,,"print(f""Training H=1: rows={len(X1)}, positive={int(y1.sum())}, negative={int((1-y1).sum())}"")",0,main
+15J_direct_sequence_outcome_model.py,24,csv,,"EXP15G_LIVE_PATH=RESULTS/""experiment15G_live_depth3_episodes.csv""",0,
+15J_direct_sequence_outcome_model.py,25,csv,,"EXP15H_LIVE_PATH=RESULTS/""experiment15H_closed_loop_episodes.csv""",0,
+15J_direct_sequence_outcome_model.py,91,context,,"flatten_numeric(ep.get(""context""),""context"",d)",0,episode_base_features
+15J_direct_sequence_outcome_model.py,128,DataFrame,,"return X,np.asarray(y,dtype=int),pd.DataFrame(meta)",0,build_training_data
+15J_direct_sequence_outcome_model.py,147,rows,,"rows.sort(key=lambda r:(-r[""p_full_recovery""],r[""a1""],r[""a2""],r[""a3""]))",0,score_sequences
+15J_direct_sequence_outcome_model.py,148,rows,,return rows,0,score_sequences
+15J_direct_sequence_outcome_model.py,150,rows,,"def find_rank(rows,oracle):",0,find_rank
+15J_direct_sequence_outcome_model.py,151,rows,,"for i,r in enumerate(rows,1):",0,find_rank
+15J_direct_sequence_outcome_model.py,174,DataFrame | rows,,"return pd.DataFrame(rows),pd.DataFrame(errs)",0,eval_rank
+15J_direct_sequence_outcome_model.py,212,DataFrame | rows,,return pd.DataFrame(rows),0,eval_live
+15J_direct_sequence_outcome_model.py,224,DataFrame,,if not path.exists(): return pd.DataFrame(),0,prior_summary
+15J_direct_sequence_outcome_model.py,227,DataFrame,,"if ""selector"" not in df.columns or ""live_triple_success"" not in df.columns: return pd.DataFrame()",0,prior_summary
+15J_direct_sequence_outcome_model.py,251,csv,,"rdp=RESULTS/""experiment15J_depth3_ranking_detail.csv""; rsp=RESULTS/""experiment15J_depth3_ranking_summary.csv""; rep=RESULTS/""experiment15J_depth3_ranking_errors.csv""",0,main
+15J_direct_sequence_outcome_model.py,253,csv,,"if len(re): raise RuntimeError(""15J ranking errors; inspect CSV"")",0,main
+15J_direct_sequence_outcome_model.py,255,csv,,"lp=RESULTS/""experiment15J_live_depth3_episodes.csv""; lsp=RESULTS/""experiment15J_live_depth3_summary.csv""; lep=RESULTS/""experiment15J_live_depth3_errors.csv""",0,main
+15J_direct_sequence_outcome_model.py,257,csv,,"if len(le): raise RuntimeError(""15J live errors; inspect CSV"")",0,main

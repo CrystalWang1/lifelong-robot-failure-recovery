@@ -1,0 +1,4 @@
+decision,outcome,n,fraction
+KEEP,1,33,0.33
+REPLAN,0,33,0.33
+REPLAN,1,34,0.34

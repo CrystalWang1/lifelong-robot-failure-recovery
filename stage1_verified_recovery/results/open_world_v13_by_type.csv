@@ -1,0 +1,5 @@
+novel_type,n,Current_Adaptive_admissible,History_Adaptive_admissible
+LIDAR_DEGRADED,50,0.78,1.0
+REPEATED_NO_PROGRESS,50,0.4,0.68
+RGBD_DEGRADED,50,1.0,1.0
+SENSOR_CONTRADICTION,50,0.88,1.0

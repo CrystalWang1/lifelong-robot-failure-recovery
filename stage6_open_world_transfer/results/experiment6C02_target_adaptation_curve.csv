@@ -1,0 +1,9 @@
+target_exposures_seen,stage4_cumulative_success,cold_cumulative_success,transfer_cumulative_success,oracle_cumulative_success,cold_overrides,transfer_overrides,transfer_minus_cold_pp
+1,0.0,0.0,0.0,1.0,0,0,0.0
+3,0.0,0.0,0.0,1.0,0,0,0.0
+5,0.0,0.0,0.0,1.0,0,0,0.0
+10,0.0,0.5,0.5,1.0,5,5,0.0
+20,0.0,0.7,0.7,1.0,14,14,0.0
+30,0.0,0.8,0.8,1.0,24,24,0.0
+40,0.0,0.85,0.85,1.0,34,34,0.0
+50,0.0,0.88,0.88,1.0,44,44,0.0

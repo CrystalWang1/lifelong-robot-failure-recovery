@@ -1,0 +1,5 @@
+policy,episodes,n_seeds,overall_success_rate,mean_seed_success_rate,sd_seed_success_rate,min_seed_success_rate,max_seed_success_rate,mean_steps,mean_overrides,total_failures
+ORACLE,1000,5,1.0,1.0,0.0,1.0,1.0,2.009,0.0,0
+Original_Atomic_XGB,1000,5,0.931,0.931,0.015968719422671276,0.91,0.95,2.441,0.0,69
+Transition_Hybrid_XGB,1000,5,0.999,0.999,0.0022360679774997916,0.995,1.0,2.007,0.002,1
+Transition_XGB,1000,5,0.999,0.999,0.0022360679774997916,0.995,1.0,2.006,0.0,1

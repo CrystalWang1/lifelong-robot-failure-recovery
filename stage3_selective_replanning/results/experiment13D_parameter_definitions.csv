@@ -1,0 +1,419 @@
+repo,parameter,file,line,kind,numeric_literals,source,context
+Stage1,min_displacement,experiments\research_v25_multiseed_ur5e_transfer_validation.py,116,argparse,0.05,"ap.add_argument(         ""--min-displacement"",         type=float,         default=0.05,         help=""Minimum radial target displacement in meters."",     )","00111:         ""--trials-per-seed"",
+00112:         type=int,
+00113:         default=25,
+00114:     )
+00115: 
+00116:     ap.add_argument(
+00117:         ""--min-displacement"",
+00118:         type=float,
+00119:         default=0.05,
+00120:         help=""Minimum radial target displacement in meters."",
+00121:     )"
+Stage1,max_displacement,experiments\research_v25_multiseed_ur5e_transfer_validation.py,122,argparse,0.14,"ap.add_argument(         ""--max-displacement"",         type=float,         default=0.14,         help=""Maximum radial target displacement in meters."",     )","00117:         ""--min-displacement"",
+00118:         type=float,
+00119:         default=0.05,
+00120:         help=""Minimum radial target displacement in meters."",
+00121:     )
+00122:     ap.add_argument(
+00123:         ""--max-displacement"",
+00124:         type=float,
+00125:         default=0.14,
+00126:         help=""Maximum radial target displacement in meters."",
+00127:     )"
+Stage1,min_displacement,experiments\research_v26_10_joint_retention_gate.py,185,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00180:         type=float,
+00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_10_joint_retention_gate.py,186,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00191:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_12_second_novel_skill_ik_failure.py,185,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00180:         type=float,
+00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_12_second_novel_skill_ik_failure.py,186,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00191:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_13_semantics_preserving_balanced_learning.py,186,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00181:         type=float,
+00182:         default=1.00,
+00183:         help=""Diagnostic default is target-displacement only."",
+00184:     )
+00185: 
+00186:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00187:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00188: 
+00189:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00190:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00191:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_13_semantics_preserving_balanced_learning.py,187,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00182:         default=1.00,
+00183:         help=""Diagnostic default is target-displacement only."",
+00184:     )
+00185: 
+00186:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00187:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00188: 
+00189:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00190:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00191:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00192:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_15_memory_safe_per_skill_retention.py,186,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00181:         type=float,
+00182:         default=1.00,
+00183:         help=""Diagnostic default is target-displacement only."",
+00184:     )
+00185: 
+00186:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00187:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00188: 
+00189:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00190:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00191:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_15_memory_safe_per_skill_retention.py,187,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00182:         default=1.00,
+00183:         help=""Diagnostic default is target-displacement only."",
+00184:     )
+00185: 
+00186:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00187:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00188: 
+00189:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00190:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00191:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00192:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_16_invariant_preserving_memory_expansion.py,186,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00181:         type=float,
+00182:         default=1.00,
+00183:         help=""Diagnostic default is target-displacement only."",
+00184:     )
+00185: 
+00186:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00187:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00188: 
+00189:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00190:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00191:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_16_invariant_preserving_memory_expansion.py,187,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00182:         default=1.00,
+00183:         help=""Diagnostic default is target-displacement only."",
+00184:     )
+00185: 
+00186:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00187:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00188: 
+00189:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00190:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00191:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00192:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_18_fourth_skill_post_grasp_object_loss.py,193,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00188:         type=float,
+00189:         default=1.00,
+00190:         help=""Diagnostic default is target-displacement only."",
+00191:     )
+00192: 
+00193:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00194:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00195: 
+00196:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00197:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00198:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_18_fourth_skill_post_grasp_object_loss.py,194,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00189:         default=1.00,
+00190:         help=""Diagnostic default is target-displacement only."",
+00191:     )
+00192: 
+00193:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00194:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00195: 
+00196:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00197:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00198:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00199:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_slip,experiments\research_v26_18_fourth_skill_post_grasp_object_loss.py,238,argparse,0.04,"ap.add_argument(         ""--min-slip"",         type=float,         default=0.04,         help=""Minimum post-grasp object-loss displacement in meters."",     )","00233:         ""--required-prior-ik"",
+00234:         type=int,
+00235:         default=12,
+00236:         help=""Required RETRY_ARM_IK rows in the prior validated KB."",
+00237:     )
+00238:     ap.add_argument(
+00239:         ""--min-slip"",
+00240:         type=float,
+00241:         default=0.04,
+00242:         help=""Minimum post-grasp object-loss displacement in meters."",
+00243:     )"
+Stage1,max_slip,experiments\research_v26_18_fourth_skill_post_grasp_object_loss.py,244,argparse,0.08,"ap.add_argument(         ""--max-slip"",         type=float,         default=0.08,         help=""Maximum post-grasp object-loss displacement in meters."",     )","00239:         ""--min-slip"",
+00240:         type=float,
+00241:         default=0.04,
+00242:         help=""Minimum post-grasp object-loss displacement in meters."",
+00243:     )
+00244:     ap.add_argument(
+00245:         ""--max-slip"",
+00246:         type=float,
+00247:         default=0.08,
+00248:         help=""Maximum post-grasp object-loss displacement in meters."",
+00249:     )"
+Stage1,min_displacement,experiments\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py,193,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00188:         type=float,
+00189:         default=1.00,
+00190:         help=""Diagnostic default is target-displacement only."",
+00191:     )
+00192: 
+00193:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00194:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00195: 
+00196:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00197:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00198:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py,194,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00189:         default=1.00,
+00190:         help=""Diagnostic default is target-displacement only."",
+00191:     )
+00192: 
+00193:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00194:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00195: 
+00196:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00197:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00198:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00199:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_slip,experiments\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py,238,argparse,0.04,"ap.add_argument(         ""--min-slip"",         type=float,         default=0.04,         help=""Minimum post-grasp object-loss displacement in meters."",     )","00233:         ""--required-prior-ik"",
+00234:         type=int,
+00235:         default=12,
+00236:         help=""Required RETRY_ARM_IK rows in the prior validated KB."",
+00237:     )
+00238:     ap.add_argument(
+00239:         ""--min-slip"",
+00240:         type=float,
+00241:         default=0.04,
+00242:         help=""Minimum post-grasp object-loss displacement in meters."",
+00243:     )"
+Stage1,max_slip,experiments\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py,244,argparse,0.08,"ap.add_argument(         ""--max-slip"",         type=float,         default=0.08,         help=""Maximum post-grasp object-loss displacement in meters."",     )","00239:         ""--min-slip"",
+00240:         type=float,
+00241:         default=0.04,
+00242:         help=""Minimum post-grasp object-loss displacement in meters."",
+00243:     )
+00244:     ap.add_argument(
+00245:         ""--max-slip"",
+00246:         type=float,
+00247:         default=0.08,
+00248:         help=""Maximum post-grasp object-loss displacement in meters."",
+00249:     )"
+Stage1,min_displacement,experiments\research_v26_1_continual_teacher_student_flywheel.py,184,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00179:         type=float,
+00180:         default=0.50,
+00181:         help=""Fraction of stream episodes that are target-displacement failures."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_1_continual_teacher_student_flywheel.py,185,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00180:         default=0.50,
+00181:         help=""Fraction of stream episodes that are target-displacement failures."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00190:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_2_continual_teacher_student_flywheel.py,184,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00179:         type=float,
+00180:         default=0.50,
+00181:         help=""Fraction of stream episodes that are target-displacement failures."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_2_continual_teacher_student_flywheel.py,185,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00180:         default=0.50,
+00181:         help=""Fraction of stream episodes that are target-displacement failures."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00190:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_3_teacher_execution_diagnostic.py,184,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00179:         type=float,
+00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_3_teacher_execution_diagnostic.py,185,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00190:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_4_numeric_teacher_diagnostic.py,184,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00179:         type=float,
+00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_4_numeric_teacher_diagnostic.py,185,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00190:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_5_concise_teacher_diagnostic.py,184,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00179:         type=float,
+00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_5_concise_teacher_diagnostic.py,185,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00190:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_6_answer_first_teacher_diagnostic.py,184,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00179:         type=float,
+00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_6_answer_first_teacher_diagnostic.py,185,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00180:         default=1.00,
+00181:         help=""Diagnostic default is target-displacement only."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00190:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_7_cumulative_validated_memory.py,185,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00180:         type=float,
+00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_7_cumulative_validated_memory.py,186,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00191:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_9_robust_continual_recovery.py,185,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00180:         type=float,
+00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_9_robust_continual_recovery.py,186,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00181:         default=1.00,
+00182:         help=""Diagnostic default is target-displacement only."",
+00183:     )
+00184: 
+00185:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00186:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00187: 
+00188:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00189:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00190:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00191:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"
+Stage1,min_displacement,experiments\research_v26_continual_teacher_student_flywheel.py,184,argparse,0.05,"ap.add_argument(""--min-displacement"", type=float, default=0.05)","00179:         type=float,
+00180:         default=0.50,
+00181:         help=""Fraction of stream episodes that are target-displacement failures."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)"
+Stage1,max_displacement,experiments\research_v26_continual_teacher_student_flywheel.py,185,argparse,0.14,"ap.add_argument(""--max-displacement"", type=float, default=0.14)","00180:         default=0.50,
+00181:         help=""Fraction of stream episodes that are target-displacement failures."",
+00182:     )
+00183: 
+00184:     ap.add_argument(""--min-displacement"", type=float, default=0.05)
+00185:     ap.add_argument(""--max-displacement"", type=float, default=0.14)
+00186: 
+00187:     ap.add_argument(""--progress-patience"", type=int, default=3)
+00188:     ap.add_argument(""--progress-epsilon"", type=float, default=0.001)
+00189:     ap.add_argument(""--hover-height"", type=float, default=0.10)
+00190:     ap.add_argument(""--verify-tolerance"", type=float, default=0.015)"

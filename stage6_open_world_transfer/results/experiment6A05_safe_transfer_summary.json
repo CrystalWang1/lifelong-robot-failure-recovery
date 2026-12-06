@@ -1,0 +1,49 @@
+{
+  "experiment": "Stage6 6A-05 safe-transfer development diagnostic",
+  "created_utc": "2026-10-27T19:16:24.804040+00:00",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "status": "PASS_STAGE6A05_SAFE_TRANSFER_DIAGNOSTIC",
+  "mechanisms": {
+    "COLD_START": "No prior deployment memory.",
+    "DIRECT_TRANSFER": "Raw prior Stage5 bounded memory transferred unchanged.",
+    "SAFE_TRANSFER_CURRENT_FAILURE_TRIGGER": "Prior Stage5 memory may be present, but historical failures cannot independently create an override that current-context experience would not yet trigger."
+  },
+  "selection_rule": "Select SAFE_TRANSFER only if development success >= cold start and paired harmful outcomes versus cold start = 0. Otherwise select cold start/no prior-memory initialization.",
+  "results": [
+    {
+      "policy": "COLD_START",
+      "n": 300,
+      "success_rate": 0.93,
+      "stage4_success_rate": 0.8,
+      "oracle_success_rate": 0.95,
+      "overrides": 39
+    },
+    {
+      "policy": "DIRECT_TRANSFER",
+      "n": 300,
+      "success_rate": 0.9233333333333333,
+      "stage4_success_rate": 0.8,
+      "oracle_success_rate": 0.95,
+      "overrides": 42
+    },
+    {
+      "policy": "SAFE_TRANSFER_CURRENT_FAILURE_TRIGGER",
+      "n": 300,
+      "success_rate": 0.93,
+      "stage4_success_rate": 0.8,
+      "oracle_success_rate": 0.95,
+      "overrides": 39
+    }
+  ],
+  "paired_safe_vs_cold": {
+    "safe_only_success": 0,
+    "cold_only_success": 0,
+    "harmful_vs_cold": 0
+  },
+  "direct_transfer_harmful_vs_cold": 2,
+  "prior_induced_overrides_removed": 3,
+  "selected_rule": "SAFE_TRANSFER_CURRENT_FAILURE_TRIGGER",
+  "qualifies_safe_transfer": true,
+  "important_limit": "This is a development-only source-gating diagnostic derived from the observed negative-transfer mechanism. It must be frozen before any prospective Stage6 final-seed evaluation."
+}

@@ -1,0 +1,4 @@
+group,episodes,traversability_accuracy,mean_sensor_confidence,llm_escalation_rate,false_positive_count,false_negative_count
+OVERALL,120,0.9,0.812819605061433,0.20833333333333334,12,0
+ROUTINE_HIGH_CONFIDENCE,95,0.9578947368421052,0.8792880377141677,0.0,4,0
+AMBIGUOUS_LLM_CANDIDATE,25,0.68,0.5602395609810422,1.0,8,0

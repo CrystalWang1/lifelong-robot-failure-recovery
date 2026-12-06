@@ -1,0 +1,37 @@
+front_min_clearance_m,front_blockage_fraction,lidar_best_heading_deg,lidar_heading_span_deg,lidar_best_margin_m,lidar_confidence,visibility_fraction,valid_depth_fraction,perception_confidence,estimated_shift_m_filled,shift_measurement_available,observed_base_error_m,ik_failed,no_progress_count,same_action_count,last_action_changed_state,state_change_magnitude,repeated_no_progress_flag,round,episode,failure_family,validated_action,physical_shift_m,teacher_latency_s,teacher_numeric_choice,teacher_reason,teacher_raw_response,validated_success
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,1,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,80.29341959999874,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,2,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,22.66507680003997,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,3,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,46.51380519999657,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,4,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,55.74619759991765,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,5,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,26.92994489998091,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,6,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,37.587494699982926,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,7,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,23.862470099935308,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,8,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,27.08628049993422,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,9,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,17.142508099903353,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,10,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,20.05450309999287,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,11,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,19.670187299954705,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0,1.0,0.0,1.0,0.0,0.0,0.0,0.0,0.0,1,12,TRANSIENT_IK_FAILURE,RETRY_ARM_IK,0.0,16.616661199950613,5,,"ANSWER: 5
+
+IK failed, so retrying inverse kinematics is the best recovery option.",1

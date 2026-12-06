@@ -1,0 +1,119 @@
+{
+  "experiment": "Stage5 5D-01 selective teacher-assistance opportunity audit",
+  "development_source": "Completed Stage5B final stream reused only as Stage5D development data.",
+  "new_stage5D_prospective_seeds_used": false,
+  "important_interpretation": "Potential success is an upper-bound rescue-opportunity metric. It assumes a queried teacher can identify and execute the successful alternate action for recoverable cases. It is NOT yet a prospective teacher-performance result.",
+  "base_results": {
+    "stage5B_bounded_success_rate": 0.8883333333333333,
+    "oracle_success_rate": 0.9166666666666666,
+    "bounded_failures": 67,
+    "recoverable_failures": 17
+  },
+  "selection_criteria": {
+    "min_rescue_recall": 0.8,
+    "max_teacher_call_rate": 0.15,
+    "min_teacher_precision": 0.2,
+    "selection": "lowest teacher call rate, then highest rescue recall, then highest teacher precision"
+  },
+  "selected_development_rule": {
+    "rule_name": "AFTER_EVERY_VERIFIED_FAILURE",
+    "teacher_call_rate": 0.11166666666666666,
+    "rescue_recall": 1.0,
+    "teacher_precision": 0.2537313432835821,
+    "potential_success_rate_upper_bound": 0.9166666666666666
+  },
+  "status": "SELECTED_5D_TEACHER_ESCALATION_RULE",
+  "results": [
+    {
+      "rule_name": "AFTER_EVERY_VERIFIED_FAILURE",
+      "n_episodes": 600,
+      "bounded_failures": 67,
+      "recoverable_failures": 17,
+      "teacher_calls": 67,
+      "teacher_call_rate": 0.11166666666666666,
+      "rescues_captured": 17,
+      "rescue_recall": 1.0,
+      "teacher_precision": 0.2537313432835821,
+      "potential_success_rate_upper_bound": 0.9166666666666666,
+      "qualifies": true
+    },
+    {
+      "rule_name": "FAILURE_AND_STAGE3_STAGE4_DISAGREE",
+      "n_episodes": 600,
+      "bounded_failures": 67,
+      "recoverable_failures": 17,
+      "teacher_calls": 67,
+      "teacher_call_rate": 0.11166666666666666,
+      "rescues_captured": 17,
+      "rescue_recall": 1.0,
+      "teacher_precision": 0.2537313432835821,
+      "potential_success_rate_upper_bound": 0.9166666666666666,
+      "qualifies": true
+    },
+    {
+      "rule_name": "FAILURE_AND_PRIOR_FAILURE_FRACTION_GE_0.50",
+      "n_episodes": 600,
+      "bounded_failures": 67,
+      "recoverable_failures": 17,
+      "teacher_calls": 47,
+      "teacher_call_rate": 0.07833333333333334,
+      "rescues_captured": 5,
+      "rescue_recall": 0.29411764705882354,
+      "teacher_precision": 0.10638297872340426,
+      "potential_success_rate_upper_bound": 0.8966666666666666,
+      "qualifies": false
+    },
+    {
+      "rule_name": "FAILURE_AND_PRIOR_FAILURE_FRACTION_GE_0.67",
+      "n_episodes": 600,
+      "bounded_failures": 67,
+      "recoverable_failures": 17,
+      "teacher_calls": 45,
+      "teacher_call_rate": 0.075,
+      "rescues_captured": 5,
+      "rescue_recall": 0.29411764705882354,
+      "teacher_precision": 0.1111111111111111,
+      "potential_success_rate_upper_bound": 0.8966666666666666,
+      "qualifies": false
+    },
+    {
+      "rule_name": "FAILURE_AND_PRIOR_FAILURE_FRACTION_GE_0.75",
+      "n_episodes": 600,
+      "bounded_failures": 67,
+      "recoverable_failures": 17,
+      "teacher_calls": 44,
+      "teacher_call_rate": 0.07333333333333333,
+      "rescues_captured": 5,
+      "rescue_recall": 0.29411764705882354,
+      "teacher_precision": 0.11363636363636363,
+      "potential_success_rate_upper_bound": 0.8966666666666666,
+      "qualifies": false
+    },
+    {
+      "rule_name": "FAILURE_AND_PRIOR_FAILURE_FRACTION_GE_1.00",
+      "n_episodes": 600,
+      "bounded_failures": 67,
+      "recoverable_failures": 17,
+      "teacher_calls": 9,
+      "teacher_call_rate": 0.015,
+      "rescues_captured": 5,
+      "rescue_recall": 0.29411764705882354,
+      "teacher_precision": 0.5555555555555556,
+      "potential_success_rate_upper_bound": 0.8966666666666666,
+      "qualifies": false
+    },
+    {
+      "rule_name": "FAILURE_AND_(DISAGREE_OR_PRIOR_FAILURE_FRAC_1.00)",
+      "n_episodes": 600,
+      "bounded_failures": 67,
+      "recoverable_failures": 17,
+      "teacher_calls": 67,
+      "teacher_call_rate": 0.11166666666666666,
+      "rescues_captured": 17,
+      "rescue_recall": 1.0,
+      "teacher_precision": 0.2537313432835821,
+      "potential_success_rate_upper_bound": 0.9166666666666666,
+      "qualifies": true
+    }
+  ]
+}

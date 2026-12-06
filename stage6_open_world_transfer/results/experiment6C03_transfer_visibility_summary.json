@@ -1,0 +1,38 @@
+{
+  "experiment": "Stage6 6C-03 transfer visibility diagnostic",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "source_composition": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+  "target_composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "frozen_local_radius": 0.5,
+  "source_rows": 50,
+  "target_rows": 50,
+  "target_rows_with_any_source_memory_within_radius": 0,
+  "target_visibility_rate": 0.0,
+  "source_neighbors_within_radius": {
+    "mean": 0.0,
+    "median": 0.0,
+    "min": 0,
+    "max": 0
+  },
+  "nearest_source_distance": {
+    "mean": 1.874564917784872,
+    "median": 1.8745224284574311,
+    "min": 1.8745151991426479,
+    "max": 1.8752269817938958
+  },
+  "mean_3_nearest_source_distance": 1.8751739404577379,
+  "mean_5_nearest_source_distance": 1.8756714991136298,
+  "source_source_geometry": {
+    "nearest_neighbor_mean": 0.01199251729820312,
+    "nearest_neighbor_median": 0.005795282431042742,
+    "neighbors_within_radius_mean": 38.72
+  },
+  "target_target_geometry": {
+    "nearest_neighbor_mean": 0.01055100270820964,
+    "nearest_neighbor_median": 0.008594848534075617,
+    "neighbors_within_radius_mean": 35.6
+  },
+  "interpretation": "If target visibility is near zero, 6C02's null transfer is explained by lack of local source-memory support under the frozen Stage5 geometry. If visibility is substantial, source memory was available but behaviorally neutral under the frozen override rule.",
+  "status": "PASS_STAGE6C03_TRANSFER_VISIBILITY_DIAGNOSTIC"
+}

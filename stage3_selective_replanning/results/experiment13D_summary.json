@@ -1,0 +1,16 @@
+{
+  "experiment": "Stage 3 Experiment 13D \u2014 cross-repository severity trace",
+  "timestamp_utc": "2026-10-19T22:17:11.255866+00:00",
+  "stage1_root_exists": true,
+  "stage2_root_exists": true,
+  "mod_origin_rows": 6,
+  "function_definitions_found": 18,
+  "referenced_args": [
+    "max_displacement",
+    "max_slip",
+    "min_displacement",
+    "min_slip"
+  ],
+  "parameter_definition_rows": 38,
+  "next_step": "Choose one physical severity parameter/value only after identifying the exact function implementation and default range."
+}

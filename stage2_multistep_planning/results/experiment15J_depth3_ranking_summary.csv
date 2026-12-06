@@ -1,0 +1,2 @@
+selector,n,oracle_top1_rate,oracle_top3_rate,oracle_top5_rate,oracle_top10_rate,mean_oracle_rank,median_oracle_rank,mean_oracle_probability,mean_chosen_probability
+direct_outcome_exp15J,60,0.7833333333333333,1.0,1.0,1.0,1.2166666666666666,1.0,0.49976809378185527,0.5238192369302461

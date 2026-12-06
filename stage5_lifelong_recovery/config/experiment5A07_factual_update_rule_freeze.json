@@ -1,0 +1,45 @@
+{
+  "experiment": "Stage5 5A-07 factual-only continual memory development replay",
+  "status": "DEVELOPMENT_RULE_EVALUATED_NOT_FINAL_TEST",
+  "selected_deployment_shift": {
+    "feature": "best3_p",
+    "offset": -0.2,
+    "base_physical_slip_m": [
+      0.17,
+      0.21
+    ]
+  },
+  "development_seed_bases": [
+    5030027,
+    5130027,
+    5230027
+  ],
+  "final_stage5_seeds_used": false,
+  "features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "scaler": "frozen Stage4 Experiment09 scaler",
+  "k": 5,
+  "bootstrap": {
+    "source": "Stage4 decision-critical episodic memory",
+    "rows": 112,
+    "action_outcome_entries": 224,
+    "note": "Bootstrap simulation memory contains outcomes for KEEP and REPLAN. Deployment updates are factual-only."
+  },
+  "deployment_update_rule": "Before episode t: estimate KEEP and REPLAN success from k=5 inverse-distance nearest factual state-action memories. Execute higher-valued action; tie falls back to frozen Stage4 choice. After verification, append only executed action and its observed binary success. Never append the unexecuted counterfactual.",
+  "development_results": {
+    "stage4_static_success": 0.8333333333333334,
+    "same_factual_policy_no_updates_success": 0.8333333333333334,
+    "factual_policy_online_updates_success": 0.8333333333333334,
+    "oracle_success": 0.9166666666666666,
+    "online_minus_static_pp": 0.0,
+    "online_minus_stage4_pp": 0.0,
+    "gap_online_to_oracle_pp": 8.333333333333325,
+    "online_only_successes_vs_static": 0,
+    "static_only_successes_vs_online": 0
+  }
+}

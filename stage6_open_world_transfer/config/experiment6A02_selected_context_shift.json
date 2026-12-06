@@ -1,0 +1,107 @@
+{
+  "experiment": "Stage6 6A-02 context-shift headroom audit",
+  "created_utc": "2026-10-27T18:32:07.659204+00:00",
+  "development_seeds": [
+    8030027,
+    8130027,
+    8230027
+  ],
+  "reserved_final_seeds_used": false,
+  "known_failure_families_only": true,
+  "stage5_parameters_changed": false,
+  "qualification": {
+    "minimum_oracle_success": 0.9,
+    "minimum_stage4_to_oracle_headroom_pp": 6.0,
+    "minimum_effective_n": 100.0
+  },
+  "selected_context": {
+    "context": "JAM_FIRST_X3",
+    "description": "Episodes with TRANSIENT_ACTUATOR_JAM first receive 3x weight.",
+    "weighted_stage4": 0.8,
+    "weighted_oracle": 0.95,
+    "stage4_to_oracle_headroom_pp": 14.999999999999991,
+    "effective_n": 136.36363636363637,
+    "selection_rule": "Among non-baseline qualifying contexts: largest Stage4-to-oracle headroom, then largest effective N, then alphabetical context name."
+  },
+  "results": [
+    {
+      "context": "BASELINE_EQUAL",
+      "description": "Original development distribution; every episode weight = 1.",
+      "weighted_always_keep": 0.7777777777777778,
+      "weighted_always_replan": 0.75,
+      "weighted_stage3": 0.8333333333333334,
+      "weighted_stage4": 0.8333333333333334,
+      "weighted_oracle": 0.9166666666666666,
+      "stage4_to_oracle_headroom_pp": 8.333333333333325,
+      "effective_n": 180.0,
+      "max_weight": 1.0,
+      "qualifies": true
+    },
+    {
+      "context": "JAM_FIRST_X3",
+      "description": "Episodes with TRANSIENT_ACTUATOR_JAM first receive 3x weight.",
+      "weighted_always_keep": 0.7533333333333333,
+      "weighted_always_replan": 0.75,
+      "weighted_stage3": 0.8,
+      "weighted_stage4": 0.8,
+      "weighted_oracle": 0.95,
+      "stage4_to_oracle_headroom_pp": 14.999999999999991,
+      "effective_n": 136.36363636363637,
+      "max_weight": 3.0,
+      "qualifies": true
+    },
+    {
+      "context": "IK_FIRST_X3",
+      "description": "Episodes with TRANSIENT_IK_FAILURE first receive 3x weight.",
+      "weighted_always_keep": 0.8666666666666667,
+      "weighted_always_replan": 0.75,
+      "weighted_stage3": 0.9,
+      "weighted_stage4": 0.9,
+      "weighted_oracle": 0.95,
+      "stage4_to_oracle_headroom_pp": 4.999999999999993,
+      "effective_n": 136.36363636363637,
+      "max_weight": 3.0,
+      "qualifies": false
+    },
+    {
+      "context": "OBJECT_LOSS_FIRST_X3",
+      "description": "Episodes with POST_GRASP_OBJECT_LOSS first receive 3x weight.",
+      "weighted_always_keep": 0.7083333333333334,
+      "weighted_always_replan": 0.6875,
+      "weighted_stage3": 0.75,
+      "weighted_stage4": 0.75,
+      "weighted_oracle": 0.8125,
+      "stage4_to_oracle_headroom_pp": 6.25,
+      "effective_n": 137.14285714285714,
+      "max_weight": 3.0,
+      "qualifies": false
+    },
+    {
+      "context": "JAM_THEN_IK_X5",
+      "description": "Episodes beginning JAM -> IK receive 5x weight.",
+      "weighted_always_keep": 0.64,
+      "weighted_always_replan": 0.85,
+      "weighted_stage3": 0.7,
+      "weighted_stage4": 0.9,
+      "weighted_oracle": 0.95,
+      "stage4_to_oracle_headroom_pp": 4.999999999999993,
+      "effective_n": 100.0,
+      "max_weight": 5.0,
+      "qualifies": false
+    },
+    {
+      "context": "IK_THEN_JAM_X5",
+      "description": "Episodes beginning IK -> JAM receive 5x weight.",
+      "weighted_always_keep": 0.8666666666666667,
+      "weighted_always_replan": 0.65,
+      "weighted_stage3": 0.9,
+      "weighted_stage4": 0.9,
+      "weighted_oracle": 0.95,
+      "stage4_to_oracle_headroom_pp": 4.999999999999993,
+      "effective_n": 100.0,
+      "max_weight": 5.0,
+      "qualifies": false
+    }
+  ],
+  "status": "SELECTED_STAGE6A_CONTEXT_SHIFT"
+}

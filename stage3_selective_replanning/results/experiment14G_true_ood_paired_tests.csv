@@ -1,0 +1,3 @@
+comparison,gate_only_success,baseline_only_success,discordant_pairs,exact_two_sided_p
+frozen_gate_vs_always_keep,37,0,37,1.4551915228366852e-11
+frozen_gate_vs_always_replan,50,25,75,0.005228243004014281

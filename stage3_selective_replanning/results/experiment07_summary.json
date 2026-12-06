@@ -1,0 +1,89 @@
+{
+  "experiment": "Stage 3 Experiment 07 \u2014 grouped selective replanning baseline",
+  "timestamp_utc": "2026-10-19T19:01:46.384107+00:00",
+  "evaluation": "leave-one-seed-set-out cross-validation",
+  "n_total": 300,
+  "n_decision_critical": 97,
+  "seed_sets": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "feature_sets": {
+    "verified_state": [
+      "dp_local_s2_front_min_clearance_m",
+      "dp_local_s2_front_blockage_fraction",
+      "dp_local_s2_lidar_best_heading_deg",
+      "dp_local_s2_lidar_heading_span_deg",
+      "dp_local_s2_lidar_best_margin_m",
+      "dp_local_s2_lidar_confidence",
+      "dp_local_s2_visibility_fraction",
+      "dp_local_s2_valid_depth_fraction",
+      "dp_local_s2_perception_confidence",
+      "dp_local_s2_estimated_shift_m_filled",
+      "dp_local_s2_shift_measurement_available",
+      "dp_local_s2_observed_base_error_m",
+      "dp_local_s2_ik_failed",
+      "dp_local_s2_no_progress_count",
+      "dp_local_s2_same_action_count",
+      "dp_local_s2_last_action_changed_state",
+      "dp_local_s2_state_change_magnitude",
+      "dp_local_s2_repeated_no_progress_flag"
+    ],
+    "state_plus_plan": [
+      "dp_local_s2_front_min_clearance_m",
+      "dp_local_s2_front_blockage_fraction",
+      "dp_local_s2_lidar_best_heading_deg",
+      "dp_local_s2_lidar_heading_span_deg",
+      "dp_local_s2_lidar_best_margin_m",
+      "dp_local_s2_lidar_confidence",
+      "dp_local_s2_visibility_fraction",
+      "dp_local_s2_valid_depth_fraction",
+      "dp_local_s2_perception_confidence",
+      "dp_local_s2_estimated_shift_m_filled",
+      "dp_local_s2_shift_measurement_available",
+      "dp_local_s2_observed_base_error_m",
+      "dp_local_s2_ik_failed",
+      "dp_local_s2_no_progress_count",
+      "dp_local_s2_same_action_count",
+      "dp_local_s2_last_action_changed_state",
+      "dp_local_s2_state_change_magnitude",
+      "dp_local_s2_repeated_no_progress_flag",
+      "dp_local_best3_p",
+      "dp_local_best3_sequence_0",
+      "dp_local_best3_sequence_1",
+      "dp_local_best3_sequence_2",
+      "dp_local_a1"
+    ]
+  },
+  "baselines": {
+    "always_keep_stage2_15J": 0.83,
+    "always_replan_stage2_15K_v2": 0.8466666666666667,
+    "oracle_selector": 1.0
+  },
+  "best_oof_configuration": {
+    "feature_set": "state_plus_plan",
+    "model": "logistic",
+    "n_episodes": 300,
+    "n_decision_critical": 97,
+    "critical_accuracy": 0.9690721649484536,
+    "critical_balanced_accuracy": 0.9705882352941176,
+    "learned_policy_success_rate": 0.99,
+    "always_keep_success_rate": 0.83,
+    "always_replan_success_rate": 0.8466666666666667,
+    "oracle_success_rate": 1.0,
+    "gain_vs_keep_pp": 16.000000000000004,
+    "gain_vs_replan_pp": 14.333333333333332,
+    "gap_to_oracle_pp": 1.0000000000000009,
+    "learned_replan_rate": 0.53
+  },
+  "important_interpretation": "This is cross-validated policy evaluation, not a final frozen Stage 3 model. A learned gate is scientifically interesting only if it improves held-out recovery over Always REPLAN and the gain is not driven by one seed set.",
+  "outputs": {
+    "oof_predictions": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment07_oof_predictions.csv",
+    "fold_metrics": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment07_fold_metrics.csv",
+    "model_summary": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment07_model_summary.csv",
+    "statistical_comparisons": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment07_statistical_comparisons.csv"
+  }
+}

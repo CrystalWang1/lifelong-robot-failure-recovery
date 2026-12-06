@@ -1,0 +1,11 @@
+metric,value
+familiar_closed_loop_autonomous_success,0.996
+familiar_closed_loop_llm_episode_rate,0.0
+familiar_closed_loop_mean_steps,2.01
+familiar_one_step_core_route_rate,0.994
+learned_open_world_adaptive_route_rate,0.995
+learned_open_world_selected_admissible_non_escalated,0.9095477386934674
+mixed_strict_routing_accuracy,0.9942857142857143
+mixed_escalation_rate,0.002857142857142857
+mixed_selected_admissible_non_escalated,0.8710601719197708
+mixed_lightweight_coverage,0.9971428571428571

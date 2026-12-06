@@ -1,0 +1,32 @@
+{
+  "experiment": "10",
+  "created_at": "2026-10-21T08:35:45",
+  "design": "fresh-seed prospective test of frozen observable-only episodic kNN5 policy",
+  "fresh_seed_bases": [
+    3530027,
+    3630027,
+    3730027,
+    3830027,
+    3930027
+  ],
+  "ood_slip_range_m": [
+    0.09,
+    0.13
+  ],
+  "frozen_model_path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\models\\experiment09_frozen_observable_knn5.joblib",
+  "frozen_model_sha256": "e6ba82b87162fa6e0c302033038a59c312650e613d303e755e02bcf88c6b5efd",
+  "frozen_manifest_sha256": "695adaebb6f1a44fd06107b61df2fe1468ab94543c23899429440b4c6bb6bc2e",
+  "historical_memory_sha256": "65cb692983b4eef3c8ee8843c66c824d84b6e4613447caa6cf1cafe6b0720c09",
+  "features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "k": 5,
+  "failure_sequence_used_by_stage4_policy": false,
+  "future_failure_identity_used": false,
+  "tie_behavior": "FALLBACK_TO_STAGE3_GATE",
+  "policy_changes_after_outcomes": false
+}

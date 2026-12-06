@@ -1,0 +1,87 @@
+{
+  "stage": 4,
+  "working_title": "Episodic Memory-Guided Adaptive Robot Recovery",
+  "research_question": "Can verified episodic recovery experience improve future KEEP-vs-REPLAN decisions under distribution shift without retraining the frozen Stage 1-3 models?",
+  "created_at_local": "2026-10-20T22:23:18",
+  "python": "3.12.7 (tags/v3.12.7:0b05ead, Oct  1 2024, 03:06:41) [MSC v.1941 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "repositories": {
+    "stage1": "C:\\robot_research\\pybullet_failure_recover_mir250_ur5",
+    "stage2": "C:\\robot_research\\robot_recovery_stage2_kb_value_search",
+    "stage3": "C:\\robot_research\\robot_recovery_stage3_selective_replanning",
+    "stage4": "C:\\robot_research\\robot_recovery_stage4_episodic_memory"
+  },
+  "frozen_required_artifacts": {
+    "stage1_final_model": {
+      "path": "C:\\robot_research\\pybullet_failure_recover_mir250_ur5\\models\\open_world_v26_18_four_skill_adaptive_xgb.joblib",
+      "exists": true,
+      "size_bytes": 1983357,
+      "sha256": "24d4415935408ff560d78b52ae3b5542a2bb6bfea17684ccae04700dcaaf5074"
+    },
+    "stage1_final_backend": {
+      "path": "C:\\robot_research\\pybullet_failure_recover_mir250_ur5\\experiments\\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py",
+      "exists": true,
+      "size_bytes": 114478,
+      "sha256": "8fb06ee20585bd69fbc6a27fccf767f6158509bee9d7254cb78f36ec0fea553d"
+    },
+    "stage2_15j": {
+      "path": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15J_direct_sequence_outcome_model.py",
+      "exists": true,
+      "size_bytes": 14817,
+      "sha256": "493f971cc6bc30d5866aa48c6a44f10a685fb29fe733a57aa597739fbc4b211e"
+    },
+    "stage2_15k_v2": {
+      "path": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15K_v2_context_preserving_direct_outcome_replanning.py",
+      "exists": true,
+      "size_bytes": 15332,
+      "sha256": "0f8eb4c50496c79680f000b496ab2c54daeb74b12d651ed45bc16d7c67de3714"
+    },
+    "stage2_15l": {
+      "path": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15L_final_multiseed_robustness_validation.py",
+      "exists": true,
+      "size_bytes": 15982,
+      "sha256": "6a34c5c61f185881af8a0b8f9ebabf36898ae38027b89a07d139e63c57508243"
+    },
+    "stage3_gate": {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\models\\experiment10A_frozen_compact_gate.joblib",
+      "exists": true,
+      "size_bytes": 3721,
+      "sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939"
+    },
+    "stage3_gate_manifest": {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\models\\experiment10A_frozen_compact_gate_manifest.json",
+      "exists": true,
+      "size_bytes": 2380,
+      "sha256": "ca1773422756b6e2795d9d3ff842620b0b12fc6177e01862af58440b6e88ad3d"
+    }
+  },
+  "optional_provenance_artifacts": {
+    "stage3_id_summary": {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment10B_prospective_summary.json",
+      "exists": true,
+      "size_bytes": 2942,
+      "sha256": "5a83b77c9b9e3ab04092d4b1c07d987e8ad77be8041ec36601b6c44abe7c7970"
+    },
+    "stage3_ood_summary": {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment14G_true_ood_summary.json",
+      "exists": true,
+      "size_bytes": 2992,
+      "sha256": "5d758279a75a55e4ce4866c16dff1dbfd0b0c18c25a4d3d76d41efc859a072e3"
+    },
+    "stage3_ood_paired": {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment14G_true_ood_paired_with_gate.csv",
+      "exists": true,
+      "size_bytes": 72472,
+      "sha256": "dd1d78ee96279180a000661f169ed032b995629539f67c99b10feee38cb18dff"
+    }
+  },
+  "rules": [
+    "Do not modify Stage 1, Stage 2, or Stage 3 repositories.",
+    "Do not retrain the Stage 3 frozen gate using Stage 3 prospective or OOD test outcomes.",
+    "Stage 4 may add episodic memory as a separate decision layer.",
+    "All Stage 4 experiments must write only inside the Stage 4 repository.",
+    "Any future Stage 4 test set must be frozen before it is used for model or retrieval tuning."
+  ],
+  "status": "PASS",
+  "missing_required": []
+}

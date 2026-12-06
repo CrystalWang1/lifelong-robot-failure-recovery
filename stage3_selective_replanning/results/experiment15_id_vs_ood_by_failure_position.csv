@@ -1,0 +1,9 @@
+dataset,object_loss_position,n,keep,replan,gate,oracle,critical_n,critical_gate_accuracy
+ID_10B,absent,150,0.86,1.0,1.0,1.0,21,1.0
+ID_10B,first,50,0.5,1.0,1.0,1.0,25,1.0
+ID_10B,second,50,0.96,0.68,1.0,1.0,18,1.0
+ID_10B,third,50,0.9,0.54,0.9,0.96,24,0.875
+OOD_14,absent,150,0.8266666666666667,1.0,1.0,1.0,26,1.0
+OOD_14,first,50,0.58,1.0,1.0,1.0,21,1.0
+OOD_14,second,50,0.86,0.8,1.0,1.0,17,1.0
+OOD_14,third,50,0.96,0.48,0.98,0.98,26,1.0

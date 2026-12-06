@@ -1,0 +1,31 @@
+{
+  "experiment": "Stage 3 Experiment 11 \u2014 prospective failure/error analysis",
+  "timestamp_utc": "2026-10-19T19:54:35.292299+00:00",
+  "n_prospective_episodes": 300,
+  "case_counts": {
+    "EQUIVALENT_SUCCESS": 210,
+    "CORRECT_CRITICAL": 85,
+    "GATE_ERROR": 3,
+    "ORACLE_FAILURE": 2
+  },
+  "n_decision_critical": 88,
+  "n_gate_errors": 3,
+  "n_oracle_failures": 2,
+  "critical_gate_accuracy": 0.9659090909090909,
+  "gate_error_diagnostics": {
+    "mean_probability_assigned_to_true_better_policy": 0.39192286220364353,
+    "mean_absolute_distance_from_0.5": 0.1080771377963564,
+    "min_absolute_distance_from_0.5": 0.1068157216307003,
+    "max_absolute_distance_from_0.5": 0.108812442525411,
+    "n_within_0.10_of_threshold": 0,
+    "n_high_confidence_errors_abs_margin_ge_0.25": 0
+  },
+  "interpretation_rule": "Oracle failures are limitations of the underlying KEEP/REPLAN recovery policies, not selector errors. Gate errors are selector mistakes. Do not use these cases to retrain or alter the frozen gate; use them only to characterize limitations and motivate future work.",
+  "outputs": {
+    "all_failures": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment11_failure_cases.csv",
+    "gate_errors": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment11_gate_errors.csv",
+    "oracle_failures": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment11_oracle_failures.csv",
+    "feature_group_summary": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment11_feature_group_summary.csv",
+    "nearest_development_cases": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment11_nearest_development_cases.csv"
+  }
+}

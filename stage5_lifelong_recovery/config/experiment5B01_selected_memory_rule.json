@@ -1,0 +1,153 @@
+{
+  "experiment": "Stage5 5B-01 bounded memory consolidation calibration",
+  "status": "SELECTED_BOUNDED_MEMORY_RULE",
+  "development_only": true,
+  "final_or_new_prospective_seeds_used": false,
+  "stage5A_rule_changed": false,
+  "stage5A_frozen_rule": {
+    "best3_p_offset": -0.2,
+    "local_radius": 0.5,
+    "minimum_verified_failures": 3
+  },
+  "memory_budget_candidates_frozen_before_evaluation": [
+    25,
+    50,
+    100
+  ],
+  "strategies_frozen_before_evaluation": [
+    "FIFO",
+    "STRATIFIED_ACTION_OUTCOME"
+  ],
+  "strategy_definitions": {
+    "FIFO": "After verified append, evict oldest records until within budget.",
+    "STRATIFIED_ACTION_OUTCOME": "After verified append, while over budget, evict the oldest record from the currently most represented factual action-outcome stratum among KEEP-success, KEEP-failure, REPLAN-success, REPLAN-failure."
+  },
+  "selection_rule": {
+    "max_loss_vs_unbounded_pp": 1.0,
+    "must_have_zero_harmful_changes_vs_stage4": true,
+    "must_outperform_stage4": true,
+    "choose": "smallest qualifying budget; then highest success; then STRATIFIED_ACTION_OUTCOME over FIFO"
+  },
+  "development_reference": {
+    "unbounded_success": 0.8944444444444445,
+    "stage4_success": 0.8333333333333334,
+    "oracle_success": 0.9166666666666666
+  },
+  "selected_rule": {
+    "strategy": "STRATIFIED_ACTION_OUTCOME",
+    "memory_budget": 100,
+    "success_rate": 0.8944444444444445,
+    "loss_vs_unbounded_pp": 0.0,
+    "gain_vs_stage4_pp": 6.111111111111112,
+    "helpful_vs_stage4": 11,
+    "harmful_vs_stage4": 0
+  },
+  "results": [
+    {
+      "strategy": "UNBOUNDED",
+      "memory_budget": NaN,
+      "success_rate": 0.8944444444444445,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "loss_vs_unbounded_pp": 0.0,
+      "gain_vs_stage4_pp": 6.111111111111112,
+      "n_overrides": 11,
+      "helpful_vs_stage4": 11,
+      "harmful_vs_stage4": 0,
+      "final_memory_rows": 180,
+      "total_evictions": 0,
+      "qualifies": true
+    },
+    {
+      "strategy": "FIFO",
+      "memory_budget": 25.0,
+      "success_rate": 0.8611111111111112,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "loss_vs_unbounded_pp": 3.3333333333333326,
+      "gain_vs_stage4_pp": 2.777777777777779,
+      "n_overrides": 5,
+      "helpful_vs_stage4": 5,
+      "harmful_vs_stage4": 0,
+      "final_memory_rows": 25,
+      "total_evictions": 155,
+      "qualifies": false
+    },
+    {
+      "strategy": "FIFO",
+      "memory_budget": 50.0,
+      "success_rate": 0.8333333333333334,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "loss_vs_unbounded_pp": 6.111111111111112,
+      "gain_vs_stage4_pp": 0.0,
+      "n_overrides": 10,
+      "helpful_vs_stage4": 5,
+      "harmful_vs_stage4": 5,
+      "final_memory_rows": 50,
+      "total_evictions": 130,
+      "qualifies": false
+    },
+    {
+      "strategy": "FIFO",
+      "memory_budget": 100.0,
+      "success_rate": 0.8777777777777778,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "loss_vs_unbounded_pp": 1.6666666666666718,
+      "gain_vs_stage4_pp": 4.444444444444439,
+      "n_overrides": 8,
+      "helpful_vs_stage4": 8,
+      "harmful_vs_stage4": 0,
+      "final_memory_rows": 100,
+      "total_evictions": 80,
+      "qualifies": false
+    },
+    {
+      "strategy": "STRATIFIED_ACTION_OUTCOME",
+      "memory_budget": 25.0,
+      "success_rate": 0.8722222222222222,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "loss_vs_unbounded_pp": 2.2222222222222254,
+      "gain_vs_stage4_pp": 3.888888888888886,
+      "n_overrides": 12,
+      "helpful_vs_stage4": 8,
+      "harmful_vs_stage4": 1,
+      "final_memory_rows": 25,
+      "total_evictions": 155,
+      "qualifies": false
+    },
+    {
+      "strategy": "STRATIFIED_ACTION_OUTCOME",
+      "memory_budget": 50.0,
+      "success_rate": 0.8722222222222222,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "loss_vs_unbounded_pp": 2.2222222222222254,
+      "gain_vs_stage4_pp": 3.888888888888886,
+      "n_overrides": 15,
+      "helpful_vs_stage4": 11,
+      "harmful_vs_stage4": 4,
+      "final_memory_rows": 50,
+      "total_evictions": 130,
+      "qualifies": false
+    },
+    {
+      "strategy": "STRATIFIED_ACTION_OUTCOME",
+      "memory_budget": 100.0,
+      "success_rate": 0.8944444444444445,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "loss_vs_unbounded_pp": 0.0,
+      "gain_vs_stage4_pp": 6.111111111111112,
+      "n_overrides": 11,
+      "helpful_vs_stage4": 11,
+      "harmful_vs_stage4": 0,
+      "final_memory_rows": 100,
+      "total_evictions": 80,
+      "qualifies": true
+    }
+  ],
+  "next_step": "Freeze the selected 5B memory rule and preregister a fresh prospective 5B stream before generating any new test outcomes."
+}

@@ -1,0 +1,13 @@
+{
+  "experiment": "Stage 3 Experiment 13B \u2014 targeted failure-injection audit",
+  "timestamp_utc": "2026-10-19T21:17:33.974687+00:00",
+  "exact_occurrences": 121,
+  "candidate_parameter_rows": 191,
+  "failures_found": [
+    "POST_GRASP_OBJECT_LOSS",
+    "POST_PLAN_TARGET_DISPLACEMENT",
+    "TRANSIENT_ACTUATOR_JAM",
+    "TRANSIENT_IK_FAILURE"
+  ],
+  "next_step": "Use exact failure-injection context to select one physically meaningful severity parameter for a frozen-gate OOD stress test."
+}

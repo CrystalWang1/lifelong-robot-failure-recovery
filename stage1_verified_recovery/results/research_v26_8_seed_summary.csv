@@ -1,0 +1,4 @@
+seed,n_episodes,promotion_occurred,first_promotion_round,validated_memory_at_promotion,round1_local_solve_rate,round1_teacher_escalation_rate,final_local_solve_rate,final_teacher_escalation_rate,final_overall_success_rate,promotion_replay_agreement,promotion_teaching_fit,promotion_jam_probe_retention,promotion_prior_validated_retention,overall_local_solve_rate,overall_teacher_escalation_rate,overall_verified_success_rate,validated_teacher_examples_total
+44027,48,0,,,0.0,1.0,0.0,1.0,0.0,,,,,0.0,1.0,0.14583333333333334,7
+45027,48,0,,,0.0,1.0,0.0,1.0,0.0,,,,,0.0,1.0,0.0,0
+46027,48,0,,,0.0,1.0,0.0,1.0,0.0,,,,,0.0,1.0,0.0,0

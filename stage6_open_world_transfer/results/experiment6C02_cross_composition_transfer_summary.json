@@ -1,0 +1,120 @@
+{
+  "experiment": "Stage6 6C-02 cross-composition transfer and adaptation",
+  "created_utc": "2026-11-22T00:14:39.916334+00:00",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "source_composition": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+  "target_composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "source_target_relationship": {
+    "same_failure_families": true,
+    "same_first_failure": true,
+    "source_dominant_action": "REPLAN",
+    "target_dominant_action": "KEEP",
+    "opposite_dominant_action": true
+  },
+  "source_learning": {
+    "n": 50,
+    "success": 1.0,
+    "memory_rows_at_switch": 50
+  },
+  "target_results": {
+    "n": 50,
+    "stage4_success": 0.0,
+    "cold_start_success": 0.88,
+    "source_memory_transfer_success": 0.88,
+    "oracle_success": 1.0,
+    "transfer_minus_cold_pp": 0.0,
+    "cold_gain_vs_stage4_pp": 88.0,
+    "transfer_gain_vs_stage4_pp": 88.0
+  },
+  "paired_transfer_vs_cold": {
+    "cold_only_success": 0,
+    "transfer_only_success": 0,
+    "discordant_pairs": 0,
+    "mcnemar_exact_two_sided_p": 1.0
+  },
+  "adaptation_curve": [
+    {
+      "target_exposures_seen": 1,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.0,
+      "transfer_cumulative_success": 0.0,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 0,
+      "transfer_overrides": 0,
+      "transfer_minus_cold_pp": 0.0
+    },
+    {
+      "target_exposures_seen": 3,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.0,
+      "transfer_cumulative_success": 0.0,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 0,
+      "transfer_overrides": 0,
+      "transfer_minus_cold_pp": 0.0
+    },
+    {
+      "target_exposures_seen": 5,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.0,
+      "transfer_cumulative_success": 0.0,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 0,
+      "transfer_overrides": 0,
+      "transfer_minus_cold_pp": 0.0
+    },
+    {
+      "target_exposures_seen": 10,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.5,
+      "transfer_cumulative_success": 0.5,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 5,
+      "transfer_overrides": 5,
+      "transfer_minus_cold_pp": 0.0
+    },
+    {
+      "target_exposures_seen": 20,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.7,
+      "transfer_cumulative_success": 0.7,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 14,
+      "transfer_overrides": 14,
+      "transfer_minus_cold_pp": 0.0
+    },
+    {
+      "target_exposures_seen": 30,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.8,
+      "transfer_cumulative_success": 0.8,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 24,
+      "transfer_overrides": 24,
+      "transfer_minus_cold_pp": 0.0
+    },
+    {
+      "target_exposures_seen": 40,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.85,
+      "transfer_cumulative_success": 0.85,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 34,
+      "transfer_overrides": 34,
+      "transfer_minus_cold_pp": 0.0
+    },
+    {
+      "target_exposures_seen": 50,
+      "stage4_cumulative_success": 0.0,
+      "cold_cumulative_success": 0.88,
+      "transfer_cumulative_success": 0.88,
+      "oracle_cumulative_success": 1.0,
+      "cold_overrides": 44,
+      "transfer_overrides": 44,
+      "transfer_minus_cold_pp": 0.0
+    }
+  ],
+  "interpretation_rule": "Positive transfer requires source-memory initialization to improve early and/or overall target adaptation without increasing harmful paired outcomes. Negative transfer is supported if source-memory initialization delays adaptation or reduces target success versus cold start.",
+  "status": "PASS_STAGE6C02_CROSS_COMPOSITION_TRANSFER_TEST"
+}

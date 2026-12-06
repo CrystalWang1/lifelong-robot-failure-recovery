@@ -1,0 +1,95 @@
+{
+  "experiment": "00",
+  "stage": "Stage 5 - Verified Lifelong Robot Recovery",
+  "created_at": "2026-10-21T10:09:15",
+  "stage5_root": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery",
+  "research_plan": {
+    "program_name": "Verified Lifelong Robot Recovery",
+    "umbrella_question": "Can a robot continually improve recovery during deployment by remembering verified experience, recognizing when prior experience is insufficient, selectively requesting external help, and consolidating what it learns?",
+    "substudies": {
+      "5A": "Continual episodic memory growth",
+      "5B": "Memory consolidation / bounded retention",
+      "5C": "Novelty and insufficiency detection",
+      "5D": "Selective teacher assistance with verified incorporation"
+    },
+    "frozen_foundation": "Stage 1 recovery skills + Stage 2 multi-step planning + Stage 3 selective replanning + Stage 4 observable-only episodic retrieval."
+  },
+  "required_dependencies": {
+    "stage1_final_model": {
+      "path": "C:\\robot_research\\pybullet_failure_recover_mir250_ur5\\models\\open_world_v26_18_four_skill_adaptive_xgb.joblib",
+      "sha256": "24d4415935408ff560d78b52ae3b5542a2bb6bfea17684ccae04700dcaaf5074",
+      "size_bytes": 1983357
+    },
+    "stage1_final_backend": {
+      "path": "C:\\robot_research\\pybullet_failure_recover_mir250_ur5\\experiments\\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py",
+      "sha256": "8fb06ee20585bd69fbc6a27fccf767f6158509bee9d7254cb78f36ec0fea553d",
+      "size_bytes": 114478
+    },
+    "stage2_15j": {
+      "path": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15J_direct_sequence_outcome_model.py",
+      "sha256": "493f971cc6bc30d5866aa48c6a44f10a685fb29fe733a57aa597739fbc4b211e",
+      "size_bytes": 14817
+    },
+    "stage2_15k_v2": {
+      "path": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15K_v2_context_preserving_direct_outcome_replanning.py",
+      "sha256": "0f8eb4c50496c79680f000b496ab2c54daeb74b12d651ed45bc16d7c67de3714",
+      "size_bytes": 15332
+    },
+    "stage2_15l": {
+      "path": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15L_final_multiseed_robustness_validation.py",
+      "sha256": "6a34c5c61f185881af8a0b8f9ebabf36898ae38027b89a07d139e63c57508243",
+      "size_bytes": 15982
+    },
+    "stage3_gate": {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\models\\experiment10A_frozen_compact_gate.joblib",
+      "sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939",
+      "size_bytes": 3721
+    },
+    "stage3_gate_manifest": {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\models\\experiment10A_frozen_compact_gate_manifest.json",
+      "sha256": "ca1773422756b6e2795d9d3ff842620b0b12fc6177e01862af58440b6e88ad3d",
+      "size_bytes": 2380
+    },
+    "stage4_memory": {
+      "path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\data\\episodic_memory.csv",
+      "sha256": "65cb692983b4eef3c8ee8843c66c824d84b6e4613447caa6cf1cafe6b0720c09",
+      "size_bytes": 222054
+    },
+    "stage4_observable_policy": {
+      "path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\models\\experiment09_frozen_observable_knn5.joblib",
+      "sha256": "e6ba82b87162fa6e0c302033038a59c312650e613d303e755e02bcf88c6b5efd",
+      "size_bytes": 19646
+    },
+    "stage4_observable_policy_manifest": {
+      "path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\models\\experiment09_frozen_observable_knn5_manifest.json",
+      "sha256": "695adaebb6f1a44fd06107b61df2fe1468ab94543c23899429440b4c6bb6bc2e",
+      "size_bytes": 1410
+    },
+    "stage4_final_prospective_summary": {
+      "path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\results\\experiment10_observable_policy_summary.json",
+      "sha256": "68b1881095a1588599666eb9c104f8d0ddd34b59fc3f10b6695d92cc5ef092b7",
+      "size_bytes": 1185
+    }
+  },
+  "optional_references": {
+    "stage4_final_paired": {
+      "path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\data\\experiment10_observable_policy_paired.csv",
+      "sha256": "00d49d055789952da3dff05432ddea19e255b474b359f76c67cac5638dfb6da4",
+      "size_bytes": 72443
+    },
+    "stage4_final_episode_results": {
+      "path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\results\\experiment10_observable_policy_comparison.csv",
+      "sha256": "2108987f8ce703e1cdd4769d139c927c6d45ad1f741aed3aaad919b2697faade",
+      "size_bytes": 44589
+    }
+  },
+  "missing_required": [],
+  "status": "PASS",
+  "scientific_freeze_rules": [
+    "Do not retrain or retune frozen Stage 1-4 models during Stage 5 baseline construction.",
+    "Stage 5 begins from the frozen observable-only Stage 4 policy.",
+    "New Stage 5 episodes may be added to Stage 5 memory only after their outcomes are verified.",
+    "Future evaluation episodes cannot influence memory, novelty thresholds, consolidation rules, or teacher policy before their decisions are made.",
+    "Substudies 5A-5D must retain explicit provenance so improvements can be attributed to memory growth, consolidation, novelty detection, or teacher assistance separately."
+  ]
+}

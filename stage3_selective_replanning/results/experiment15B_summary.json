@@ -1,0 +1,11 @@
+{
+  "bad_triple": "TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS",
+  "mirror_triple": "TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS",
+  "bad_n": 25,
+  "mirror_n": 25,
+  "probability_column": null,
+  "shared_exact_rounded_6dp_feature_signatures": 0,
+  "bad_gate_keep_rate": 1.0,
+  "mirror_gate_keep_rate": 1.0,
+  "note": "Diagnostic only. The object-loss disturbance is third in both triples, so its larger OOD slip occurs after the Stage 3 decision point."
+}

@@ -1,0 +1,2 @@
+source_file,n,keep_success,replan_success,gate_success,oracle_success,gate_replan_rate,decision_critical_n,gate_errors_n,critical_gate_accuracy,gate_only_wins_vs_replan,replan_only_wins_vs_gate,oracle_misses_n,gate_minus_keep_pp,gate_minus_replan_pp,oracle_minus_gate_pp
+C:\robot_research\robot_recovery_stage3_selective_replanning\data\experiment14G_true_ood_paired_with_gate.csv,300.0,0.7566666666666667,0.7966666666666666,0.88,0.9633333333333334,0.43666666666666665,112.0,25.0,0.7767857142857143,50.0,25.0,25.0,12.333333333333329,8.333333333333337,8.333333333333337

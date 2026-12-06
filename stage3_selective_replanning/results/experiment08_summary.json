@@ -1,0 +1,33 @@
+{
+  "experiment": "Stage 3 Experiment 08 \u2014 structural generalization audit",
+  "timestamp_utc": "2026-10-19T19:11:53.264795+00:00",
+  "n_rows": 300,
+  "n_decision_critical": 97,
+  "n_unique_failure_triples": 12,
+  "n_unique_plan_signatures": 12,
+  "best_structural_cv": {
+    "feature_set": "plan_only",
+    "cv_scheme": "leave_one_exact_failure_triple_out",
+    "n_groups": 12,
+    "critical_accuracy": 0.9381443298969072,
+    "critical_balanced_accuracy": 0.9379795396419437,
+    "policy_success_rate": 0.98,
+    "gain_vs_keep_pp": 15.000000000000002,
+    "gain_vs_replan_pp": 13.33333333333333,
+    "gap_to_oracle_pp": 2.0000000000000018,
+    "mean_fold_critical_accuracy": 0.9461873638344227
+  },
+  "plan_signature_rule": {
+    "mean_fold_policy_success_rate": 0.69,
+    "mean_fold_critical_accuracy": 0.1111111111111111,
+    "mean_unseen_signature_rate": 0.56
+  },
+  "interpretation_rule": "If state_plus_plan remains strong under leave-one-exact-failure-triple-out CV, the gate is learning a transferable decision rule. If performance collapses or a simple plan-signature lookup performs similarly, the Experiment 07 result is better interpreted as within-task structural interpolation rather than broad selective-replanning generalization.",
+  "outputs": {
+    "structural_cv_summary": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment08_structural_cv_summary.csv",
+    "oof": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment08_structural_cv_oof.csv",
+    "plan_signature_audit": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment08_plan_signature_audit.csv",
+    "feature_signature_audit": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment08_feature_signature_audit.csv",
+    "logistic_coefficients": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment08_logistic_coefficients.csv"
+  }
+}

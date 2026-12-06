@@ -1,0 +1,23 @@
+{
+  "experiment": "Stage 3 Experiment 05 \u2014 Instrumented 15L Decision-Point Logging",
+  "timestamp_utc": "2026-10-19T18:17:46.751629+00:00",
+  "stage2_runner": "C:\\robot_research\\robot_recovery_stage2_kb_value_search\\experiments\\15L_final_multiseed_robustness_validation.py",
+  "run_error": null,
+  "snapshots_captured": 0,
+  "expected_minimum_snapshots": 250,
+  "redirected_stage2_csv_writes": 0,
+  "flat_columns": [],
+  "signals": {
+    "has_seed_identity": false,
+    "has_failure_identity": false,
+    "has_state_like_information": false,
+    "has_plan_like_information": false
+  },
+  "ready_for_merge": false,
+  "outputs": {
+    "raw_snapshots_jsonl": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05_decision_point_snapshots.jsonl",
+    "flat_decision_points_csv": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment05_decision_point_flat.csv",
+    "redirect_log": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05_instrumented_15L_console_redirects.json",
+    "rerun_outputs_dir": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05_stage2_rerun_outputs"
+  }
+}

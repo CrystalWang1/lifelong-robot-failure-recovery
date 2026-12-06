@@ -1,0 +1,14 @@
+{
+  "input_file": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment14G_true_ood_paired_with_gate.csv",
+  "n": 300,
+  "keep_success": 0.7566666666666667,
+  "replan_success": 0.7966666666666666,
+  "gate_success": 0.88,
+  "oracle_success": 0.9633333333333334,
+  "decision_critical_n": 112,
+  "gate_errors_n": 25,
+  "oracle_misses_n": 25,
+  "gate_only_wins_vs_replan": 50,
+  "replan_only_wins_vs_gate": 25,
+  "note": "Diagnostic only; do not retrain or retune the frozen gate."
+}

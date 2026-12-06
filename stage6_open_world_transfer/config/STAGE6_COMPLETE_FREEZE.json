@@ -1,0 +1,98 @@
+{
+  "experiment": "Stage 6 complete freeze",
+  "created_utc": "2026-11-22T14:56:49.899290+00:00",
+  "status": "STAGE6_COMPLETE_FROZEN",
+  "stage6A": {
+    "status": "STAGE6A_COMPLETE_QUALIFIED_NEGATIVE_TRANSFER",
+    "conclusion": "Cold-start continual adaptation remained robust under context shift, while direct transfer of prior bounded episodic memory was slightly harmful."
+  },
+  "stage6B": {
+    "status": "STAGE6B_COMPLETE_PASS_NOVEL_COMPOSITION_ADAPTATION",
+    "conclusion": "Verified continual learning adapted strongly to a difficult novel ordering of already-known failure families without adding a new recovery skill."
+  },
+  "stage6C": {
+    "status": "STAGE6C_COMPLETE_NULL_TRANSFER_REPRESENTATION_BOUNDARY",
+    "conclusion": "No operational episodic-memory transfer occurred across the selected composition change because target states had zero local support from source memory."
+  },
+  "stage6D": {
+    "status": "PASS_STAGE6D02_FINAL_PROSPECTIVE_OPEN_WORLD",
+    "all_success_criteria_met": true,
+    "n_deployment_episodes": 300,
+    "overall": {
+      "stage4_success": 0.7933333333333333,
+      "stage5d_first_success": 0.94,
+      "stage5d_final_success": 0.96,
+      "oracle_success": 0.96,
+      "first_gain_vs_stage4_pp": 14.66666666666666,
+      "final_gain_vs_stage4_pp": 16.666666666666664,
+      "gap_to_oracle_pp": 0.0,
+      "teacher_call_rate": 0.06,
+      "teacher_calls": 18,
+      "successful_teacher_rescues": 6,
+      "max_memory_rows": 100
+    },
+    "phase_summary": [
+      {
+        "phase": "PHASE1_GENERAL",
+        "n": 100,
+        "stage4_success": 0.88,
+        "first_success": 0.88,
+        "final_success": 0.88,
+        "oracle_success": 0.88,
+        "teacher_call_rate": 0.12,
+        "teacher_rescue_rate": 0.0
+      },
+      {
+        "phase": "PHASE2_JAM_SHIFT",
+        "n": 150,
+        "stage4_success": 1.0,
+        "first_success": 1.0,
+        "final_success": 1.0,
+        "oracle_success": 1.0,
+        "teacher_call_rate": 0.0,
+        "teacher_rescue_rate": 0.0
+      },
+      {
+        "phase": "PHASE3_HARD_COMPOSITION",
+        "n": 50,
+        "stage4_success": 0.0,
+        "first_success": 0.88,
+        "final_success": 1.0,
+        "oracle_success": 1.0,
+        "teacher_call_rate": 0.12,
+        "teacher_rescue_rate": 0.12
+      }
+    ],
+    "interpretation": "The fully frozen recovery architecture reached the prospective oracle ceiling with bounded memory and low-frequency post-failure teacher assistance."
+  },
+  "integrated_stage6_claim": "A frozen robot-recovery architecture can remain effective under open-world distribution and failure-composition shifts by combining verified continual learning, bounded episodic memory, and selective post-failure assistance. The architecture generalizes more reliably than raw accumulated episodic memory: prior memory can be stale, locally unsupported, or neutral, while cold-start verified adaptation remains strong.",
+  "important_boundaries": [
+    "Do not claim prior episodic memory always transfers positively.",
+    "Do not claim generic pre-action novelty detection was solved.",
+    "Do not claim every failure is recoverable; Phase 1 oracle was below 100%.",
+    "Do not retune Stage6 using the reserved final seeds.",
+    "Do not add another Stage6 simulation experiment."
+  ],
+  "final_key_results": {
+    "frozen_stage4_success": 0.7933333333333333,
+    "stage5d_first_success": 0.94,
+    "stage5d_final_success": 0.96,
+    "oracle_success": 0.96,
+    "first_gain_vs_stage4_pp": 14.66666666666666,
+    "final_gain_vs_stage4_pp": 16.666666666666664,
+    "gap_to_oracle_pp": 0.0,
+    "teacher_call_rate": 0.06,
+    "teacher_calls": 18,
+    "successful_teacher_rescues": 6,
+    "max_memory_rows": 100,
+    "phase1_final": 0.88,
+    "phase1_oracle": 0.88,
+    "phase2_final": 1.0,
+    "phase3_stage4": 0.0,
+    "phase3_first": 0.88,
+    "phase3_final": 1.0,
+    "phase3_oracle": 1.0
+  },
+  "next_stage": "STAGE7_LONG_HORIZON_INTEGRATED_LIFELONG_AUTONOMY_VALIDATION",
+  "no_further_stage6_tuning": true
+}

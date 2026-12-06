@@ -1,0 +1,35 @@
+{
+  "created_utc": "2026-11-21T21:33:36.535489+00:00",
+  "status": "PROSPECTIVE_SEEDS_FIXED_BEFORE_OUTCOME_RUN",
+  "development_seed_bases": [
+    230027,
+    330027,
+    530027,
+    730027,
+    830027
+  ],
+  "prospective_seed_bases": [
+    10030027,
+    10130027,
+    10230027,
+    10330027,
+    10430027,
+    10530027,
+    10630027,
+    10730027,
+    10830027,
+    10930027
+  ],
+  "frozen_model_sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939",
+  "frozen_manifest_sha256": "3d91c63f8beff15f708f20802c522e8d7c523d7e3f54e0c297b097015f6dfaf2",
+  "planned_n_seed_sets": 10,
+  "planned_episodes_per_seed_set": 60,
+  "planned_total_episodes": 600,
+  "primary_endpoint": "final recovery success rate",
+  "primary_comparators": [
+    "Always KEEP (15J)",
+    "Always REPLAN (15K-v2)"
+  ],
+  "gate_rule": "frozen Experiment 10A 5-feature logistic model at threshold 0.5",
+  "no_tuning_rule": "No model or threshold changes after prospective outcomes are viewed."
+}

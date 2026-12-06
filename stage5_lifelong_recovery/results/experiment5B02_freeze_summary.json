@@ -1,0 +1,19 @@
+{
+  "status": "PASS_5B_FINAL_RULE_AND_PROTOCOL_FREEZE",
+  "selected_strategy": "STRATIFIED_ACTION_OUTCOME",
+  "memory_budget": 100,
+  "fresh_seed_bases": [
+    6030027,
+    6130027,
+    6230027,
+    6330027,
+    6430027,
+    6530027,
+    6630027,
+    6730027,
+    6830027,
+    6930027
+  ],
+  "planned_total_episodes": 600,
+  "next_step": "Run the one-shot fresh prospective 5B validation comparing bounded memory against frozen unbounded Stage5A."
+}

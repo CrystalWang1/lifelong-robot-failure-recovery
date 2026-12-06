@@ -1,0 +1,75 @@
+{
+  "experiment": "Stage6 6B-02 fresh development stress on selected composition",
+  "created_utc": "2026-11-21T22:08:33.088218+00:00",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "target_composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "fresh_development_seeds": [
+    10030027,
+    10130027,
+    10230027,
+    10330027,
+    10430027,
+    10530027,
+    10630027,
+    10730027,
+    10830027,
+    10930027
+  ],
+  "fresh_total_generator_episodes": 600,
+  "fresh_target_composition_episodes": 50,
+  "results": {
+    "stage4_success": 0.0,
+    "cold_start_stage5_success": 0.88,
+    "oracle_success": 1.0,
+    "cold_gain_vs_stage4_pp": 88.0,
+    "cold_gap_to_oracle_pp": 12.0,
+    "overrides": 44
+  },
+  "learning_curve": [
+    {
+      "exposures_seen": 5,
+      "stage4_cumulative_success": 0.0,
+      "cold_stage5_cumulative_success": 0.0,
+      "oracle_cumulative_success": 1.0,
+      "overrides_so_far": 0
+    },
+    {
+      "exposures_seen": 10,
+      "stage4_cumulative_success": 0.0,
+      "cold_stage5_cumulative_success": 0.5,
+      "oracle_cumulative_success": 1.0,
+      "overrides_so_far": 5
+    },
+    {
+      "exposures_seen": 20,
+      "stage4_cumulative_success": 0.0,
+      "cold_stage5_cumulative_success": 0.7,
+      "oracle_cumulative_success": 1.0,
+      "overrides_so_far": 14
+    },
+    {
+      "exposures_seen": 30,
+      "stage4_cumulative_success": 0.0,
+      "cold_stage5_cumulative_success": 0.8,
+      "oracle_cumulative_success": 1.0,
+      "overrides_so_far": 24
+    },
+    {
+      "exposures_seen": 40,
+      "stage4_cumulative_success": 0.0,
+      "cold_stage5_cumulative_success": 0.85,
+      "oracle_cumulative_success": 1.0,
+      "overrides_so_far": 34
+    },
+    {
+      "exposures_seen": 50,
+      "stage4_cumulative_success": 0.0,
+      "cold_stage5_cumulative_success": 0.88,
+      "oracle_cumulative_success": 1.0,
+      "overrides_so_far": 44
+    }
+  ],
+  "status": "PASS_STAGE6B02_FRESH_COMPOSITION_STRESS",
+  "interpretation_rule": "6B-02 is development evidence only. It tests whether the frozen cold-start continual rule adapts to repeated exposure to a difficult failure composition using only verified outcomes. No final Stage6 seed is used."
+}

@@ -1,0 +1,1375 @@
+r"""
+experiments/research_v26_continual_teacher_student_flywheel.py
+
+V26.1 RESEARCH: Continual failure-driven teacher -> student recovery learning with explicit evidence constraints.
+
+Runs from:
+    C:\robot_research\pybullet_failure_recover_mir250_ur5
+
+Core idea
+---------
+A lightweight Adaptive XGB handles routine recovery locally. When its recovery
+does not solve a physically instantiated failure, the system escalates that
+exception to an LLM teacher. Only teacher actions that are EXECUTED and
+VERIFIED as successful are accepted as labels. Validated teacher recoveries are
+periodically distilled back into a new XGB candidate. A replay gate prevents
+promotion if prior competence changes too much.
+
+Unlike V19-V25, the entire loop is automatic:
+
+    operate
+      -> generate/encounter failure
+      -> local XGB recovery
+      -> verify
+      -> if unresolved: LLM teacher
+      -> execute teacher recovery
+      -> verify
+      -> retain only validated successes
+      -> periodically train candidate XGB
+      -> replay/retention gate
+      -> promote if safe
+      -> continue operating
+
+V26 begins from V21 by default because V21 already knows the actuator-jam
+RETRY_MOTION skill but does not yet know the target-displacement
+REPLAN_ARM_TO_OBSERVED_OBJECT skill. This makes teacher-dependence reduction
+observable within one continual run.
+
+Failure stream
+--------------
+1. TRANSIENT_ACTUATOR_JAM
+      Observable pattern: stable target, repeated execution no-progress.
+      Desired recovery: RETRY_MOTION.
+      V21 should already handle this locally.
+
+2. POST_PLAN_TARGET_DISPLACEMENT
+      Object is physically moved in the UR5e + Robotiq PyBullet workcell after
+      the arm target was planned.
+      Desired recovery: REPLAN_ARM_TO_OBSERVED_OBJECT.
+      V21 should initially fail, causing teacher escalation.
+
+The script is intentionally extensible: add new failure generators and recovery
+validators later without changing the continual-learning machinery.
+
+Recommended pilot
+-----------------
+py experiments\research_v26_continual_teacher_student_flywheel.py --rounds 4 --episodes-per-round 12 --seed 38027
+
+Larger run
+----------
+py experiments\research_v26_continual_teacher_student_flywheel.py --rounds 6 --episodes-per-round 24 --seed 38027
+
+Use a stronger Ollama teacher
+-----------------------------
+py experiments\research_v26_continual_teacher_student_flywheel.py --rounds 6 --episodes-per-round 24 --seed 38027 --model YOUR_OLLAMA_MODEL
+
+Outputs
+-------
+models/open_world_v26_continual_adaptive_xgb.joblib
+models/research_v26_student_round_XX.joblib
+
+data/research_v26_episodes.csv
+data/research_v26_validated_teacher_memory.csv
+data/research_v26_training_history.csv
+
+results/research_v26_round_summary.csv
+results/research_v26_promotion_history.csv
+results/research_v26_learning_curve.png
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import math
+import sys
+import time
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+import pybullet as p
+import requests
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EXP = ROOT / "experiments"
+DATA = ROOT / "data"
+RES = ROOT / "results"
+MOD = ROOT / "models"
+
+V24_PATH = EXP / "research_v24_ur5e_workcell_transfer_OWN_REPO.py"
+V20_PATH = EXP / "research_v20_distill_validated_llm_to_adaptive_xgb.py"
+
+DEFAULT_STUDENT_PATH = MOD / "open_world_v21_sequential_adaptive_xgb.joblib"
+FINAL_MODEL_OUT = MOD / "open_world_v26_continual_adaptive_xgb.joblib"
+
+EPISODES_OUT = DATA / "research_v26_episodes.csv"
+MEMORY_OUT = DATA / "research_v26_validated_teacher_memory.csv"
+TRAINING_HISTORY_OUT = DATA / "research_v26_training_history.csv"
+
+ROUND_OUT = RES / "research_v26_round_summary.csv"
+PROMOTION_OUT = RES / "research_v26_promotion_history.csv"
+CURVE_OUT = RES / "research_v26_learning_curve.png"
+
+
+FAILURE_TYPES = [
+    "TRANSIENT_ACTUATOR_JAM",
+    "POST_PLAN_TARGET_DISPLACEMENT",
+]
+
+ALLOWED_ACTIONS = [
+    "REPLAN_BASE_PATH",
+    "SEARCH_AND_REOBSERVE",
+    "CORRECT_BASE_POSE",
+    "REPLAN_ARM_TO_OBSERVED_OBJECT",
+    "RETRY_ARM_IK",
+    "RETRY_MOTION",
+]
+
+SKILL_GUIDE = {
+    "REPLAN_BASE_PATH":
+        "Use when a mobile-base route is physically blocked.",
+    "SEARCH_AND_REOBSERVE":
+        "Use when perception is missing, uncertain, occluded, or contradictory.",
+    "CORRECT_BASE_POSE":
+        "Use when mobile-base localization or pose error is elevated.",
+    "REPLAN_ARM_TO_OBSERVED_OBJECT":
+        "Use when the observed object position differs from the stale planned arm target. This is the correct action when target_shift_detected=1 and stale_planned_target_differs_from_observed_target=1.",
+    "RETRY_ARM_IK":
+        "Use ONLY when ik_failed=1. If ik_failed=0, DO NOT choose RETRY_ARM_IK.",
+    "RETRY_MOTION":
+        "Use when target_shift_detected=0, sensing/target position remain stable, and a commanded motion produced no physical progress.",
+}
+
+EXPECTED_ACTION = {
+    "TRANSIENT_ACTUATOR_JAM": "RETRY_MOTION",
+    "POST_PLAN_TARGET_DISPLACEMENT": "REPLAN_ARM_TO_OBSERVED_OBJECT",
+}
+
+
+def load_module(path: Path, name: str):
+    if not path.exists():
+        raise FileNotFoundError(f"Missing required file:\n  {path}")
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def parse_args():
+    ap = argparse.ArgumentParser()
+
+    ap.add_argument("--rounds", type=int, default=4)
+    ap.add_argument("--episodes-per-round", type=int, default=12)
+    ap.add_argument("--seed", type=int, default=38027)
+
+    ap.add_argument(
+        "--student-model",
+        type=str,
+        default=str(DEFAULT_STUDENT_PATH),
+        help="Initial Adaptive XGB bundle. Default is V21.",
+    )
+
+    ap.add_argument(
+        "--target-fraction",
+        type=float,
+        default=0.50,
+        help="Fraction of stream episodes that are target-displacement failures.",
+    )
+
+    ap.add_argument("--min-displacement", type=float, default=0.05)
+    ap.add_argument("--max-displacement", type=float, default=0.14)
+
+    ap.add_argument("--progress-patience", type=int, default=3)
+    ap.add_argument("--progress-epsilon", type=float, default=0.001)
+    ap.add_argument("--hover-height", type=float, default=0.10)
+    ap.add_argument("--verify-tolerance", type=float, default=0.015)
+    ap.add_argument("--path-step", type=float, default=0.008)
+
+    ap.add_argument(
+        "--update-min-new-validated",
+        type=int,
+        default=4,
+        help="Minimum newly validated teacher recoveries before candidate training.",
+    )
+    ap.add_argument("--augment-per-case", type=int, default=15)
+    ap.add_argument("--teacher-weight", type=float, default=8.0)
+    ap.add_argument("--replay-weight", type=float, default=1.0)
+    ap.add_argument("--max-replay-rows", type=int, default=5000)
+
+    ap.add_argument(
+        "--min-replay-agreement",
+        type=float,
+        default=0.995,
+        help="Candidate must agree with current student on at least this fraction of replay states.",
+    )
+    ap.add_argument(
+        "--min-teaching-fit",
+        type=float,
+        default=0.95,
+        help="Candidate must reproduce at least this fraction of validated teacher labels.",
+    )
+    ap.add_argument(
+        "--min-jam-probe-retention",
+        type=float,
+        default=0.95,
+        help="Candidate must retain RETRY_MOTION on synthetic repeated-no-progress jam probes.",
+    )
+
+    ap.add_argument("--model", type=str, default="qwen3:4b")
+    ap.add_argument("--ollama-url", type=str, default="http://localhost:11434/api/chat")
+    ap.add_argument("--ollama-timeout", type=int, default=180)
+    ap.add_argument("--num-ctx", type=int, default=1024)
+    ap.add_argument("--num-predict", type=int, default=180)
+
+    ap.add_argument("--gui", action="store_true")
+
+    return ap.parse_args()
+
+
+def int_to_action(bundle):
+    return {int(v): str(k) for k, v in bundle["action_mapping"].items()}
+
+
+def action_to_int(bundle):
+    return {str(k): int(v) for k, v in bundle["action_mapping"].items()}
+
+
+def load_student(path):
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"Initial student model not found:\n  {path}")
+    bundle = joblib.load(path)
+    required = {"model", "features", "action_mapping"}
+    missing = required - set(bundle)
+    if missing:
+        raise RuntimeError(f"Student bundle missing keys: {sorted(missing)}")
+    return bundle
+
+
+def predict(model, features, inv, state):
+    X = pd.DataFrame(
+        [[float(state.get(f, v24.HISTORY_DEFAULTS.get(f, 0.0))) for f in features]],
+        columns=features,
+    )
+    pred = int(model.predict(X)[0])
+
+    confidence = np.nan
+    if hasattr(model, "predict_proba"):
+        confidence = float(np.max(model.predict_proba(X)[0]))
+
+    return inv[pred], confidence
+
+
+def skill_guide_text():
+    return "\n".join(
+        f"- {a}: {SKILL_GUIDE[a]}"
+        for a in ALLOWED_ACTIONS
+    )
+
+
+def call_teacher(args, observable):
+    """
+    The teacher receives only observable state/history and the recovery skill
+    guide. It is NOT told the hidden failure_type label.
+    """
+    prompt = f"""You are the exception-recovery teacher for a UR5e robot.
+
+The robot attempted a task and its lightweight recovery policy did not resolve
+the problem.
+
+OBSERVABLE STATE:
+{json.dumps(observable, separators=(",", ":"))}
+
+RECOVERY SKILL GUIDE:
+{skill_guide_text()}
+
+DECISION CONSTRAINTS:
+- If ik_failed=0, RETRY_ARM_IK is NOT allowed.
+- If target_shift_detected=1 AND stale_planned_target_differs_from_observed_target=1,
+  choose REPLAN_ARM_TO_OBSERVED_OBJECT.
+- If target_shift_detected=0 AND no_progress_count>=3 AND ik_failed=0,
+  RETRY_MOTION is the appropriate motion-retry skill unless perception is uncertain.
+- Never infer an IK failure when ik_failed=0.
+- Prefer direct observable evidence over speculation.
+
+RULES:
+1. Choose exactly one allowed recovery action.
+2. Use only observable evidence.
+3. Do not output coordinates.
+4. Return one short reason only.
+
+Return ONLY:
+{{"action":"ONE_ALLOWED_ACTION","reason":"one short sentence"}}
+"""
+
+    payload = {
+        "model": args.model,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are a robot recovery planner. Return only one complete "
+                    "JSON object. No markdown. No chain-of-thought."
+                ),
+            },
+            {
+                "role": "user",
+                "content": prompt,
+            },
+        ],
+        "stream": False,
+        "think": False,
+        "format": "json",
+        "keep_alive": "10m",
+        "options": {
+            "temperature": 0.0,
+            "num_ctx": args.num_ctx,
+            "num_predict": args.num_predict,
+        },
+    }
+
+    t0 = time.perf_counter()
+
+    try:
+        r = requests.post(
+            args.ollama_url,
+            json=payload,
+            timeout=args.ollama_timeout,
+        )
+    except requests.RequestException as exc:
+        return {
+            "ok": False,
+            "action": "",
+            "reason": "",
+            "latency_s": time.perf_counter() - t0,
+            "error": str(exc),
+        }
+
+    latency = time.perf_counter() - t0
+
+    if not r.ok:
+        return {
+            "ok": False,
+            "action": "",
+            "reason": "",
+            "latency_s": latency,
+            "error": f"HTTP {r.status_code}: {r.text}",
+        }
+
+    try:
+        raw = r.json()["message"]["content"]
+        obj = json.loads(raw)
+        action = str(obj.get("action", "")).strip().upper()
+        reason = str(obj.get("reason", "")).strip()
+    except Exception as exc:
+        return {
+            "ok": False,
+            "action": "",
+            "reason": "",
+            "latency_s": latency,
+            "error": f"JSON parse error: {exc}",
+        }
+
+    if action not in ALLOWED_ACTIONS:
+        return {
+            "ok": False,
+            "action": action,
+            "reason": reason,
+            "latency_s": latency,
+            "error": f"Invalid action: {action}",
+        }
+
+    return {
+        "ok": True,
+        "action": action,
+        "reason": reason,
+        "latency_s": latency,
+        "error": "",
+    }
+
+
+def sample_target_displacement(cell_id, rng, args):
+    old_pos, old_orn = p.getBasePositionAndOrientation(cell_id)
+    old_pos = np.asarray(old_pos, dtype=float)
+
+    for _ in range(100):
+        radius = float(
+            rng.uniform(args.min_displacement, args.max_displacement)
+        )
+        theta = float(rng.uniform(-math.pi, math.pi))
+
+        new_pos = old_pos.copy()
+        new_pos[0] += radius * math.cos(theta)
+        new_pos[1] += radius * math.sin(theta)
+
+        if (
+            0.84 <= new_pos[0] <= 1.14
+            and 0.04 <= new_pos[1] <= 0.36
+        ):
+            p.resetBasePositionAndOrientation(
+                cell_id,
+                new_pos.tolist(),
+                old_orn,
+            )
+            for _ in range(12):
+                p.stepSimulation()
+
+            actual = v24.get_body_pos(cell_id)
+            measured = float(
+                np.linalg.norm(actual[:2] - old_pos[:2])
+            )
+            return actual, measured
+
+    raise RuntimeError("Could not sample a valid target displacement.")
+
+
+def setup_episode(args):
+    _, table_top_z = v24.connect_world(args.gui)
+
+    cell_id, initial_cell = v24.spawn_cell(table_top_z)
+    robot = v24.spawn_robot(table_top_z)
+    planner = v24.CartesianPathPlanner(path_step=args.path_step)
+    _, quat = v24.get_tcp(robot)
+
+    planned_hover = (
+        initial_cell
+        + np.array([0.0, 0.0, args.hover_height])
+    )
+
+    return {
+        "cell_id": cell_id,
+        "initial_cell": np.asarray(initial_cell, dtype=float),
+        "robot": robot,
+        "planner": planner,
+        "quat": quat,
+        "planned_hover": planned_hover,
+    }
+
+
+def build_state(features, shift_m, no_progress_count):
+    return v24.feature_state(
+        features,
+        shift_m,
+        no_progress_count,
+    )
+
+
+def execute_shared_action(
+    action,
+    ctx,
+    actual_hover,
+):
+    return v24.execute_recovery(
+        action,
+        ctx["robot"],
+        ctx["planner"],
+        ctx["quat"],
+        ctx["planned_hover"],
+        actual_hover,
+    )
+
+
+def target_displacement_episode(
+    round_id,
+    episode_id,
+    rng,
+    args,
+    model,
+    features,
+    inv,
+):
+    """
+    Physically moves the object after planning. The student acts first. If the
+    selected local recovery fails verification, the teacher gets the exception.
+    """
+    ctx = setup_episode(args)
+
+    try:
+        actual_cell, shift_m = sample_target_displacement(
+            ctx["cell_id"],
+            rng,
+            args,
+        )
+        actual_hover = (
+            actual_cell
+            + np.array([0.0, 0.0, args.hover_height])
+        )
+
+        # Establish task-level repeated no-progress with the stale plan.
+        previous_error = None
+        no_progress = 0
+        stale_attempts = 0
+
+        while no_progress < args.progress_patience:
+            stale_attempts += 1
+
+            move = v24.execute_cartesian(
+                ctx["robot"],
+                ctx["planner"],
+                ctx["planned_hover"],
+                ctx["quat"],
+            )
+
+            err = float(
+                np.linalg.norm(
+                    np.asarray(move["final_tcp"])
+                    - actual_hover
+                )
+            )
+
+            if previous_error is not None:
+                improvement = previous_error - err
+                if improvement <= args.progress_epsilon:
+                    no_progress += 1
+                else:
+                    no_progress = 0
+
+            previous_error = err
+
+            if stale_attempts >= args.progress_patience + 3:
+                break
+
+        state = build_state(
+            features,
+            shift_m,
+            no_progress,
+        )
+
+        local_action, local_conf = predict(
+            model,
+            features,
+            inv,
+            state,
+        )
+
+        local_result = execute_shared_action(
+            local_action,
+            ctx,
+            actual_hover,
+        )
+        local_success = int(
+            local_result["task_error_m"]
+            <= args.verify_tolerance
+        )
+
+        teacher_called = 0
+        teacher_action = ""
+        teacher_success = 0
+        teacher_latency = 0.0
+        teacher_reason = ""
+        teacher_error = ""
+        final_success = local_success
+
+        validated_row = None
+
+        if not local_success:
+            teacher_called = 1
+
+            observable = {
+                "object_detected": 1,
+                "perception_confidence": 0.98,
+                "estimated_target_shift_m": round(float(shift_m), 5),
+                "shift_measurement_available": 1,
+                "target_shift_detected": 1,
+                "target_shift_confident": 1,
+                "stale_planned_target_differs_from_observed_target": 1,
+                "no_progress_count": int(no_progress),
+                "state_change_magnitude": 0.0,
+                "ik_failed": 0,
+                "previous_local_action": local_action,
+                "previous_local_action_resolved_problem": 0,
+            }
+
+            proposal = call_teacher(args, observable)
+            teacher_latency = float(proposal["latency_s"])
+
+            if proposal["ok"]:
+                teacher_action = proposal["action"]
+                teacher_reason = proposal["reason"]
+
+                teacher_result = execute_shared_action(
+                    teacher_action,
+                    ctx,
+                    actual_hover,
+                )
+
+                teacher_success = int(
+                    teacher_result["task_error_m"]
+                    <= args.verify_tolerance
+                )
+                final_success = teacher_success
+
+                if teacher_success:
+                    validated_row = {
+                        **{
+                            f: float(
+                                state.get(
+                                    f,
+                                    v24.HISTORY_DEFAULTS.get(f, 0.0),
+                                )
+                            )
+                            for f in features
+                        },
+                        "round": round_id,
+                        "episode": episode_id,
+                        "failure_family": "POST_PLAN_TARGET_DISPLACEMENT",
+                        "validated_action": teacher_action,
+                        "physical_shift_m": shift_m,
+                        "teacher_latency_s": teacher_latency,
+                        "teacher_reason": teacher_reason,
+                        "validated_success": 1,
+                    }
+            else:
+                teacher_error = proposal["error"]
+
+        return {
+            "round": round_id,
+            "episode": episode_id,
+            "failure_family": "POST_PLAN_TARGET_DISPLACEMENT",
+            "physical_shift_m": shift_m,
+            "no_progress_count": no_progress,
+            "local_action": local_action,
+            "local_confidence": local_conf,
+            "local_success": local_success,
+            "teacher_called": teacher_called,
+            "teacher_action": teacher_action,
+            "teacher_success": teacher_success,
+            "teacher_latency_s": teacher_latency,
+            "teacher_reason": teacher_reason,
+            "teacher_error": teacher_error,
+            "final_success": int(final_success),
+        }, validated_row
+
+    finally:
+        try:
+            p.disconnect()
+        except Exception:
+            pass
+
+
+def actuator_jam_episode(
+    round_id,
+    episode_id,
+    rng,
+    args,
+    model,
+    features,
+    inv,
+):
+    """
+    A transient actuator-jam episode.
+
+    The robot has a stable target. Three intended motion attempts are suppressed
+    at the execution layer to create repeated no-progress. After the jam clears,
+    RETRY_MOTION executes the original planned motion and should solve the task.
+    """
+    ctx = setup_episode(args)
+
+    try:
+        actual_hover = ctx["planned_hover"].copy()
+        shift_m = 0.0
+        no_progress = args.progress_patience
+
+        state = build_state(
+            features,
+            shift_m,
+            no_progress,
+        )
+
+        local_action, local_conf = predict(
+            model,
+            features,
+            inv,
+            state,
+        )
+
+        # Jam has cleared at recovery time.
+        local_result = execute_shared_action(
+            local_action,
+            ctx,
+            actual_hover,
+        )
+
+        local_success = int(
+            local_result["task_error_m"]
+            <= args.verify_tolerance
+        )
+
+        teacher_called = 0
+        teacher_action = ""
+        teacher_success = 0
+        teacher_latency = 0.0
+        teacher_reason = ""
+        teacher_error = ""
+        final_success = local_success
+        validated_row = None
+
+        if not local_success:
+            teacher_called = 1
+
+            observable = {
+                "object_detected": 1,
+                "perception_confidence": 0.98,
+                "estimated_target_shift_m": 0.0,
+                "shift_measurement_available": 1,
+                "target_shift_detected": 0,
+                "target_shift_confident": 1,
+                "stale_planned_target_differs_from_observed_target": 0,
+                "no_progress_count": int(no_progress),
+                "state_change_magnitude": 0.0,
+                "ik_failed": 0,
+                "previous_local_action": local_action,
+                "previous_local_action_resolved_problem": 0,
+            }
+
+            proposal = call_teacher(args, observable)
+            teacher_latency = float(proposal["latency_s"])
+
+            if proposal["ok"]:
+                teacher_action = proposal["action"]
+                teacher_reason = proposal["reason"]
+
+                teacher_result = execute_shared_action(
+                    teacher_action,
+                    ctx,
+                    actual_hover,
+                )
+
+                teacher_success = int(
+                    teacher_result["task_error_m"]
+                    <= args.verify_tolerance
+                )
+                final_success = teacher_success
+
+                if teacher_success:
+                    validated_row = {
+                        **{
+                            f: float(
+                                state.get(
+                                    f,
+                                    v24.HISTORY_DEFAULTS.get(f, 0.0),
+                                )
+                            )
+                            for f in features
+                        },
+                        "round": round_id,
+                        "episode": episode_id,
+                        "failure_family": "TRANSIENT_ACTUATOR_JAM",
+                        "validated_action": teacher_action,
+                        "physical_shift_m": 0.0,
+                        "teacher_latency_s": teacher_latency,
+                        "teacher_reason": teacher_reason,
+                        "validated_success": 1,
+                    }
+            else:
+                teacher_error = proposal["error"]
+
+        return {
+            "round": round_id,
+            "episode": episode_id,
+            "failure_family": "TRANSIENT_ACTUATOR_JAM",
+            "physical_shift_m": 0.0,
+            "no_progress_count": no_progress,
+            "local_action": local_action,
+            "local_confidence": local_conf,
+            "local_success": local_success,
+            "teacher_called": teacher_called,
+            "teacher_action": teacher_action,
+            "teacher_success": teacher_success,
+            "teacher_latency_s": teacher_latency,
+            "teacher_reason": teacher_reason,
+            "teacher_error": teacher_error,
+            "final_success": int(final_success),
+        }, validated_row
+
+    finally:
+        try:
+            p.disconnect()
+        except Exception:
+            pass
+
+
+def choose_failure(rng, args):
+    if rng.random() < args.target_fraction:
+        return "POST_PLAN_TARGET_DISPLACEMENT"
+    return "TRANSIENT_ACTUATOR_JAM"
+
+
+def make_replay_pool(current_model, features, inv, rng, max_rows):
+    replay = v20.build_replay_pool(
+        current_model,
+        features,
+        inv,
+        rng,
+        max_rows,
+    )
+    replay["training_source"] = "CURRENT_STUDENT_REPLAY"
+    replay["sample_weight"] = 1.0
+    return replay
+
+
+def prepare_teacher_training(
+    memory_df,
+    replay,
+    features,
+    action_map,
+    rng,
+    args,
+):
+    base = pd.DataFrame()
+
+    for f in features:
+        if f in memory_df.columns:
+            base[f] = pd.to_numeric(
+                memory_df[f],
+                errors="coerce",
+            ).fillna(
+                v24.HISTORY_DEFAULTS.get(f, 0.0)
+            )
+        else:
+            base[f] = v24.HISTORY_DEFAULTS.get(f, 0.0)
+
+    base["target_action"] = memory_df[
+        "validated_action"
+    ].astype(str).values
+    base["target_int"] = [
+        action_map[a]
+        for a in base["target_action"]
+    ]
+    base["source_episode"] = np.arange(len(base))
+
+    aug = v20.augment_teaching(
+        base,
+        replay,
+        features,
+        action_map,
+        rng,
+        args.augment_per_case,
+        args.teacher_weight,
+    )
+
+    aug["training_source"] = np.where(
+        aug["training_source"].eq("V19_VALIDATED_ORIGINAL"),
+        "V26_VALIDATED_ORIGINAL",
+        "V26_LOCAL_AUGMENT",
+    )
+
+    return aug
+
+
+def train_candidate(
+    current_bundle,
+    replay,
+    teaching_aug,
+    features,
+    args,
+):
+    train = pd.concat(
+        [replay.copy(), teaching_aug.copy()],
+        ignore_index=True,
+        sort=False,
+    )
+
+    train.loc[
+        train["training_source"].eq("CURRENT_STUDENT_REPLAY"),
+        "sample_weight",
+    ] = float(args.replay_weight)
+
+    X = train[features].astype(float)
+    y = train["target_int"].astype(int)
+    w = train["sample_weight"].astype(float)
+
+    current_model = current_bundle["model"]
+    params = current_model.get_params(deep=False).copy()
+    cls = type(current_model)
+
+    candidate = cls(**params)
+    candidate.fit(X, y, sample_weight=w)
+
+    return candidate, train
+
+
+def replay_agreement(model_a, model_b, replay, features):
+    X = replay[features].astype(float)
+    a = model_a.predict(X).astype(int)
+    b = model_b.predict(X).astype(int)
+    return float(np.mean(a == b))
+
+
+def teaching_fit(candidate, memory_df, features, action_map):
+    X = memory_df[features].astype(float)
+    y = np.array(
+        [
+            action_map[a]
+            for a in memory_df["validated_action"].astype(str)
+        ],
+        dtype=int,
+    )
+    pred = candidate.predict(X).astype(int)
+    return float(np.mean(pred == y))
+
+
+def jam_probe_retention(candidate, features, inv, n=40):
+    """
+    Lightweight retention probe. Physical jam retention is also measured in the
+    next stream rounds, but this gate prevents obviously destructive promotion.
+    """
+    correct = 0
+
+    for i in range(n):
+        s = v24.feature_state(
+            features,
+            0.0,
+            3,
+        )
+        # Small benign variation in perception confidence if that feature exists.
+        if "perception_confidence" in s:
+            s["perception_confidence"] = 0.94 + 0.001 * (i % 20)
+
+        action, _ = predict(
+            candidate,
+            features,
+            inv,
+            s,
+        )
+        correct += int(action == "RETRY_MOTION")
+
+    return correct / n
+
+
+def save_learning_curve(round_df):
+    try:
+        import matplotlib.pyplot as plt
+    except Exception:
+        return
+
+    if len(round_df) == 0:
+        return
+
+    fig = plt.figure(figsize=(8, 5))
+    ax = fig.add_subplot(111)
+
+    ax.plot(
+        round_df["round"],
+        round_df["local_solve_rate"],
+        marker="o",
+        label="Local XGB solve rate",
+    )
+    ax.plot(
+        round_df["round"],
+        round_df["teacher_escalation_rate"],
+        marker="o",
+        label="Teacher escalation rate",
+    )
+    ax.plot(
+        round_df["round"],
+        round_df["overall_success_rate"],
+        marker="o",
+        label="Overall verified success",
+    )
+
+    ax.set_xlabel("Continual-learning round")
+    ax.set_ylabel("Rate")
+    ax.set_ylim(-0.05, 1.05)
+    ax.set_title("V26 Continual Recovery-Learning Flywheel")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(CURVE_OUT, dpi=180)
+    plt.close(fig)
+
+
+def main():
+    global v24, v20
+
+    args = parse_args()
+
+    if not (0.0 <= args.target_fraction <= 1.0):
+        raise ValueError("--target-fraction must be between 0 and 1.")
+    if args.rounds < 1 or args.episodes_per_round < 1:
+        raise ValueError("Rounds and episodes-per-round must be >= 1.")
+
+    v24 = load_module(
+        V24_PATH,
+        "research_v26_v24",
+    )
+    v20 = load_module(
+        V20_PATH,
+        "research_v26_v20",
+    )
+
+    DATA.mkdir(parents=True, exist_ok=True)
+    RES.mkdir(parents=True, exist_ok=True)
+    MOD.mkdir(parents=True, exist_ok=True)
+
+    current_bundle = load_student(args.student_model)
+    current_model = current_bundle["model"]
+    features = list(current_bundle["features"])
+    inv = int_to_action(current_bundle)
+    action_map = action_to_int(current_bundle)
+
+    rng = np.random.default_rng(args.seed)
+
+    episode_rows = []
+    validated_memory = []
+    training_history = []
+    promotion_rows = []
+    round_rows = []
+
+    new_validated_since_update = 0
+    global_episode = 0
+
+    print("=" * 150)
+    print("V26.1 CONTINUAL TEACHER -> STUDENT RECOVERY FLYWHEEL")
+    print("=" * 150)
+    print(f"Initial student: {args.student_model}")
+    print(f"Teacher: {args.model}")
+    print(f"Rounds: {args.rounds}")
+    print(f"Episodes/round: {args.episodes_per_round}")
+    print()
+
+    for round_id in range(1, args.rounds + 1):
+        print()
+        print("=" * 150)
+        print(f"ROUND {round_id}")
+        print("=" * 150)
+
+        start_idx = len(episode_rows)
+        round_new_validated = 0
+
+        for episode_in_round in range(1, args.episodes_per_round + 1):
+            global_episode += 1
+
+            failure = choose_failure(rng, args)
+
+            if failure == "POST_PLAN_TARGET_DISPLACEMENT":
+                row, validated = target_displacement_episode(
+                    round_id,
+                    global_episode,
+                    rng,
+                    args,
+                    current_model,
+                    features,
+                    inv,
+                )
+            else:
+                row, validated = actuator_jam_episode(
+                    round_id,
+                    global_episode,
+                    rng,
+                    args,
+                    current_model,
+                    features,
+                    inv,
+                )
+
+            episode_rows.append(row)
+
+            if validated is not None:
+                validated_memory.append(validated)
+                new_validated_since_update += 1
+                round_new_validated += 1
+
+            print(
+                f"[R{round_id} E{episode_in_round:02d}] "
+                f"{failure:31s} | "
+                f"local={row['local_action']:31s} "
+                f"success={row['local_success']} | "
+                f"teacher={row['teacher_called']} "
+                f"{row['teacher_action'] or '-':31s} "
+                f"teacher_success={row['teacher_success']} | "
+                f"final={row['final_success']}"
+            )
+
+        # ---------------------------------------------------------
+        # Periodic candidate training + promotion gate
+        # ---------------------------------------------------------
+        promoted = 0
+        replay_agree = np.nan
+        teach_fit = np.nan
+        jam_retention = np.nan
+        candidate_path = ""
+
+        if (
+            new_validated_since_update
+            >= args.update_min_new_validated
+            and len(validated_memory) > 0
+        ):
+            memory_df = pd.DataFrame(validated_memory)
+
+            replay = make_replay_pool(
+                current_model,
+                features,
+                inv,
+                rng,
+                args.max_replay_rows,
+            )
+
+            teaching_aug = prepare_teacher_training(
+                memory_df,
+                replay,
+                features,
+                action_map,
+                rng,
+                args,
+            )
+
+            candidate, train_df = train_candidate(
+                current_bundle,
+                replay,
+                teaching_aug,
+                features,
+                args,
+            )
+
+            replay_agree = replay_agreement(
+                current_model,
+                candidate,
+                replay,
+                features,
+            )
+
+            teach_fit = teaching_fit(
+                candidate,
+                memory_df,
+                features,
+                action_map,
+            )
+
+            jam_retention = jam_probe_retention(
+                candidate,
+                features,
+                inv,
+            )
+
+            gate_pass = (
+                replay_agree >= args.min_replay_agreement
+                and teach_fit >= args.min_teaching_fit
+                and jam_retention >= args.min_jam_probe_retention
+            )
+
+            if gate_pass:
+                promoted = 1
+
+                current_bundle = dict(current_bundle)
+                current_bundle["model"] = candidate
+                current_bundle["v26_round"] = round_id
+                current_bundle["v26_validated_teacher_examples"] = len(validated_memory)
+                current_bundle["v26_replay_agreement_at_promotion"] = replay_agree
+                current_bundle["v26_teaching_fit_at_promotion"] = teach_fit
+                current_bundle["v26_jam_probe_retention_at_promotion"] = jam_retention
+
+                current_model = candidate
+
+                round_model_path = (
+                    MOD / f"research_v26_student_round_{round_id:02d}.joblib"
+                )
+                joblib.dump(
+                    current_bundle,
+                    round_model_path,
+                )
+                joblib.dump(
+                    current_bundle,
+                    FINAL_MODEL_OUT,
+                )
+                candidate_path = str(round_model_path)
+
+                new_validated_since_update = 0
+
+            train_df = train_df.copy()
+            train_df["trained_after_round"] = round_id
+            training_history.append(train_df)
+
+            promotion_rows.append({
+                "round": round_id,
+                "validated_memory_total": len(validated_memory),
+                "replay_n": len(replay),
+                "replay_agreement": replay_agree,
+                "teaching_fit": teach_fit,
+                "jam_probe_retention": jam_retention,
+                "gate_pass": int(gate_pass),
+                "promoted": promoted,
+                "candidate_model_path": candidate_path,
+            })
+
+            print()
+            print(
+                f"  Candidate gate | replay={replay_agree:.4f} | "
+                f"teaching={teach_fit:.4f} | "
+                f"jam_retention={jam_retention:.4f} | "
+                f"PROMOTED={promoted}"
+            )
+
+        # ---------------------------------------------------------
+        # Round summary
+        # ---------------------------------------------------------
+        r = pd.DataFrame(
+            episode_rows[start_idx:]
+        )
+
+        target = r[
+            r["failure_family"].eq("POST_PLAN_TARGET_DISPLACEMENT")
+        ]
+        jam = r[
+            r["failure_family"].eq("TRANSIENT_ACTUATOR_JAM")
+        ]
+
+        round_row = {
+            "round": round_id,
+            "n": len(r),
+            "local_solve_rate": r["local_success"].mean(),
+            "teacher_escalation_rate": r["teacher_called"].mean(),
+            "teacher_success_rate_when_called": (
+                r.loc[
+                    r["teacher_called"].eq(1),
+                    "teacher_success",
+                ].mean()
+                if r["teacher_called"].sum()
+                else np.nan
+            ),
+            "overall_success_rate": r["final_success"].mean(),
+            "new_validated_teacher_examples": round_new_validated,
+            "validated_memory_total": len(validated_memory),
+
+            "target_n": len(target),
+            "target_local_solve_rate": (
+                target["local_success"].mean()
+                if len(target)
+                else np.nan
+            ),
+            "target_teacher_escalation_rate": (
+                target["teacher_called"].mean()
+                if len(target)
+                else np.nan
+            ),
+
+            "jam_n": len(jam),
+            "jam_local_solve_rate": (
+                jam["local_success"].mean()
+                if len(jam)
+                else np.nan
+            ),
+
+            "model_promoted_after_round": promoted,
+            "promotion_replay_agreement": replay_agree,
+            "promotion_teaching_fit": teach_fit,
+            "promotion_jam_probe_retention": jam_retention,
+        }
+
+        round_rows.append(round_row)
+
+        print()
+        print(
+            f"ROUND {round_id} SUMMARY | "
+            f"local={round_row['local_solve_rate']:.3f} | "
+            f"teacher={round_row['teacher_escalation_rate']:.3f} | "
+            f"overall={round_row['overall_success_rate']:.3f} | "
+            f"new_validated={round_new_validated} | "
+            f"promoted={promoted}"
+        )
+
+        # Save incrementally so a long run is auditable if interrupted.
+        pd.DataFrame(episode_rows).to_csv(
+            EPISODES_OUT,
+            index=False,
+        )
+        pd.DataFrame(validated_memory).to_csv(
+            MEMORY_OUT,
+            index=False,
+        )
+        pd.DataFrame(round_rows).to_csv(
+            ROUND_OUT,
+            index=False,
+        )
+        pd.DataFrame(promotion_rows).to_csv(
+            PROMOTION_OUT,
+            index=False,
+        )
+
+        if training_history:
+            pd.concat(
+                training_history,
+                ignore_index=True,
+                sort=False,
+            ).to_csv(
+                TRAINING_HISTORY_OUT,
+                index=False,
+            )
+
+    # If no promotion occurred, save the current starting bundle as the final
+    # model so downstream scripts always have a well-defined artifact.
+    if not FINAL_MODEL_OUT.exists():
+        joblib.dump(
+            current_bundle,
+            FINAL_MODEL_OUT,
+        )
+
+    episodes_df = pd.DataFrame(episode_rows)
+    round_df = pd.DataFrame(round_rows)
+
+    save_learning_curve(round_df)
+
+    # -------------------------------------------------------------
+    # Final report
+    # -------------------------------------------------------------
+    print()
+    print("=" * 150)
+    print("V26.1 CONTINUAL LEARNING FINAL SUMMARY")
+    print("=" * 150)
+    print(round_df.to_string(index=False))
+
+    print()
+    print("OVERALL")
+    print("-" * 150)
+    print(
+        f"Episodes:                     {len(episodes_df)}\n"
+        f"Local solve rate:             {episodes_df['local_success'].mean():.4f}\n"
+        f"Teacher escalation rate:      {episodes_df['teacher_called'].mean():.4f}\n"
+        f"Overall verified success:     {episodes_df['final_success'].mean():.4f}\n"
+        f"Validated teacher examples:   {len(validated_memory)}\n"
+        f"Promotions:                   {sum(x['promoted'] for x in promotion_rows) if promotion_rows else 0}"
+    )
+
+    if len(round_df) >= 2:
+        print()
+        print("TEACHER-DEPENDENCE CHANGE")
+        print("-" * 150)
+        print(
+            f"Round 1 escalation:           {round_df.iloc[0]['teacher_escalation_rate']:.4f}\n"
+            f"Final-round escalation:       {round_df.iloc[-1]['teacher_escalation_rate']:.4f}\n"
+            f"Round 1 local solve:          {round_df.iloc[0]['local_solve_rate']:.4f}\n"
+            f"Final-round local solve:      {round_df.iloc[-1]['local_solve_rate']:.4f}"
+        )
+
+    print()
+    print("INTERPRETATION GUIDE")
+    print("-" * 150)
+    print(
+        "The central V26 result is not a single success percentage. It is the "
+        "trajectory across rounds. Strong evidence for the continual recovery "
+        "flywheel is: (1) high verified total success, (2) teacher escalation "
+        "falls after validated recoveries are distilled, (3) local XGB solve "
+        "rate rises, (4) prior actuator-jam recovery remains strong, and "
+        "(5) candidate models are promoted only after replay, teaching-fit, "
+        "and retention gates pass. This demonstrates progressive compilation "
+        "of expensive exception reasoning into reusable lightweight recovery "
+        "competence."
+    )
+
+    print()
+    print("Saved:")
+    print(f"  {FINAL_MODEL_OUT}")
+    print(f"  {EPISODES_OUT}")
+    print(f"  {MEMORY_OUT}")
+    print(f"  {TRAINING_HISTORY_OUT}")
+    print(f"  {ROUND_OUT}")
+    print(f"  {PROMOTION_OUT}")
+    print(f"  {CURVE_OUT}")
+
+
+if __name__ == "__main__":
+    main()

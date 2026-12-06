@@ -1,0 +1,802 @@
+[
+  {
+    "experiment": "Exp03",
+    "condition": "kb_nn1",
+    "metric": "selection_accuracy",
+    "value": 0.75,
+    "n": 100,
+    "note": "Matched new PyBullet execution baseline."
+  },
+  {
+    "experiment": "Exp03",
+    "condition": "kb_weighted_topk",
+    "metric": "selection_accuracy",
+    "value": 0.75,
+    "n": 100,
+    "note": "Matched new PyBullet execution baseline."
+  },
+  {
+    "experiment": "Exp03",
+    "condition": "stage1_xgb",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 100,
+    "note": "Matched new PyBullet execution baseline."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_nn1",
+    "metric": "selection_accuracy",
+    "value": 0.75,
+    "n": 28,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_weighted_topk",
+    "metric": "selection_accuracy",
+    "value": 0.75,
+    "n": 28,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage1_xgb",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 28,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage2_value",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 28,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_nn1",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_nn1",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_nn1",
+    "metric": "selection_accuracy",
+    "value": 0.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_nn1",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_weighted_topk",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_weighted_topk",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_weighted_topk",
+    "metric": "selection_accuracy",
+    "value": 0.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "kb_weighted_topk",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage1_xgb",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage1_xgb",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage1_xgb",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage1_xgb",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage2_value",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage2_value",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage2_value",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp04",
+    "condition": "stage2_value",
+    "metric": "selection_accuracy",
+    "value": 1.0,
+    "n": 7,
+    "note": "Held-out recovery-value/compatibility evaluation; negatives ontology-derived."
+  },
+  {
+    "experiment": "Exp05",
+    "condition": "kb_nn1_sequential",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.5,
+    "n": 84,
+    "note": "Zero-shot composition benchmark; composability, not search advantage."
+  },
+  {
+    "experiment": "Exp05",
+    "condition": "kb_weighted_topk_sequential",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.5,
+    "n": 84,
+    "note": "Zero-shot composition benchmark; composability, not search advantage."
+  },
+  {
+    "experiment": "Exp05",
+    "condition": "random_depth2",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.0952380952380952,
+    "n": 84,
+    "note": "Zero-shot composition benchmark; composability, not search advantage."
+  },
+  {
+    "experiment": "Exp05",
+    "condition": "stage1_xgb_sequential",
+    "metric": "exact_sequence_accuracy",
+    "value": 1.0,
+    "n": 84,
+    "note": "Zero-shot composition benchmark; composability, not search advantage."
+  },
+  {
+    "experiment": "Exp05",
+    "condition": "stage2_value_search_depth2",
+    "metric": "exact_sequence_accuracy",
+    "value": 1.0,
+    "n": 84,
+    "note": "Zero-shot composition benchmark; composability, not search advantage."
+  },
+  {
+    "experiment": "Exp05",
+    "condition": "stage2_value_sequential_greedy",
+    "metric": "exact_sequence_accuracy",
+    "value": 1.0,
+    "n": 84,
+    "note": "Zero-shot composition benchmark; composability, not search advantage."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "kb_nn1_greedy",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.2738095238095238,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "kb_nn1_greedy",
+    "metric": "terminal_goal_rate",
+    "value": 0.2738095238095238,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "kb_nn1_greedy",
+    "metric": "execution_supported_planning_success",
+    "value": 0.2738095238095238,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "kb_weighted_topk_greedy",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.2619047619047619,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "kb_weighted_topk_greedy",
+    "metric": "terminal_goal_rate",
+    "value": 0.2619047619047619,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "kb_weighted_topk_greedy",
+    "metric": "execution_supported_planning_success",
+    "value": 0.2619047619047619,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "random_depth2",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.0119047619047619,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "random_depth2",
+    "metric": "terminal_goal_rate",
+    "value": 0.0119047619047619,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "random_depth2",
+    "metric": "execution_supported_planning_success",
+    "value": 0.0119047619047619,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage1_xgb_greedy",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.2857142857142857,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage1_xgb_greedy",
+    "metric": "terminal_goal_rate",
+    "value": 0.2857142857142857,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage1_xgb_greedy",
+    "metric": "execution_supported_planning_success",
+    "value": 0.2857142857142857,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage2_myopic_value_greedy",
+    "metric": "exact_sequence_accuracy",
+    "value": 0.4166666666666667,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage2_myopic_value_greedy",
+    "metric": "terminal_goal_rate",
+    "value": 0.4166666666666667,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage2_myopic_value_greedy",
+    "metric": "execution_supported_planning_success",
+    "value": 0.4166666666666667,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage2_transition_aware_search",
+    "metric": "exact_sequence_accuracy",
+    "value": 1.0,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage2_transition_aware_search",
+    "metric": "terminal_goal_rate",
+    "value": 1.0,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp06",
+    "condition": "stage2_transition_aware_search",
+    "metric": "execution_supported_planning_success",
+    "value": 1.0,
+    "n": 84,
+    "note": "Controlled symbolic transition benchmark."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "kb_nn1_greedy",
+    "metric": "live_compound_success",
+    "value": 0.1,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "kb_nn1_greedy",
+    "metric": "step1_clear_rate",
+    "value": 0.5,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "kb_nn1_greedy",
+    "metric": "step2_clear_rate",
+    "value": 0.1,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "kb_weighted_topk_greedy",
+    "metric": "live_compound_success",
+    "value": 0.1,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "kb_weighted_topk_greedy",
+    "metric": "step1_clear_rate",
+    "value": 0.5,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "kb_weighted_topk_greedy",
+    "metric": "step2_clear_rate",
+    "value": 0.1,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage1_xgb_greedy",
+    "metric": "live_compound_success",
+    "value": 0.18,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage1_xgb_greedy",
+    "metric": "step1_clear_rate",
+    "value": 0.48,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage1_xgb_greedy",
+    "metric": "step2_clear_rate",
+    "value": 0.18,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage2_myopic_value_greedy",
+    "metric": "live_compound_success",
+    "value": 0.4,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage2_myopic_value_greedy",
+    "metric": "step1_clear_rate",
+    "value": 0.5,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage2_myopic_value_greedy",
+    "metric": "step2_clear_rate",
+    "value": 0.4,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage2_transition_aware_search",
+    "metric": "live_compound_success",
+    "value": 1.0,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage2_transition_aware_search",
+    "metric": "step1_clear_rate",
+    "value": 1.0,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp07",
+    "condition": "stage2_transition_aware_search",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 100,
+    "note": "Continuous PyBullet compound-recovery execution."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "myopic_value_greedy",
+    "metric": "live_compound_success",
+    "value": 0.4,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "myopic_value_greedy",
+    "metric": "step1_clear_rate",
+    "value": 0.5,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "myopic_value_greedy",
+    "metric": "step2_clear_rate",
+    "value": 0.4,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "observation_only_search",
+    "metric": "live_compound_success",
+    "value": 0.51,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "observation_only_search",
+    "metric": "step1_clear_rate",
+    "value": 0.51,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "observation_only_search",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "oracle_order_search",
+    "metric": "live_compound_success",
+    "value": 1.0,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "oracle_order_search",
+    "metric": "step1_clear_rate",
+    "value": 1.0,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp08",
+    "condition": "oracle_order_search",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 100,
+    "note": "Oracle-order ablation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "history_aware_search",
+    "metric": "live_compound_success",
+    "value": 0.8,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "history_aware_search",
+    "metric": "step1_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "history_aware_search",
+    "metric": "step2_clear_rate",
+    "value": 0.8,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "myopic_value_greedy",
+    "metric": "live_compound_success",
+    "value": 0.4,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "myopic_value_greedy",
+    "metric": "step1_clear_rate",
+    "value": 0.5,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "myopic_value_greedy",
+    "metric": "step2_clear_rate",
+    "value": 0.4,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "observation_only_search",
+    "metric": "live_compound_success",
+    "value": 0.5166666666666667,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "observation_only_search",
+    "metric": "step1_clear_rate",
+    "value": 0.5166666666666667,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "observation_only_search",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "oracle_order_search",
+    "metric": "live_compound_success",
+    "value": 1.0,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "oracle_order_search",
+    "metric": "step1_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp09",
+    "condition": "oracle_order_search",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "History-aware latent-order estimation."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "history_aware_adapted_value",
+    "metric": "live_compound_success",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "history_aware_adapted_value",
+    "metric": "step1_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "history_aware_adapted_value",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "history_aware_original_value",
+    "metric": "live_compound_success",
+    "value": 0.8,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "history_aware_original_value",
+    "metric": "step1_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "history_aware_original_value",
+    "metric": "step2_clear_rate",
+    "value": 0.8,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "myopic_value_greedy",
+    "metric": "live_compound_success",
+    "value": 0.4,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "myopic_value_greedy",
+    "metric": "step1_clear_rate",
+    "value": 0.5,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "myopic_value_greedy",
+    "metric": "step2_clear_rate",
+    "value": 0.4,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "observation_only_search",
+    "metric": "live_compound_success",
+    "value": 0.5166666666666667,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "observation_only_search",
+    "metric": "step1_clear_rate",
+    "value": 0.5166666666666667,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "observation_only_search",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "oracle_order_search",
+    "metric": "live_compound_success",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "oracle_order_search",
+    "metric": "step1_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "oracle_order_search",
+    "metric": "step2_clear_rate",
+    "value": 1.0,
+    "n": 60,
+    "note": "Transition-adapted history-aware recovery."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "original_value",
+    "metric": "primitive_retention_accuracy",
+    "value": 1.0,
+    "n": 28,
+    "note": "Replay over previously validated primitive states."
+  },
+  {
+    "experiment": "Exp10",
+    "condition": "transition_adapted_value",
+    "metric": "primitive_retention_accuracy",
+    "value": 1.0,
+    "n": 28,
+    "note": "Promotion gate requires 100% primitive replay accuracy."
+  }
+]

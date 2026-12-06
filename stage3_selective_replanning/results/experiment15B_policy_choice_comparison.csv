@@ -1,0 +1,3 @@
+group,failure_triple,n,keep_choice_n,replan_choice_n,15J_success,15K_v2_success,gate_success
+OOD_error_triple,TRANSIENT_ACTUATOR_JAM -> TRANSIENT_IK_FAILURE -> POST_GRASP_OBJECT_LOSS,25,25,0,0.0,1.0,0.0
+mirror_order_triple,TRANSIENT_IK_FAILURE -> TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS,25,25,0,1.0,0.0,1.0

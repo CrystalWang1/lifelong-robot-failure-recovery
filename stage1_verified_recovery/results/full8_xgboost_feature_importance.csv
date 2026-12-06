@@ -1,0 +1,16 @@
+feature,importance
+base_yaw_error_deg,0.15959539
+alternate_path_available,0.115201496
+motion_blocked_persistent,0.08439396
+motion_blocked_transient,0.08015069
+path_blocked,0.078949325
+perception_confident,0.07865314
+retry_remaining,0.07631055
+base_at_pose,0.06375057
+object_displaced,0.04888978
+object_detected,0.048756532
+ik_feasible,0.047267407
+motion_blocked,0.035966996
+base_xy_error_m,0.03373555
+arm_reachable,0.032115083
+object_displacement_m,0.016263606

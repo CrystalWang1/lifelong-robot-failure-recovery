@@ -1,0 +1,12 @@
+{
+  "experiment": "Stage 3 Experiment 13C \u2014 trace physical severity parameters",
+  "timestamp_utc": "2026-10-19T22:14:50.342008+00:00",
+  "target_functions": [
+    "sample_post_grasp_loss",
+    "sample_target_displacement"
+  ],
+  "function_definitions_found": 0,
+  "referenced_args": [],
+  "parameter_definition_rows": 0,
+  "next_step": "Select exactly one severity dimension and freeze its OOD value before running outcomes. Do not alter the Stage 3 gate."
+}

@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-10-19T18:36:52.917336+00:00",
+  "return_code": 1,
+  "snapshots_captured": 0,
+  "has_seed": false,
+  "has_failure": false,
+  "has_state": false,
+  "has_plan": false,
+  "validation": {
+    "found": false,
+    "fresh": false,
+    "reference_match": false
+  },
+  "ready_for_merge": false,
+  "outputs": {
+    "jsonl": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05D_decision_point_snapshots.jsonl",
+    "flat_csv": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment05D_decision_point_flat.csv",
+    "stdout": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05D_15L_stdout.txt"
+  }
+}

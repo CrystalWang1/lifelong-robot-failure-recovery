@@ -1,0 +1,31 @@
+{
+  "experiment": "Stage5 5A-06 plan-confidence shift calibration",
+  "base_physical_regime_m": [
+    0.17,
+    0.21
+  ],
+  "development_seed_bases": [
+    5030027,
+    5130027,
+    5230027
+  ],
+  "final_stage5_seeds_used": false,
+  "perturbed_feature": "best3_p",
+  "perturbation": "shifted = clip(original + offset, 0, 1)",
+  "offsets_frozen_before_evaluation": [
+    -0.3,
+    -0.2,
+    -0.1,
+    0.1,
+    0.2,
+    0.3
+  ],
+  "selection_rule": {
+    "oracle_success_min": 0.8,
+    "stage4_success_min": 0.5,
+    "oracle_headroom_min_pp": 5.0,
+    "choose": "smallest absolute qualifying offset"
+  },
+  "selected_offset": -0.2,
+  "status": "SELECTED_DEVELOPMENT_CONFIDENCE_SHIFT"
+}

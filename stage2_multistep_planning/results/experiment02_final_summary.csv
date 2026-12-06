@@ -1,0 +1,4 @@
+selector,failure_family,n,selection_accuracy,validated_recovery_match_rate,mean_latency_ms,median_latency_ms
+kb_nn1_leave_one_source_out,OVERALL,41,1.0,1.0,3.4298512164685055,2.949699992313981
+kb_weighted_topk_leave_one_source_out,OVERALL,41,1.0,1.0,3.4169170766978003,2.889700001105666
+stage1_xgb,OVERALL,41,1.0,1.0,3.536556097792416,2.8596000047400594

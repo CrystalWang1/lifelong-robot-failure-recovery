@@ -1,0 +1,24 @@
+column,normalized_name,classification,dtype,n_rows,n_missing,missing_fraction,n_unique,example_values,rationale
+stage3_row_id,stage3_row_id,IDENTIFIER_OR_GROUPING,int64,300,0,0.0,300,0 | 1 | 2 | 3 | 4,Useful for provenance/splitting but should not normally be used as a predictive feature.
+seed_set,seed_set,IDENTIFIER_OR_GROUPING,int64,300,0,0.0,5,1 | 2 | 3 | 4 | 5,Useful for provenance/splitting but should not normally be used as a predictive feature.
+seed_base,seed_base,IDENTIFIER_OR_GROUPING,int64,300,0,0.0,5,230027 | 330027 | 530027 | 730027 | 830027,Useful for provenance/splitting but should not normally be used as a predictive feature.
+seed,seed,IDENTIFIER_OR_GROUPING,int64,300,0,0.0,280,230027 | 230028 | 230029 | 230030 | 230031,Useful for provenance/splitting but should not normally be used as a predictive feature.
+trial,trial,IDENTIFIER_OR_GROUPING,int64,300,0,0.0,5,0 | 1 | 2 | 3 | 4,Useful for provenance/splitting but should not normally be used as a predictive feature.
+failure1,failure1,OTHER_REVIEW_REQUIRED,str,300,0,0.0,4,TRANSIENT_ACTUATOR_JAM | TRANSIENT_IK_FAILURE | POST_PLAN_TARGET_DISPLACEMENT | POST_GRASP_OBJECT_LOSS,No reliable timing classification can be inferred from the column name.
+failure2,failure2,OTHER_REVIEW_REQUIRED,str,300,0,0.0,4,TRANSIENT_IK_FAILURE | POST_PLAN_TARGET_DISPLACEMENT | TRANSIENT_ACTUATOR_JAM | POST_GRASP_OBJECT_LOSS,No reliable timing classification can be inferred from the column name.
+failure3,failure3,OTHER_REVIEW_REQUIRED,str,300,0,0.0,4,POST_PLAN_TARGET_DISPLACEMENT | TRANSIENT_IK_FAILURE | TRANSIENT_ACTUATOR_JAM | POST_GRASP_OBJECT_LOSS,No reliable timing classification can be inferred from the column name.
+15J_success,15j_success,OUTCOME_LEAKAGE_EXCLUDE,int64,300,0,0.0,2,1 | 0,"Contains final outcome, oracle, or correctness information unavailable at decision time."
+15J_step1,15j_step1,AMBIGUOUS_REVIEW_REQUIRED,float64,300,0,0.0,1,1.0,"Could be useful, but the name does not prove it was available before the KEEP/REPLAN choice."
+15J_step2,15j_step2,AMBIGUOUS_REVIEW_REQUIRED,float64,300,0,0.0,2,1.0 | 0.0,"Could be useful, but the name does not prove it was available before the KEEP/REPLAN choice."
+15J_step3,15j_step3,AMBIGUOUS_REVIEW_REQUIRED,float64,300,0,0.0,1,1.0,"Could be useful, but the name does not prove it was available before the KEEP/REPLAN choice."
+15J_runtime_s,15j_runtime_s,OTHER_REVIEW_REQUIRED,float64,300,0,0.0,300,1.68133339995984 | 1.5115753000136465 | 1.3900535000138916 | 1.372996999998577 | 1.2547860000049695,No reliable timing classification can be inferred from the column name.
+15K_v2_success,15k_v2_success,OUTCOME_LEAKAGE_EXCLUDE,int64,300,0,0.0,2,1 | 0,"Contains final outcome, oracle, or correctness information unavailable at decision time."
+15K_v2_step1,15k_v2_step1,AMBIGUOUS_REVIEW_REQUIRED,float64,300,0,0.0,1,1.0,"Could be useful, but the name does not prove it was available before the KEEP/REPLAN choice."
+15K_v2_step2,15k_v2_step2,AMBIGUOUS_REVIEW_REQUIRED,float64,300,0,0.0,2,1.0 | 0.0,"Could be useful, but the name does not prove it was available before the KEEP/REPLAN choice."
+15K_v2_step3,15k_v2_step3,AMBIGUOUS_REVIEW_REQUIRED,float64,300,0,0.0,2,1.0 | 0.0,"Could be useful, but the name does not prove it was available before the KEEP/REPLAN choice."
+15K_v2_runtime_s,15k_v2_runtime_s,OTHER_REVIEW_REQUIRED,float64,300,0,0.0,300,1.8129244000301696 | 1.6904224999598227 | 1.5173399999621324 | 1.5261780999717305 | 1.7934019999811426,No reliable timing classification can be inferred from the column name.
+stage3_keep_success,stage3_keep_success,OUTCOME_LEAKAGE_EXCLUDE,int64,300,0,0.0,2,1 | 0,"Contains final outcome, oracle, or correctness information unavailable at decision time."
+stage3_replan_success,stage3_replan_success,OUTCOME_LEAKAGE_EXCLUDE,int64,300,0,0.0,2,1 | 0,"Contains final outcome, oracle, or correctness information unavailable at decision time."
+stage3_selective_label,stage3_selective_label,OUTCOME_LEAKAGE_EXCLUDE,str,300,0,0.0,3,EQUIVALENT | REPLAN_BETTER | KEEP_BETTER,"Contains final outcome, oracle, or correctness information unavailable at decision time."
+stage3_oracle_action,stage3_oracle_action,OUTCOME_LEAKAGE_EXCLUDE,str,300,0,0.0,3,EITHER | REPLAN | KEEP_PLAN,"Contains final outcome, oracle, or correctness information unavailable at decision time."
+stage3_decision_critical,stage3_decision_critical,OUTCOME_LEAKAGE_EXCLUDE,int64,300,0,0.0,2,0 | 1,"Contains final outcome, oracle, or correctness information unavailable at decision time."

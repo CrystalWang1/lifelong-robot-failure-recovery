@@ -1,0 +1,5 @@
+group,episodes,success_rate,mean_steps,transitions,validated_transitions,supervised_rows,mean_decision_latency_s,mean_execution_latency_s
+OVERALL,300,0.9833,2.3367,701,696,688,6.7e-07,0.02184037
+ARM_UNREACHABLE_PLUS_OBJECT_MOVED,100,1.0,2.0,200,200,200,6.8e-07,0.01575225
+PATH_BLOCKED_PLUS_OBJECT_MOVED,100,0.97,2.01,201,198,194,7.4e-07,0.02604485
+TRIPLE_FAILURE_NAV_ARM_OBJECT,100,0.98,3.0,300,298,294,6.1e-07,0.02308212

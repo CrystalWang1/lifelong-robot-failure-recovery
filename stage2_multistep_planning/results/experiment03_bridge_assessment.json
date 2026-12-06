@@ -1,0 +1,9 @@
+{
+  "candidate_backend_count": 2,
+  "candidate_backends": [
+    "C:\\robot_research\\pybullet_failure_recover_mir250_ur5\\experiments\\research_v26_18_fourth_skill_post_grasp_object_loss_FIXED.py",
+    "C:\\robot_research\\pybullet_failure_recover_mir250_ur5\\experiments\\research_v26_18_fourth_skill_post_grasp_object_loss.py"
+  ],
+  "auto_live_enabled": false,
+  "reason": "Exact Stage 1 callable signatures must be mapped explicitly before live matched re-execution."
+}

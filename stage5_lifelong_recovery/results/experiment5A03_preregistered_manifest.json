@@ -1,0 +1,26 @@
+{
+  "experiment": "5A-03",
+  "created_at": "2026-10-24T11:06:27",
+  "development_only": true,
+  "development_seeds": [
+    5030027,
+    5130027,
+    5230027
+  ],
+  "final_stage5_seeds_touched": false,
+  "candidate_ranges": [
+    {
+      "name": "strong_shift",
+      "min_slip": 0.17,
+      "max_slip": 0.21
+    }
+  ],
+  "selection_rule": {
+    "min_oracle_success": 0.8,
+    "min_stage4_success": 0.5,
+    "min_headroom_pp": 5.0,
+    "preference": "mildest qualifying regime"
+  },
+  "frozen_stage4_model_sha256": "e6ba82b87162fa6e0c302033038a59c312650e613d303e755e02bcf88c6b5efd",
+  "frozen_stage4_memory_sha256": "65cb692983b4eef3c8ee8843c66c824d84b6e4613447caa6cf1cafe6b0720c09"
+}

@@ -1,0 +1,172 @@
+{
+  "status": "QUALIFIED_STAGE7_03_FINAL_LONG_HORIZON",
+  "all_predeclared_success_criteria_met": false,
+  "n": 1200,
+  "final_seeds": [
+    11030027,
+    11130027,
+    11230027,
+    11330027,
+    11430027,
+    11530027,
+    11630027,
+    11730027,
+    11830027,
+    11930027,
+    12030027,
+    12130027,
+    12230027,
+    12330027,
+    12430027,
+    12530027,
+    12630027,
+    12730027,
+    12830027,
+    12930027
+  ],
+  "overall": {
+    "stage4_success": 0.8333333333333334,
+    "first_success": 0.9116666666666666,
+    "final_success": 0.9166666666666666,
+    "oracle_success": 0.9166666666666666,
+    "gap_to_oracle_pp": 0.0,
+    "teacher_call_rate": 0.08833333333333333,
+    "teacher_calls": 106,
+    "teacher_rescues": 6,
+    "max_memory_rows": 100,
+    "min_phase_final_success": 0.75,
+    "min_rolling100_final_success": 0.75,
+    "final_200_success": 0.875,
+    "phase1_to_phase6_retention_drop_pp": 0.0
+  },
+  "phase_summary": [
+    {
+      "phase": "PHASE1_FAMILIAR_BASELINE",
+      "n": 200,
+      "stage4_success": 0.75,
+      "first_success": 0.75,
+      "final_success": 0.75,
+      "oracle_success": 0.75,
+      "teacher_call_rate": 0.25,
+      "teacher_rescues": 0,
+      "max_memory_rows": 100
+    },
+    {
+      "phase": "PHASE2_JAM_FREQUENCY_SHIFT",
+      "n": 200,
+      "stage4_success": 1.0,
+      "first_success": 1.0,
+      "final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_call_rate": 0.0,
+      "teacher_rescues": 0,
+      "max_memory_rows": 100
+    },
+    {
+      "phase": "PHASE3_HARD_COMPOSITION_BURST",
+      "n": 200,
+      "stage4_success": 0.5,
+      "first_success": 0.97,
+      "final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_call_rate": 0.03,
+      "teacher_rescues": 6,
+      "max_memory_rows": 100
+    },
+    {
+      "phase": "PHASE4_MIXED_OPEN_WORLD",
+      "n": 200,
+      "stage4_success": 0.875,
+      "first_success": 0.875,
+      "final_success": 0.875,
+      "oracle_success": 0.875,
+      "teacher_call_rate": 0.125,
+      "teacher_rescues": 0,
+      "max_memory_rows": 100
+    },
+    {
+      "phase": "PHASE5_SECOND_DISTRIBUTION_SHIFT",
+      "n": 200,
+      "stage4_success": 1.0,
+      "first_success": 1.0,
+      "final_success": 1.0,
+      "oracle_success": 1.0,
+      "teacher_call_rate": 0.0,
+      "teacher_rescues": 0,
+      "max_memory_rows": 100
+    },
+    {
+      "phase": "PHASE6_RECOVERY_AND_RETENTION",
+      "n": 200,
+      "stage4_success": 0.875,
+      "first_success": 0.875,
+      "final_success": 0.875,
+      "oracle_success": 0.875,
+      "teacher_call_rate": 0.125,
+      "teacher_rescues": 0,
+      "max_memory_rows": 100
+    }
+  ],
+  "hard_composition_curve": [
+    {
+      "hard_exposures_seen": 10,
+      "stage4_cumulative_success": 0.5,
+      "first_cumulative_success": 0.6,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_call_rate": 0.4
+    },
+    {
+      "hard_exposures_seen": 25,
+      "stage4_cumulative_success": 0.52,
+      "first_cumulative_success": 0.84,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_call_rate": 0.16
+    },
+    {
+      "hard_exposures_seen": 50,
+      "stage4_cumulative_success": 0.5,
+      "first_cumulative_success": 0.9,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_call_rate": 0.1
+    },
+    {
+      "hard_exposures_seen": 100,
+      "stage4_cumulative_success": 0.5,
+      "first_cumulative_success": 0.94,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_call_rate": 0.06
+    },
+    {
+      "hard_exposures_seen": 150,
+      "stage4_cumulative_success": 0.5,
+      "first_cumulative_success": 0.96,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_call_rate": 0.04
+    },
+    {
+      "hard_exposures_seen": 200,
+      "stage4_cumulative_success": 0.5,
+      "first_cumulative_success": 0.97,
+      "final_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "teacher_call_rate": 0.03
+    }
+  ],
+  "success_checks": {
+    "overall_final_recovery": true,
+    "overall_gap_to_oracle": true,
+    "teacher_call_rate": true,
+    "memory_budget": true,
+    "every_phase_final_recovery": false,
+    "minimum_rolling100_final_recovery": false,
+    "final_200_episode_recovery": false,
+    "retention_drop": true
+  },
+  "retention_metric_definition": "max(0, Phase1 final success - Phase6 final success), in percentage points.",
+  "after_stage7": "No further simulation algorithm development. Proceed to physical robot validation and manuscript."
+}

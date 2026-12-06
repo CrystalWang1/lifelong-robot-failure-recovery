@@ -1,0 +1,305 @@
+{
+  "experiment": "Stage5 5B-03 final prospective bounded-memory validation",
+  "timestamp_utc": "2026-10-25T14:59:45.213789+00:00",
+  "status": "FINAL_5B_PROSPECTIVE_CRITERIA_NOT_ALL_MET",
+  "fresh_seed_bases": [
+    6030027,
+    6130027,
+    6230027,
+    6330027,
+    6430027,
+    6530027,
+    6630027,
+    6730027,
+    6830027,
+    6930027
+  ],
+  "n_episodes": 600,
+  "frozen_rules": {
+    "best3_p_offset": -0.2,
+    "local_radius": 0.5,
+    "minimum_prior_verified_failures": 3,
+    "bounded_memory_strategy": "STRATIFIED_ACTION_OUTCOME",
+    "bounded_memory_budget": 100
+  },
+  "results": {
+    "always_keep_success": 0.755,
+    "always_replan_success": 0.75,
+    "stage3_shifted_success": 0.8333333333333334,
+    "stage4_shifted_success": 0.8333333333333334,
+    "stage5A_unbounded_success": 0.9066666666666666,
+    "stage5B_bounded_success": 0.8883333333333333,
+    "oracle_success": 0.9166666666666666,
+    "bounded_loss_vs_unbounded_pp": 1.8333333333333313,
+    "bounded_gain_vs_stage4_pp": 5.499999999999994,
+    "bounded_gap_to_oracle_pp": 2.833333333333332,
+    "bounded_helpful_vs_stage4": 38,
+    "bounded_harmful_vs_stage4": 5,
+    "bounded_only_success_vs_unbounded": 0,
+    "unbounded_only_success_vs_bounded": 11,
+    "unbounded_final_memory_rows": 600,
+    "bounded_final_memory_rows": 100,
+    "bounded_max_memory_rows": 100,
+    "bounded_total_evictions": 500
+  },
+  "success_criteria": {
+    "bounded_loss_vs_unbounded_le_1pp": false,
+    "bounded_outperforms_stage4": true,
+    "bounded_zero_harmful_vs_stage4": false,
+    "bounded_memory_never_exceeds_100": true
+  },
+  "paired_tests": [
+    {
+      "a_only_success": 0,
+      "b_only_success": 11,
+      "discordant_pairs": 11,
+      "mcnemar_exact_two_sided_p": 0.0009765625,
+      "comparison": "stage5B_bounded_vs_stage5A_unbounded"
+    },
+    {
+      "a_only_success": 38,
+      "b_only_success": 5,
+      "discordant_pairs": 43,
+      "mcnemar_exact_two_sided_p": 2.4995097192004323e-07,
+      "comparison": "stage5B_bounded_vs_stage4"
+    },
+    {
+      "a_only_success": 45,
+      "b_only_success": 12,
+      "discordant_pairs": 57,
+      "mcnemar_exact_two_sided_p": 1.3127443164284713e-05,
+      "comparison": "stage5B_bounded_vs_stage3"
+    }
+  ],
+  "per_seed": [
+    {
+      "seed_set": 1,
+      "seed_base": 6030027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.85,
+      "stage5B_bounded_success": 0.85,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 1,
+      "bounded_overrides": 1
+    },
+    {
+      "seed_set": 2,
+      "seed_base": 6130027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9,
+      "stage5B_bounded_success": 0.9,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 4,
+      "bounded_overrides": 4
+    },
+    {
+      "seed_set": 3,
+      "seed_base": 6230027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9166666666666666,
+      "stage5B_bounded_success": 0.9166666666666666,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 5,
+      "bounded_overrides": 5
+    },
+    {
+      "seed_set": 4,
+      "seed_base": 6330027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9,
+      "stage5B_bounded_success": 0.9,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 4,
+      "bounded_overrides": 4
+    },
+    {
+      "seed_set": 5,
+      "seed_base": 6430027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9166666666666666,
+      "stage5B_bounded_success": 0.9166666666666666,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 5,
+      "bounded_overrides": 5
+    },
+    {
+      "seed_set": 6,
+      "seed_base": 6530027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9166666666666666,
+      "stage5B_bounded_success": 0.85,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 5,
+      "bounded_overrides": 10
+    },
+    {
+      "seed_set": 7,
+      "seed_base": 6630027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9166666666666666,
+      "stage5B_bounded_success": 0.8666666666666667,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 5,
+      "bounded_overrides": 2
+    },
+    {
+      "seed_set": 8,
+      "seed_base": 6730027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9166666666666666,
+      "stage5B_bounded_success": 0.8666666666666667,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 5,
+      "bounded_overrides": 4
+    },
+    {
+      "seed_set": 9,
+      "seed_base": 6830027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9166666666666666,
+      "stage5B_bounded_success": 0.9166666666666666,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 5,
+      "bounded_overrides": 5
+    },
+    {
+      "seed_set": 10,
+      "seed_base": 6930027,
+      "n": 60,
+      "stage3_success": 0.8333333333333334,
+      "stage4_success": 0.8333333333333334,
+      "stage5A_unbounded_success": 0.9166666666666666,
+      "stage5B_bounded_success": 0.9,
+      "oracle_success": 0.9166666666666666,
+      "unbounded_overrides": 5,
+      "bounded_overrides": 4
+    }
+  ],
+  "learning_curve": [
+    {
+      "episodes_seen": 0,
+      "stage3_cumulative_success": NaN,
+      "stage4_cumulative_success": NaN,
+      "stage5A_unbounded_cumulative_success": NaN,
+      "stage5B_bounded_cumulative_success": NaN,
+      "oracle_cumulative_success": NaN,
+      "unbounded_memory_rows": 0,
+      "bounded_memory_rows": 0,
+      "bounded_total_evictions": 0
+    },
+    {
+      "episodes_seen": 10,
+      "stage3_cumulative_success": 1.0,
+      "stage4_cumulative_success": 1.0,
+      "stage5A_unbounded_cumulative_success": 1.0,
+      "stage5B_bounded_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "unbounded_memory_rows": 10,
+      "bounded_memory_rows": 10,
+      "bounded_total_evictions": 0
+    },
+    {
+      "episodes_seen": 25,
+      "stage3_cumulative_success": 1.0,
+      "stage4_cumulative_success": 1.0,
+      "stage5A_unbounded_cumulative_success": 1.0,
+      "stage5B_bounded_cumulative_success": 1.0,
+      "oracle_cumulative_success": 1.0,
+      "unbounded_memory_rows": 25,
+      "bounded_memory_rows": 25,
+      "bounded_total_evictions": 0
+    },
+    {
+      "episodes_seen": 50,
+      "stage3_cumulative_success": 0.9,
+      "stage4_cumulative_success": 0.9,
+      "stage5A_unbounded_cumulative_success": 0.92,
+      "stage5B_bounded_cumulative_success": 0.92,
+      "oracle_cumulative_success": 1.0,
+      "unbounded_memory_rows": 50,
+      "bounded_memory_rows": 50,
+      "bounded_total_evictions": 0
+    },
+    {
+      "episodes_seen": 100,
+      "stage3_cumulative_success": 0.85,
+      "stage4_cumulative_success": 0.85,
+      "stage5A_unbounded_cumulative_success": 0.9,
+      "stage5B_bounded_cumulative_success": 0.9,
+      "oracle_cumulative_success": 0.95,
+      "unbounded_memory_rows": 100,
+      "bounded_memory_rows": 100,
+      "bounded_total_evictions": 0
+    },
+    {
+      "episodes_seen": 200,
+      "stage3_cumulative_success": 0.85,
+      "stage4_cumulative_success": 0.85,
+      "stage5A_unbounded_cumulative_success": 0.9,
+      "stage5B_bounded_cumulative_success": 0.9,
+      "oracle_cumulative_success": 0.925,
+      "unbounded_memory_rows": 200,
+      "bounded_memory_rows": 100,
+      "bounded_total_evictions": 100
+    },
+    {
+      "episodes_seen": 300,
+      "stage3_cumulative_success": 0.8333333333333334,
+      "stage4_cumulative_success": 0.8333333333333334,
+      "stage5A_unbounded_cumulative_success": 0.8966666666666666,
+      "stage5B_bounded_cumulative_success": 0.8966666666666666,
+      "oracle_cumulative_success": 0.9166666666666666,
+      "unbounded_memory_rows": 300,
+      "bounded_memory_rows": 100,
+      "bounded_total_evictions": 200
+    },
+    {
+      "episodes_seen": 450,
+      "stage3_cumulative_success": 0.8444444444444444,
+      "stage4_cumulative_success": 0.8444444444444444,
+      "stage5A_unbounded_cumulative_success": 0.9088888888888889,
+      "stage5B_bounded_cumulative_success": 0.8933333333333333,
+      "oracle_cumulative_success": 0.9222222222222223,
+      "unbounded_memory_rows": 450,
+      "bounded_memory_rows": 100,
+      "bounded_total_evictions": 350
+    },
+    {
+      "episodes_seen": 600,
+      "stage3_cumulative_success": 0.8333333333333334,
+      "stage4_cumulative_success": 0.8333333333333334,
+      "stage5A_unbounded_cumulative_success": 0.9066666666666666,
+      "stage5B_bounded_cumulative_success": 0.8883333333333333,
+      "oracle_cumulative_success": 0.9166666666666666,
+      "unbounded_memory_rows": 600,
+      "bounded_memory_rows": 100,
+      "bounded_total_evictions": 500
+    }
+  ],
+  "integrity": {
+    "5B_rule_frozen_before_outcomes": true,
+    "fresh_5B_seeds_preregistered_before_outcomes": true,
+    "counterfactual_not_used_for_online_updates": true,
+    "consolidation_after_verified_append_only": true,
+    "full_future_failure_sequence_not_used_for_decision": true,
+    "post_test_tuning_permitted": false
+  }
+}

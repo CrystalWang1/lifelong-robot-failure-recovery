@@ -1,0 +1,2 @@
+n,overall_resolution_rate,local_resolution_before_llm_rate,llm_episode_rate,llm_valid_output_rate_when_called,llm_resolution_rate_when_called,mean_llm_calls_per_escalated_episode,mean_llm_latency_s_per_escalated_episode,validated_teaching_examples
+40,1.0,0.875,0.125,1.0,1.0,1.0,5.064191719994414,5

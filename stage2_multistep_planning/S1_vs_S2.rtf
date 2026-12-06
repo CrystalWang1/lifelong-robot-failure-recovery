@@ -1,0 +1,322 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 Calibri;}}\fs22 STAGE 1 VS. STAGE 2 ROBOT RECOVERY RESEARCH\par 
+\par 
+How the two stages differ in research question, architecture, evidence, contribution, risk, and publication value\par 
+\par 
+EXECUTIVE COMPARISON\par 
+\par 
+Stage 1 establishes the reliable continual-learning recovery foundation: validated memory, learned recovery selection, selective LLM discovery, execution verification, and retention-gated promotion.\par 
+\par 
+Stage 2 is the more ambitious planning study: it asks whether a robot can use learned value, temporal history, learned dynamics, and search to compose multi-step recoveries and diagnose its own long-horizon model failures.\par 
+\par 
+Stage 1 is the cleaner and more mature system contribution. Stage 2 is the more novel and theoretically interesting planning/world-model contribution, but it carries more technical risk and is not yet fully closed.\par 
+\par 
+\par 
+1. HIGH-LEVEL DIFFERENCE\par 
+\par 
+The simplest way to distinguish the two stages is:\par 
+\par 
+Stage 1 asks:\par 
+“Which recovery action should the robot choose, and how can it learn safely from verified success?”\par 
+\par 
+Stage 2 asks:\par 
+“How should the robot reason over sequences of recovery actions when one recovery changes the state in which the next recovery must be chosen?”\par 
+\par 
+Core problem\par 
+Stage 1: Single-step or locally reactive failure recovery with continual learning.\par 
+Stage 2: Multi-step, order-dependent recovery planning under learned dynamics.\par 
+\par 
+Primary research question\par 
+Stage 1: Can a robot discover, validate, retain, and safely reuse recovery skills?\par 
+Stage 2: Can a robot predict recovery consequences, compose action sequences, and repair planning failures caused by model error?\par 
+\par 
+Main intelligence mechanism\par 
+Stage 1: KB + XGBoost + selective LLM discovery + execution verification.\par 
+Stage 2: KB + value model + history + learned transition model + search + verification.\par 
+\par 
+Role of LLM\par 
+Stage 1: Important for novel recovery discovery, then distilled into local learning.\par 
+Stage 2: Not central to the current mechanism; planning depends mainly on learned value, dynamics, and search.\par 
+\par 
+Planning horizon\par 
+Stage 1: Mostly one recovery decision at a time.\par 
+Stage 2: Explicit depth-2 and depth-3 recovery sequences.\par 
+\par 
+World model\par 
+Stage 1: Not the central object of study.\par 
+Stage 2: Task-specific learned transition model is central.\par 
+\par 
+Verification\par 
+Stage 1: Determines whether new recovery experience becomes trusted knowledge.\par 
+Stage 2: Remains the final authority and also supplies data for model adaptation.\par 
+\par 
+Maturity\par 
+Stage 1: Frozen and essentially complete.\par 
+Stage 2: Advanced but still in final closure and validation.\par 
+\par 
+\par 
+2. STAGE 1 RESEARCH: WHAT IT CONTRIBUTES\par 
+\par 
+Stage 1 develops a verification-gated continual robot recovery architecture. Its core contribution is not merely that a classifier predicts a recovery action. The contribution is the integration of validated memory, learned selection, selective LLM use for unfamiliar failures, execution verification, and safe promotion of new knowledge.\par 
+\par 
+Stage 1 slogan:\par 
+“KB remembers. XGB generalizes. LLM discovers. Robot validates.”\par 
+\par 
+The strongest Stage 1 result is the learning flywheel. When the robot encounters an unfamiliar recoverable failure, the LLM can propose a recovery hypothesis. The system does not trust that hypothesis automatically. It executes the proposed recovery, verifies whether the physical state actually improved, stores only validated successful experience, retrains a candidate local model, and promotes that model only after retention checks.\par 
+\par 
+Key Stage 1 elements:\par 
+\par 
+Validated KB\par 
+Stores trusted successful recovery experience.\par 
+Research significance: separates persistent knowledge from unverified model output.\par 
+\par 
+Core XGBoost recovery model\par 
+Generalizes familiar recovery selection.\par 
+Research significance: provides efficient local recovery without constant LLM calls.\par 
+\par 
+Adaptive/open-world model\par 
+Learns new recovery skills from validated experience.\par 
+Research significance: demonstrates continual skill expansion.\par 
+\par 
+Selective LLM teacher\par 
+Proposes recovery for novel cases.\par 
+Research significance: LLM is used as a discovery mechanism rather than a permanent controller.\par 
+\par 
+Execution verification\par 
+Checks whether a recovery really worked.\par 
+Research significance: creates the governance mechanism that makes continual learning defensible.\par 
+\par 
+Retention gate\par 
+Tests candidate models before promotion.\par 
+Research significance: addresses catastrophic forgetting and unsafe model replacement.\par 
+\par 
+\par 
+3. STAGE 2 RESEARCH: WHAT IT ADDS\par 
+\par 
+Stage 2 starts from the assumption that Stage 1 already knows how to select and validate recovery actions. It introduces a harder problem: recovery actions can alter the future state, so the robot must reason about sequences. This changes the research from recovery classification to model-based recovery planning.\par 
+\par 
+Stage 2 slogan:\par 
+“Memory remembers. History infers. Value evaluates. Learned dynamics predict. Search plans. Execution validates. Verified experience adapts.”\par 
+\par 
+Stage 2 adds three major capabilities that Stage 1 does not explicitly study:\par 
+1. temporal-state inference from history;\par 
+2. a learned transition model that predicts consequences of recovery actions;\par 
+3. depth-limited search over recovery sequences.\par 
+\par 
+It also introduces a new scientific problem: a world model can have very low average prediction error and still produce poor plans if the remaining errors occur in decision-critical state variables.\par 
+\par 
+Key Stage 2 elements:\par 
+\par 
+Value model\par 
+Scores action suitability beyond exact memory.\par 
+Evidence: held-out value selection reached 100% in the controlled value experiment.\par 
+Significance: creates a learned evaluation function for recovery planning.\par 
+\par 
+History representation\par 
+Captures latent order and progress that current observation misses.\par 
+Evidence: history-aware recovery substantially outperformed observation-only selection.\par 
+Significance: shows that recovery is partially observable and temporally structured.\par 
+\par 
+Transition model\par 
+Predicts next recovery state after an action.\par 
+Evidence: learned dynamics achieved 100% depth-2 recovery.\par 
+Significance: acts as a small task-specific world model.\par 
+\par 
+Search\par 
+Ranks multi-step recovery sequences.\par 
+Evidence: search dominated myopic baselines when order mattered.\par 
+Significance: demonstrates genuine planning rather than simple classification.\par 
+\par 
+Horizon diagnostics\par 
+Tests whether learned dynamics remain reliable at greater search depth.\par 
+Evidence: depth-3 zero-shot performance collapsed despite strong depth-2 performance.\par 
+Significance: reveals horizon generalization as a distinct failure mode.\par 
+\par 
+Targeted adaptation\par 
+Uses verified rollout data to improve the world model.\par 
+Evidence: Experiment 15B sharply reduced recursive rollout error and improved live recovery.\par 
+Significance: shows model failure can be repaired using verified embodied experience.\par 
+\par 
+Decision-critical feature analysis\par 
+Identifies which prediction errors actually alter planning.\par 
+Evidence: correcting repeated_no_progress_flag alone raised live success from 33.3% to 75%.\par 
+Significance: shows behavioral importance is not proportional to average MAE.\par 
+\par 
+\par 
+4. EXPERIMENTAL PROGRESSION COMPARED\par 
+\par 
+Stage 1 progression:\par 
+- Strong recovery on familiar atomic failures.\par 
+- Novel failure types trigger selective LLM recovery discovery.\par 
+- Validated LLM success is distilled into a local model.\par 
+- Candidate model promotion requires retention of previous skills.\par 
+- New skills are reproduced locally without LLM dependence.\par 
+- Final Stage 1 system retains four learned recovery skills.\par 
+\par 
+Stage 2 progression:\par 
+- Memory and value baselines expose limits of exact retrieval.\par 
+- Order-dependent compound failures make planning necessary.\par 
+- Observation-only state proves insufficient for latent recovery order.\par 
+- History improves temporal state inference.\par 
+- Learned transition dynamics achieve 100% at depth 2.\par 
+- Zero-shot depth-3 search collapses.\par 
+- Diagnostic experiments isolate recursive model error.\par 
+- Burden correction alone does not solve the problem.\par 
+- Rollout-aware transition adaptation improves ranking and live recovery.\par 
+- Exact transition restores 100% depth-3 recovery, proving transition error is causal.\par 
+- Feature-level counterfactual repair identifies the small set of decision-critical state variables.\par 
+\par 
+\par 
+5. WHICH STAGE IS MORE NOVEL?\par 
+\par 
+The two stages are novel in different ways.\par 
+\par 
+Stage 1 has the stronger systems-and-governance contribution. Its novelty is the verification-gated learning cycle in which physical execution determines whether proposed experience is admitted into persistent knowledge and whether a retrained model is promoted.\par 
+\par 
+Stage 2 has the stronger planning and model-learning contribution. It moves beyond action selection and examines learned recovery dynamics, temporal state representation, search, horizon generalization, and the behavioral impact of model error.\par 
+\par 
+The Stage 2 finding that very small errors in decision-critical recovery variables can dominate long-horizon planning is potentially more theoretically interesting than the classification results in Stage 1.\par 
+\par 
+Relative assessment:\par 
+Architectural novelty: Stage 1 high; Stage 2 high.\par 
+Planning novelty: Stage 1 moderate; Stage 2 high.\par 
+LLM/robot integration novelty: Stage 1 high; Stage 2 low to moderate in its current form.\par 
+World-model contribution: Stage 1 limited; Stage 2 high.\par 
+Mechanistic scientific insight: Stage 1 moderate to high; Stage 2 high.\par 
+Ease of explanation: Stage 1 high; Stage 2 moderate.\par 
+\par 
+\par 
+6. WHICH STAGE HAS STRONGER EVIDENCE?\par 
+\par 
+Stage 1 currently has the stronger completed evidence package because it is frozen, has multi-seed retention results, and demonstrates the entire discovery-to-local-learning cycle across four recovery skills.\par 
+\par 
+Stage 2 has a more ambitious causal chain, but its final deployable transition correction is still being tested.\par 
+\par 
+Evidence comparison:\par 
+Completed/frozen: Stage 1 yes; Stage 2 no.\par 
+Multi-seed validation: Stage 1 yes; Stage 2 partly, final model pending.\par 
+Retention testing: Stage 1 strong; Stage 2 needs final rerun after 15E.\par 
+Live simulation execution: both yes.\par 
+Ablation/diagnostic depth: Stage 1 moderate; Stage 2 very strong.\par 
+Causal mechanism identification: both strong, with Stage 2 especially strong on horizon/model-error failure.\par 
+Hardware evidence: neither currently has direct hardware validation.\par 
+\par 
+\par 
+7. PUBLICATION POSITIONING\par 
+\par 
+Stage 1 and Stage 2 should not be framed as two versions of the same paper. They answer different questions and could support different publication narratives.\par 
+\par 
+Stage 1 best framing:\par 
+“Verification-gated continual learning for robot failure recovery.”\par 
+\par 
+Stage 1 lead contribution:\par 
+Safe discovery, validation, retention, and local distillation of recovery skills.\par 
+\par 
+Stage 1 most compelling result:\par 
+Novel recovery can be proposed, physically validated, distilled, and retained without forgetting.\par 
+\par 
+Stage 1 key limitation:\par 
+Controlled simulation and four-skill ontology.\par 
+\par 
+Stage 2 best framing:\par 
+“Value-guided learned-dynamics search for verification-gated multi-step recovery.”\par 
+\par 
+Stage 2 lead contribution:\par 
+Learned planning under partial observability and horizon-dependent model error.\par 
+\par 
+Stage 2 most compelling result:\par 
+Exact dynamics restore 100% depth-3 recovery, while tiny errors in a few semantic variables dominate learned planning.\par 
+\par 
+Stage 2 key limitation:\par 
+Controlled ontology, depth-limited search, and final deployable correction still pending.\par 
+\par 
+\par 
+8. RISK COMPARISON\par 
+\par 
+Technical completion risk:\par 
+Stage 1 low.\par 
+Stage 2 moderate.\par 
+\par 
+Methodological complexity:\par 
+Stage 1 moderate.\par 
+Stage 2 high.\par 
+\par 
+Overclaim risk:\par 
+Stage 1 moderate.\par 
+Stage 2 moderate to high, because it must avoid claiming a general physical world model.\par 
+\par 
+Reviewer interpretability:\par 
+Stage 1 high.\par 
+Stage 2 moderate.\par 
+\par 
+Upside if successful:\par 
+Stage 1 high.\par 
+Stage 2 very high because it connects to world models, model-based planning, and reliable embodied AI.\par 
+\par 
+\par 
+9. HOW THE TWO STAGES FIT TOGETHER\par 
+\par 
+The strongest long-term interpretation is that Stage 1 and Stage 2 are complementary layers of one reliability architecture rather than competing alternatives.\par 
+\par 
+Stage 1 answers how new recovery knowledge should be discovered, verified, stored, and promoted.\par 
+\par 
+Stage 2 answers how that knowledge and learned dynamics can be used to reason ahead when recovery requires multiple dependent actions.\par 
+\par 
+Combined architecture principle:\par 
+“Stage 1 governs knowledge acquisition and safe continual learning. Stage 2 governs multi-step reasoning over the consequences of recovery actions. Together: AI proposes and predicts; search reasons; physics verifies; memory preserves only validated experience.”\par 
+\par 
+A future unified system could use a foundation model or VLA model to propose candidate actions, a learned world model to predict consequences, search to rank multi-step plans, execution verification to determine what actually worked, and Stage 1-style retention gates to decide what becomes permanent knowledge.\par 
+\par 
+\par 
+10. WHICH STAGE IS STRONGER FOR A PAPER?\par 
+\par 
+If choosing today based on completion and defensibility, Stage 1 is the safer paper because the full loop is complete and the evidence is stable.\par 
+\par 
+If choosing based on scientific upside, Stage 2 has the higher ceiling because it addresses learned dynamics, multi-step planning, partial observability, horizon generalization, and decision-critical model error.\par 
+\par 
+Recommended strategy:\par 
+Do not replace Stage 1 with Stage 2.\par 
+\par 
+Stage 1 should remain the foundational verification-gated continual-learning paper.\par 
+\par 
+Stage 2 should be developed as the more ambitious follow-on study, with Experiment 15E and final retention/generalization tests closing the remaining gap.\par 
+\par 
+Overall assessment:\par 
+Stage 1 completion: 95-100%.\par 
+Stage 2 completion: approximately 80%.\par 
+\par 
+Technical risk from here:\par 
+Stage 1 low.\par 
+Stage 2 moderate.\par 
+\par 
+Scientific ambition:\par 
+Stage 1 high.\par 
+Stage 2 very high.\par 
+\par 
+Novelty ceiling:\par 
+Stage 1 high.\par 
+Stage 2 higher.\par 
+\par 
+Ease of publication packaging:\par 
+Stage 1 higher.\par 
+Stage 2 lower until final closure.\par 
+\par 
+Long-term research-platform value:\par 
+Stage 1 high.\par 
+Stage 2 very high.\par 
+\par 
+\par 
+11. BOTTOM LINE\par 
+\par 
+Stage 1 demonstrates how a robot can learn new recovery skills safely through verification-gated continual learning.\par 
+\par 
+Stage 2 demonstrates how a robot can reason over recovery sequences using learned value, history, dynamics, and search, and how failures in that planning process can be diagnosed at the level of decision-critical state variables.\par 
+\par 
+Stage 1 is currently the more complete and lower-risk contribution.\par 
+\par 
+Stage 2 is the more ambitious and potentially more significant contribution if the final deployable transition correction succeeds and the system retains its earlier capabilities.\par 
+\par 
+The two stages form a natural research progression:\par 
+\par 
+Stage 1 makes recovery learning trustworthy.\par 
+Stage 2 makes recovery reasoning deeper.\par 
+}

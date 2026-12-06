@@ -1,0 +1,9 @@
+episode,oracle_action,lightweight_action,llm_action,llm_valid,llm_latency_s,llm_raw_response
+2,REPLAN_ARM_TO_OBSERVED_OBJECT,REPLAN_ARM_TO_OBSERVED_OBJECT,RETRY_ARM_IK,1,104.83120290003717,"{""action"":""RETRY_ARM_IK"",""reason"":""Perception confidence is high, base pose error is zero, and IK failure is the only issue.""}"
+3,SEARCH_AND_REOBSERVE,REPLAN_BASE_PATH,REPLAN_BASE_PATH,1,43.703329500043765,"{""action"":""REPLAN_BASE_PATH"",""reason"":""Navigation corridor margin is negative and blockage is full""}"
+4,REPLAN_BASE_PATH,REPLAN_BASE_PATH,REPLAN_BASE_PATH,1,34.17505680001341,"{""action"":""REPLAN_BASE_PATH"",""reason"":""Navigation corridor margin is marginal and traversable is estimated as 0""}"
+7,REPLAN_BASE_PATH,REPLAN_BASE_PATH,REPLAN_BASE_PATH,1,39.15613860002486,"{""action"":""REPLAN_BASE_PATH"",""reason"":""Navigation corridor margin is marginal with low LiDAR confidence""}"
+8,SEARCH_AND_REOBSERVE,SEARCH_AND_REOBSERVE,SEARCH_AND_REOBSERVE,1,27.734128000040073,"{""action"":""SEARCH_AND_REOBSERVE"",""reason"":""Vision perception is unreliable with zero confidence and target not detected""}"
+9,SEARCH_AND_REOBSERVE,REPLAN_BASE_PATH,REPLAN_BASE_PATH,1,34.72599499998614,"{""action"":""REPLAN_BASE_PATH"",""reason"":""Navigation corridor margin is negative and blockage fraction is high""}"
+13,REPLAN_BASE_PATH,REPLAN_BASE_PATH,REPLAN_BASE_PATH,1,29.933100700029172,"{""action"":""REPLAN_BASE_PATH"",""reason"":""Navigation corridor margin is marginal with low LiDAR confidence""}"
+14,SEARCH_AND_REOBSERVE,SEARCH_AND_REOBSERVE,SEARCH_AND_REOBSERVE,1,34.128935699991416,"{""action"":""SEARCH_AND_REOBSERVE"",""reason"":""Target perception is unreliable with zero visibility and depth confidence""}"

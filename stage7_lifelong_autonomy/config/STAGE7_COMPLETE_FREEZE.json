@@ -1,0 +1,46 @@
+{
+  "experiment": "Stage 7 complete freeze",
+  "created_utc": "2026-11-22T21:29:03.669571+00:00",
+  "status": "STAGE7_COMPLETE_FROZEN_QUALIFIED",
+  "simulation_program_complete": true,
+  "no_further_simulation_tuning": true,
+  "final_long_horizon_result": {
+    "overall_stage4_success": 0.8333333333333334,
+    "overall_first_success": 0.9116666666666666,
+    "overall_final_success": 0.9166666666666666,
+    "overall_oracle_success": 0.9166666666666666,
+    "gap_to_oracle_pp": 0.0,
+    "teacher_call_rate": 0.08833333333333333,
+    "teacher_calls": 106,
+    "teacher_rescues": 6,
+    "max_memory_rows": 100,
+    "min_phase_final_success": 0.75,
+    "min_rolling100_final_success": 0.75,
+    "final_200_success": 0.875,
+    "phase1_to_phase6_retention_drop_pp": 0.0
+  },
+  "predeclared_success_checks": {
+    "overall_final_recovery": true,
+    "overall_gap_to_oracle": true,
+    "teacher_call_rate": true,
+    "memory_budget": true,
+    "every_phase_final_recovery": false,
+    "minimum_rolling100_final_recovery": false,
+    "final_200_episode_recovery": false,
+    "retention_drop": true
+  },
+  "interpretation": {
+    "overall": "The integrated lifelong recovery architecture sustained final recovery at the prospective oracle ceiling over 1200 episodes with bounded memory and low-frequency teacher assistance.",
+    "qualified_reason": "Three absolute long-horizon criteria were not met because some frozen phases had oracle ceilings below those thresholds. In those phases, the architecture matched the available oracle ceiling rather than showing additional performance degradation.",
+    "hard_composition": "The difficult composition burst showed strong continual adaptation: first-action success increased substantially while final recovery remained at the oracle ceiling through selective teacher rescue."
+  },
+  "claim_limits": [
+    "Do not claim every phase exceeded 85% recovery.",
+    "Do not change the frozen Stage7 criteria post hoc.",
+    "Do not retune on Stage7 final seeds.",
+    "Do not add another simulation stage to repair the qualified result.",
+    "Do not claim teacher assistance rescues unrecoverable oracle-failure episodes."
+  ],
+  "integrated_research_claim": "Across the staged simulation program, verified continual recovery, bounded episodic memory, selective replanning, and low-frequency post-failure assistance enabled the robot to adapt to changing contexts and difficult failure compositions while maintaining performance at or near the achievable oracle ceiling. The results also establish boundaries: raw episodic memory does not always transfer, and absolute recovery is limited by the recoverability of the encountered failure stream.",
+  "next_phase": "PHYSICAL_ROBOT_VALIDATION_AND_MANUSCRIPT"
+}

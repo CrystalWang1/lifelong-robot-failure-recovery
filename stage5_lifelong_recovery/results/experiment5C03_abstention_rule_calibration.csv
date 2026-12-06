@@ -1,0 +1,5 @@
+failure_fraction_threshold,min_local_support,require_stage3_stage4_disagreement,n_episodes,flagged_insufficient,abstention_rate,recoverable_failures_total,recoverable_failures_captured,recoverable_failure_recall,precision_for_recoverable_failure,false_flags,false_positive_rate,harmful_vs_stage4_total,harmful_vs_stage4_captured,harmful_vs_stage4_recall,unbounded_only_total,unbounded_only_captured,unbounded_only_recall,qualifies
+0.5,3,True,600,117,0.195,17,5,0.29411764705882354,0.042735042735042736,112,0.19210977701543738,5,5,1.0,11,5,0.45454545454545453,False
+0.67,3,True,600,111,0.185,17,5,0.29411764705882354,0.04504504504504504,106,0.18181818181818182,5,5,1.0,11,5,0.45454545454545453,False
+0.75,3,True,600,108,0.18,17,5,0.29411764705882354,0.046296296296296294,103,0.17667238421955403,5,5,1.0,11,5,0.45454545454545453,False
+1.0,3,True,600,53,0.08833333333333333,17,5,0.29411764705882354,0.09433962264150944,48,0.0823327615780446,5,5,1.0,11,5,0.45454545454545453,False

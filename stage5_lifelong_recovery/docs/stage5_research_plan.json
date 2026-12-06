@@ -1,0 +1,11 @@
+{
+  "program_name": "Verified Lifelong Robot Recovery",
+  "umbrella_question": "Can a robot continually improve recovery during deployment by remembering verified experience, recognizing when prior experience is insufficient, selectively requesting external help, and consolidating what it learns?",
+  "substudies": {
+    "5A": "Continual episodic memory growth",
+    "5B": "Memory consolidation / bounded retention",
+    "5C": "Novelty and insufficiency detection",
+    "5D": "Selective teacher assistance with verified incorporation"
+  },
+  "frozen_foundation": "Stage 1 recovery skills + Stage 2 multi-step planning + Stage 3 selective replanning + Stage 4 observable-only episodic retrieval."
+}

@@ -1,0 +1,4 @@
+phase,n,stage4_success,first_success,final_success,oracle_success,teacher_call_rate,teacher_rescue_rate
+PHASE1_GENERAL,100,0.88,0.88,0.88,0.88,0.12,0.0
+PHASE2_JAM_SHIFT,150,1.0,1.0,1.0,1.0,0.0,0.0
+PHASE3_HARD_COMPOSITION,50,0.0,0.88,1.0,1.0,0.12,0.12

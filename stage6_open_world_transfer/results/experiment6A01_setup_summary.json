@@ -1,0 +1,22 @@
+{
+  "status": "PASS_STAGE6A01_SETUP",
+  "stage5_imported_frozen": true,
+  "development_seeds": [
+    8030027,
+    8130027,
+    8230027
+  ],
+  "reserved_final_seeds": [
+    9030027,
+    9130027,
+    9230027,
+    9330027,
+    9430027,
+    9530027,
+    9630027,
+    9730027,
+    9830027,
+    9930027
+  ],
+  "next_experiment": "6A-02 Context-Shift Headroom Audit"
+}

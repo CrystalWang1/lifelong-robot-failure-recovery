@@ -1,0 +1,3 @@
+policy,atomic_holdout_accuracy,atomic_holdout_macro_f1,compound_exact_accuracy,compound_admissible_accuracy,compound_critical_violation_rate
+DecisionTree,1.0,1.0,0.795,0.965,0.035
+XGBoost,1.0,1.0,0.5375,0.9675,0.0325

@@ -1,0 +1,55 @@
+{
+  "experiment": "Stage5 5A-09 deployment-evidence weight calibration",
+  "development_only": true,
+  "final_stage5_seeds_used": false,
+  "selected_shift": {
+    "feature": "best3_p",
+    "offset": -0.2
+  },
+  "historical_bootstrap_weight": 1.0,
+  "deployment_weight_candidates_frozen_before_evaluation": [
+    2.0,
+    5.0,
+    10.0
+  ],
+  "k": 5,
+  "update_rule": "Append only executed action and verified binary outcome after each episode. Deployment memories receive source multiplier alpha; historical bootstrap memories retain source weight 1. Distance weighting remains inverse-distance.",
+  "selection_rule": "Choose mildest alpha with success > frozen Stage4 and more helpful than harmful paired changes.",
+  "selected_deployment_weight": null,
+  "results": [
+    {
+      "deployment_weight": 2.0,
+      "success_rate": 0.8333333333333334,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "gain_vs_stage4_pp": 0.0,
+      "gap_to_oracle_pp": 8.333333333333325,
+      "online_only_wins_vs_stage4": 0,
+      "stage4_only_wins_vs_online": 0,
+      "qualifies": false
+    },
+    {
+      "deployment_weight": 5.0,
+      "success_rate": 0.8333333333333334,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "gain_vs_stage4_pp": 0.0,
+      "gap_to_oracle_pp": 8.333333333333325,
+      "online_only_wins_vs_stage4": 0,
+      "stage4_only_wins_vs_online": 0,
+      "qualifies": false
+    },
+    {
+      "deployment_weight": 10.0,
+      "success_rate": 0.8333333333333334,
+      "stage4_success_rate": 0.8333333333333334,
+      "oracle_success_rate": 0.9166666666666666,
+      "gain_vs_stage4_pp": 0.0,
+      "gap_to_oracle_pp": 8.333333333333325,
+      "online_only_wins_vs_stage4": 0,
+      "stage4_only_wins_vs_online": 0,
+      "qualifies": false
+    }
+  ],
+  "status": "NO_WEIGHT_CANDIDATE_IMPROVED"
+}

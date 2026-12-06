@@ -1,0 +1,88 @@
+{
+  "experiment": "5A-01",
+  "title": "Sequential deployment protocol for continual verified episodic memory",
+  "created_at": "2026-10-21T10:20:36",
+  "research_question": "Does recovery improve over deployment time as verified episodic experience accumulates, without retraining the frozen Stage 1-4 recovery models?",
+  "frozen_foundation": {
+    "stage4_policy_path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\models\\experiment09_frozen_observable_knn5.joblib",
+    "stage4_policy_sha256": "e6ba82b87162fa6e0c302033038a59c312650e613d303e755e02bcf88c6b5efd",
+    "stage4_manifest_path": "C:\\robot_research\\robot_recovery_stage4_episodic_memory\\models\\experiment09_frozen_observable_knn5_manifest.json",
+    "stage4_manifest_sha256": "695adaebb6f1a44fd06107b61df2fe1468ab94543c23899429440b4c6bb6bc2e",
+    "stage4_memory_sha256": "65cb692983b4eef3c8ee8843c66c824d84b6e4613447caa6cf1cafe6b0720c09"
+  },
+  "bootstrap": {
+    "stage4_total_rows": 300,
+    "stage4_decision_critical_rows_used_for_retrieval": 112,
+    "bootstrap_copy": "C:\\robot_research\\robot_recovery_stage5_lifelong_recovery\\data\\stage5_bootstrap_memory.csv",
+    "continual_memory_initial_rows": 112
+  },
+  "observable_features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "frozen_initial_retrieval": {
+    "method": "inverse-distance weighted kNN",
+    "k": 5,
+    "base_policy": "frozen Stage 3 gate",
+    "tie_behavior": "fallback to frozen Stage 3 gate"
+  },
+  "sequential_rule": [
+    "Process deployment episodes strictly in chronological order.",
+    "For episode t, retrieve only from memories available before episode t.",
+    "Choose KEEP/REPLAN using the currently frozen Stage 5 policy for that experiment.",
+    "Execute the selected recovery decision.",
+    "Verify the final outcome.",
+    "Only after verification may episode t be appended to memory.",
+    "Episode t can never influence its own decision.",
+    "Future episodes can never influence earlier decisions."
+  ],
+  "two_update_modes_to_compare": {
+    "paired_oracle_upper_bound": "Simulation-only upper bound: when both KEEP and REPLAN paired outcomes are available, append the verified better decision as the memory label.",
+    "factual_only_deployment_realistic": "Hardware-compatible mode: use only the executed decision and its verified outcome. Successful executed decisions provide positive evidence for that decision; failed executed decisions may provide negative/inversion evidence only under a separately frozen rule developed before final testing."
+  },
+  "primary_stage5_mode": "factual_only_deployment_realistic",
+  "paired_oracle_role": "diagnostic upper bound only",
+  "fresh_stage5_seed_bases_preregistered": [
+    4030027,
+    4130027,
+    4230027,
+    4330027,
+    4430027,
+    4530027,
+    4630027,
+    4730027,
+    4830027,
+    4930027
+  ],
+  "planned_total_episodes": 600,
+  "learning_curve_checkpoints": [
+    0,
+    10,
+    25,
+    50,
+    100,
+    200,
+    300,
+    450,
+    600
+  ],
+  "primary_outcomes": [
+    "cumulative recovery success",
+    "rolling recovery success",
+    "gain over frozen Stage 4 fixed-memory policy",
+    "memory size",
+    "decision-change rate",
+    "helpful vs harmful changes"
+  ],
+  "safeguards": [
+    "No Stage 1-4 retraining or threshold tuning.",
+    "Stage 4 Experiment 10 prospective outcomes are not added to Stage 5 memory.",
+    "Fresh Stage 5 episodes are not used to tune final evaluation after outcomes are seen.",
+    "Full future failure sequence is not available to retrieval.",
+    "All prospective memory additions occur only after verified outcome."
+  ],
+  "status": "FROZEN_PROTOCOL"
+}

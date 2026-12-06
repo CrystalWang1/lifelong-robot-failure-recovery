@@ -1,0 +1,9 @@
+model,scope,class,accuracy,macro_f1,precision,recall,f1,support,mean_inference_latency_us_per_row,train_rows,test_rows,train_episodes,test_episodes,episode_leakage
+DecisionTree,OVERALL,,1.0,1.0,,,,174,3.7996436789733536,514,174,221,74,0
+DecisionTree,CLASS,MOVE_BASE_TO_MANIPULATION_POSE,,,1.0,1.0,1.0,56,,,,,,
+DecisionTree,CLASS,REPLAN_ARM_TO_OBSERVED_OBJECT,,,1.0,1.0,1.0,74,,,,,,
+DecisionTree,CLASS,REPLAN_BASE_PATH,,,1.0,1.0,1.0,44,,,,,,
+XGBoost,OVERALL,,1.0,1.0,,,,174,28.00489080522541,514,174,221,74,0
+XGBoost,CLASS,MOVE_BASE_TO_MANIPULATION_POSE,,,1.0,1.0,1.0,56,,,,,,
+XGBoost,CLASS,REPLAN_ARM_TO_OBSERVED_OBJECT,,,1.0,1.0,1.0,74,,,,,,
+XGBoost,CLASS,REPLAN_BASE_PATH,,,1.0,1.0,1.0,44,,,,,,

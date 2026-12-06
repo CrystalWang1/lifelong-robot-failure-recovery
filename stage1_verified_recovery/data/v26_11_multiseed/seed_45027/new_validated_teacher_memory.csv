@@ -1,0 +1,73 @@
+front_min_clearance_m,front_blockage_fraction,lidar_best_heading_deg,lidar_heading_span_deg,lidar_best_margin_m,lidar_confidence,visibility_fraction,valid_depth_fraction,perception_confidence,estimated_shift_m_filled,shift_measurement_available,observed_base_error_m,ik_failed,no_progress_count,same_action_count,last_action_changed_state,state_change_magnitude,repeated_no_progress_flag,round,episode,failure_family,validated_action,physical_shift_m,teacher_latency_s,teacher_numeric_choice,teacher_reason,teacher_raw_response,validated_success
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.059777617481532756,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,1,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.059777617481532756,127.52631359989755,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.0688936030975684,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,2,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.0688936030975684,63.97715980000794,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed position of the object.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.10152953770316557,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,3,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.10152953770316557,55.06797400000505,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.13139439982120937,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,4,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.13139439982120937,61.942404100089334,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06745978349741379,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,5,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.06745978349741379,52.96759880008176,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.09797327124617299,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,6,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.09797327124617299,185.6131484999787,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1037717502382766,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,7,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.1037717502382766,202.40633450006135,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.11684448428579579,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,8,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.11684448428579579,203.75893879996147,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1094314344538254,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,9,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.1094314344538254,58.30634430004284,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07343213160716153,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,10,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.07343213160716153,207.6671256000409,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06643792086881987,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,11,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.06643792086881987,52.79528770002071,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.10698874647160167,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,1,12,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.10698874647160167,218.59768140001688,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.1079877198501447,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,13,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.1079877198501447,89.77662849996705,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.05460113401294827,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,14,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.05460113401294827,226.44341039995197,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed position of the object.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07539222471368304,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,15,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.07539222471368304,60.25199550006073,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.07956810562150111,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,16,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.07956810562150111,225.18328370002564,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.133247871525204,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,17,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.133247871525204,60.22267519996967,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.10592565739953792,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,18,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.10592565739953792,86.45064369996544,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.08027263148222272,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,19,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.08027263148222272,49.86058159999084,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.11323293557064631,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,20,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.11323293557064631,57.164203799911775,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.06123045434103838,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,21,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.06123045434103838,191.41134769993369,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.11332124297116132,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,22,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.11332124297116132,223.49095240002498,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.05557987862833524,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,23,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.05557987862833524,64.97851740010083,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1
+2.5,0.0,0.0,180.0,1.85,1.0,1.0,1.0,0.98,0.10125394941595756,1.0,0.0,0.0,3.0,3.0,0.0,0.0,1.0,2,24,POST_PLAN_TARGET_DISPLACEMENT,REPLAN_ARM_TO_OBSERVED_OBJECT,0.10125394941595756,67.6263547000708,4,,"ANSWER: 4
+
+The observations indicate that the target shift is detected and confident, and the planned target differs from the observed target. This suggests that the arm's target is stale and needs to be replanned using the current observed object position.",1

@@ -1,0 +1,39 @@
+{
+  "experiment": "Stage 3 Experiment 05B \u2014 Clone + Source-Instrumented 15L",
+  "timestamp_utc": "2026-10-19T18:30:15.956691+00:00",
+  "original_stage2_root": "C:\\robot_research\\robot_recovery_stage2_kb_value_search",
+  "clone_root": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\_stage2_instrumented_clone",
+  "subprocess_return_code": 1,
+  "snapshots_captured": 0,
+  "snapshot_columns": [],
+  "signals": {
+    "has_seed": false,
+    "has_failure_identity": false,
+    "has_state_like_data": false,
+    "has_plan_like_data": false
+  },
+  "clone_stage2_result_validation": {
+    "found": true,
+    "reference_match": true,
+    "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\_stage2_instrumented_clone\\results\\experiment15L_multiseed_paired_comparison.csv",
+    "record": {
+      "n_paired_episodes": 300.0,
+      "15J_success_rate": 0.83,
+      "15K_v2_success_rate": 0.8466666666666667,
+      "absolute_improvement": 0.0166666666666667,
+      "relative_failure_reduction": 0.0980392156862747,
+      "both_success": 203.0,
+      "both_fail": 0.0,
+      "15J_only_success": 46.0,
+      "15K_v2_only_success": 51.0,
+      "discordant_pairs": 97.0,
+      "mcnemar_exact_two_sided_p": 0.6848587772144034
+    }
+  },
+  "ready_for_merge": false,
+  "outputs": {
+    "jsonl": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05B_decision_point_snapshots.jsonl",
+    "flat_csv": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment05B_decision_point_flat.csv",
+    "stdout": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment05B_15L_stdout.txt"
+  }
+}

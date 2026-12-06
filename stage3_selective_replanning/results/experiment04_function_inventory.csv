@@ -1,0 +1,47 @@
+file,function,start_line,end_line,args,n_args
+15J_direct_sequence_outcome_model.py,parse_args,29,37,,0
+15J_direct_sequence_outcome_model.py,ensure_pybullet,39,51,,0
+15J_direct_sequence_outcome_model.py,load_module,53,57,"path, name",2
+15J_direct_sequence_outcome_model.py,feature_names,59,60,M,1
+15J_direct_sequence_outcome_model.py,native_vec,62,63,"v4, state, fn",3
+15J_direct_sequence_outcome_model.py,flatten_numeric,65,86,"obj, prefix, out, depth, max_depth",5
+15J_direct_sequence_outcome_model.py,episode_base_features,88,99,"v4, ep, M",3
+15J_direct_sequence_outcome_model.py,sequence_sample,101,107,"base_features, seq",2
+15J_direct_sequence_outcome_model.py,build_training_data,109,128,"base, e07, e09, v4, mod, args, M, triples, seeds_per, seed_base",10
+15J_direct_sequence_outcome_model.py,train_model,130,138,"X, y, n",3
+15J_direct_sequence_outcome_model.py,score_sequences,140,148,"model, bf, actions",3
+15J_direct_sequence_outcome_model.py,find_rank,150,153,"rows, oracle",2
+15J_direct_sequence_outcome_model.py,eval_rank,155,174,"model, base, e07, e09, v4, mod, args, M, triples, trials, seed_base",11
+15J_direct_sequence_outcome_model.py,rank_summary,176,183,df,1
+15J_direct_sequence_outcome_model.py,live_one,185,204,"model, base, e07, e09, v4, mod, args, M, triple, seed",10
+15J_direct_sequence_outcome_model.py,eval_live,206,212,"model, base, e07, e09, v4, mod, args, M, triples, trials, seed_base",11
+15J_direct_sequence_outcome_model.py,live_summary,214,221,df,1
+15J_direct_sequence_outcome_model.py,prior_summary,223,234,"path, label",2
+15J_direct_sequence_outcome_model.py,main,236,266,,0
+15K_v2_context_preserving_direct_outcome_replanning.py,parse_args,28,36,,0
+15K_v2_context_preserving_direct_outcome_replanning.py,ensure_pybullet,38,50,,0
+15K_v2_context_preserving_direct_outcome_replanning.py,load_module,52,56,"path, name",2
+15K_v2_context_preserving_direct_outcome_replanning.py,feature_names,58,59,M,1
+15K_v2_context_preserving_direct_outcome_replanning.py,native_vec,61,62,"v4, state, fn",3
+15K_v2_context_preserving_direct_outcome_replanning.py,flatten_numeric,64,85,"obj, prefix, out, depth, max_depth",5
+15K_v2_context_preserving_direct_outcome_replanning.py,base_features_like_15J,87,105,"v4, ep, M, state_override, executed_prefix",5
+15K_v2_context_preserving_direct_outcome_replanning.py,candidate_sample,107,115,"base_features, seq, horizon",3
+15K_v2_context_preserving_direct_outcome_replanning.py,score_sequences,117,124,"model, bf, actions, horizon",4
+15K_v2_context_preserving_direct_outcome_replanning.py,train_rf,126,132,"X, y, n, seed",4
+15K_v2_context_preserving_direct_outcome_replanning.py,build_h2_h1_training,134,159,"base, e07, e09, v4, mod, args, M, triples, seeds_per, seed_base",10
+15K_v2_context_preserving_direct_outcome_replanning.py,get_exact_next,161,163,"base, e07, v4, mod, args, M, episode_state, action",8
+15K_v2_context_preserving_direct_outcome_replanning.py,load_15j_model,165,169,,0
+15K_v2_context_preserving_direct_outcome_replanning.py,load_15j_first_actions,171,175,,0
+15K_v2_context_preserving_direct_outcome_replanning.py,score_h3_exact_15j,177,191,"model, bf, actions",3
+15K_v2_context_preserving_direct_outcome_replanning.py,run_episode,193,242,"h3, h2, h1, base, e07, e09, v4, mod, args, M, triple, seed, expected_first",13
+15K_v2_context_preserving_direct_outcome_replanning.py,main,244,299,,0
+15L_final_multiseed_robustness_validation.py,parse_args,78,89,,0
+15L_final_multiseed_robustness_validation.py,ensure_pybullet,92,114,,0
+15L_final_multiseed_robustness_validation.py,load_module,117,125,"path, name",2
+15L_final_multiseed_robustness_validation.py,exact_two_sided_binomial_pvalue,128,146,"k, n, p",3
+15L_final_multiseed_robustness_validation.py,load_models,149,166,jmod,1
+15L_final_multiseed_robustness_validation.py,run_all,169,289,"jmod, k2mod, base, e07, e09, v4, mod, stage1_args, M, j_model, h3, h2, h1, triples, seed_bases, trials_per_triple",16
+15L_final_multiseed_robustness_validation.py,per_seed_summary,292,312,df,1
+15L_final_multiseed_robustness_validation.py,aggregate_summary,315,331,per_seed,1
+15L_final_multiseed_robustness_validation.py,paired_summary,334,369,df,1
+15L_final_multiseed_robustness_validation.py,main,372,504,,0

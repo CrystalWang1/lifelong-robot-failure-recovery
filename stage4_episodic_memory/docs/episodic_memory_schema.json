@@ -1,0 +1,27 @@
+{
+  "unit_of_memory": "one complete verified recovery episode",
+  "research_role": "Persistent episodic evidence that can be retrieved later to inform KEEP-vs-REPLAN without retraining the frozen Stage 1-3 models.",
+  "critical_rule": "An episode becomes retrieval-eligible only after its final recovery outcome is verified. Future test episodes must never be inserted into memory before their own decision is made.",
+  "fields": {
+    "episode_id": "Unique Stage 4 episode identifier.",
+    "seed": "Simulation seed.",
+    "source_split": "Development/validation/test split; prevents leakage.",
+    "environment_regime": "Distribution/regime label used only for analysis unless explicitly permitted.",
+    "failure_sequence": "Ordered failure sequence, not an unordered set.",
+    "initial_plan": "Frozen Stage 2 initial multi-step recovery plan.",
+    "initial_plan_confidence": "Frozen Stage 2 confidence before Step 1.",
+    "best3_p": "Frozen Stage 3 plan-confidence feature.",
+    "last_action_changed_state": "Frozen Stage 3 post-Step-1 feature.",
+    "state_change_magnitude": "Frozen Stage 3 post-Step-1 feature.",
+    "ik_failed": "Frozen Stage 3 post-Step-1 feature.",
+    "estimated_shift_m_filled": "Frozen Stage 3 post-Step-1 feature.",
+    "stage3_gate_probability_replan": "Probability produced by the frozen Stage 3 gate.",
+    "stage3_gate_decision": "KEEP or REPLAN from the frozen Stage 3 gate.",
+    "executed_meta_decision": "The decision actually executed in this episode.",
+    "final_success": "Verified final recovery outcome.",
+    "keep_success_if_paired": "Optional paired KEEP outcome in simulation.",
+    "replan_success_if_paired": "Optional paired REPLAN outcome in simulation.",
+    "oracle_meta_decision": "Best meta-decision when paired outcomes are known.",
+    "memory_eligible": "1 only after outcome verification; otherwise 0."
+  }
+}

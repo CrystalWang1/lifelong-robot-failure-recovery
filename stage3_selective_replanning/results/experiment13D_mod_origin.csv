@@ -1,0 +1,107 @@
+kind,line,source,context
+import,61,import importlib.util,"00055:     py experiments\\07_live_compound_execution.py --trials-per-pair 10
+00056: """"""
+00057: 
+00058: from __future__ import annotations
+00059: 
+00060: import argparse
+00061: import importlib.util
+00062: import itertools
+00063: import math
+00064: import os
+00065: import subprocess
+00066: import sys
+00067: import time"
+assignment_to_mod,181,mod = importlib.util.module_from_spec(spec),"00171:         if str(p) not in sys.path:
+00172:             sys.path.insert(0, str(p))
+00173: 
+00174:     spec = importlib.util.spec_from_file_location(
+00175:         ""stage1_v26_18_for_exp07"",
+00176:         STAGE1_SCRIPT,
+00177:     )
+00178:     if spec is None or spec.loader is None:
+00179:         raise RuntimeError(""Could not import frozen Stage 1 script."")
+00180: 
+00181:     mod = importlib.util.module_from_spec(spec)
+00182: 
+00183:     old = Path.cwd()
+00184:     try:
+00185:         os.chdir(STAGE1_ROOT)
+00186:         spec.loader.exec_module(mod)
+00187:     finally:
+00188:         os.chdir(old)
+00189: 
+00190:     if not hasattr(mod, ""v24""):
+00191:         candidates = ["
+assignment_to_mod,1104,mod = load_stage1_module(),"01094: def main():
+01095:     cli = parse_args()
+01096: 
+01097:     ensure_stage1_python()
+01098: 
+01099:     RESULTS_DIR.mkdir(
+01100:         parents=True,
+01101:         exist_ok=True,
+01102:     )
+01103: 
+01104:     mod = load_stage1_module()
+01105:     args = stage1_args(mod, cli.gui)
+01106: 
+01107:     (
+01108:         value_pipeline,
+01109:         features,
+01110:         xgb_model,
+01111:         inv,
+01112:     ) = load_models()
+01113: 
+01114:     retriever = load_retriever(features)"
+dynamic_import_call,174,"importlib.util.spec_from_file_location(         ""stage1_v26_18_for_exp07"",         STAGE1_SCRIPT,     )","00166:     for p in [
+00167:         STAGE1_ROOT,
+00168:         STAGE1_ROOT / ""experiments"",
+00169:         STAGE1_ROOT / ""src"",
+00170:     ]:
+00171:         if str(p) not in sys.path:
+00172:             sys.path.insert(0, str(p))
+00173: 
+00174:     spec = importlib.util.spec_from_file_location(
+00175:         ""stage1_v26_18_for_exp07"",
+00176:         STAGE1_SCRIPT,
+00177:     )
+00178:     if spec is None or spec.loader is None:
+00179:         raise RuntimeError(""Could not import frozen Stage 1 script."")
+00180: 
+00181:     mod = importlib.util.module_from_spec(spec)
+00182: "
+dynamic_import_call,181,importlib.util.module_from_spec(spec),"00173: 
+00174:     spec = importlib.util.spec_from_file_location(
+00175:         ""stage1_v26_18_for_exp07"",
+00176:         STAGE1_SCRIPT,
+00177:     )
+00178:     if spec is None or spec.loader is None:
+00179:         raise RuntimeError(""Could not import frozen Stage 1 script."")
+00180: 
+00181:     mod = importlib.util.module_from_spec(spec)
+00182: 
+00183:     old = Path.cwd()
+00184:     try:
+00185:         os.chdir(STAGE1_ROOT)
+00186:         spec.loader.exec_module(mod)
+00187:     finally:
+00188:         os.chdir(old)
+00189: "
+dynamic_import_call,186,spec.loader.exec_module(mod),"00178:     if spec is None or spec.loader is None:
+00179:         raise RuntimeError(""Could not import frozen Stage 1 script."")
+00180: 
+00181:     mod = importlib.util.module_from_spec(spec)
+00182: 
+00183:     old = Path.cwd()
+00184:     try:
+00185:         os.chdir(STAGE1_ROOT)
+00186:         spec.loader.exec_module(mod)
+00187:     finally:
+00188:         os.chdir(old)
+00189: 
+00190:     if not hasattr(mod, ""v24""):
+00191:         candidates = [
+00192:             STAGE1_ROOT / ""experiments"" / ""research_v24_ur5e_workcell_transfer.py"",
+00193:             STAGE1_ROOT / ""experiments"" / ""research_v24_ur5e_workcell_transfer_OWN_REPO.py"",
+00194:         ]"

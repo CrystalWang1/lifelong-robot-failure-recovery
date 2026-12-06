@@ -1,0 +1,98 @@
+{
+  "experiment": "Stage 3 Experiment 10B \u2014 prospective frozen-gate validation",
+  "timestamp_utc": "2026-10-21T04:06:51.081929+00:00",
+  "prospective_seed_bases": [
+    3030027,
+    3130027,
+    3230027,
+    3330027,
+    3430027
+  ],
+  "n_episodes": 300,
+  "frozen_model_sha256": "f768d354a9475a998108709416cf770616f8ab18a5f10214008ddea37862d939",
+  "first_action_agreement": 1.0,
+  "results": {
+    "always_keep_success_rate": 0.76,
+    "always_replan_success_rate": 0.7733333333333333,
+    "frozen_gate_success_rate": 0.8566666666666667,
+    "oracle_success_rate": 0.94,
+    "gain_vs_keep_pp": 9.666666666666668,
+    "gain_vs_replan_pp": 8.333333333333337,
+    "gap_to_oracle_pp": 8.333333333333325,
+    "gate_replan_rate": 0.41333333333333333
+  },
+  "paired_tests": [
+    {
+      "comparison": "frozen_gate_vs_always_keep",
+      "gate_only_success": 29,
+      "baseline_only_success": 0,
+      "discordant_pairs": 29,
+      "exact_two_sided_p": 3.725290298461914e-09
+    },
+    {
+      "comparison": "frozen_gate_vs_always_replan",
+      "gate_only_success": 50,
+      "baseline_only_success": 25,
+      "discordant_pairs": 75,
+      "exact_two_sided_p": 0.005228243004014281
+    }
+  ],
+  "per_seed": [
+    {
+      "seed_set": 1,
+      "seed_base": 3030027,
+      "n": 60,
+      "always_keep_success": 0.7666666666666667,
+      "always_replan_success": 0.7833333333333333,
+      "frozen_gate_success": 0.8666666666666667,
+      "oracle_success": 0.95,
+      "gate_replan_rate": 0.43333333333333335
+    },
+    {
+      "seed_set": 2,
+      "seed_base": 3130027,
+      "n": 60,
+      "always_keep_success": 0.7833333333333333,
+      "always_replan_success": 0.7833333333333333,
+      "frozen_gate_success": 0.8666666666666667,
+      "oracle_success": 0.95,
+      "gate_replan_rate": 0.43333333333333335
+    },
+    {
+      "seed_set": 3,
+      "seed_base": 3230027,
+      "n": 60,
+      "always_keep_success": 0.7166666666666667,
+      "always_replan_success": 0.7833333333333333,
+      "frozen_gate_success": 0.8666666666666667,
+      "oracle_success": 0.95,
+      "gate_replan_rate": 0.43333333333333335
+    },
+    {
+      "seed_set": 4,
+      "seed_base": 3330027,
+      "n": 60,
+      "always_keep_success": 0.7666666666666667,
+      "always_replan_success": 0.75,
+      "frozen_gate_success": 0.8333333333333334,
+      "oracle_success": 0.9166666666666666,
+      "gate_replan_rate": 0.4
+    },
+    {
+      "seed_set": 5,
+      "seed_base": 3430027,
+      "n": 60,
+      "always_keep_success": 0.7666666666666667,
+      "always_replan_success": 0.7666666666666667,
+      "frozen_gate_success": 0.85,
+      "oracle_success": 0.9333333333333333,
+      "gate_replan_rate": 0.36666666666666664
+    }
+  ],
+  "integrity": {
+    "model_frozen_before_test": true,
+    "test_seeds_fixed_before_run": true,
+    "model_retuned_on_test": false,
+    "prospective_rows_used_for_training": false
+  }
+}

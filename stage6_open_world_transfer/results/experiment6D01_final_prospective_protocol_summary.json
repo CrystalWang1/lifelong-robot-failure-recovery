@@ -1,0 +1,24 @@
+{
+  "status": "STAGE6D01_FINAL_PROTOCOL_FROZEN",
+  "final_seeds": [
+    9030027,
+    9130027,
+    9230027,
+    9330027,
+    9430027,
+    9530027,
+    9630027,
+    9730027,
+    9830027,
+    9930027
+  ],
+  "final_seeds_used": false,
+  "deployment_episodes": 300,
+  "phases": {
+    "general": 100,
+    "jam_shift": 150,
+    "hard_composition": 50
+  },
+  "target": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "next": "6D02"
+}

@@ -1,0 +1,22 @@
+|--- base_yaw_error_deg <= 4.01
+|   |--- motion_blocked <= 0.50
+|   |   |--- ik_feasible <= 0.50
+|   |   |   |--- arm_reachable <= 0.50
+|   |   |   |   |--- path_blocked <= 0.50
+|   |   |   |   |   |--- class: MOVE_BASE_TO_MANIPULATION_POSE
+|   |   |   |   |--- path_blocked >  0.50
+|   |   |   |   |   |--- class: REPLAN_BASE_PATH
+|   |   |   |--- arm_reachable >  0.50
+|   |   |   |   |--- class: RETRY_ARM_IK
+|   |   |--- ik_feasible >  0.50
+|   |   |   |--- object_displaced <= 0.50
+|   |   |   |   |--- class: SEARCH_AND_REOBSERVE
+|   |   |   |--- object_displaced >  0.50
+|   |   |   |   |--- class: REPLAN_ARM_TO_OBSERVED_OBJECT
+|   |--- motion_blocked >  0.50
+|   |   |--- ik_feasible <= 0.50
+|   |   |   |--- class: ABORT_SAFE
+|   |   |--- ik_feasible >  0.50
+|   |   |   |--- class: RETRY_MOTION
+|--- base_yaw_error_deg >  4.01
+|   |--- class: CORRECT_BASE_POSE

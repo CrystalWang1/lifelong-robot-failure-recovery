@@ -1,0 +1,9 @@
+model,true_remaining,n,mean_predicted_burden,mean_abs_error
+adapted_burden,0,60,0.0,0.0
+adapted_burden,1,60,1.0,0.0
+adapted_burden,2,60,2.0,0.0
+adapted_burden,3,60,3.0,0.0
+original_burden,0,60,0.0,0.0
+original_burden,1,60,1.0,0.0
+original_burden,2,60,1.9995333333333332,0.0004666666666666671
+original_burden,3,60,2.0,1.0

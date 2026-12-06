@@ -1,0 +1,18 @@
+{
+  "unit": "one retrieval-eligible recovery-decision memory",
+  "features": [
+    "best3_p",
+    "last_action_changed_state",
+    "state_change_magnitude",
+    "ik_failed",
+    "estimated_shift_m_filled"
+  ],
+  "fields": {
+    "decision_label": "KEEP or REPLAN evidence used by retrieval. Historical bootstrap labels come from verified paired outcomes. New Stage 5 labels depend on the update rule.",
+    "label_source": "Provenance of the decision label, e.g. historical_paired_oracle, prospective_paired_oracle, factual_success, or factual_failure_inversion.",
+    "verified_outcome": "Observed success/failure of the actually executed decision.",
+    "memory_weight": "Retrieval evidence weight; default 1.0 unless a later experiment freezes another rule.",
+    "memory_eligible": "1 only after the episode outcome is verified.",
+    "added_after_verification": "Must equal 1 for every prospective Stage 5 memory."
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "experiment": "07A",
+  "candidate_files": [
+    "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\experiments\\14G_true_ood_slip_frozen_gate_validation.py"
+  ],
+  "records": [
+    {
+      "path": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\experiments\\14G_true_ood_slip_frozen_gate_validation.py",
+      "n_lines": 322,
+      "seed_hits": [
+        {
+          "line": 59,
+          "text": "NEW_SEEDS = [2530027, 2630027, 2730027, 2830027, 2930027]"
+        },
+        {
+          "line": 84,
+          "text": "    \"NEW_SEED_BASES\", \"PROSPECTIVE_SEED_BASES\", \"SEED_BASES\","
+        },
+        {
+          "line": 85,
+          "text": "    \"TEST_SEED_BASES\", \"FRESH_SEED_BASES\""
+        },
+        {
+          "line": 227,
+          "text": "        \"fresh_seed_bases\": NEW_SEEDS,"
+        }
+      ],
+      "output_hits": [
+        {
+          "line": 32,
+          "text": "python experiments\\\\14G_true_ood_slip_frozen_gate_validation.py"
+        },
+        {
+          "line": 62,
+          "text": "SLIP_LOG = ROOT / \"results\" / \"experiment14G_runtime_slip_log.jsonl\""
+        },
+        {
+          "line": 68,
+          "text": "    \"SNAPSHOT_PATH\": ROOT / \"results\" / \"experiment14G_ood_decision_snapshots.jsonl\","
+        },
+        {
+          "line": 69,
+          "text": "    \"SNAPSHOT_LOG\": ROOT / \"results\" / \"experiment14G_ood_decision_snapshots.jsonl\","
+        },
+        {
+          "line": 70,
+          "text": "    \"DECISION_POINTS_PATH\": ROOT / \"data\" / \"experiment14G_true_ood_decision_points.csv\","
+        },
+        {
+          "line": 71,
+          "text": "    \"PAIRED_GATE_PATH\": ROOT / \"data\" / \"experiment14G_true_ood_paired_with_gate.csv\","
+        },
+        {
+          "line": 72,
+          "text": "    \"PER_SEED_PATH\": ROOT / \"results\" / \"experiment14G_true_ood_per_seed.csv\","
+        },
+        {
+          "line": 73,
+          "text": "    \"PAIRED_TESTS_PATH\": ROOT / \"results\" / \"experiment14G_true_ood_paired_tests.csv\","
+        },
+        {
+          "line": 74,
+          "text": "    \"SUMMARY_PATH\": ROOT / \"results\" / \"experiment14G_true_ood_summary.json\","
+        },
+        {
+          "line": 75,
+          "text": "    \"STDOUT_PATH\": ROOT / \"results\" / \"experiment14G_15L_stdout.txt\","
+        },
+        {
+          "line": 76,
+          "text": "    \"SEED_MANIFEST_PATH\": ROOT / \"results\" / \"experiment14G_seed_manifest.json\","
+        },
+        {
+          "line": 77,
+          "text": "    \"MANIFEST_PATH\": ROOT / \"results\" / \"experiment14G_preregistered_manifest.json\","
+        },
+        {
+          "line": 223,
+          "text": "    out = ROOT / \"results\" / \"experiment14G_preregistered_manifest.json\""
+        },
+        {
+          "line": 226,
+          "text": "        \"experiment\": \"14G_true_ood_slip_frozen_gate_validation\","
+        },
+        {
+          "line": 288,
+          "text": "    summary = ROOT / \"results\" / \"experiment14G_true_ood_summary.json\""
+        }
+      ],
+      "slip_hits": [
+        {
+          "line": 3,
+          "text": "Stage 3 Experiment 14G \u2014 TRUE OOD Slip-Severity Frozen-Gate Validation"
+        },
+        {
+          "line": 9,
+          "text": "POST_GRASP_OBJECT_LOSS severity shift."
+        },
+        {
+          "line": 13,
+          "text": "and that BOTH of its sample_post_grasp_loss() callsites must be patched"
+        },
+        {
+          "line": 18,
+          "text": "ID slip range:   0.04\u20130.08 m"
+        },
+        {
+          "line": 19,
+          "text": "OOD slip range:  0.09\u20130.13 m"
+        },
+        {
+          "line": 28,
+          "text": "- Runtime logging verifies that the OOD slip actually reached execution."
+        },
+        {
+          "line": 32,
+          "text": "python experiments\\\\14G_true_ood_slip_frozen_gate_validation.py"
+        },
+        {
+          "line": 57,
+          "text": "OOD_MIN = 0.09"
+        },
+        {
+          "line": 58,
+          "text": "OOD_MAX = 0.13"
+        },
+        {
+          "line": 61,
+          "text": "CLONE = ROOT / \"_stage2_true_ood_slip_clone\""
+        },
+        {
+          "line": 62,
+          "text": "SLIP_LOG = ROOT / \"results\" / \"experiment14G_runtime_slip_log.jsonl\""
+        },
+        {
+          "line": 107,
+          "text": "        if fn != \"sample_post_grasp_loss\":"
+        },
+        {
+          "line": 137,
+          "text": "            indent + \"# EXP14G TRUE OOD: force non-overlapping slip severity\","
+        },
+        {
+          "line": 138,
+          "text": "            indent + f\"args.min_slip = {OOD_MIN:.2f}\","
+        },
+        {
+          "line": 139,
+          "text": "            indent + f\"args.max_slip = {OOD_MAX:.2f}\","
+        },
+        {
+          "line": 145,
+          "text": "            indent + \"    _p14g = _os14g.environ.get('STAGE3_TRUE_OOD_SLIP_LOG')\","
+        },
+        {
+          "line": 151,
+          "text": "            indent + \"                'min_slip': float(args.min_slip),\","
+        },
+        {
+          "line": 152,
+          "text": "            indent + \"                'max_slip': float(args.max_slip),\","
+        },
+        {
+          "line": 219,
+          "text": "os.environ[\"STAGE3_TRUE_OOD_SLIP_LOG\"] = str(SLIP_LOG)"
+        },
+        {
+          "line": 226,
+          "text": "        \"experiment\": \"14G_true_ood_slip_frozen_gate_validation\","
+        },
+        {
+          "line": 229,
+          "text": "        \"id_slip_range_m\": [0.04, 0.08],"
+        },
+        {
+          "line": 230,
+          "text": "        \"ood_slip_range_m\": [0.09, 0.13],"
+        },
+        {
+          "line": 233,
+          "text": "            \"07_live_compound_execution.py: one sample_post_grasp_loss callsite\","
+        },
+        {
+          "line": 234,
+          "text": "            \"09_history_aware_search.py: two sample_post_grasp_loss callsites\","
+        },
+        {
+          "line": 246,
+          "text": "    if not SLIP_LOG.exists():"
+        },
+        {
+          "line": 247,
+          "text": "        print(\"FAILED: no runtime slip log was created.\")"
+        },
+        {
+          "line": 252,
+          "text": "        for line in SLIP_LOG.read_text(encoding=\"utf-8\").splitlines()"
+        },
+        {
+          "line": 256,
+          "text": "        print(\"FAILED: runtime slip log is empty.\")"
+        },
+        {
+          "line": 260,
+          "text": "    mins = sorted(set(float(r[\"min_slip\"]) for r in rows))"
+        },
+        {
+          "line": 261,
+          "text": "    maxs = sorted(set(float(r[\"max_slip\"]) for r in rows))"
+        },
+        {
+          "line": 268,
+          "text": "    print(f\"Observed min_slip values:    {mins}\")"
+        },
+        {
+          "line": 269,
+          "text": "    print(f\"Observed max_slip values:    {maxs}\")"
+        },
+        {
+          "line": 285,
+          "text": "    if SLIP_LOG.exists():"
+        },
+        {
+          "line": 286,
+          "text": "        SLIP_LOG.unlink()"
+        },
+        {
+          "line": 298,
+          "text": "    print(\"STAGE 3 \u2014 EXPERIMENT 14G: TRUE OOD SLIP-SEVERITY FROZEN-GATE VALIDATION\")"
+        },
+        {
+          "line": 301,
+          "text": "    print(f\"OOD slip:    {OOD_MIN:.2f}\u2013{OOD_MAX:.2f} m\")"
+        }
+      ],
+      "main_hits": [
+        {
+          "line": 284,
+          "text": "def main():"
+        },
+        {
+          "line": 321,
+          "text": "if __name__ == \"__main__\":"
+        }
+      ]
+    }
+  ],
+  "status": "PASS_SOURCE_AUDITED"
+}

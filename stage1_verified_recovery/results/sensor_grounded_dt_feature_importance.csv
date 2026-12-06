@@ -1,0 +1,14 @@
+feature,importance
+estimated_shift_m_filled,0.20606256046436638
+visibility_fraction,0.20316027088036118
+ik_failed,0.20316027088036118
+lidar_heading_span_deg,0.20316027088036115
+observed_base_error_m,0.14124045528389964
+valid_depth_fraction,0.025219895695493103
+lidar_best_margin_m,0.01799627591515745
+front_min_clearance_m,0.0
+lidar_best_heading_deg,0.0
+front_blockage_fraction,0.0
+lidar_confidence,0.0
+perception_confidence,0.0
+shift_measurement_available,0.0

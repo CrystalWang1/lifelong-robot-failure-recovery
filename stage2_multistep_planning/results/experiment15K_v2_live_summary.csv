@@ -1,0 +1,2 @@
+selector,n,live_triple_success,step1_clear_rate,step2_clear_rate,step3_clear_rate,first_action_match_15J,mean_selected_plan_probability,mean_runtime_s
+context_preserving_direct_outcome_exp15K_v2,60,0.9333333333333333,1.0,0.9333333333333333,1.0,,0.5938831350837837,2.0629392383300003

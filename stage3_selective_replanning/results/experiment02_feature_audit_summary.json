@@ -1,0 +1,50 @@
+{
+  "experiment": "Stage 3 Experiment 02 \u2014 Decision-Point Feature Audit",
+  "timestamp_utc": "2026-10-19T17:54:22.667897+00:00",
+  "input_file": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment01_selective_replanning_oracle.csv",
+  "n_rows": 300,
+  "n_columns": 23,
+  "decision_time_candidate_count": 0,
+  "decision_time_candidates": [],
+  "outcome_leakage_count": 7,
+  "outcome_leakage_columns": [
+    "15J_success",
+    "15K_v2_success",
+    "stage3_keep_success",
+    "stage3_replan_success",
+    "stage3_selective_label",
+    "stage3_oracle_action",
+    "stage3_decision_critical"
+  ],
+  "identifier_grouping_count": 5,
+  "identifier_grouping_columns": [
+    "stage3_row_id",
+    "seed_set",
+    "seed_base",
+    "seed",
+    "trial"
+  ],
+  "ambiguous_review_count": 11,
+  "ambiguous_review_columns": [
+    "failure1",
+    "failure2",
+    "failure3",
+    "15J_step1",
+    "15J_step2",
+    "15J_step3",
+    "15J_runtime_s",
+    "15K_v2_step1",
+    "15K_v2_step2",
+    "15K_v2_step3",
+    "15K_v2_runtime_s"
+  ],
+  "has_stage3_target": true,
+  "has_state_like_feature": false,
+  "has_plan_like_feature": false,
+  "training_ready": false,
+  "interpretation": "NOT YET READY FOR GATE TRAINING: reconstruct or merge verified post-action state/plan information from frozen Stage 2 logs before training. Do not use outcome/correctness columns as predictors.",
+  "outputs": {
+    "feature_audit": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\results\\experiment02_feature_audit.csv",
+    "candidate_gate_table": "C:\\robot_research\\robot_recovery_stage3_selective_replanning\\data\\experiment02_candidate_gate_features.csv"
+  }
+}

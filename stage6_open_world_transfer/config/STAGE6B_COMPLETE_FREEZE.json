@@ -1,0 +1,79 @@
+{
+  "experiment": "Stage 6B complete freeze",
+  "created_utc": "2026-11-21T23:55:37.773550+00:00",
+  "status": "STAGE6B_COMPLETE_PASS_NOVEL_COMPOSITION_ADAPTATION",
+  "development_only": true,
+  "final_stage6_seeds_used": false,
+  "selected_target_composition": "TRANSIENT_ACTUATOR_JAM -> POST_GRASP_OBJECT_LOSS -> TRANSIENT_IK_FAILURE",
+  "fresh_development_evidence": {
+    "fresh_generator_episodes": 600,
+    "fresh_target_composition_episodes": 50,
+    "stage4_success": 0.0,
+    "cold_start_stage5_success": 0.88,
+    "oracle_success": 1.0,
+    "cold_gain_vs_stage4_pp": 88.0,
+    "cold_gap_to_oracle_pp": 12.0,
+    "overrides": 44,
+    "learning_curve": [
+      {
+        "exposures_seen": 5,
+        "stage4_cumulative_success": 0.0,
+        "cold_stage5_cumulative_success": 0.0,
+        "oracle_cumulative_success": 1.0,
+        "overrides_so_far": 0
+      },
+      {
+        "exposures_seen": 10,
+        "stage4_cumulative_success": 0.0,
+        "cold_stage5_cumulative_success": 0.5,
+        "oracle_cumulative_success": 1.0,
+        "overrides_so_far": 5
+      },
+      {
+        "exposures_seen": 20,
+        "stage4_cumulative_success": 0.0,
+        "cold_stage5_cumulative_success": 0.7,
+        "oracle_cumulative_success": 1.0,
+        "overrides_so_far": 14
+      },
+      {
+        "exposures_seen": 30,
+        "stage4_cumulative_success": 0.0,
+        "cold_stage5_cumulative_success": 0.8,
+        "oracle_cumulative_success": 1.0,
+        "overrides_so_far": 24
+      },
+      {
+        "exposures_seen": 40,
+        "stage4_cumulative_success": 0.0,
+        "cold_stage5_cumulative_success": 0.85,
+        "oracle_cumulative_success": 1.0,
+        "overrides_so_far": 34
+      },
+      {
+        "exposures_seen": 50,
+        "stage4_cumulative_success": 0.0,
+        "cold_stage5_cumulative_success": 0.88,
+        "oracle_cumulative_success": 1.0,
+        "overrides_so_far": 44
+      }
+    ]
+  },
+  "qualification_rule": {
+    "minimum_target_episodes": 30,
+    "minimum_oracle_success": 0.95,
+    "minimum_cold_start_stage5_success": 0.8,
+    "minimum_gain_vs_stage4_pp": 50.0,
+    "qualified": true
+  },
+  "frozen_interpretation": "A difficult ordering of already-known failure families can be nearly unsolved by the frozen recovery selector yet become highly recoverable through verified continual learning from fresh experience, without introducing a new recovery skill.",
+  "claim_limit": "This is development evidence for one selected difficult composition. It does not establish universal generalization to all possible failure compositions; final Stage6 prospective validation remains required.",
+  "no_more_stage6B_tuning": true,
+  "next_stage": "6C_TRANSFER_AND_ADAPTATION_ACROSS_CHANGED_COMPOSITIONS",
+  "source_hashes": {
+    "stage6A_freeze": "f63e9dc0179fe8b9ea0b41929171dc8144f705cd26c38df9b69ceb46044e54fa",
+    "6B01_selection": "39b5af8327437d44541993e252863ee7040044f2a9adaf7e039f6ac4d182118e",
+    "6B02_summary": "bf8b98df9a78b417b6d3ad23a07c71649bc66b62892a553d8139e732cc365aa0",
+    "6B02_curve": "8dc8ecd72bd4edb1e7269185ce992ad0617507a3d555169739d5e315cab51547"
+  }
+}
