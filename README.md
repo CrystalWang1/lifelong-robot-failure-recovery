@@ -1,6 +1,6 @@
 # Lifelong Robot Failure Recovery
 
-Research code for verified robot failure recovery, multi-step planning, selective replanning, episodic memory, continual learning, open-world adaptation, and selective assistance.
+The research and code for verified robot failure recovery, multi-step planning, selective replanning, episodic memory, continual learning, open-world adaptation, and selective assistance.
 
 ## Research Program
 
@@ -24,17 +24,17 @@ The project contains seven stages:
 - Teacher call rate: 8.83%
 - Maximum memory: 100 episodes
 
-## Publications
+## Planned papers
 
 ### Paper 1
 Verification-Gated Robot Failure Recovery with Multi-Step Planning and Selective Replanning
 
-Stages 1–3.
+Stages 1-3.
 
 ### Paper 2
 Lifelong Open-World Robot Failure Recovery with Verified Episodic Memory and Selective Assistance
 
-Stages 4–7.
+Stages 4-7.
 
 ## Repository Structure
 
