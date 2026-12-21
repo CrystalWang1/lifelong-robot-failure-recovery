@@ -1,0 +1,61 @@
+scene_group,status
+yaw:1600000,matched
+yaw:1600001,matched
+yaw:1600002,matched
+yaw:1600003,no matched checkpoint
+yaw:1600004,matched
+yaw:1600005,matched
+yaw:1600006,matched
+yaw:1600007,matched
+yaw:1600008,no matched checkpoint
+yaw:1600009,matched
+yaw:1600010,matched
+yaw:1600011,matched
+yaw:1600012,matched
+yaw:1600013,matched
+yaw:1600014,matched
+yaw:1600015,matched
+yaw:1600016,matched
+yaw:1600017,matched
+yaw:1600018,matched
+yaw:1600019,matched
+perception:1610000,matched
+perception:1610001,no matched checkpoint
+perception:1610002,matched
+perception:1610003,matched
+perception:1610004,matched
+perception:1610005,matched
+perception:1610006,matched
+perception:1610007,matched
+perception:1610008,matched
+perception:1610009,matched
+perception:1610010,matched
+perception:1610011,matched
+perception:1610012,no matched checkpoint
+perception:1610013,matched
+perception:1610014,matched
+perception:1610015,no matched checkpoint
+perception:1610016,matched
+perception:1610017,matched
+perception:1610018,matched
+perception:1610019,matched
+dock:1620000,matched
+dock:1620001,matched
+dock:1620002,matched
+dock:1620003,matched
+dock:1620004,matched
+dock:1620005,matched
+dock:1620006,matched
+dock:1620007,matched
+dock:1620008,matched
+dock:1620009,matched
+dock:1620010,matched
+dock:1620011,matched
+dock:1620012,matched
+dock:1620013,matched
+dock:1620014,matched
+dock:1620015,matched
+dock:1620016,matched
+dock:1620017,matched
+dock:1620018,matched
+dock:1620019,matched

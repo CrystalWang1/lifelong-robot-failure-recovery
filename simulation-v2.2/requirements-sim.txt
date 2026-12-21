@@ -1,0 +1,5 @@
+# Existing V0.6B/V0.7B trained-model compatibility ranges.
+-r requirements_v07b.txt
+scipy
+pybullet
+# Additional packages may be required by the separately installed IAM project.

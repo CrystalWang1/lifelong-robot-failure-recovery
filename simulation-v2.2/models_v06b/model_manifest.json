@@ -1,0 +1,136 @@
+{
+  "version": "0.6B",
+  "status": "preliminary_simulator_only",
+  "random_seed": 608,
+  "folds": 5,
+  "source_csv_sha256": {
+    "collection_audit.csv": "57b101a8cd6cee3af6a11d4d150e509f59d806b623ae3943db2c42d109144ff4",
+    "local_actions.csv": "ff7d3616610e3a08958630e50f3431ab3ba177537ebad057bff7fe60ef06e290",
+    "mission_strategies.csv": "da9c65dae3bb9ef3b4858cdc84bb186e94b3018f757c47d4623911183d5bad3c"
+  },
+  "training_parameters": {
+    "n_estimators": 120,
+    "max_depth": 3,
+    "learning_rate": 0.045,
+    "min_child_weight": 3,
+    "subsample": 0.85,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 6,
+    "reg_alpha": 0.1,
+    "random_state": 608,
+    "n_jobs": 2,
+    "tree_method": "hist"
+  },
+  "feature_columns": {
+    "local": [
+      "dock_error_m",
+      "dock_yaw_error_rad",
+      "object_displacement_norm",
+      "nearest_aabb_gap_norm",
+      "nearest_center_norm",
+      "tcp_grasp_distance_norm",
+      "state_reachable",
+      "state_trajectory",
+      "state_visible",
+      "action__REACQUIRE_OBJECT",
+      "action__REPLAN_ARM",
+      "action__RETRY_GRASP",
+      "action__RETRY_GRASP_HIGH",
+      "action__RETRY_GRASP_HIGHER"
+    ],
+    "mission": [
+      "free_fraction",
+      "blocker_count",
+      "relocation_available",
+      "target_nearest_aabb_gap_norm",
+      "target_nearest_center_norm",
+      "target_object_displacement_norm",
+      "target_tcp_grasp_distance_norm",
+      "blocker_nearest_aabb_gap_norm",
+      "blocker_nearest_center_norm",
+      "blocker_object_displacement_norm",
+      "blocker_tcp_grasp_distance_norm",
+      "strategy__adjust",
+      "strategy__restore_nominal"
+    ]
+  },
+  "schemas": {
+    "local": {
+      "category": "action",
+      "options": [
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP",
+        "RETRY_GRASP_HIGH",
+        "RETRY_GRASP_HIGHER"
+      ],
+      "fields": [
+        "dock_error_m",
+        "dock_yaw_error_rad",
+        "object_displacement_norm",
+        "nearest_aabb_gap_norm",
+        "nearest_center_norm",
+        "tcp_grasp_distance_norm",
+        "state_reachable",
+        "state_trajectory",
+        "state_visible"
+      ]
+    },
+    "mission": {
+      "category": "strategy",
+      "options": [
+        "adjust",
+        "restore_nominal"
+      ],
+      "fields": [
+        "free_fraction",
+        "blocker_count",
+        "relocation_available",
+        "target_nearest_aabb_gap_norm",
+        "target_nearest_center_norm",
+        "target_object_displacement_norm",
+        "target_tcp_grasp_distance_norm",
+        "blocker_nearest_aabb_gap_norm",
+        "blocker_nearest_center_norm",
+        "blocker_object_displacement_norm",
+        "blocker_tcp_grasp_distance_norm"
+      ]
+    }
+  },
+  "local_action_support": {
+    "REACQUIRE_OBJECT": {
+      "count": 345,
+      "sum": 333
+    },
+    "REPLAN_ARM": {
+      "count": 333,
+      "sum": 333
+    },
+    "RETRY_GRASP": {
+      "count": 243,
+      "sum": 225
+    },
+    "RETRY_GRASP_HIGH": {
+      "count": 45,
+      "sum": 30
+    },
+    "RETRY_GRASP_HIGHER": {
+      "count": 45,
+      "sum": 30
+    }
+  },
+  "versions": {
+    "python": "3.12.16",
+    "xgboost": "3.4.1",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0"
+  },
+  "limits": [
+    "No REDOCK_BASE training samples",
+    "REPLAN_ARM has no negative examples",
+    "Simulator geometry uses ground truth; hardware sensors need an equivalent contract",
+    "Cost is conditional on mission success, not expected elapsed cost of failures",
+    "Scores uncalibrated; no safety authority; no hardware validation"
+  ]
+}

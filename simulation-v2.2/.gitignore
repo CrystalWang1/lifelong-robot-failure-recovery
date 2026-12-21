@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+dataset*/
+experiment*/
+runs/
+outputs/
+*.log
+*.jsonl
+.pytest_cache/
+.idea/
+.vscode/

@@ -1,0 +1,133 @@
+{
+  "source_csv_sha256": "ff7d3616610e3a08958630e50f3431ab3ba177537ebad057bff7fe60ef06e290",
+  "local_model_sha256": "a88ab116d3db1ef09f24e0a88db05357228db025b867d8cdd6302c007c518889",
+  "padding_fraction": 0.05,
+  "actions": {
+    "RETRY_GRASP": {
+      "rows": 243,
+      "successes": 225,
+      "ranges": {
+        "dock_error_m": [
+          6.376587165768388e-05,
+          0.1111511952013939
+        ],
+        "dock_yaw_error_rad": [
+          -0.253962015973096,
+          0.2571583666992263
+        ],
+        "object_displacement_norm": [
+          0.0,
+          0.6592416191764631
+        ],
+        "nearest_aabb_gap_norm": [
+          0.0100096247116486,
+          6.999144925859733
+        ],
+        "nearest_center_norm": [
+          0.2659163038960583,
+          7.780531342922291
+        ],
+        "tcp_grasp_distance_norm": [
+          0.0662562577524043,
+          2.0876050701856803
+        ],
+        "state_reachable": [
+          1.0,
+          1.0
+        ],
+        "state_trajectory": [
+          1.0,
+          1.0
+        ],
+        "state_visible": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "RETRY_GRASP_HIGH": {
+      "rows": 45,
+      "successes": 30,
+      "ranges": {
+        "dock_error_m": [
+          6.376587165768388e-05,
+          0.0998791757088788
+        ],
+        "dock_yaw_error_rad": [
+          -0.2539620158891631,
+          0.1990475608006718
+        ],
+        "object_displacement_norm": [
+          0.0,
+          0.6441414057340288
+        ],
+        "nearest_aabb_gap_norm": [
+          0.0154740228066793,
+          6.23397897302608
+        ],
+        "nearest_center_norm": [
+          0.2659163038960583,
+          7.0133201158926175
+        ],
+        "tcp_grasp_distance_norm": [
+          0.0662562577524043,
+          2.0876050701856803
+        ],
+        "state_reachable": [
+          1.0,
+          1.0
+        ],
+        "state_trajectory": [
+          1.0,
+          1.0
+        ],
+        "state_visible": [
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "RETRY_GRASP_HIGHER": {
+      "rows": 45,
+      "successes": 30,
+      "ranges": {
+        "dock_error_m": [
+          6.376587165768388e-05,
+          0.0998791752580448
+        ],
+        "dock_yaw_error_rad": [
+          -0.2539620087744336,
+          0.1990475608006718
+        ],
+        "object_displacement_norm": [
+          0.0,
+          0.6441414057340288
+        ],
+        "nearest_aabb_gap_norm": [
+          0.0154740228066793,
+          6.23397897302608
+        ],
+        "nearest_center_norm": [
+          0.2659163038960583,
+          7.0133201158926175
+        ],
+        "tcp_grasp_distance_norm": [
+          0.0662562577524043,
+          2.0876050701856803
+        ],
+        "state_reachable": [
+          1.0,
+          1.0
+        ],
+        "state_trajectory": [
+          1.0,
+          1.0
+        ],
+        "state_visible": [
+          1.0,
+          1.0
+        ]
+      }
+    }
+  }
+}

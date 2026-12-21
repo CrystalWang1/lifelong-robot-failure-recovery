@@ -1,0 +1,924 @@
+{
+  "version": "0.7B",
+  "status": "preliminary_simulator_only",
+  "source_zip_sha256": "ce5eb1b822ca5f006e104aedc7d37093892229309e2852e9dffee40e94a296f6",
+  "seed": 707,
+  "folds": 5,
+  "parameters": {
+    "n_estimators": 110,
+    "max_depth": 2,
+    "learning_rate": 0.045,
+    "min_child_weight": 3,
+    "subsample": 0.9,
+    "colsample_bytree": 0.85,
+    "reg_lambda": 6,
+    "reg_alpha": 0.1,
+    "n_jobs": 2,
+    "tree_method": "hist",
+    "random_state": 707
+  },
+  "paired_exploratory_parameters": {
+    "n_estimators": 90,
+    "max_depth": 2,
+    "learning_rate": 0.045,
+    "min_child_weight": 3,
+    "subsample": 1.0,
+    "colsample_bytree": 0.9,
+    "reg_lambda": 8,
+    "reg_alpha": 0.1,
+    "n_jobs": 2,
+    "tree_method": "hist",
+    "random_state": 707,
+    "objective": "reg:squarederror"
+  },
+  "columns": {
+    "local": [
+      "dock_error_m",
+      "dock_yaw_error_rad",
+      "cell_yaw_rad",
+      "grasp_yaw_error_rad",
+      "object_displacement_norm",
+      "nearest_aabb_gap_norm",
+      "nearest_center_norm",
+      "tcp_grasp_distance_norm",
+      "state_visible",
+      "state_reachable",
+      "state_trajectory",
+      "state_viewpoint",
+      "abs_dock_yaw_error_rad",
+      "abs_grasp_yaw_error_rad",
+      "action__REACQUIRE_OBJECT",
+      "action__REACQUIRE_BURST",
+      "action__REDOCK_BASE",
+      "action__REPLAN_ARM",
+      "action__RETRY_GRASP",
+      "action__RETRY_GRASP_HIGH",
+      "action__RETRY_GRASP_HIGHER",
+      "action__RETRY_GRASP_YAW_ALIGNED",
+      "initial_failure__collision",
+      "initial_failure__grasp",
+      "initial_failure__perception",
+      "initial_failure__motion"
+    ],
+    "strategy": [
+      "dock_error_m",
+      "dock_yaw_error_rad",
+      "cell_yaw_rad",
+      "grasp_yaw_error_rad",
+      "object_displacement_norm",
+      "nearest_aabb_gap_norm",
+      "nearest_center_norm",
+      "tcp_grasp_distance_norm",
+      "state_visible",
+      "state_reachable",
+      "state_trajectory",
+      "state_viewpoint",
+      "abs_dock_yaw_error_rad",
+      "abs_grasp_yaw_error_rad",
+      "strategy__grasp_standard_suffix",
+      "strategy__grasp_yaw_suffix",
+      "strategy__single_frame_sequence",
+      "strategy__burst_then_fallback_sequence",
+      "strategy__continue_sequence",
+      "strategy__redock_then_reacquire_sequence",
+      "initial_failure__collision",
+      "initial_failure__grasp",
+      "initial_failure__perception",
+      "initial_failure__motion"
+    ]
+  },
+  "support": {
+    "local": {
+      "REACQUIRE_BURST": {
+        "n": 17,
+        "successes": 2,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.009571418509543596,
+            0.04574311362209739
+          ],
+          "dock_yaw_error_rad": [
+            -0.08816532250868048,
+            0.13826149353147543
+          ],
+          "cell_yaw_rad": [
+            0.0,
+            0.0
+          ],
+          "grasp_yaw_error_rad": [
+            -0.13822057779924268,
+            0.08812776120962162
+          ],
+          "object_displacement_norm": [
+            0.079220780503274,
+            0.30731133496769036
+          ],
+          "nearest_aabb_gap_norm": [
+            0.017684962437865832,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.7282264443023362,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.10080048600150779,
+            2.2356878104338644
+          ],
+          "state_visible": [
+            0.0,
+            0.0
+          ],
+          "state_reachable": [
+            0.0,
+            0.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "REACQUIRE_OBJECT": {
+        "n": 199,
+        "successes": 169,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            6.376587177536752e-05,
+            0.11544053126796673
+          ],
+          "dock_yaw_error_rad": [
+            -0.18921582490880606,
+            0.2620019627307864
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3778543593663644
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.684881570167079,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.08449693302083981,
+            2.2356878104338644
+          ],
+          "state_visible": [
+            0.0,
+            0.0
+          ],
+          "state_reachable": [
+            0.0,
+            0.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "REDOCK_BASE": {
+        "n": 20,
+        "successes": 19,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.01740782134224811,
+            0.11544053126796673
+          ],
+          "dock_yaw_error_rad": [
+            -0.189215824187271,
+            0.2620019625939576
+          ],
+          "cell_yaw_rad": [
+            -0.1662127076261827,
+            0.16469467984132963
+          ],
+          "grasp_yaw_error_rad": [
+            -0.41035619515564425,
+            0.3538340166582108
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3778543593663644
+          ],
+          "nearest_aabb_gap_norm": [
+            0.01579128379250232,
+            0.577394294867948
+          ],
+          "nearest_center_norm": [
+            0.7308140832066092,
+            1.3796395833139594
+          ],
+          "tcp_grasp_distance_norm": [
+            0.23701940458815848,
+            1.063768961068408
+          ],
+          "state_visible": [
+            0.0,
+            0.0
+          ],
+          "state_reachable": [
+            0.0,
+            0.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "REPLAN_ARM": {
+        "n": 171,
+        "successes": 171,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            6.376587177536752e-05,
+            0.11544053126796673
+          ],
+          "dock_yaw_error_rad": [
+            -0.18921582490880606,
+            0.2620019627307864
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3778543593663644
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.684881570167079,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.09035351906520402,
+            2.2356878104338644
+          ],
+          "state_visible": [
+            1.0,
+            1.0
+          ],
+          "state_reachable": [
+            1.0,
+            1.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "RETRY_GRASP": {
+        "n": 88,
+        "successes": 50,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            6.376587177536752e-05,
+            0.11544053126796673
+          ],
+          "dock_yaw_error_rad": [
+            -0.189215824187271,
+            0.2620019625939576
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3778543593663644
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.684881570167079,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.0991624321875705,
+            2.2356878104338644
+          ],
+          "state_visible": [
+            1.0,
+            1.0
+          ],
+          "state_reachable": [
+            1.0,
+            1.0
+          ],
+          "state_trajectory": [
+            1.0,
+            1.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "RETRY_GRASP_HIGH": {
+        "n": 36,
+        "successes": 3,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.009571418510454625,
+            0.11544053126757549
+          ],
+          "dock_yaw_error_rad": [
+            -0.18921582422113703,
+            0.2620019627307864
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3128165175581305
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.7282264443023362,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.2111404409680477,
+            0.5389757994686428
+          ],
+          "state_visible": [
+            1.0,
+            1.0
+          ],
+          "state_reachable": [
+            1.0,
+            1.0
+          ],
+          "state_trajectory": [
+            1.0,
+            1.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "RETRY_GRASP_HIGHER": {
+        "n": 27,
+        "successes": 4,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.010844306127106108,
+            0.11544053126757525
+          ],
+          "dock_yaw_error_rad": [
+            -0.18921582490880606,
+            0.26200196130677456
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3128165175581305
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.7360771169673914,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.09035351906520402,
+            0.49571461150120316
+          ],
+          "state_visible": [
+            1.0,
+            1.0
+          ],
+          "state_reachable": [
+            1.0,
+            1.0
+          ],
+          "state_trajectory": [
+            1.0,
+            1.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "RETRY_GRASP_YAW_ALIGNED": {
+        "n": 18,
+        "successes": 18,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.010844306132470467,
+            0.047159828204838695
+          ],
+          "dock_yaw_error_rad": [
+            -0.11072056597923206,
+            0.11291175088882621
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.05117892304479789,
+            0.35977890495632453
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.5450369862413313
+          ],
+          "nearest_center_norm": [
+            0.684881570167079,
+            1.4426902235630918
+          ],
+          "tcp_grasp_distance_norm": [
+            0.0991624321875705,
+            0.6564698253673907
+          ],
+          "state_visible": [
+            1.0,
+            1.0
+          ],
+          "state_reachable": [
+            1.0,
+            1.0
+          ],
+          "state_trajectory": [
+            1.0,
+            1.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "strategy": {
+      "burst_then_fallback_sequence": {
+        "n": 17,
+        "successes": 10,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.009571418509543596,
+            0.04574311362209739
+          ],
+          "dock_yaw_error_rad": [
+            -0.08816532250868048,
+            0.13826149353147543
+          ],
+          "cell_yaw_rad": [
+            0.0,
+            0.0
+          ],
+          "grasp_yaw_error_rad": [
+            -0.13822057779924268,
+            0.08812776120962162
+          ],
+          "object_displacement_norm": [
+            0.079220780503274,
+            0.30731133496769036
+          ],
+          "nearest_aabb_gap_norm": [
+            0.017684962437865832,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.7282264443023362,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.10080048600150779,
+            2.2356878104338644
+          ],
+          "state_visible": [
+            0.0,
+            0.0
+          ],
+          "state_reachable": [
+            0.0,
+            0.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "continue_sequence": {
+        "n": 20,
+        "successes": 14,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.01740782134224811,
+            0.11544053126796673
+          ],
+          "dock_yaw_error_rad": [
+            -0.189215824187271,
+            0.2620019625939576
+          ],
+          "cell_yaw_rad": [
+            -0.1662127076261827,
+            0.16469467984132963
+          ],
+          "grasp_yaw_error_rad": [
+            -0.41035619515564425,
+            0.3538340166582108
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3778543593663644
+          ],
+          "nearest_aabb_gap_norm": [
+            0.01579128379250232,
+            0.577394294867948
+          ],
+          "nearest_center_norm": [
+            0.7308140832066092,
+            1.3796395833139594
+          ],
+          "tcp_grasp_distance_norm": [
+            0.23701940458815848,
+            1.063768961068408
+          ],
+          "state_visible": [
+            0.0,
+            0.0
+          ],
+          "state_reachable": [
+            0.0,
+            0.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "grasp_standard_suffix": {
+        "n": 18,
+        "successes": 11,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.010844306132470467,
+            0.047159828204838695
+          ],
+          "dock_yaw_error_rad": [
+            -0.11072056597923206,
+            0.11291175088882621
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.05117892304479789,
+            0.35977890495632453
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.5450369862413313
+          ],
+          "nearest_center_norm": [
+            0.684881570167079,
+            1.4426902235630918
+          ],
+          "tcp_grasp_distance_norm": [
+            0.0991624321875705,
+            0.6564698253673907
+          ],
+          "state_visible": [
+            1.0,
+            1.0
+          ],
+          "state_reachable": [
+            1.0,
+            1.0
+          ],
+          "state_trajectory": [
+            1.0,
+            1.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "grasp_yaw_suffix": {
+        "n": 18,
+        "successes": 18,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.010844306132470467,
+            0.047159828204838695
+          ],
+          "dock_yaw_error_rad": [
+            -0.11072056597923206,
+            0.11291175088882621
+          ],
+          "cell_yaw_rad": [
+            -0.5171377441101057,
+            0.523051566142645
+          ],
+          "grasp_yaw_error_rad": [
+            -0.5406121081021402,
+            0.5907464835481844
+          ],
+          "object_displacement_norm": [
+            0.05117892304479789,
+            0.35977890495632453
+          ],
+          "nearest_aabb_gap_norm": [
+            0.0,
+            0.5450369862413313
+          ],
+          "nearest_center_norm": [
+            0.684881570167079,
+            1.4426902235630918
+          ],
+          "tcp_grasp_distance_norm": [
+            0.0991624321875705,
+            0.6564698253673907
+          ],
+          "state_visible": [
+            1.0,
+            1.0
+          ],
+          "state_reachable": [
+            1.0,
+            1.0
+          ],
+          "state_trajectory": [
+            1.0,
+            1.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "redock_then_reacquire_sequence": {
+        "n": 20,
+        "successes": 20,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.01740782134224811,
+            0.11544053126796673
+          ],
+          "dock_yaw_error_rad": [
+            -0.189215824187271,
+            0.2620019625939576
+          ],
+          "cell_yaw_rad": [
+            -0.1662127076261827,
+            0.16469467984132963
+          ],
+          "grasp_yaw_error_rad": [
+            -0.41035619515564425,
+            0.3538340166582108
+          ],
+          "object_displacement_norm": [
+            0.022178582321717533,
+            0.3778543593663644
+          ],
+          "nearest_aabb_gap_norm": [
+            0.01579128379250232,
+            0.577394294867948
+          ],
+          "nearest_center_norm": [
+            0.7308140832066092,
+            1.3796395833139594
+          ],
+          "tcp_grasp_distance_norm": [
+            0.23701940458815848,
+            1.063768961068408
+          ],
+          "state_visible": [
+            0.0,
+            0.0
+          ],
+          "state_reachable": [
+            0.0,
+            0.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "single_frame_sequence": {
+        "n": 17,
+        "successes": 2,
+        "initial_failure_kinds": [
+          "collision",
+          "grasp",
+          "perception"
+        ],
+        "ranges": {
+          "dock_error_m": [
+            0.009571418509543596,
+            0.04574311362209739
+          ],
+          "dock_yaw_error_rad": [
+            -0.08816532250868048,
+            0.13826149353147543
+          ],
+          "cell_yaw_rad": [
+            0.0,
+            0.0
+          ],
+          "grasp_yaw_error_rad": [
+            -0.13822057779924268,
+            0.08812776120962162
+          ],
+          "object_displacement_norm": [
+            0.079220780503274,
+            0.30731133496769036
+          ],
+          "nearest_aabb_gap_norm": [
+            0.017684962437865832,
+            0.6437464146883328
+          ],
+          "nearest_center_norm": [
+            0.7282264443023362,
+            1.4511122188564132
+          ],
+          "tcp_grasp_distance_norm": [
+            0.10080048600150779,
+            2.2356878104338644
+          ],
+          "state_visible": [
+            0.0,
+            0.0
+          ],
+          "state_reachable": [
+            0.0,
+            0.0
+          ],
+          "state_trajectory": [
+            0.0,
+            0.0
+          ],
+          "state_viewpoint": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Only V07A data; no hardware; no claims of general cross-family transfer. Choice-set assignment restricted by experimental design. Marginal ranges are not joint support.",
+  "versions": {
+    "python": "3.12.16",
+    "xgboost": "3.4.1",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5",
+    "scikit_learn": "1.8.0"
+  }
+}

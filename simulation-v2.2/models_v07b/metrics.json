@@ -1,0 +1,915 @@
+{
+  "counts": {
+    "initial_scenes": 60,
+    "recovery_scenes": 55,
+    "local_actions": 576,
+    "verified_local": 436,
+    "unsafe_after": 0,
+    "sequence_rows": 110,
+    "sequence_successes": 75
+  },
+  "local": {
+    "xgb": {
+      "n": 576,
+      "successes": 436,
+      "auc": 0.9221903669724772,
+      "failure_ap": 0.7452634040864627,
+      "brier": 0.10214679807107432,
+      "logloss": 0.32607134358941653
+    },
+    "frequency": {
+      "n": 576,
+      "successes": 436,
+      "auc": 0.8778096330275229,
+      "failure_ap": 0.7081832269681365,
+      "brier": 0.10136244418815275,
+      "logloss": 0.32423940977765636
+    },
+    "by_candidate": {
+      "REACQUIRE_BURST": {
+        "n": 17,
+        "successes": 2,
+        "brier_xgb": 0.3187815155517819,
+        "brier_prior": 0.11601511437908497
+      },
+      "REACQUIRE_OBJECT": {
+        "n": 199,
+        "successes": 169,
+        "brier_xgb": 0.10961267504751468,
+        "brier_prior": 0.13151581029533618
+      },
+      "REDOCK_BASE": {
+        "n": 20,
+        "successes": 19,
+        "brier_xgb": 0.05049497168866175,
+        "brier_prior": 0.054938271604938284
+      },
+      "REPLAN_ARM": {
+        "n": 171,
+        "successes": 171,
+        "brier_xgb": 0.00205450318180704,
+        "brier_prior": 5.265664456467055e-05
+      },
+      "RETRY_GRASP": {
+        "n": 88,
+        "successes": 50,
+        "brier_xgb": 0.2050896137244588,
+        "brier_prior": 0.2554177319853631
+      },
+      "RETRY_GRASP_HIGH": {
+        "n": 36,
+        "successes": 3,
+        "brier_xgb": 0.12296673641463449,
+        "brier_prior": 0.08094535092383613
+      },
+      "RETRY_GRASP_HIGHER": {
+        "n": 27,
+        "successes": 4,
+        "brier_xgb": 0.18199349357179292,
+        "brier_prior": 0.13609872767390804
+      },
+      "RETRY_GRASP_YAW_ALIGNED": {
+        "n": 18,
+        "successes": 18,
+        "brier_xgb": 0.15858973706240173,
+        "brier_prior": 0.00375756920415225
+      }
+    }
+  },
+  "sequence": {
+    "xgb": {
+      "n": 110,
+      "successes": 75,
+      "auc": 0.7756190476190477,
+      "failure_ap": 0.6292165174191385,
+      "brier": 0.17295413109464264,
+      "logloss": 0.5231179305527764
+    },
+    "frequency": {
+      "n": 110,
+      "successes": 75,
+      "auc": 0.7897142857142858,
+      "failure_ap": 0.6263486553857002,
+      "brier": 0.14890129864581997,
+      "logloss": 0.44134383087083673
+    },
+    "by_candidate": {
+      "burst_then_fallback_sequence": {
+        "n": 17,
+        "successes": 10,
+        "brier_xgb": 0.3232045875219068,
+        "brier_prior": 0.2849979575163399
+      },
+      "continue_sequence": {
+        "n": 20,
+        "successes": 14,
+        "brier_xgb": 0.18395786703033484,
+        "brier_prior": 0.22777777777777777
+      },
+      "grasp_standard_suffix": {
+        "n": 18,
+        "successes": 11,
+        "brier_xgb": 0.24514073452674878,
+        "brier_prior": 0.270944468473664
+      },
+      "grasp_yaw_suffix": {
+        "n": 18,
+        "successes": 18,
+        "brier_xgb": 0.05445476923288951,
+        "brier_prior": 0.00375756920415225
+      },
+      "redock_then_reacquire_sequence": {
+        "n": 20,
+        "successes": 20,
+        "brier_xgb": 0.04947226782502483,
+        "brier_prior": 0.003086419753086422
+      },
+      "single_frame_sequence": {
+        "n": 17,
+        "successes": 2,
+        "brier_xgb": 0.20406792163279963,
+        "brier_prior": 0.11601511437908496
+      }
+    },
+    "cost": {
+      "xgb": {
+        "n": 110,
+        "mae": 2.4828187662182426,
+        "rmse": 3.2389569589174836
+      },
+      "mean": {
+        "n": 110,
+        "mae": 2.6426397075147072,
+        "rmse": 3.559661152835312
+      }
+    }
+  },
+  "policy_replay": {
+    "10": {
+      "xgb": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 42,
+          "mission_successes": 41,
+          "mean_remaining_seconds": 6.661515151515151,
+          "mean_loss": 9.025151515151515,
+          "alternative_selected": 35
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 14,
+            "mission_successes": 14,
+            "mean_remaining_seconds": 6.738333333333334,
+            "mean_loss": 9.738333333333333,
+            "alternative_selected": 0
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 12.337254901960783,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "action_prior": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 42,
+          "mission_successes": 41,
+          "mean_remaining_seconds": 6.661515151515151,
+          "mean_loss": 9.025151515151515,
+          "alternative_selected": 35
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 14,
+            "mission_successes": 14,
+            "mean_remaining_seconds": 6.738333333333334,
+            "mean_loss": 9.738333333333333,
+            "alternative_selected": 0
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 12.337254901960783,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "always_legacy": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 27,
+          "mission_successes": 27,
+          "mean_remaining_seconds": 7.624242424242424,
+          "mean_loss": 12.715151515151513,
+          "alternative_selected": 0
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 14,
+            "mission_successes": 14,
+            "mean_remaining_seconds": 6.738333333333334,
+            "mean_loss": 9.738333333333333,
+            "alternative_selected": 0
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 2,
+            "mission_successes": 2,
+            "mean_remaining_seconds": 7.274509803921568,
+            "mean_loss": 16.09803921568627,
+            "alternative_selected": 0
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 11,
+            "mission_successes": 11,
+            "mean_remaining_seconds": 8.93888888888889,
+            "mean_loss": 12.827777777777778,
+            "alternative_selected": 0
+          }
+        }
+      },
+      "always_alternative": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 48,
+          "mission_successes": 47,
+          "mean_remaining_seconds": 8.895454545454546,
+          "mean_loss": 10.16818181818182,
+          "alternative_selected": 55
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 12.881666666666666,
+            "mean_loss": 12.881666666666666,
+            "alternative_selected": 20
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 12.337254901960783,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "retrospective_oracle": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 49,
+          "mission_successes": 48,
+          "mean_remaining_seconds": 6.7269696969696975,
+          "mean_loss": 7.817878787878787,
+          "alternative_selected": 26
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 7.594999999999999,
+            "mean_loss": 7.594999999999999,
+            "alternative_selected": 6
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 11,
+            "mission_successes": 10,
+            "mean_remaining_seconds": 7.423529411764706,
+            "mean_loss": 10.952941176470588,
+            "alternative_selected": 11
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 9
+          }
+        }
+      },
+      "geometry_rule": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 47,
+          "mission_successes": 46,
+          "mean_remaining_seconds": 8.103333333333335,
+          "mean_loss": 9.55787878787879,
+          "alternative_selected": 37
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 19,
+            "mission_successes": 19,
+            "mean_remaining_seconds": 10.280833333333332,
+            "mean_loss": 10.780833333333332,
+            "alternative_selected": 12
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 12.337254901960783,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.5740740740740735,
+            "mean_loss": 5.5740740740740735,
+            "alternative_selected": 8
+          }
+        }
+      },
+      "paired_advantage_exploratory": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 46,
+          "mission_successes": 45,
+          "mean_remaining_seconds": 6.783333333333333,
+          "mean_loss": 8.419696969696968,
+          "alternative_selected": 38
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 7.073333333333333,
+            "mean_loss": 8.073333333333332,
+            "alternative_selected": 4
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 12.337254901960783,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.104629629629629,
+            "mean_loss": 5.104629629629629,
+            "alternative_selected": 17
+          }
+        }
+      }
+    },
+    "30": {
+      "xgb": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 42,
+          "mission_successes": 41,
+          "mean_remaining_seconds": 6.661515151515151,
+          "mean_loss": 13.752424242424242,
+          "alternative_selected": 35
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 14,
+            "mission_successes": 14,
+            "mean_remaining_seconds": 6.738333333333334,
+            "mean_loss": 15.738333333333335,
+            "alternative_selected": 0
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 20.57254901960784,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "action_prior": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 48,
+          "mission_successes": 47,
+          "mean_remaining_seconds": 8.895454545454545,
+          "mean_loss": 12.713636363636361,
+          "alternative_selected": 55
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 12.881666666666666,
+            "mean_loss": 12.881666666666666,
+            "alternative_selected": 20
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 20.57254901960784,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "always_legacy": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 27,
+          "mission_successes": 27,
+          "mean_remaining_seconds": 7.624242424242424,
+          "mean_loss": 22.8969696969697,
+          "alternative_selected": 0
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 14,
+            "mission_successes": 14,
+            "mean_remaining_seconds": 6.738333333333334,
+            "mean_loss": 15.738333333333335,
+            "alternative_selected": 0
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 2,
+            "mission_successes": 2,
+            "mean_remaining_seconds": 7.274509803921568,
+            "mean_loss": 33.74509803921569,
+            "alternative_selected": 0
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 11,
+            "mission_successes": 11,
+            "mean_remaining_seconds": 8.93888888888889,
+            "mean_loss": 20.605555555555558,
+            "alternative_selected": 0
+          }
+        }
+      },
+      "always_alternative": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 48,
+          "mission_successes": 47,
+          "mean_remaining_seconds": 8.895454545454546,
+          "mean_loss": 12.71363636363636,
+          "alternative_selected": 55
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 12.881666666666666,
+            "mean_loss": 12.881666666666666,
+            "alternative_selected": 20
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 20.57254901960784,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "retrospective_oracle": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 49,
+          "mission_successes": 48,
+          "mean_remaining_seconds": 6.7269696969696975,
+          "mean_loss": 9.999696969696968,
+          "alternative_selected": 26
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 7.594999999999999,
+            "mean_loss": 7.594999999999999,
+            "alternative_selected": 6
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 11,
+            "mission_successes": 10,
+            "mean_remaining_seconds": 7.423529411764706,
+            "mean_loss": 18.011764705882356,
+            "alternative_selected": 11
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 9
+          }
+        }
+      },
+      "geometry_rule": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 47,
+          "mission_successes": 46,
+          "mean_remaining_seconds": 8.103333333333335,
+          "mean_loss": 12.466969696969693,
+          "alternative_selected": 37
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 19,
+            "mission_successes": 19,
+            "mean_remaining_seconds": 10.280833333333332,
+            "mean_loss": 11.780833333333332,
+            "alternative_selected": 12
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 20.57254901960784,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.5740740740740735,
+            "mean_loss": 5.5740740740740735,
+            "alternative_selected": 8
+          }
+        }
+      },
+      "paired_advantage_exploratory": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 47,
+          "mission_successes": 46,
+          "mean_remaining_seconds": 7.543030303030301,
+          "mean_loss": 11.906666666666666,
+          "alternative_selected": 43
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 19,
+            "mission_successes": 19,
+            "mean_remaining_seconds": 9.1625,
+            "mean_loss": 10.6625,
+            "alternative_selected": 10
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 20.57254901960784,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 16
+          }
+        }
+      }
+    },
+    "60": {
+      "xgb": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 42,
+          "mission_successes": 41,
+          "mean_remaining_seconds": 6.661515151515151,
+          "mean_loss": 20.843333333333334,
+          "alternative_selected": 35
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 14,
+            "mission_successes": 14,
+            "mean_remaining_seconds": 6.738333333333334,
+            "mean_loss": 24.738333333333337,
+            "alternative_selected": 0
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 32.925490196078435,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "action_prior": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 48,
+          "mission_successes": 47,
+          "mean_remaining_seconds": 8.895454545454545,
+          "mean_loss": 16.53181818181818,
+          "alternative_selected": 55
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 12.881666666666666,
+            "mean_loss": 12.881666666666666,
+            "alternative_selected": 20
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 32.925490196078435,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "always_legacy": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 27,
+          "mission_successes": 27,
+          "mean_remaining_seconds": 7.624242424242424,
+          "mean_loss": 38.16969696969697,
+          "alternative_selected": 0
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 14,
+            "mission_successes": 14,
+            "mean_remaining_seconds": 6.738333333333334,
+            "mean_loss": 24.738333333333337,
+            "alternative_selected": 0
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 2,
+            "mission_successes": 2,
+            "mean_remaining_seconds": 7.274509803921568,
+            "mean_loss": 60.21568627450981,
+            "alternative_selected": 0
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 11,
+            "mission_successes": 11,
+            "mean_remaining_seconds": 8.93888888888889,
+            "mean_loss": 32.272222222222226,
+            "alternative_selected": 0
+          }
+        }
+      },
+      "always_alternative": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 48,
+          "mission_successes": 47,
+          "mean_remaining_seconds": 8.895454545454546,
+          "mean_loss": 16.53181818181818,
+          "alternative_selected": 55
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 12.881666666666666,
+            "mean_loss": 12.881666666666666,
+            "alternative_selected": 20
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 32.925490196078435,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 18
+          }
+        }
+      },
+      "retrospective_oracle": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 49,
+          "mission_successes": 48,
+          "mean_remaining_seconds": 6.7269696969696975,
+          "mean_loss": 13.272424242424243,
+          "alternative_selected": 26
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 7.594999999999999,
+            "mean_loss": 7.594999999999999,
+            "alternative_selected": 6
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 11,
+            "mission_successes": 10,
+            "mean_remaining_seconds": 7.423529411764706,
+            "mean_loss": 28.599999999999994,
+            "alternative_selected": 11
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 9
+          }
+        }
+      },
+      "geometry_rule": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 47,
+          "mission_successes": 46,
+          "mean_remaining_seconds": 8.103333333333335,
+          "mean_loss": 16.83060606060606,
+          "alternative_selected": 37
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 19,
+            "mission_successes": 19,
+            "mean_remaining_seconds": 10.280833333333332,
+            "mean_loss": 13.280833333333334,
+            "alternative_selected": 12
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 32.925490196078435,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.5740740740740735,
+            "mean_loss": 5.5740740740740735,
+            "alternative_selected": 8
+          }
+        }
+      },
+      "paired_advantage_exploratory": {
+        "overall": {
+          "pairs": 55,
+          "recovery_successes": 48,
+          "mission_successes": 47,
+          "mean_remaining_seconds": 7.882727272727272,
+          "mean_loss": 15.519090909090906,
+          "alternative_selected": 45
+        },
+        "by_family": {
+          "dock": {
+            "pairs": 20,
+            "recovery_successes": 20,
+            "mission_successes": 20,
+            "mean_remaining_seconds": 10.096666666666666,
+            "mean_loss": 10.096666666666666,
+            "alternative_selected": 12
+          },
+          "perception": {
+            "pairs": 17,
+            "recovery_successes": 10,
+            "mission_successes": 9,
+            "mean_remaining_seconds": 8.219607843137256,
+            "mean_loss": 32.925490196078435,
+            "alternative_selected": 17
+          },
+          "yaw": {
+            "pairs": 18,
+            "recovery_successes": 18,
+            "mission_successes": 18,
+            "mean_remaining_seconds": 5.1046296296296285,
+            "mean_loss": 5.1046296296296285,
+            "alternative_selected": 16
+          }
+        }
+      }
+    }
+  },
+  "audit_status": {
+    "matched": 55,
+    "no matched checkpoint": 5
+  }
+}

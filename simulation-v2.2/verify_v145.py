@@ -1,0 +1,258 @@
+"""Join actual action, coordinator and persistent-memory evidence for V1.4.5."""
+import argparse,json
+from collections import Counter
+from pathlib import Path
+from carp_v09a_registry import CATALOG, BoundSkill, state_flags, pairs
+from carp_v09b_planner import feasible
+from carp_v14_generation import parse_reply, path_states
+from carp_v145_provider import prompt_json, prompt_digest
+from carp_v145_symbolic import rank, parse_alternatives
+from summarize_v07a import read,one
+from summarize_v09c import audit_dynamic
+from summarize_v11a import audit_handoff
+
+def require(ok,msg):
+    if not ok:raise ValueError(msg)
+
+def verify(root,mem_override=None):
+    cfg=json.loads((root/"release_v145.json").read_text(encoding="utf-8"))
+    require(cfg["version"]=="1.4.5","Not a V1.4.5 dataset")
+    context=cfg["candidate_context"]
+    require(context in ("shown","hidden") and cfg["provider_profile"]=="neurosymbolic_v145",
+            "Invalid diagnostic profile")
+    require(context=="shown" or cfg["provider"] in ("ollama","openai"),
+            "Hidden mode requires automatic LLM")
+    trial=one(root/"trials.jsonl")["metrics"]
+    outcomes=read(root/"episode_outcomes_v07c.jsonl");actual=read(root/"actions.jsonl")
+    planner_rows=read(root/"planner_v09b.jsonl")
+    stats,_,_=audit_dynamic(planner_rows,actual,outcomes)
+    handoff=audit_handoff(read(root/"coordinator_v11b.jsonl"),outcomes)
+    events=read(root/"assistance_v145.jsonl")
+    terminal=[r for r in events if r["kind"]=="ASSIST_EPISODE_RESULT"]
+    require(len(terminal)==len(outcomes) and {r["episode"] for r in terminal}=={r["episode"] for r in outcomes},
+            "Assisted episode outcome count mismatch")
+    for o in outcomes:
+        end=next(r for r in terminal if r["episode"]==o["episode"])
+        require(end["result"]==o["result"] and end["total_actions"]==o["steps"],"Assisted episode result mismatch")
+    requests={r["request"]["request_id"]:r for r in events if r["kind"]=="NEEDS_ASSISTANCE"}
+    selections={r["request_id"]:r for r in events if r["kind"]=="ASSIST_SELECTED"}
+    require(len(requests)==sum(r["kind"]=="NEEDS_ASSISTANCE" for r in events),"Duplicate request")
+    require(len(selections)==sum(r["kind"]=="ASSIST_SELECTED" for r in events),"Duplicate selection")
+    limit=cfg["max_assistance_rounds"]
+    require(type(limit) is int and 1<=limit<=2,"Invalid round limit")
+    for rec in requests.values():
+        q=rec["request"]
+        code=None
+        if q["assist_round"]==2:
+            matches=[a for a in actual if a["episode"]==rec["episode"]
+                     and a["step"]==q["executed_steps"]]
+            require(len(matches)==1,"Missing diagnostic source action")
+            raw=matches[0].get("last_failure")
+            if raw in ("collision","grasp","perception","motion","planning","navigation"):
+                code=raw
+        require(q["adapter_last_failure_kind"]==code,"Adapter failure code mismatch")
+    def request_bound(req):
+        bound=[]
+        for d in req["available_skills"]:
+            c=CATALOG[d["name"]]
+            b=BoundSkill(c,pairs(d["effective_preconditions"]))
+            require(b.preconditions in (c.preconditions,*c.alternative_preconditions)
+                    and b.describe()==d,"Changed skill contract")
+            bound.append(b)
+        require(len({b.name for b in bound})==len(bound),"Duplicate skill contracts")
+        return bound
+    raw_rows={r["request_id"]:r for r in events if r["kind"]=="ASSIST_RAW_ALTERNATIVES"}
+    arbs={r["request_id"]:r for r in events if r["kind"]=="ASSIST_ARBITRATION"}
+    require(len(raw_rows)==sum(r["kind"]=="ASSIST_RAW_ALTERNATIVES" for r in events),"Duplicate raw proposal")
+    require(len(arbs)==sum(r["kind"]=="ASSIST_ARBITRATION" for r in events),"Duplicate arbitration")
+    for rid,r in raw_rows.items():
+        require(rid in requests and r["episode"]==requests[rid]["episode"],"Orphan raw proposal")
+        parse_alternatives(json.dumps({"request_id":rid,"alternatives":r["alternatives"]}),requests[rid]["request"])
+    for rid,a in arbs.items():
+        require(rid in raw_rows and a["episode"]==raw_rows[rid]["episode"] and
+                a["alternatives"]==raw_rows[rid]["alternatives"],"Arbitration raw proposals mismatch")
+        q=requests[rid]["request"]
+        evidence={tuple(r["actions"]):r["plan"] for r in a["ranked"]}
+        require(len(evidence)==len(a["ranked"]),"Duplicate scored path")
+        replay=rank(q,a["alternatives"],lambda p:evidence[tuple(p)])
+        require(all(a[k]==v for k,v in replay.items()),"Arbitration replay mismatch")
+        require(bool(a["ranked"])==(rid in selections),"Arbitration selection missing or invalid")
+        for ref in q["candidates"]:
+            if tuple(ref["actions"]) in evidence:
+                plan=evidence[tuple(ref["actions"])]
+                require(abs(plan["rank_cost"]-ref["rank_cost"])<1e-9,"Reference score changed")
+    for rid,sel in selections.items():
+        require(rid in arbs and arbs[rid]["ranked"],"Selection lacks arbitration evidence")
+        winner=arbs[rid]["ranked"][0]
+        require(all(sel[k]==winner[k] for k in ("actions","llm_indices","reference","arbitration_cost")),
+                "Selection differs from arbitration winner")
+        req=requests[rid]["request"]
+        require(sel["episode"]==requests[rid]["episode"],"Selected proposal episode mismatch")
+        actions=parse_reply(json.dumps({"request_id":rid,"actions":sel["actions"]}),req)
+        path_states(req["state"],request_bound(req),actions)
+        outside=not any(x["actions"]==actions for x in req["candidates"])
+        require(sel["outside_offered_candidates"] is outside,"Incorrect proposal novelty label")
+        # A proposal accepted into the loop must appear as its exact plan.
+        planned=[p for p in planner_rows if p["episode"]==sel["episode"] and p["kind"]=="plan"
+                 and p["step"]==req["executed_steps"]]
+        require(len(planned)==1 and planned[0]["selected"]==actions
+                and planned[0]["candidates"][0]==winner["plan"]
+                and abs(planned[0]["candidates"][0]["rank_cost"]-sel["rank_cost"])<1e-9,
+                "Selected proposal differs from planner trace")
+    starts=[r for r in events if r["kind"]=="LLM_CALL_STARTED"]
+    replies=[r for r in events if r["kind"]=="LLM_CALL_RESULT"]
+    start_ids={r["request_id"] for r in starts}
+    reply_ids={r["request_id"] for r in replies}
+    require(len(start_ids)==len(starts)==len(replies)==len(reply_ids)
+            and start_ids==reply_ids,"Incomplete or repeated automatic call")
+    for row in starts:
+        rid=row["request_id"]
+        require(rid in requests and requests[rid]["request"]["available_skills"],"Call without available skills")
+        res=next(r for r in replies if r["request_id"]==rid)
+        require(row["episode"]==res["episode"]==requests[rid]["episode"]
+                and row["provider"]==res["provider"]==cfg["provider"]==requests[rid]["request"]["provider"]
+                and row["model"]==res["model"]==cfg["llm_model"],"LLM call provenance mismatch")
+        projected=prompt_json(requests[rid]["request"],context)
+        for call in (row,res):
+            require(call["provider_profile"]==cfg["provider_profile"] and call["candidate_context"]==context
+                    and call["prompt_sha256"]==prompt_digest(projected)
+                    and call["compact_request_chars"]==len(projected),"Diagnostic prompt provenance mismatch")
+        require(type(res["elapsed_ms"]) is int and res["elapsed_ms"]>=0,"Invalid call duration")
+        if res["status"]=="parsed":
+            require(parse_alternatives(json.dumps({"request_id":rid,"alternatives":res["alternatives"]}),
+                                requests[rid]["request"]),"Empty parsed proposal")
+            require(rid in raw_rows and res["alternatives"]==raw_rows[rid]["alternatives"],"Raw LLM alternatives differ")
+            if rid in selections:
+                require(selections[rid]["provider"]==row["provider"],"Provider mismatch")
+            else:
+                require(any(r["kind"]=="ASSIST_REJECTED" and r.get("request_id")==rid for r in events),
+                        "Parsed but invalid proposal not rejected")
+        else:
+            require(res["status"] in ("declined","rejected","unavailable") and rid not in selections,
+                    "Invalid automatic reply generated selection")
+            kind="ASSIST_DECLINED" if res["status"]=="declined" else "ASSIST_REJECTED"
+            require(any(r["kind"]==kind and r.get("request_id")==rid for r in events),
+                    "Missing fail-closed assistance event")
+    if cfg.get("provider") in ("ollama","openai"):
+        expected={rid for rid,r in requests.items() if any(feasible(b,state_flags(r["request"]["state"])) for b in request_bound(r["request"]))
+                  and r["request"]["remaining_hard_plans"]>0}
+        require(start_ids==expected,"Automatic provider call count mismatch")
+    else:
+        require(not starts,"Automatic call in manual/off mode")
+    mem_path=Path(mem_override) if mem_override else Path(cfg["memory_file"])
+    records=json.loads(mem_path.read_text(encoding="utf-8"))["records"]
+    receipts=[r for r in events if r["kind"]=="ASSIST_ACTION_RESULT"]
+    keys={(r["request_id"],r["step"]) for r in receipts}
+    require(len(keys)==len(receipts),"Duplicate assisted action receipt")
+    for rid,sel in selections.items():
+        done=[r for r in receipts if r["request_id"]==rid]
+        require([r["action"] for r in done]==sel["actions"][:len(done)],"Assisted execution differs from proposal")
+        for i,r in enumerate(done):
+            require(r["step"]==requests[rid]["request"]["executed_steps"]+i+1,"Assisted step chronology mismatch")
+    for r in receipts:
+        rid=r["request_id"];require(rid in selections and r["episode"]==selections[rid]["episode"],"Orphan assisted execution")
+        matches=[a for a in actual if a["episode"]==r["episode"] and a["step"]==r["step"]]
+        require(len(matches)==1 and matches[0]["action"]==r["action"],"Assisted action not in executed trace")
+        a=matches[0]
+        require(bool(a["verified"])==r["verified"] and bool(a["safe_after"])==r["safe_after"],"Assisted outcome mismatch")
+        rec=[m for m in records if m.get("assistance_request_id")==rid and m.get("assisted_step")==r["step"]]
+        if r["retained_outcome"]:
+            require(r["safe_after"] and len(rec)==1,"Missing committed assisted-action outcome")
+            require(rec[0]["strategy"]==CATALOG[r["action"]].identity and rec[0]["success"]==int(r["verified"])
+                    and rec[0]["assistance_source"]==selections[rid]["provider"],"Stored outcome differs from verification")
+        else:require(not rec and not r["safe_after"],"Unsafe or unverified receipt stored unexpectedly")
+    replans=[r for r in events if r["kind"]=="ASSIST_REPLAN_REQUIRED"]
+    # Check the entire per-episode chain, not only its last request.
+    for end in terminal:
+        ep=end["episode"]
+        reqs=[r["request"] for r in events if r["episode"]==ep and r["kind"]=="NEEDS_ASSISTANCE"]
+        ids=[q["request_id"] for q in reqs]
+        require(end["request_ids"]==ids and end["assistance_rounds"]==len(ids)<=limit
+                and end["request_id"]==(ids[-1] if ids else None),"Assistance round chain mismatch")
+        er=[r for r in receipts if r["episode"]==ep]
+        require(end["assisted_actions"]==len(er) and end["assisted_verified"]==sum(r["verified"] for r in er),
+                "Assistance episode count mismatch")
+        for i,q in enumerate(reqs):
+            require(q["assist_round"]==i+1 and q["previous_request_id"]==(ids[i-1] if i else None),
+                    "Incorrect request linkage")
+            if not i:
+                require(q["excluded_failed_actions"]==[],"Unexpected first-round exclusion")
+                continue
+            prev=ids[i-1]
+            rps=[r for r in replans if r["episode"]==ep and r["request_id"]==prev]
+            require(len(rps)==1,"Replan without one trigger")
+            rp=rps[0]
+            prev_receipts=[r for r in er if r["request_id"]==prev]
+            require(bool(prev_receipts),"Replan without prior execution")
+            failed=prev_receipts[-1]
+            require(failed["step"]==rp["step"]==q["executed_steps"] and failed["action"]==rp["failed_action"]
+                    and failed["safe_after"] and failed["retained_outcome"] and not failed["verified"]
+                    and CATALOG[failed["action"]].group=="grasp","Replan without safe failed grasp")
+            original=next(a for a in actual if a["episode"]==ep and a["step"]==failed["step"])
+            require(state_flags(original["after"])==q["state"]==rp["observed_after"]
+                    and q["state"]["safe"] and not q["state"]["grasped"],
+                    "Replan state differs from observed safe failure")
+            require(q["reason"]=="safe_failed_grasp_replan"
+                    and q["excluded_failed_actions"]==rp["excluded_failed_actions"]==[failed["action"]],
+                    "Failed grasp exclusion mismatch")
+            require(failed["action"] not in {x["name"] for x in q["available_skills"]}
+                    and all(failed["action"] not in c["actions"] for c in q["candidates"]),
+                    "Failed grasp reoffered")
+            prior=[x for x in q["prior_execution"] if x["step"]==failed["step"]]
+            require(len(prior)==1 and prior[0]["action"]==failed["action"] and not prior[0]["verified"]
+                    and not prior[0]["unsafe"],"Missing safe failure in replan history")
+            if ids[i] in selections:
+                require(failed["action"] not in selections[ids[i]]["actions"],"Failed grasp repeated")
+    # A trigger may be followed by a fail-closed exit before the next request
+    # (e.g. live safety changed); still require a real safe failed grasp.
+    seen_triggers=set()
+    for rp in replans:
+        key=(rp["episode"],rp["request_id"])
+        require(key not in seen_triggers,"Duplicate replan trigger")
+        seen_triggers.add(key)
+        require(limit==2 and rp["request_id"] in requests and requests[rp["request_id"]]["request"]["assist_round"]==1,
+                "Replan exceeds configured budget")
+        rr=[r for r in receipts if r["episode"]==key[0] and r["request_id"]==key[1] and r["step"]==rp["step"]]
+        require(len(rr)==1 and not rr[0]["verified"] and rr[0]["safe_after"] and rr[0]["retained_outcome"]
+                and rr[0]["action"]==rp["failed_action"] and CATALOG[rp["failed_action"]].group=="grasp",
+                "Replan trigger not tied to a safe retained grasp failure")
+    retained=[m for m in records if m.get("assistance_request_id") in requests]
+    require(len(retained)==sum(r["retained_outcome"] for r in receipts),"Unexpected assisted memory record")
+    # Existing 100-record bound may evict old records: this focused single-mission
+    # check expects current assisted records to remain present.
+    report={"mission_success":bool(trial["success"]),"collisions":trial["collisions_total"],
+            "placement_transfers_ok":trial["transfers_ok"],"assistance_requests":len(requests),
+            "selected_proposals":len(selections),
+            "outside_offered_proposals":sum(s["outside_offered_candidates"] for s in selections.values()),
+            "outside_offered_proposals_executed":sum(s["outside_offered_candidates"] and any(r["request_id"]==rid for r in receipts) for rid,s in selections.items()),"assisted_actions":len(receipts),
+            "verified_assisted_actions":sum(r["verified"] for r in receipts),
+            "assisted_outcomes_committed":len(retained),
+            "successful_assisted_outcomes_committed":sum(m["success"] for m in retained),
+            "assisted_episode_success":sum(r["result"]=="SUCCESS" and r["assisted_verified"]>0 for r in terminal),
+            "outside_offered_episode_success":sum(end["result"]=="SUCCESS" and any(
+                s["outside_offered_candidates"] and any(r["request_id"]==rid for r in receipts)
+                for rid,s in selections.items() if s["episode"]==end["episode"]) for end in terminal),
+            "safe_failed_grasp_replan_triggers":len(replans),
+            "assisted_replan_requests":sum(r["request"]["assist_round"]==2 for r in requests.values()),
+            "successful_replanned_episodes":sum(r["result"]=="SUCCESS" and r["assistance_rounds"]==2 for r in terminal),
+            "failed_assisted_outcomes_committed":sum(not m["success"] for m in retained),
+            "llm_calls":len(replies),"llm_status_counts":dict(Counter(r["status"] for r in replies)),
+            "candidate_context":context,
+            "raw_llm_alternatives":sum(len(r.get("alternatives",[])) for r in replies if r["status"]=="parsed"),
+            "completed_alternatives":sum(bool(c["completions"]) for a in arbs.values() for c in a["completion_reports"]),
+            "alternatives_requiring_completion":sum(bool(c["completions"]) and c["raw"] not in c["completions"] for a in arbs.values() for c in a["completion_reports"]),
+            "llm_derived_selections":sum(bool(s["llm_indices"]) for s in selections.values()),
+            "reference_only_selections":sum(not s["llm_indices"] for s in selections.values()),
+            "llm_derived_outside_reference_executed":sum(bool(s["llm_indices"]) and not s["reference"] and any(r["request_id"]==rid for r in receipts) for rid,s in selections.items()),
+            "candidate_free_validated_proposals":sum(bool(s["llm_indices"]) and rid in reply_ids for rid,s in selections.items()) if context=="hidden" else 0,
+            "candidate_free_proposals_executed":sum(bool(s["llm_indices"]) and any(r["request_id"]==rid for r in receipts) for rid,s in selections.items()) if context=="hidden" else 0,
+            "outside_planner_reference_proposals":sum(s["outside_offered_candidates"] for s in selections.values()),
+            "outside_planner_reference_proposals_executed":sum(s["outside_offered_candidates"] and any(r["request_id"]==rid for r in receipts) for rid,s in selections.items()),
+            "mean_llm_latency_ms":sum(r["elapsed_ms"] for r in replies)/len(replies) if replies else None,
+            "persistent_records_total":len(records),"planner":stats,"coordinator":handoff}
+    (root/"summary_v145.json").write_text(json.dumps(report,indent=2),encoding="utf-8")
+    print(json.dumps(report,indent=2));return report
+def main():
+    p=argparse.ArgumentParser();p.add_argument("dataset",type=Path);p.add_argument("--memory-file",type=Path)
+    a=p.parse_args();verify(a.dataset,a.memory_file)
+if __name__=="__main__":main()

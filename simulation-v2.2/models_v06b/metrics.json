@@ -1,0 +1,634 @@
+{
+  "counts": {
+    "missions": 294,
+    "mission_success": 263,
+    "reported_collisions": 0,
+    "local_actions": 1011,
+    "local_verified": 951,
+    "local_scene_groups": 117,
+    "mission_scene_groups": 140,
+    "local_unsafe_after": 3
+  },
+  "local_action_support": {
+    "REACQUIRE_OBJECT": {
+      "count": 345,
+      "sum": 333
+    },
+    "REPLAN_ARM": {
+      "count": 333,
+      "sum": 333
+    },
+    "RETRY_GRASP": {
+      "count": 243,
+      "sum": 225
+    },
+    "RETRY_GRASP_HIGH": {
+      "count": 45,
+      "sum": 30
+    },
+    "RETRY_GRASP_HIGHER": {
+      "count": 45,
+      "sum": 30
+    }
+  },
+  "mission_family_support": {
+    "blocked": {
+      "count": 42,
+      "sum": 37
+    },
+    "combined": {
+      "count": 42,
+      "sum": 39
+    },
+    "constrained": {
+      "count": 42,
+      "sum": 28
+    },
+    "dock": {
+      "count": 42,
+      "sum": 36
+    },
+    "object": {
+      "count": 42,
+      "sum": 42
+    },
+    "partial": {
+      "count": 42,
+      "sum": 39
+    },
+    "perception": {
+      "count": 42,
+      "sum": 42
+    }
+  },
+  "learning_curves": {
+    "0.25": {
+      "local": {
+        "xgb": {
+          "rows": 1011,
+          "success_rate": 0.9406528189910979,
+          "accuracy": 0.9406528189910979,
+          "balanced_accuracy": 0.507807570977918,
+          "roc_auc": 0.684963196635121,
+          "failure_average_precision": 0.1310000364538497,
+          "brier": 0.05514552140039149,
+          "log_loss": 0.22108713121579301,
+          "failures_detected_at_0_5": 1,
+          "failure_count": 60
+        },
+        "baseline": {
+          "rows": 1011,
+          "success_rate": 0.9406528189910979,
+          "accuracy": 0.9406528189910979,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.7783999298983526,
+          "failure_average_precision": 0.18706708202980024,
+          "brier": 0.05387677860621071,
+          "log_loss": 0.20115595234957515,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 60
+        },
+        "train_sizes": [
+          {
+            "fold": 0,
+            "rows": 195,
+            "scene_groups": 25
+          },
+          {
+            "fold": 1,
+            "rows": 240,
+            "scene_groups": 26
+          },
+          {
+            "fold": 2,
+            "rows": 240,
+            "scene_groups": 27
+          },
+          {
+            "fold": 3,
+            "rows": 231,
+            "scene_groups": 27
+          },
+          {
+            "fold": 4,
+            "rows": 213,
+            "scene_groups": 27
+          }
+        ]
+      },
+      "mission": {
+        "xgb": {
+          "rows": 294,
+          "success_rate": 0.8945578231292517,
+          "accuracy": 0.8945578231292517,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.4979762050778854,
+          "failure_average_precision": 0.1512061482445467,
+          "brier": 0.0949306642764548,
+          "log_loss": 0.3402289961768894,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 31
+        },
+        "baseline": {
+          "rows": 294,
+          "success_rate": 0.8945578231292517,
+          "accuracy": 0.8945578231292517,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.5626763154666993,
+          "failure_average_precision": 0.1212915177223043,
+          "brier": 0.09547768567645928,
+          "log_loss": 0.3405458348379113,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 31
+        },
+        "train_sizes": [
+          {
+            "fold": 0,
+            "rows": 61,
+            "scene_groups": 29
+          },
+          {
+            "fold": 1,
+            "rows": 65,
+            "scene_groups": 31
+          },
+          {
+            "fold": 2,
+            "rows": 65,
+            "scene_groups": 31
+          },
+          {
+            "fold": 3,
+            "rows": 65,
+            "scene_groups": 31
+          },
+          {
+            "fold": 4,
+            "rows": 65,
+            "scene_groups": 31
+          }
+        ],
+        "cost": {
+          "xgb": {
+            "rows": 263,
+            "mae_seconds": 1.4835661522462795,
+            "rmse_seconds": 1.966331843406718
+          },
+          "baseline": {
+            "rows": 263,
+            "mae_seconds": 1.5681387832699618,
+            "rmse_seconds": 1.9838958266856364
+          }
+        }
+      }
+    },
+    "0.5": {
+      "local": {
+        "xgb": {
+          "rows": 1011,
+          "success_rate": 0.9406528189910979,
+          "accuracy": 0.9406528189910979,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.6902471083070452,
+          "failure_average_precision": 0.1529824230638166,
+          "brier": 0.05572580325440913,
+          "log_loss": 0.23493456894063391,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 60
+        },
+        "baseline": {
+          "rows": 1011,
+          "success_rate": 0.9406528189910979,
+          "accuracy": 0.9406528189910979,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.7741062039957939,
+          "failure_average_precision": 0.21622105186549734,
+          "brier": 0.051948938355529925,
+          "log_loss": 0.19113923844388195,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 60
+        },
+        "train_sizes": [
+          {
+            "fold": 0,
+            "rows": 375,
+            "scene_groups": 48
+          },
+          {
+            "fold": 1,
+            "rows": 432,
+            "scene_groups": 49
+          },
+          {
+            "fold": 2,
+            "rows": 426,
+            "scene_groups": 50
+          },
+          {
+            "fold": 3,
+            "rows": 417,
+            "scene_groups": 49
+          },
+          {
+            "fold": 4,
+            "rows": 417,
+            "scene_groups": 50
+          }
+        ]
+      },
+      "mission": {
+        "xgb": {
+          "rows": 294,
+          "success_rate": 0.8945578231292517,
+          "accuracy": 0.8945578231292517,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.6474917208389549,
+          "failure_average_precision": 0.2824175637344124,
+          "brier": 0.08939833291399432,
+          "log_loss": 0.32351453352842935,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 31
+        },
+        "baseline": {
+          "rows": 294,
+          "success_rate": 0.8945578231292517,
+          "accuracy": 0.8945578231292517,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.3867901385992886,
+          "failure_average_precision": 0.08960684616348735,
+          "brier": 0.09718634252912366,
+          "log_loss": 0.3498758769757741,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 31
+        },
+        "train_sizes": [
+          {
+            "fold": 0,
+            "rows": 121,
+            "scene_groups": 57
+          },
+          {
+            "fold": 1,
+            "rows": 125,
+            "scene_groups": 59
+          },
+          {
+            "fold": 2,
+            "rows": 125,
+            "scene_groups": 59
+          },
+          {
+            "fold": 3,
+            "rows": 125,
+            "scene_groups": 59
+          },
+          {
+            "fold": 4,
+            "rows": 125,
+            "scene_groups": 59
+          }
+        ],
+        "cost": {
+          "xgb": {
+            "rows": 263,
+            "mae_seconds": 1.244031061324783,
+            "rmse_seconds": 1.6640466327943173
+          },
+          "baseline": {
+            "rows": 263,
+            "mae_seconds": 1.5529828897338402,
+            "rmse_seconds": 1.9440055574546202
+          }
+        }
+      }
+    },
+    "1.0": {
+      "local": {
+        "xgb": {
+          "rows": 1011,
+          "success_rate": 0.9406528189910979,
+          "accuracy": 0.9446092977250248,
+          "balanced_accuracy": 0.5489484752891693,
+          "roc_auc": 0.9004118471784087,
+          "failure_average_precision": 0.5428781631523633,
+          "brier": 0.041071834159001924,
+          "log_loss": 0.15068052556178002,
+          "failures_detected_at_0_5": 6,
+          "failure_count": 60
+        },
+        "baseline": {
+          "rows": 1011,
+          "success_rate": 0.9406528189910979,
+          "accuracy": 0.9406528189910979,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.795820189274448,
+          "failure_average_precision": 0.19712389768131305,
+          "brier": 0.05097006648012393,
+          "log_loss": 0.1842848040366251,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 60
+        },
+        "train_sizes": [
+          {
+            "fold": 0,
+            "rows": 753,
+            "scene_groups": 91
+          },
+          {
+            "fold": 1,
+            "rows": 795,
+            "scene_groups": 92
+          },
+          {
+            "fold": 2,
+            "rows": 837,
+            "scene_groups": 95
+          },
+          {
+            "fold": 3,
+            "rows": 810,
+            "scene_groups": 93
+          },
+          {
+            "fold": 4,
+            "rows": 849,
+            "scene_groups": 97
+          }
+        ]
+      },
+      "mission": {
+        "xgb": {
+          "rows": 294,
+          "success_rate": 0.8945578231292517,
+          "accuracy": 0.8945578231292517,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.7125597939408805,
+          "failure_average_precision": 0.26856494267252023,
+          "brier": 0.08810675218705301,
+          "log_loss": 0.3100928377319204,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 31
+        },
+        "baseline": {
+          "rows": 294,
+          "success_rate": 0.8945578231292517,
+          "accuracy": 0.8945578231292517,
+          "balanced_accuracy": 0.5,
+          "roc_auc": 0.32607629093585183,
+          "failure_average_precision": 0.08153670732496185,
+          "brier": 0.09762473594860668,
+          "log_loss": 0.35449453862126373,
+          "failures_detected_at_0_5": 0,
+          "failure_count": 31
+        },
+        "train_sizes": [
+          {
+            "fold": 0,
+            "rows": 229,
+            "scene_groups": 109
+          },
+          {
+            "fold": 1,
+            "rows": 233,
+            "scene_groups": 111
+          },
+          {
+            "fold": 2,
+            "rows": 234,
+            "scene_groups": 112
+          },
+          {
+            "fold": 3,
+            "rows": 234,
+            "scene_groups": 112
+          },
+          {
+            "fold": 4,
+            "rows": 246,
+            "scene_groups": 116
+          }
+        ],
+        "cost": {
+          "xgb": {
+            "rows": 263,
+            "mae_seconds": 1.132177225903413,
+            "rmse_seconds": 1.5196637944970526
+          },
+          "baseline": {
+            "rows": 263,
+            "mae_seconds": 1.5467870722433463,
+            "rmse_seconds": 1.9769355236422819
+          }
+        }
+      }
+    }
+  },
+  "local_per_action_oof": {
+    "REACQUIRE_OBJECT": {
+      "rows": 345,
+      "successes": 333,
+      "brier_xgb": 0.03460231301075043,
+      "brier_baseline": 0.034021406129208405
+    },
+    "REPLAN_ARM": {
+      "rows": 333,
+      "successes": 333,
+      "brier_xgb": 0.00021588971969839995,
+      "brier_baseline": 1.4140176018017162e-05
+    },
+    "RETRY_GRASP": {
+      "rows": 243,
+      "successes": 225,
+      "brier_xgb": 0.05381346768744125,
+      "brier_baseline": 0.07019583283683
+    },
+    "RETRY_GRASP_HIGH": {
+      "rows": 45,
+      "successes": 30,
+      "brier_xgb": 0.1869689940132051,
+      "brier_baseline": 0.2525672893207188
+    },
+    "RETRY_GRASP_HIGHER": {
+      "rows": 45,
+      "successes": 30,
+      "brier_xgb": 0.1783035042386672,
+      "brier_baseline": 0.2525672893207188
+    }
+  },
+  "paired_policy": {
+    "90": {
+      "xgb": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 58.87419047619047,
+        "restore_selected": 0
+      },
+      "frequency_cost_baseline": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 58.87419047619047,
+        "restore_selected": 0
+      },
+      "xgb_success_only": {
+        "scenes": 42,
+        "successes": 37,
+        "success_rate": 0.8809523809523809,
+        "mean_cycle_seconds_if_success": 81.9972972972973,
+        "observed_mean_loss": 82.95,
+        "restore_selected": 42
+      },
+      "always_adjust": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 58.87419047619047,
+        "restore_selected": 0
+      },
+      "always_restore": {
+        "scenes": 42,
+        "successes": 37,
+        "success_rate": 0.8809523809523809,
+        "mean_cycle_seconds_if_success": 81.9972972972973,
+        "observed_mean_loss": 82.95,
+        "restore_selected": 42
+      },
+      "heuristic_free_fraction": {
+        "scenes": 42,
+        "successes": 38,
+        "success_rate": 0.9047619047619048,
+        "mean_cycle_seconds_if_success": 64.2544210526316,
+        "observed_mean_loss": 66.70638095238095,
+        "restore_selected": 22
+      },
+      "retrospective_min_loss_oracle": {
+        "scenes": 42,
+        "successes": 38,
+        "success_rate": 0.9047619047619048,
+        "mean_cycle_seconds_if_success": 53.96926315789474,
+        "observed_mean_loss": 57.4007619047619,
+        "restore_selected": 11
+      }
+    },
+    "120": {
+      "xgb": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 67.44561904761905,
+        "restore_selected": 0
+      },
+      "frequency_cost_baseline": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 67.44561904761905,
+        "restore_selected": 0
+      },
+      "xgb_success_only": {
+        "scenes": 42,
+        "successes": 37,
+        "success_rate": 0.8809523809523809,
+        "mean_cycle_seconds_if_success": 81.9972972972973,
+        "observed_mean_loss": 86.52142857142857,
+        "restore_selected": 42
+      },
+      "always_adjust": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 67.44561904761905,
+        "restore_selected": 0
+      },
+      "always_restore": {
+        "scenes": 42,
+        "successes": 37,
+        "success_rate": 0.8809523809523809,
+        "mean_cycle_seconds_if_success": 81.9972972972973,
+        "observed_mean_loss": 86.52142857142857,
+        "restore_selected": 42
+      },
+      "heuristic_free_fraction": {
+        "scenes": 42,
+        "successes": 38,
+        "success_rate": 0.9047619047619048,
+        "mean_cycle_seconds_if_success": 64.2544210526316,
+        "observed_mean_loss": 69.56352380952382,
+        "restore_selected": 22
+      },
+      "retrospective_min_loss_oracle": {
+        "scenes": 42,
+        "successes": 38,
+        "success_rate": 0.9047619047619048,
+        "mean_cycle_seconds_if_success": 53.96926315789474,
+        "observed_mean_loss": 60.25790476190476,
+        "restore_selected": 11
+      }
+    },
+    "180": {
+      "xgb": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 47.61943333333333,
+        "observed_mean_loss": 85.44245238095239,
+        "restore_selected": 1
+      },
+      "frequency_cost_baseline": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 84.58847619047619,
+        "restore_selected": 0
+      },
+      "xgb_success_only": {
+        "scenes": 42,
+        "successes": 37,
+        "success_rate": 0.8809523809523809,
+        "mean_cycle_seconds_if_success": 81.9972972972973,
+        "observed_mean_loss": 93.66428571428571,
+        "restore_selected": 42
+      },
+      "always_adjust": {
+        "scenes": 42,
+        "successes": 30,
+        "success_rate": 0.7142857142857143,
+        "mean_cycle_seconds_if_success": 46.42386666666666,
+        "observed_mean_loss": 84.58847619047619,
+        "restore_selected": 0
+      },
+      "always_restore": {
+        "scenes": 42,
+        "successes": 37,
+        "success_rate": 0.8809523809523809,
+        "mean_cycle_seconds_if_success": 81.9972972972973,
+        "observed_mean_loss": 93.66428571428571,
+        "restore_selected": 42
+      },
+      "heuristic_free_fraction": {
+        "scenes": 42,
+        "successes": 38,
+        "success_rate": 0.9047619047619048,
+        "mean_cycle_seconds_if_success": 64.2544210526316,
+        "observed_mean_loss": 75.27780952380952,
+        "restore_selected": 22
+      },
+      "retrospective_min_loss_oracle": {
+        "scenes": 42,
+        "successes": 38,
+        "success_rate": 0.9047619047619048,
+        "mean_cycle_seconds_if_success": 53.96926315789474,
+        "observed_mean_loss": 65.97219047619048,
+        "restore_selected": 11
+      }
+    }
+  }
+}
