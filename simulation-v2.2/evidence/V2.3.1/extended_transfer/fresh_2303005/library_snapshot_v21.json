@@ -1,0 +1,201 @@
+{
+  "schema": "v15-composites",
+  "records": [
+    {
+      "skill_id": "COMPOSITE_f93701e206d544ab4221d37e",
+      "scope": {
+        "family": "dock",
+        "seed": 2303001,
+        "backend": "pybullet"
+      },
+      "cell": 3,
+      "state": {
+        "visible": false,
+        "reachable": false,
+        "trajectory": false,
+        "grasped": false,
+        "viewpoint": false,
+        "safe": true
+      },
+      "observation": {
+        "initial_failure": "collision",
+        "dock_error_m": 0.059404748123280685,
+        "dock_yaw_error_rad": -0.0725088388741133,
+        "cell_yaw_rad": -0.5261364336545227,
+        "grasp_yaw_error_rad": -0.4536435715285623,
+        "object_displacement_norm": 0.1953152275536196,
+        "nearest_aabb_gap_norm": 0.09702062621774324,
+        "nearest_center_norm": 0.9144225688277176,
+        "tcp_grasp_distance_norm": 0.5567795001970932,
+        "state_visible": false,
+        "state_reachable": false,
+        "state_trajectory": false,
+        "state_viewpoint": false
+      },
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "contracts": [
+        {
+          "name": "REACQUIRE_OBJECT",
+          "identity": "REACQUIRE_OBJECT@iam1",
+          "group": "perception",
+          "preconditions": {},
+          "permitted_alternative_preconditions": [
+            {
+              "viewpoint": true
+            }
+          ],
+          "legacy_effects": {
+            "reachable": true,
+            "visible": true
+          },
+          "success_effects": {
+            "reachable": true,
+            "trajectory": false,
+            "visible": true
+          },
+          "symbolic_cost": 1.0,
+          "verification": "Adapter accepts a finite measured target; IK must still be checked.",
+          "effective_preconditions": {}
+        },
+        {
+          "name": "REPLAN_ARM",
+          "identity": "REPLAN_ARM@iam1",
+          "group": "arm",
+          "preconditions": {
+            "reachable": true,
+            "visible": true
+          },
+          "permitted_alternative_preconditions": [],
+          "legacy_effects": {
+            "trajectory": true
+          },
+          "success_effects": {
+            "trajectory": true
+          },
+          "symbolic_cost": 1.0,
+          "verification": "Existing IK acceptance check; does not certify full motion path.",
+          "effective_preconditions": {
+            "reachable": true,
+            "visible": true
+          }
+        },
+        {
+          "name": "RETRY_GRASP_YAW_ALIGNED",
+          "identity": "RETRY_GRASP_YAW_ALIGNED@iam1",
+          "group": "grasp",
+          "preconditions": {
+            "reachable": true,
+            "trajectory": true,
+            "visible": true
+          },
+          "permitted_alternative_preconditions": [],
+          "legacy_effects": {
+            "grasped": true
+          },
+          "success_effects": {
+            "grasped": true
+          },
+          "symbolic_cost": 2.0,
+          "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.",
+          "effective_preconditions": {
+            "reachable": true,
+            "trajectory": true,
+            "visible": true
+          }
+        },
+        {
+          "name": "REDOCK_BASE",
+          "identity": "REDOCK_BASE@iam1",
+          "group": "navigation",
+          "preconditions": {
+            "viewpoint": false
+          },
+          "permitted_alternative_preconditions": [],
+          "legacy_effects": {
+            "reachable": false,
+            "trajectory": false,
+            "viewpoint": true,
+            "visible": false
+          },
+          "success_effects": {
+            "reachable": false,
+            "trajectory": false,
+            "viewpoint": true,
+            "visible": false
+          },
+          "symbolic_cost": 3.0,
+          "verification": "Existing guarded stow/dock and measured position/yaw tolerances.",
+          "effective_preconditions": {
+            "viewpoint": false
+          }
+        }
+      ],
+      "extended_skill": {
+        "name": "ALIGN_GRASP_ORIENTATION",
+        "definition": {
+          "hypothesis": "target_localization",
+          "mechanism": "ALIGN_GRASP_ORIENTATION",
+          "supports": [
+            "CORRECT_BASE_ALIGNMENT"
+          ],
+          "skill_name": "ALIGN_GRASP_ORIENTATION",
+          "preconditions": {
+            "grasped": false,
+            "safe": true,
+            "reachable": false
+          },
+          "expected_effects": {
+            "safe": true,
+            "grasped": true
+          }
+        },
+        "verified_preconditions": {
+          "visible": false,
+          "reachable": false,
+          "trajectory": false,
+          "grasped": false,
+          "viewpoint": false,
+          "safe": true
+        },
+        "verified_effects": {
+          "visible": true,
+          "reachable": true,
+          "trajectory": true,
+          "grasped": true,
+          "viewpoint": true,
+          "safe": true
+        },
+        "status": "verified_in_simulation",
+        "component_skills": [
+          "REDOCK_BASE",
+          "REACQUIRE_OBJECT",
+          "REPLAN_ARM",
+          "RETRY_GRASP_YAW_ALIGNED"
+        ],
+        "verification": "each native action verified and mission completed collision-free"
+      },
+      "source": {
+        "version": "2.3-extended",
+        "dataset": "learn_2303001",
+        "request_id": "7a179645a3514637912c4124062fc006",
+        "definition_index": 0,
+        "evidence_sha256": {
+          "release_v21.json": "8a11328b0f9f92e37ac3b080bcbf758adbbfd8ce5345df5ecd82c3f5c653c09e",
+          "assistance_v21.jsonl": "35a75171c3e2f4bbf973671010c2756e33f663c8fbdeed6d0d0548a0db45ffbf",
+          "planner_v09b.jsonl": "c6c0a48397c4b786419b02d6da16a7495b3bd7f219d958166ccc33eb0f990e10",
+          "actions.jsonl": "8890ad70778752407cd79086707ee1bd31aa9186162b282f65b8c3a19e3235a8",
+          "episode_outcomes_v07c.jsonl": "46d89bc6ff6e2cebd3f3d2fe5873ab0c66d0a9507fb025b68697acc1130a7e9c",
+          "coordinator_v11b.jsonl": "08ea6769d4d59cef660c7435bd6adf1924cd618c5852802ef61003f5ba530704",
+          "trials.jsonl": "4e3d6beceb29a05c32a54adbdfc29bd0915a7fed4f54a68c79d19f25c6364879",
+          "scenes.jsonl": "ae9ab5ca22607450fb55a786e3be1873b3f2dd0ac6b7eab2a0a1d66ec133ea24",
+          "memory.json": "200192550409a1e376c6d2dc7681da2e7804c01eca91d90e7a69e99874ff5b25"
+        }
+      }
+    }
+  ]
+}

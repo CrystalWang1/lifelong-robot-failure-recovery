@@ -1,0 +1,234 @@
+{
+  "mission_success": true,
+  "collisions": 0,
+  "placement_transfers_ok": 1,
+  "assistance_requests": 1,
+  "selected_proposals": 1,
+  "outside_offered_proposals": 0,
+  "outside_offered_proposals_executed": 0,
+  "assisted_actions": 4,
+  "verified_assisted_actions": 4,
+  "assisted_outcomes_committed": 4,
+  "successful_assisted_outcomes_committed": 4,
+  "assisted_episode_success": 1,
+  "outside_offered_episode_success": 0,
+  "safe_failed_grasp_replan_triggers": 0,
+  "safe_failed_perception_replan_triggers": 0,
+  "local_requests": 0,
+  "invalid_llm_local_selections": 0,
+  "assisted_replan_requests": 0,
+  "successful_replanned_episodes": 0,
+  "failed_assisted_outcomes_committed": 0,
+  "llm_calls": 0,
+  "llm_status_counts": {},
+  "candidate_context": "hidden",
+  "arbitration_mode": "intent-only",
+  "raw_llm_capability_proposals": 0,
+  "unimplemented_capability_ideas_logged": 0,
+  "diagnostic_intents": 0,
+  "diagnostic_derived_selections": 0,
+  "diagnostic_only_selections": 0,
+  "grounded_intents": 0,
+  "library_selections": 1,
+  "library_reuse_success": 1,
+  "completed_alternatives": 0,
+  "alternatives_requiring_completion": 0,
+  "intents_with_reordered_completions": 0,
+  "reordered_intent_selections": 0,
+  "llm_derived_selections": 0,
+  "reference_only_selections": 0,
+  "llm_derived_outside_reference_executed": 0,
+  "candidate_free_validated_proposals": 0,
+  "candidate_free_proposals_executed": 0,
+  "outside_planner_reference_proposals": 0,
+  "outside_planner_reference_proposals_executed": 0,
+  "mean_llm_latency_ms": null,
+  "persistent_records_total": 4,
+  "planner": {
+    "plan": 4,
+    "PLAN": 1,
+    "candidates": 4,
+    "selected_root_synthetic_prior": 2,
+    "selected_memory_supported": 0,
+    "selected_probability_adjusted": 0,
+    "executed": 4,
+    "KEEP": 3,
+    "selected_root_empirical_local": 2
+  },
+  "coordinator": {
+    "NATIVE_REPORT": 1,
+    "CARP_ACQUIRED": 1,
+    "CARP_RETURNED": 1,
+    "RESUME_MISSION": 1
+  },
+  "reuse_policy": "functional",
+  "family": "dock",
+  "seed": 2303006,
+  "backend": "pybullet",
+  "library_sha256": "e0694004a51ff4aac2ada1ad68f891c8102ee2e77b2b40911496db0936b21589",
+  "library_no_match_requests": 0,
+  "library_reference_overlap": 1,
+  "cross_seed_library_selections": 1,
+  "cross_seed_library_success": 1,
+  "adapted_library_selections": 0,
+  "adapted_library_success": 0,
+  "functional_library_selections": 1,
+  "functional_library_success": 1,
+  "beyond_v16_geometry_success": 1,
+  "fallback_llm_calls": 0,
+  "fallback_llm_success": 0,
+  "diagnostic_derived_success": 0,
+  "diagnostic_only_success": 0,
+  "fallback_diagnostic_success": 0,
+  "failure_reasons": {},
+  "routing_counts": {
+    "explicit_provider": 1
+  },
+  "library_selection_evidence": [
+    {
+      "skill_id": "COMPOSITE_f93701e206d544ab4221d37e",
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "source_actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "source_seed": 2303001,
+      "cross_seed": true,
+      "match_type": "functional",
+      "mechanism": "ALIGN_GRASP_ORIENTATION",
+      "distance_rms": 2.6129966873671906,
+      "normalized_deltas": {
+        "dock_error_m": 0.8302393871017055,
+        "dock_yaw_error_rad": 1.2110208204303914,
+        "cell_yaw_rad": 4.534290336257653,
+        "grasp_yaw_error_rad": 5.543155928188534,
+        "object_displacement_norm": 0.9810520330332884,
+        "nearest_aabb_gap_norm": 0.39427565879992266,
+        "nearest_center_norm": 0.24158285993616765,
+        "tcp_grasp_distance_norm": 0.059156365484748605
+      },
+      "exceeded_v16_limits": [
+        "cell_yaw_rad",
+        "dock_yaw_error_rad",
+        "grasp_yaw_error_rad"
+      ],
+      "v16_geometry_eligible": false,
+      "similarity_penalty": 0.03616107228251149,
+      "state_changes": [],
+      "adapted": false,
+      "request_id": "ad96dd9a16734981a3d6c3712e94d87a",
+      "verified_success": true
+    }
+  ],
+  "request_diagnostics": [
+    {
+      "request_id": "ad96dd9a16734981a3d6c3712e94d87a",
+      "episode": "fc7da8dcf528468aaef0faa28cbb2310",
+      "provider": "library",
+      "diagnosis": {
+        "rule": "evidence_v20",
+        "initial_failure": "collision",
+        "latest_failure": null,
+        "effective_failure": "collision",
+        "scenario_profile": "dock",
+        "grasp_yaw_abs_deg": 21.648,
+        "dock_position_error_mm": 80.161,
+        "dock_yaw_abs_deg": 12.828,
+        "visible": false,
+        "reachable": false,
+        "trajectory": false,
+        "hypotheses": [
+          {
+            "hypothesis": "target_localization",
+            "evidence": "target_not_visible",
+            "supported": false,
+            "capability": "ROBUST_TARGET_POSITION",
+            "available": true
+          },
+          {
+            "hypothesis": "base_pose_error",
+            "evidence": "measured_dock_deviation",
+            "supported": true,
+            "capability": "CORRECT_BASE_ALIGNMENT",
+            "available": true
+          },
+          {
+            "hypothesis": "orientation_mismatch",
+            "evidence": "measured_grasp_yaw_mismatch",
+            "supported": true,
+            "capability": "ALIGN_GRASP_ORIENTATION",
+            "available": true
+          },
+          {
+            "hypothesis": "approach_clearance",
+            "evidence": "path_refusal_does_not_establish_obstruction",
+            "supported": false,
+            "capability": "INCREASE_APPROACH_CLEARANCE",
+            "available": true
+          }
+        ],
+        "interpretation": "tentative evidence, not causal diagnosis or motion clearance"
+      },
+      "stage": "selected_path_verified",
+      "llm_status": null,
+      "llm_reason": null,
+      "llm_proposals": [],
+      "diagnostic_additions": [],
+      "available_capabilities": [
+        "REACQUIRE_BURST",
+        "REACQUIRE_OBJECT",
+        "REDOCK_BASE",
+        "REPLAN_ARM",
+        "RETRY_GRASP",
+        "RETRY_GRASP_HIGH",
+        "RETRY_GRASP_HIGHER",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "ranked_count": 1,
+      "selected_actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "action_results": [
+        {
+          "action": "REDOCK_BASE",
+          "verified": true,
+          "safe_after": true
+        },
+        {
+          "action": "REACQUIRE_OBJECT",
+          "verified": true,
+          "safe_after": true
+        },
+        {
+          "action": "REPLAN_ARM",
+          "verified": true,
+          "safe_after": true
+        },
+        {
+          "action": "RETRY_GRASP_YAW_ALIGNED",
+          "verified": true,
+          "safe_after": true
+        }
+      ],
+      "rejection_reason": null,
+      "episode_result": "SUCCESS",
+      "episode_terminal_reason": null
+    }
+  ],
+  "successful_perception_repairs": 0,
+  "perception_interventions": [],
+  "llm_consultation_policy": "local-first",
+  "diagnostic_stage_counts": {
+    "selected_path_verified": 1
+  }
+}

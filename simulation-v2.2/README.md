@@ -116,3 +116,42 @@ collision-free physical operation follows from the pilot.
 See docs/GITHUB_REVIEW.md. The existing Stage 1–7 repository remains unchanged.
 No license has been selected here; review authorship and third-party licensing
 before making code/model artifacts publicly available.
+
+---
+
+## Latest Research Milestone: ML-CARP V2.3.1
+
+V2.3.1 completes the simulation research phase with
+verified extended recovery skill acquisition and
+autonomous cross-scene skill transfer.
+
+### Key Results
+
+- 431/431 complete regression test executions passed.
+- One verified extended recovery skill acquired and frozen.
+- Three successful missions in four previously unseen scenes.
+- Three successful reuses when the acquired skill was selected.
+- Zero additional LLM calls during transfer.
+- Zero collisions and zero unsafe actions during transfer.
+
+### Documentation and Evidence
+
+- [V2.3.1 Release Documentation](docs/README_V231.md)
+- [Extended Skill Acquisition](README_EXTENDED_SKILL.md)
+- [Extended Skill Transfer](README_EXTENDED_TRANSFER.md)
+- [LLM-Assisted Discovery](README_LLM_DISCOVERY.md)
+- [LLM-Assisted Rescue](README_LLM_RESCUE.md)
+- [Verified Transfer Results](evidence/V2.3.1/verification.json)
+- [Complete Transfer Evidence](evidence/V2.3.1/extended_transfer/)
+- [Repository Regression Results](evidence/V2.3.1/regression_repository.txt)
+
+### Release Validation
+
+    python verify_release.py
+    python run_regression.py
+
+The extended transfer experiment demonstrates feasibility.
+Comparative effectiveness and physical robot validation
+remain subjects of subsequent research.
+
+Next milestone: V3.0 Hiwonder physical robot integration.

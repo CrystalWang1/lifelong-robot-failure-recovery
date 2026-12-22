@@ -1,0 +1,100 @@
+{
+  "complete_and_verified": true,
+  "planned_fresh_scenes": 4,
+  "audited_scenes": 4,
+  "frozen_extended_skills": 1,
+  "mission_successes": 3,
+  "cross_seed_reuse_successes": 3,
+  "llm_calls": 0,
+  "collisions": 0,
+  "unsafe_actions": 0,
+  "errors": [],
+  "trials": [
+    {
+      "seed": 2303005,
+      "dataset": "fresh_2303005",
+      "mission_success": false,
+      "collisions": 0,
+      "unsafe_actions": 0,
+      "llm_calls": 0,
+      "library_selections": 0,
+      "library_no_match_requests": 1,
+      "verified_reuse": []
+    },
+    {
+      "seed": 2303006,
+      "dataset": "fresh_2303006",
+      "mission_success": true,
+      "collisions": 0,
+      "unsafe_actions": 0,
+      "llm_calls": 0,
+      "library_selections": 1,
+      "library_no_match_requests": 0,
+      "verified_reuse": [
+        {
+          "skill_id": "COMPOSITE_f93701e206d544ab4221d37e",
+          "name": "ALIGN_GRASP_ORIENTATION",
+          "source_seed": 2303001,
+          "actions": [
+            "REDOCK_BASE",
+            "REACQUIRE_OBJECT",
+            "REPLAN_ARM",
+            "RETRY_GRASP_YAW_ALIGNED"
+          ],
+          "distance_rms": 2.6129966873671906,
+          "beyond_legacy_geometry": true
+        }
+      ]
+    },
+    {
+      "seed": 2303007,
+      "dataset": "fresh_2303007",
+      "mission_success": true,
+      "collisions": 0,
+      "unsafe_actions": 0,
+      "llm_calls": 0,
+      "library_selections": 1,
+      "library_no_match_requests": 0,
+      "verified_reuse": [
+        {
+          "skill_id": "COMPOSITE_f93701e206d544ab4221d37e",
+          "name": "ALIGN_GRASP_ORIENTATION",
+          "source_seed": 2303001,
+          "actions": [
+            "REDOCK_BASE",
+            "REACQUIRE_OBJECT",
+            "REPLAN_ARM",
+            "RETRY_GRASP_YAW_ALIGNED"
+          ],
+          "distance_rms": 1.7826998258755378,
+          "beyond_legacy_geometry": true
+        }
+      ]
+    },
+    {
+      "seed": 2303008,
+      "dataset": "fresh_2303008",
+      "mission_success": true,
+      "collisions": 0,
+      "unsafe_actions": 0,
+      "llm_calls": 0,
+      "library_selections": 1,
+      "library_no_match_requests": 0,
+      "verified_reuse": [
+        {
+          "skill_id": "COMPOSITE_f93701e206d544ab4221d37e",
+          "name": "ALIGN_GRASP_ORIENTATION",
+          "source_seed": 2303001,
+          "actions": [
+            "REDOCK_BASE",
+            "REACQUIRE_OBJECT",
+            "REPLAN_ARM",
+            "RETRY_GRASP_YAW_ALIGNED"
+          ],
+          "distance_rms": 0.6805357873823983,
+          "beyond_legacy_geometry": true
+        }
+      ]
+    }
+  ]
+}

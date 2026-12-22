@@ -1,0 +1,3 @@
+{"event": "decision", "explored": false, "assessment": {"free_candidates": 161, "evaluated": 161, "blockers": [], "first_free": [2.5, -0.4, 0.68425], "relocation_authorized": true, "relocation_candidates": [], "status": "candidate_clear"}, "candidates": [{"cost": 3.0, "skills": ["PICK_TARGET", "TRANSPORT_TARGET", "PLACE_TARGET"], "strategy": "adjust"}], "selected": {"cost": 3.0, "skills": ["PICK_TARGET", "TRANSPORT_TARGET", "PLACE_TARGET"], "strategy": "adjust"}, "scoring": "heuristic", "risk_weight": 3.0}
+{"event": "target_pick", "verified": true, "seconds": 15.066666666666666}
+{"event": "target_place", "verified": true, "error_mm": 3.2718512723928166, "seconds": 3.7166666666666686}

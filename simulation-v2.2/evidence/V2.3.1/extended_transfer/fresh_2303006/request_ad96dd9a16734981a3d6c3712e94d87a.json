@@ -1,0 +1,413 @@
+{
+  "request_id": "ad96dd9a16734981a3d6c3712e94d87a",
+  "reason": "assistance_reserve",
+  "task_goal": "verified target grasp and lift; continue only after verification",
+  "cell": 3,
+  "state": {
+    "visible": false,
+    "reachable": false,
+    "trajectory": false,
+    "grasped": false,
+    "viewpoint": false,
+    "safe": true
+  },
+  "observation": {
+    "initial_failure": "collision",
+    "dock_error_m": 0.08016073280082332,
+    "dock_yaw_error_rad": -0.22388644142791223,
+    "cell_yaw_rad": 0.15400711678412526,
+    "grasp_yaw_error_rad": 0.3778298176997177,
+    "object_displacement_norm": 0.048157422598626355,
+    "nearest_aabb_gap_norm": 0.03787927739775484,
+    "nearest_center_norm": 0.8781851398372924,
+    "tcp_grasp_distance_norm": 0.5479060453743809,
+    "state_visible": false,
+    "state_reachable": false,
+    "state_trajectory": false,
+    "state_viewpoint": false
+  },
+  "prior_execution": [],
+  "executed_steps": 0,
+  "remaining_hard_steps": 10,
+  "remaining_hard_plans": 6,
+  "provider": "library",
+  "available_skills": [
+    {
+      "name": "REACQUIRE_OBJECT",
+      "identity": "REACQUIRE_OBJECT@iam1",
+      "group": "perception",
+      "preconditions": {},
+      "permitted_alternative_preconditions": [
+        {
+          "viewpoint": true
+        }
+      ],
+      "legacy_effects": {
+        "reachable": true,
+        "visible": true
+      },
+      "success_effects": {
+        "reachable": true,
+        "trajectory": false,
+        "visible": true
+      },
+      "symbolic_cost": 1.0,
+      "verification": "Adapter accepts a finite measured target; IK must still be checked.",
+      "effective_preconditions": {}
+    },
+    {
+      "name": "REPLAN_ARM",
+      "identity": "REPLAN_ARM@iam1",
+      "group": "arm",
+      "preconditions": {
+        "reachable": true,
+        "visible": true
+      },
+      "permitted_alternative_preconditions": [],
+      "legacy_effects": {
+        "trajectory": true
+      },
+      "success_effects": {
+        "trajectory": true
+      },
+      "symbolic_cost": 1.0,
+      "verification": "Existing IK acceptance check; does not certify full motion path.",
+      "effective_preconditions": {
+        "reachable": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "RETRY_GRASP",
+      "identity": "RETRY_GRASP@iam1",
+      "group": "grasp",
+      "preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      },
+      "permitted_alternative_preconditions": [],
+      "legacy_effects": {
+        "grasped": true
+      },
+      "success_effects": {
+        "grasped": true
+      },
+      "symbolic_cost": 1.0,
+      "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.",
+      "effective_preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "RETRY_GRASP_HIGH",
+      "identity": "RETRY_GRASP_HIGH@iam1",
+      "group": "grasp",
+      "preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      },
+      "permitted_alternative_preconditions": [],
+      "legacy_effects": {
+        "grasped": true
+      },
+      "success_effects": {
+        "grasped": true
+      },
+      "symbolic_cost": 1.6,
+      "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.",
+      "effective_preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "RETRY_GRASP_HIGHER",
+      "identity": "RETRY_GRASP_HIGHER@iam1",
+      "group": "grasp",
+      "preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      },
+      "permitted_alternative_preconditions": [],
+      "legacy_effects": {
+        "grasped": true
+      },
+      "success_effects": {
+        "grasped": true
+      },
+      "symbolic_cost": 2.2,
+      "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.",
+      "effective_preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "REACQUIRE_BURST",
+      "identity": "REACQUIRE_BURST@sequential9",
+      "group": "perception",
+      "preconditions": {},
+      "permitted_alternative_preconditions": [
+        {
+          "viewpoint": true
+        }
+      ],
+      "legacy_effects": {
+        "reachable": true,
+        "visible": true
+      },
+      "success_effects": {
+        "reachable": true,
+        "trajectory": false,
+        "visible": true
+      },
+      "symbolic_cost": 2.0,
+      "verification": "Sequential consensus of at least three consistent detections.",
+      "effective_preconditions": {}
+    },
+    {
+      "name": "RETRY_GRASP_YAW_ALIGNED",
+      "identity": "RETRY_GRASP_YAW_ALIGNED@iam1",
+      "group": "grasp",
+      "preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      },
+      "permitted_alternative_preconditions": [],
+      "legacy_effects": {
+        "grasped": true
+      },
+      "success_effects": {
+        "grasped": true
+      },
+      "symbolic_cost": 2.0,
+      "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.",
+      "effective_preconditions": {
+        "reachable": true,
+        "trajectory": true,
+        "visible": true
+      }
+    },
+    {
+      "name": "REDOCK_BASE",
+      "identity": "REDOCK_BASE@iam1",
+      "group": "navigation",
+      "preconditions": {
+        "viewpoint": false
+      },
+      "permitted_alternative_preconditions": [],
+      "legacy_effects": {
+        "reachable": false,
+        "trajectory": false,
+        "viewpoint": true,
+        "visible": false
+      },
+      "success_effects": {
+        "reachable": false,
+        "trajectory": false,
+        "viewpoint": true,
+        "visible": false
+      },
+      "symbolic_cost": 3.0,
+      "verification": "Existing guarded stow/dock and measured position/yaw tolerances.",
+      "effective_preconditions": {
+        "viewpoint": false
+      }
+    }
+  ],
+  "assist_round": 1,
+  "previous_request_id": null,
+  "excluded_failed_actions": [],
+  "candidates": [
+    {
+      "candidate": 1,
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP"
+      ],
+      "rank_cost": 0.9667024950290383,
+      "root_prior_p": 0.8865288496017456,
+      "root_adjusted_p": 0.8865288496017456
+    },
+    {
+      "candidate": 2,
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_HIGH"
+      ],
+      "rank_cost": 1.0147024950290384,
+      "root_prior_p": 0.8865288496017456,
+      "root_adjusted_p": 0.8865288496017456
+    },
+    {
+      "candidate": 3,
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_BURST",
+        "REPLAN_ARM",
+        "RETRY_GRASP"
+      ],
+      "rank_cost": 1.0467024950290382,
+      "root_prior_p": 0.8865288496017456,
+      "root_adjusted_p": 0.8865288496017456
+    },
+    {
+      "candidate": 4,
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "rank_cost": 1.0467024950290382,
+      "root_prior_p": 0.8865288496017456,
+      "root_adjusted_p": 0.8865288496017456
+    },
+    {
+      "candidate": 5,
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_HIGHER"
+      ],
+      "rank_cost": 1.0627024950290382,
+      "root_prior_p": 0.8865288496017456,
+      "root_adjusted_p": 0.8865288496017456
+    }
+  ],
+  "max_sequence_length": 5,
+  "reply_format": {
+    "request_id": "copy exactly",
+    "proposals": "capability hypotheses, mechanisms and supports",
+    "new_capability_ideas": "non-executable suggestions"
+  },
+  "instruction": "Propose mechanisms and supporting capabilities, not robot-specific sequences.",
+  "arbitration_mode": "intent-only",
+  "reuse_policy": "functional",
+  "library_matches": [
+    {
+      "skill_id": "COMPOSITE_f93701e206d544ab4221d37e",
+      "actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "source_actions": [
+        "REDOCK_BASE",
+        "REACQUIRE_OBJECT",
+        "REPLAN_ARM",
+        "RETRY_GRASP_YAW_ALIGNED"
+      ],
+      "source_seed": 2303001,
+      "cross_seed": true,
+      "match_type": "functional",
+      "mechanism": "ALIGN_GRASP_ORIENTATION",
+      "distance_rms": 2.6129966873671906,
+      "normalized_deltas": {
+        "dock_error_m": 0.8302393871017055,
+        "dock_yaw_error_rad": 1.2110208204303914,
+        "cell_yaw_rad": 4.534290336257653,
+        "grasp_yaw_error_rad": 5.543155928188534,
+        "object_displacement_norm": 0.9810520330332884,
+        "nearest_aabb_gap_norm": 0.39427565879992266,
+        "nearest_center_norm": 0.24158285993616765,
+        "tcp_grasp_distance_norm": 0.059156365484748605
+      },
+      "exceeded_v16_limits": [
+        "cell_yaw_rad",
+        "dock_yaw_error_rad",
+        "grasp_yaw_error_rad"
+      ],
+      "v16_geometry_eligible": false,
+      "similarity_penalty": 0.03616107228251149,
+      "state_changes": [],
+      "adapted": false
+    }
+  ],
+  "library_lookup_audit": [
+    {
+      "skill_id": "COMPOSITE_f93701e206d544ab4221d37e",
+      "status": "selected_for_ranking",
+      "distance_rms": 2.6129966873671906,
+      "normalized_deltas": {
+        "dock_error_m": 0.8302393871017055,
+        "dock_yaw_error_rad": 1.2110208204303914,
+        "cell_yaw_rad": 4.534290336257653,
+        "grasp_yaw_error_rad": 5.543155928188534,
+        "object_displacement_norm": 0.9810520330332884,
+        "nearest_aabb_gap_norm": 0.39427565879992266,
+        "nearest_center_norm": 0.24158285993616765,
+        "tcp_grasp_distance_norm": 0.059156365484748605
+      },
+      "exceeded_v16_limits": [
+        "cell_yaw_rad",
+        "dock_yaw_error_rad",
+        "grasp_yaw_error_rad"
+      ],
+      "v16_geometry_eligible": false,
+      "candidate_count": 1,
+      "mechanism": "ALIGN_GRASP_ORIENTATION"
+    }
+  ],
+  "adapter_last_failure_kind": null,
+  "scenario_profile": "dock",
+  "diagnostic_evidence": {
+    "rule": "evidence_v20",
+    "initial_failure": "collision",
+    "latest_failure": null,
+    "effective_failure": "collision",
+    "scenario_profile": "dock",
+    "grasp_yaw_abs_deg": 21.648,
+    "dock_position_error_mm": 80.161,
+    "dock_yaw_abs_deg": 12.828,
+    "visible": false,
+    "reachable": false,
+    "trajectory": false,
+    "hypotheses": [
+      {
+        "hypothesis": "target_localization",
+        "evidence": "target_not_visible",
+        "supported": false,
+        "capability": "ROBUST_TARGET_POSITION",
+        "available": true
+      },
+      {
+        "hypothesis": "base_pose_error",
+        "evidence": "measured_dock_deviation",
+        "supported": true,
+        "capability": "CORRECT_BASE_ALIGNMENT",
+        "available": true
+      },
+      {
+        "hypothesis": "orientation_mismatch",
+        "evidence": "measured_grasp_yaw_mismatch",
+        "supported": true,
+        "capability": "ALIGN_GRASP_ORIENTATION",
+        "available": true
+      },
+      {
+        "hypothesis": "approach_clearance",
+        "evidence": "path_refusal_does_not_establish_obstruction",
+        "supported": false,
+        "capability": "INCREASE_APPROACH_CLEARANCE",
+        "available": true
+      }
+    ],
+    "interpretation": "tentative evidence, not causal diagnosis or motion clearance"
+  },
+  "routing_reason": "explicit_provider"
+}

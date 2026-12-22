@@ -1,0 +1,4 @@
+{"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "NATIVE_REPORT", "owner": "native", "status": "FAILED", "failure": "path_refused", "evidence": "IAM synchronous pick raised an eligible TransferError; native call has exited", "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}
+{"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "CARP_ACQUIRED", "owner": "carp", "safe": true, "native_released": true, "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}
+{"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "CARP_RETURNED", "owner": "none", "result": "SUCCESS", "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}
+{"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "RESUME_MISSION", "owner": "mission", "source": "carp", "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}

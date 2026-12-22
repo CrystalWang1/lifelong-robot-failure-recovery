@@ -1,0 +1,130 @@
+pybullet build time: Mar 13 2026 19:21:28
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: enc_top
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: robotiq_85_left_knuckle_link
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: robotiq_85_left_knuckle_link
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: robotiq_85_right_knuckle_link
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: robotiq_85_right_knuckle_link
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: enc_top
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: robotiq_85_left_knuckle_link
+b3Warning[examples/Importers/ImportURDFDemo/BulletUrdfImporter.cpp,467]:
+Bad inertia tensor properties, setting inertia to zero for link: robotiq_85_right_knuckle_link
+[CARP SCENE] {"policy": "valid", "draws": 1, "outside": [], "clearance_conflicts": [], "overlap_pairs": [], "offsets": {"1": [-0.003949758275666598, 0.0036593892088121194, -0.5377710045729843], "2": [0.008981654952491439, -0.02186379454072332, 0.5541688199016782], "3": [-0.023423002649842116, 0.01870233503935252, -0.3875966123619948], "4": [-0.018514117345658693, 0.05329810038149316, -0.02542416963324723]}}
+[Version] IsaacSim port, build 2026-11-21 (SPIE abstract experiments) (LLM planner: plan <sentence>)
+[Arm] solver=waypoint (240 Hz servo ticks available), collision filter ON
+[Perturbations] dock +-100 mm / +-20 deg, parts +-60 mm / +-32 deg
+[Scene] tables A/B/C, cells 1-4, robot at home. Type 'help' for commands.
+[Mode] fixed; simulator-pose attachment grasp (no friction/vision validation). Dock noise +/-100 mm, +/-20.0 deg.
+
+===== Trial 1/1 (seed 2303008) =====
+[CARP SCENE] {"policy": "valid", "draws": 1, "outside": [], "clearance_conflicts": [], "overlap_pairs": [], "offsets": {"1": [-0.003949758275666598, 0.0036593892088121194, -0.5377710045729843], "2": [0.008981654952491439, -0.02186379454072332, 0.5541688199016782], "3": [-0.023423002649842116, 0.01870233503935252, -0.3875966123619948], "4": [-0.018514117345658693, 0.05329810038149316, -0.02542416963324723]}}
+[Transfer] stow for travel
+   TCP world : (+0.581, -1.530, +0.844) -> (+0.250, -1.600, +0.950)   moves -X 331 mm, +Z 106 mm, -Y 70 mm
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves -X 331 mm, +Z 106 mm, -Y 70 mm   distance from base 0.391 m
+[Reset] cells at their start positions, robot at home.
+[Transfer] stow for travel
+   TCP world : (+0.250, -1.600, +0.950) -> (+0.250, -1.600, +0.950)   moves no translation
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves no translation   distance from base 0.391 m
+[CARP DOCK] {"station": "A", "requested": [0.06326946095475747, 0.05317705865215325, 0.1985882424835254], "candidate": [0.06326946095475747, 0.05317705865215325, 0.1985882424835254], "scale": 1.0, "rejected": true, "obstacles": ["A"]}
+[CARP DOCK] {"station": "A", "requested": [0.06326946095475747, 0.05317705865215325, 0.1985882424835254], "candidate": [0.0474520957160681, 0.039882793989114936, 0.14894118186264405], "scale": 0.75, "rejected": true, "obstacles": ["A"]}
+[CARP DOCK] {"station": "A", "requested": [0.06326946095475747, 0.05317705865215325, 0.1985882424835254], "candidate": [0.031634730477378734, 0.026588529326076624, 0.0992941212417627], "scale": 0.5, "rejected": false, "obstacles": []}
+[Dock A] error fwd +31.6 mm, lat +26.6 mm, yaw +5.69 deg
+[CARP TASK] {"free_candidates": 161, "evaluated": 161, "blockers": [], "first_free": [2.5, -0.4, 0.68425], "relocation_authorized": true, "relocation_candidates": [], "status": "candidate_clear"}
+[CARP TASK SEARCH] {"explored": false, "assessment": {"free_candidates": 161, "evaluated": 161, "blockers": [], "first_free": [2.5, -0.4, 0.68425], "relocation_authorized": true, "relocation_candidates": [], "status": "candidate_clear"}, "candidates": [{"cost": 3.0, "skills": ["PICK_TARGET", "TRANSPORT_TARGET", "PLACE_TARGET"], "strategy": "adjust"}], "selected": {"cost": 3.0, "skills": ["PICK_TARGET", "TRANSPORT_TARGET", "PLACE_TARGET"], "strategy": "adjust"}, "scoring": "heuristic", "risk_weight": 3.0}
+[CARP GEOMETRY] cell=3 neighbor_center_distances_mm={'1': 1419.55, '2': 469.35, '4': 198.13} existing_overlap=[]
+[Transfer] align gripper
+   TCP world : (+0.799, -0.700, +0.950) -> (+0.799, -0.700, +0.950)   moves no translation
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves no translation   distance from base 0.391 m
+[Transfer] raise tool
+   TCP world : (+0.799, -0.700, +0.950) -> (+0.799, -0.700, +0.950)   moves no translation
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves no translation   distance from base 0.391 m
+[Transfer] above Cell 3
+   TCP world : (+0.799, -0.700, +0.950) -> (+0.766, -0.371, +0.950)   moves +Y 328 mm, -X 33 mm
+   UR5 base  : target (+0.580, +0.000, +0.300)   moves +X 330 mm   distance from base 0.653 m
+[Transfer] lower to cell
+   TCP world : (+0.766, -0.372, +0.949) -> (+0.766, -0.371, +0.704)   moves -Z 245 mm, +Y 1 mm
+   UR5 base  : target (+0.580, +0.000, +0.054)   moves -Z 245 mm, +X 1 mm   distance from base 0.583 m
+[KinEx] collision_filter: lower to cell: finger+ vs cell 3 -> NOT recovered
+[CARP] initial eligible failure: collision lower to cell: the arm would hit finger+ vs cell 3; stopped before touching it (the servo solver validates the whole path before it moves at all).
+[V11B INTERFACE] {"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "NATIVE_REPORT", "owner": "native", "status": "FAILED", "failure": "path_refused", "evidence": "IAM synchronous pick raised an eligible TransferError; native call has exited", "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}
+[V11B INTERFACE] {"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "CARP_ACQUIRED", "owner": "carp", "safe": true, "native_released": true, "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}
+[V21] Request file: C:\robot_research\simulation-v2.2\experiment_extended_transfer1\fresh_2303008\request_5db2aa0597e540ae923434c86ead0f0b.json
+[CARP] [V21 ASSIST] {"kind": "NEEDS_ASSISTANCE", "request": {"request_id": "5db2aa0597e540ae923434c86ead0f0b", "reason": "assistance_reserve", "task_goal": "verified target grasp and lift; continue only after verification", "cell": 3, "state": {"visible": false, "reachable": false, "trajectory": false, "grasped": false, "viewpoint": false, "safe": true}, "observation": {"initial_failure": "collision", "dock_error_m": 0.041324400361566496, "dock_yaw_error_rad": 0.09937701895296525, "cell_yaw_rad": -0.3875966123619948, "grasp_yaw_error_rad": -0.4868907336037567, "object_displacement_norm": 0.14599161649267556, "nearest_aabb_gap_norm": 0.15073069986155707, "nearest_center_norm": 0.9650512770191862, "tcp_grasp_distance_norm": 0.5272684947789635, "state_visible": false, "state_reachable": false, "state_trajectory": false, "state_viewpoint": false}, "prior_execution": [], "executed_steps": 0, "remaining_hard_steps": 10, "remaining_hard_plans": 6, "provider": "library", "available_skills": [{"name": "REACQUIRE_OBJECT", "identity": "REACQUIRE_OBJECT@iam1", "group": "perception", "preconditions": {}, "permitted_alternative_preconditions": [{"viewpoint": true}], "legacy_effects": {"reachable": true, "visible": true}, "success_effects": {"reachable": true, "trajectory": false, "visible": true}, "symbolic_cost": 1.0, "verification": "Adapter accepts a finite measured target; IK must still be checked.", "effective_preconditions": {}}, {"name": "REPLAN_ARM", "identity": "REPLAN_ARM@iam1", "group": "arm", "preconditions": {"reachable": true, "visible": true}, "permitted_alternative_preconditions": [], "legacy_effects": {"trajectory": true}, "success_effects": {"trajectory": true}, "symbolic_cost": 1.0, "verification": "Existing IK acceptance check; does not certify full motion path.", "effective_preconditions": {"reachable": true, "visible": true}}, {"name": "RETRY_GRASP", "identity": "RETRY_GRASP@iam1", "group": "grasp", "preconditions": {"reachable": true, "trajectory": true, "visible": true}, "permitted_alternative_preconditions": [], "legacy_effects": {"grasped": true}, "success_effects": {"grasped": true}, "symbolic_cost": 1.0, "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.", "effective_preconditions": {"reachable": true, "trajectory": true, "visible": true}}, {"name": "RETRY_GRASP_HIGH", "identity": "RETRY_GRASP_HIGH@iam1", "group": "grasp", "preconditions": {"reachable": true, "trajectory": true, "visible": true}, "permitted_alternative_preconditions": [], "legacy_effects": {"grasped": true}, "success_effects": {"grasped": true}, "symbolic_cost": 1.6, "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.", "effective_preconditions": {"reachable": true, "trajectory": true, "visible": true}}, {"name": "RETRY_GRASP_HIGHER", "identity": "RETRY_GRASP_HIGHER@iam1", "group": "grasp", "preconditions": {"reachable": true, "trajectory": true, "visible": true}, "permitted_alternative_preconditions": [], "legacy_effects": {"grasped": true}, "success_effects": {"grasped": true}, "symbolic_cost": 2.2, "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.", "effective_preconditions": {"reachable": true, "trajectory": true, "visible": true}}, {"name": "REACQUIRE_BURST", "identity": "REACQUIRE_BURST@sequential9", "group": "perception", "preconditions": {}, "permitted_alternative_preconditions": [{"viewpoint": true}], "legacy_effects": {"reachable": true, "visible": true}, "success_effects": {"reachable": true, "trajectory": false, "visible": true}, "symbolic_cost": 2.0, "verification": "Sequential consensus of at least three consistent detections.", "effective_preconditions": {}}, {"name": "RETRY_GRASP_YAW_ALIGNED", "identity": "RETRY_GRASP_YAW_ALIGNED@iam1", "group": "grasp", "preconditions": {"reachable": true, "trajectory": true, "visible": true}, "permitted_alternative_preconditions": [], "legacy_effects": {"grasped": true}, "success_effects": {"grasped": true}, "symbolic_cost": 2.0, "verification": "Existing guarded pick and verified attachment/lift; yaw skill uses simulator pose.", "effective_preconditions": {"reachable": true, "trajectory": true, "visible": true}}, {"name": "REDOCK_BASE", "identity": "REDOCK_BASE@iam1", "group": "navigation", "preconditions": {"viewpoint": false}, "permitted_alternative_preconditions": [], "legacy_effects": {"reachable": false, "trajectory": false, "viewpoint": true, "visible": false}, "success_effects": {"reachable": false, "trajectory": false, "viewpoint": true, "visible": false}, "symbolic_cost": 3.0, "verification": "Existing guarded stow/dock and measured position/yaw tolerances.", "effective_preconditions": {"viewpoint": false}}], "assist_round": 1, "previous_request_id": null, "excluded_failed_actions": [], "candidates": [{"candidate": 1, "actions": ["REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP"], "rank_cost": 0.9267289744254807, "root_prior_p": 0.9042676687240601, "root_adjusted_p": 0.9042676687240601}, {"candidate": 2, "actions": ["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP"], "rank_cost": 0.9667024950290383, "root_prior_p": 0.8865288496017456, "root_adjusted_p": 0.8865288496017456}, {"candidate": 3, "actions": ["REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_HIGH"], "rank_cost": 0.9747289744254808, "root_prior_p": 0.9042676687240601, "root_adjusted_p": 0.9042676687240601}, {"candidate": 4, "actions": ["REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"], "rank_cost": 1.0067289744254808, "root_prior_p": 0.9042676687240601, "root_adjusted_p": 0.9042676687240601}, {"candidate": 5, "actions": ["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_HIGH"], "rank_cost": 1.0147024950290384, "root_prior_p": 0.8865288496017456, "root_adjusted_p": 0.8865288496017456}], "max_sequence_length": 5, "reply_format": {"request_id": "copy exactly", "proposals": "capability hypotheses, mechanisms and supports", "new_capability_ideas": "non-executable suggestions"}, "instruction": "Propose mechanisms and supporting capabilities, not robot-specific sequences.", "arbitration_mode": "intent-only", "reuse_policy": "functional", "library_matches": [{"skill_id": "COMPOSITE_f93701e206d544ab4221d37e", "actions": ["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"], "source_actions": ["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"], "source_seed": 2303001, "cross_seed": true, "match_type": "functional", "mechanism": "ALIGN_GRASP_ORIENTATION", "distance_rms": 0.6805357873823983, "normalized_deltas": {"dock_error_m": 0.7232139104685675, "dock_yaw_error_rad": 1.3750868626166284, "cell_yaw_rad": 0.9235988086168527, "grasp_yaw_error_rad": 0.2216477471679627, "object_displacement_norm": 0.32882407373962697, "nearest_aabb_gap_norm": 0.35806715762542557, "nearest_center_norm": 0.337524721276458, "tcp_grasp_distance_norm": 0.19674003612086452}, "exceeded_v16_limits": ["dock_yaw_error_rad"], "v16_geometry_eligible": false, "similarity_penalty": 0.020247583910200467, "state_changes": [], "adapted": false}], "library_lookup_audit": [{"skill_id": "COMPOSITE_f93701e206d544ab4221d37e", "status": "selected_for_ranking", "distance_rms": 0.6805357873823983, "normalized_deltas": {"dock_error_m": 0.7232139104685675, "dock_yaw_error_rad": 1.3750868626166284, "cell_yaw_rad": 0.9235988086168527, "grasp_yaw_error_rad": 0.2216477471679627, "object_displacement_norm": 0.32882407373962697, "nearest_aabb_gap_norm": 0.35806715762542557, "nearest_center_norm": 0.337524721276458, "tcp_grasp_distance_norm": 0.19674003612086452}, "exceeded_v16_limits": ["dock_yaw_error_rad"], "v16_geometry_eligible": false, "candidate_count": 1, "mechanism": "ALIGN_GRASP_ORIENTATION"}], "adapter_last_failure_kind": null, "scenario_profile": "dock", "diagnostic_evidence": {"rule": "evidence_v20", "initial_failure": "collision", "latest_failure": null, "effective_failure": "collision", "scenario_profile": "dock", "grasp_yaw_abs_deg": 27.897, "dock_position_error_mm": 41.324, "dock_yaw_abs_deg": 5.694, "visible": false, "reachable": false, "trajectory": false, "hypotheses": [{"hypothesis": "target_localization", "evidence": "target_not_visible", "supported": false, "capability": "ROBUST_TARGET_POSITION", "available": true}, {"hypothesis": "base_pose_error", "evidence": "below_threshold_or_unknown", "supported": false, "capability": "CORRECT_BASE_ALIGNMENT", "available": true}, {"hypothesis": "orientation_mismatch", "evidence": "measured_grasp_yaw_mismatch", "supported": true, "capability": "ALIGN_GRASP_ORIENTATION", "available": true}, {"hypothesis": "approach_clearance", "evidence": "path_refusal_does_not_establish_obstruction", "supported": false, "capability": "INCREASE_APPROACH_CLEARANCE", "available": true}], "interpretation": "tentative evidence, not causal diagnosis or motion clearance"}, "routing_reason": "explicit_provider"}}
+[CARP] [V21 ASSIST] {"kind": "ASSIST_RAW_ALTERNATIVES", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "alternatives": [["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"]]}
+[CARP] [V21 ASSIST] {"kind": "ASSIST_ARBITRATION", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "alternatives": [["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"]], "completion_reports": [], "ranked": [{"actions": ["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"], "llm_indices": [], "reference": false, "library_ids": ["COMPOSITE_f93701e206d544ab4221d37e"], "plan": {"actions": ["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"], "rank_cost": 1.0467024950290382, "steps": [{"p": 0.8865288496017456, "prior_p": 0.8865288496017456, "source": "synthetic_prior", "reason": "Out of support: cell_yaw_rad", "measured_root": true, "memory_weight": 0.0, "action": "REDOCK_BASE", "identity": "REDOCK_BASE@iam1", "predicted_after": {"visible": false, "reachable": false, "trajectory": false, "grasped": false, "viewpoint": true, "safe": true}}, {"p": 0.9699240326881409, "prior_p": 0.9699240326881409, "source": "synthetic_prior", "reason": "Hypothetical future state", "measured_root": false, "memory_weight": 0.0, "action": "REACQUIRE_OBJECT", "identity": "REACQUIRE_OBJECT@iam1", "predicted_after": {"visible": true, "reachable": true, "trajectory": false, "grasped": false, "viewpoint": true, "safe": true}}, {"p": 0.8828296065330505, "prior_p": 0.8828296065330505, "source": "synthetic_prior", "reason": "Hypothetical future state", "measured_root": false, "memory_weight": 0.0, "action": "REPLAN_ARM", "identity": "REPLAN_ARM@iam1", "predicted_after": {"visible": true, "reachable": true, "trajectory": true, "grasped": false, "viewpoint": true, "safe": true}}, {"p": 0.8096928596496582, "prior_p": 0.8096928596496582, "source": "synthetic_prior", "reason": "Hypothetical future state", "measured_root": false, "memory_weight": 0.0, "action": "RETRY_GRASP_YAW_ALIGNED", "identity": "RETRY_GRASP_YAW_ALIGNED@iam1", "predicted_after": {"visible": true, "reachable": true, "trajectory": true, "grasped": true, "viewpoint": true, "safe": true}}]}, "geometry": {"root_abs_grasp_yaw_deg": 27.896784119523744, "nominal_orientation": false, "redock_uncertainty_weight": 0.5, "penalty": 0.0, "rule": "yaw_advisory_v145"}, "arbitration_cost": 1.0669500789392388, "similarity_penalty": 0.020247583910200467, "diagnostic_indices": [], "diagnostic_advisory": {"rule": "evidence_v20", "omission_terms": {}, "penalty": 0}}]}
+[CARP] [V21 ASSIST] {"kind": "ASSIST_SELECTED", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "actions": ["REDOCK_BASE", "REACQUIRE_OBJECT", "REPLAN_ARM", "RETRY_GRASP_YAW_ALIGNED"], "outside_offered_candidates": true, "provider": "library", "execution_origin": "library", "rank_cost": 1.0467024950290382, "llm_indices": [], "diagnostic_indices": [], "reference": false, "library_ids": ["COMPOSITE_f93701e206d544ab4221d37e"], "arbitration_cost": 1.0669500789392388}
+[CARP] PLAN: REDOCK_BASE -> REACQUIRE_OBJECT -> REPLAN_ARM -> RETRY_GRASP_YAW_ALIGNED
+[Transfer] stow for travel
+   TCP world : (+0.766, -0.372, +0.793) -> (+0.799, -0.700, +0.950)   moves -Y 328 mm, +Z 157 mm, +X 33 mm
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves -X 330 mm, +Z 157 mm   distance from base 0.391 m
+[CARP DOCK] {"station": "A", "requested": [0.0, 0.0, 0.0], "candidate": [0.0, 0.0, 0.0], "scale": 1.0, "rejected": false, "obstacles": []}
+[CARP] [V21 ASSIST] {"kind": "ASSIST_ACTION_RESULT", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "step": 1, "action": "REDOCK_BASE", "verified": true, "safe_after": true, "retained_outcome": true}
+[CARP] EXECUTE REDOCK_BASE: verified=True
+[CARP] KEEP: REACQUIRE_OBJECT -> REPLAN_ARM -> RETRY_GRASP_YAW_ALIGNED
+[Vision] detector: oracle (perfect projection)
+[CARP] [V21 ASSIST] {"kind": "ASSIST_ACTION_RESULT", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "step": 2, "action": "REACQUIRE_OBJECT", "verified": true, "safe_after": true, "retained_outcome": true}
+[CARP] EXECUTE REACQUIRE_OBJECT: verified=True
+[CARP] KEEP: REPLAN_ARM -> RETRY_GRASP_YAW_ALIGNED
+[CARP] [V21 ASSIST] {"kind": "ASSIST_ACTION_RESULT", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "step": 3, "action": "REPLAN_ARM", "verified": true, "safe_after": true, "retained_outcome": true}
+[CARP] EXECUTE REPLAN_ARM: verified=True
+[CARP] KEEP: RETRY_GRASP_YAW_ALIGNED
+[CARP GEOMETRY] cell=3 neighbor_center_distances_mm={'1': 1419.55, '2': 469.35, '4': 198.13} existing_overlap=[]
+[Vision] Cell 3 measured at (+0.827, -0.381, +0.684); simulator truth differs by 0.0 mm
+[Transfer] align gripper
+   TCP world : (+0.850, -0.730, +0.950) -> (+0.850, -0.730, +0.950)   moves no translation
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves no translation   distance from base 0.391 m
+[Transfer] raise tool
+   TCP world : (+0.850, -0.730, +0.950) -> (+0.850, -0.730, +0.950)   moves no translation
+   UR5 base  : target (+0.250, -0.000, +0.300)   moves no translation   distance from base 0.390 m
+[Transfer] above Cell 3
+   TCP world : (+0.850, -0.730, +0.950) -> (+0.827, -0.381, +0.950)   moves +Y 349 mm, -X 24 mm
+   UR5 base  : target (+0.599, +0.023, +0.300)   moves +X 349 mm, +Y 24 mm   distance from base 0.670 m
+[Transfer] lower to cell
+   TCP world : (+0.826, -0.383, +0.949) -> (+0.827, -0.381, +0.704)   moves -Z 245 mm, +Y 1 mm
+   UR5 base  : target (+0.599, +0.023, +0.054)   moves -Z 245 mm, +X 1 mm   distance from base 0.602 m
+[CARP PAYLOAD] sampled vertical extraction: PASS []
+[Grasp] cell attached to the gripper (2.0 mm tool-to-cell offset at grasp)
+[Transfer] lift cell (assisted grasp)
+   TCP world : (+0.826, -0.382, +0.704) -> (+0.827, -0.381, +0.950)   moves +Z 246 mm, +Y 1 mm
+   UR5 base  : target (+0.599, +0.023, +0.300)   moves +Z 246 mm, +X 1 mm   distance from base 0.670 m
+[CARP] [V21 ASSIST] {"kind": "ASSIST_ACTION_RESULT", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "step": 4, "action": "RETRY_GRASP_YAW_ALIGNED", "verified": true, "safe_after": true, "retained_outcome": true}
+[CARP] EXECUTE RETRY_GRASP_YAW_ALIGNED: verified=True
+[CARP] SUCCESS
+[CARP] [V21 ASSIST] {"kind": "ASSIST_EPISODE_RESULT", "request_id": "5db2aa0597e540ae923434c86ead0f0b", "request_ids": ["5db2aa0597e540ae923434c86ead0f0b"], "assistance_rounds": 1, "result": "SUCCESS", "assisted_actions": 4, "assisted_verified": 4, "total_actions": 4, "reason": null, "external_help_needed": false}
+[V11B INTERFACE] {"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "CARP_RETURNED", "owner": "none", "result": "SUCCESS", "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}
+[V11B INTERFACE] {"episode": "8a9d75ccab0c4fb9a6e0c9fef98111cd", "cell": 3, "state": "RESUME_MISSION", "owner": "mission", "source": "carp", "interface": "1.1B", "task_id": "8a9d75ccab0c4fb9a6e0c9fef98111cd"}
+[CARP] EPISODE result=SUCCESS replans=0 verified_actions=4 injected=False
+[Transfer] stow for travel
+   TCP world : (+0.827, -0.380, +0.948) -> (+0.850, -0.730, +0.950)   moves -Y 350 mm, +X 23 mm, +Z 2 mm
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves -X 350 mm, -Y 23 mm, +Z 2 mm   distance from base 0.391 m
+[CARP DOCK] {"station": "B", "requested": [-0.0015618066130271835, 0.013357458057621521, 0.2822932279980093], "candidate": [-0.0015618066130271835, 0.013357458057621521, 0.2822932279980093], "scale": 1.0, "rejected": false, "obstacles": []}
+[Dock B] error fwd -1.6 mm, lat +13.4 mm, yaw +16.17 deg
+[CARP DEST] offset_mm=[0. 0. 0.] extra=0.0 safe=True 
+[Transfer] raise tool
+   TCP world : (+2.217, -0.741, +0.950) -> (+2.217, -0.741, +0.950)   moves no translation
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves no translation   distance from base 0.391 m
+[Transfer] carry to destination
+   TCP world : (+2.217, -0.741, +0.950) -> (+2.500, -0.402, +0.950)   moves +Y 339 mm, +X 283 mm
+   UR5 base  : target (+0.497, -0.367, +0.300)   moves -Y 367 mm, +X 247 mm   distance from base 0.687 m
+[Transfer] lower to destination
+   TCP world : (+2.500, -0.403, +0.949) -> (+2.500, -0.402, +0.705)   moves -Z 244 mm
+   UR5 base  : target (+0.497, -0.367, +0.055)   moves -Z 244 mm   distance from base 0.620 m
+[Grasp] cell released
+[Transfer] retreat
+   TCP world : (+2.499, -0.403, +0.705) -> (+2.500, -0.402, +0.950)   moves +Z 245 mm, +Y 1 mm
+   UR5 base  : target (+0.497, -0.367, +0.300)   moves +Z 245 mm, -Y 1 mm, +X 1 mm   distance from base 0.687 m
+[Placement] Cell 3: 1.81 mm; PASS (10 mm demo tolerance)
+[Transfer] stow for travel
+   TCP world : (+2.501, -0.400, +0.951) -> (+2.217, -0.741, +0.950)   moves -Y 341 mm, -X 284 mm
+   UR5 base  : target (+0.250, +0.000, +0.300)   moves +Y 368 mm, -X 249 mm   distance from base 0.391 m
+[Trial] success=True cycle=55.8s (nav 42.9s) collisions=0 kinematic exceptions=1 (0 recovered)
+
+[Summary] 1/1 trials succeeded (100%). Mode=fixed.
+[Summary] kinematic exceptions 1 (0 recovered) over 167 waypoints; collisions 0.
+[V09B MEMORY] {"before": 0, "after": 4, "persistent": true}
