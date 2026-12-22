@@ -1,0 +1,67 @@
+﻿{
+  "project": "ML-CARP",
+  "version": "3.0",
+  "platform": "Hiwonder MentorPi M1",
+  "machine_type": "MentorPi_Mecanum",
+  "computer": {
+    "model": "Raspberry Pi 5",
+    "ram_gb": 8,
+    "container": "MentorPi",
+    "ros_distribution": "humble",
+    "ros_domain_id": 0,
+    "rmw": "rmw_fastrtps_cpp"
+  },
+  "network": {
+    "robot_ip": "192.168.68.103",
+    "ssh_port": 22,
+    "rosbridge_port": 9090,
+    "factory_video_port": 8080,
+    "mlcarp_video_port": 8081
+  },
+  "sensors": {
+    "lidar": {
+      "driver": "sclidar",
+      "driver_version": 4,
+      "serial_port": "/dev/ttyUSB0",
+      "baudrate": 230400,
+      "topic": "/scan_raw",
+      "frame": "lidar_frame",
+      "expected_hz": 10,
+      "measurement_positions": 400,
+      "range_min_m": 0.1,
+      "range_max_m": 10.0
+    },
+    "camera": {
+      "driver": "usb_cam",
+      "device": "/dev/video0",
+      "topic": "/ascamera/camera_publisher/rgb0/image",
+      "width": 640,
+      "height": 480,
+      "configured_fps": 30,
+      "observed_fps_min": 14,
+      "observed_fps_max": 20
+    },
+    "odometry": {
+      "topic": "/odom",
+      "expected_hz": 30
+    },
+    "imu_raw": {
+      "topic": "/ros_robot_controller/imu_raw",
+      "expected_hz": 49
+    },
+    "imu_filtered": {
+      "topic": "/imu",
+      "expected_hz": 49
+    },
+    "battery": {
+      "topic": "/ros_robot_controller/battery"
+    }
+  },
+  "safety": {
+    "observation_only": true,
+    "motion_enabled": false,
+    "autonomous_navigation_enabled": false,
+    "physical_calibration_verified": false,
+    "emergency_stop_verified": false
+  }
+}
