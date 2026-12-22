@@ -1,0 +1,38 @@
+{
+  "trial_id": "01_camera_missing",
+  "scenario": "camera_missing",
+  "target_rule": "F01:camera",
+  "expected_open": true,
+  "result": "pass",
+  "inconclusive_reasons": [],
+  "first_fault_sec": 10.125,
+  "first_recovery_sec": 18.18700000003446,
+  "effective_fault_sec": 8.062000000034459,
+  "detected_sec": 13.203,
+  "resolved_sec": 20.281,
+  "detection_latency_sec": 3.0779999999999994,
+  "resolution_latency_sec": 2.09399999996554,
+  "injected_target_opens": 1,
+  "injected_target_resolutions": 1,
+  "control_target_opens": 0,
+  "control_other_opened_rules": [],
+  "injected_other_opened_rules": [],
+  "additional_non_target_rules": [],
+  "real_request_failures": 0,
+  "duplicate_uptime_samples": 0,
+  "sample_gaps": 0,
+  "adapter_restarts": 0,
+  "phase_samples": {
+    "baseline": 49,
+    "fault": 39,
+    "recovery": 38
+  },
+  "target_evaluations": {
+    "control:baseline": 24,
+    "injected:baseline": 24,
+    "control:fault": 39,
+    "injected:fault": 39,
+    "control:recovery": 38,
+    "injected:recovery": 38
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "trial_id": "02_connection_mask",
+  "scenario": "connection_mask",
+  "target_rule": "F12:connection",
+  "expected_open": true,
+  "result": "pass",
+  "inconclusive_reasons": [],
+  "first_fault_sec": 10.09299999999348,
+  "first_recovery_sec": 18.17099999997299,
+  "effective_fault_sec": 8.077999999979511,
+  "detected_sec": 10.515,
+  "resolved_sec": 20.171,
+  "detection_latency_sec": 0.4220000000065198,
+  "resolution_latency_sec": 2.0000000000270077,
+  "injected_target_opens": 1,
+  "injected_target_resolutions": 1,
+  "control_target_opens": 0,
+  "control_other_opened_rules": [],
+  "injected_other_opened_rules": [],
+  "additional_non_target_rules": [],
+  "real_request_failures": 0,
+  "duplicate_uptime_samples": 0,
+  "sample_gaps": 0,
+  "adapter_restarts": 0,
+  "phase_samples": {
+    "baseline": 50,
+    "fault": 40,
+    "recovery": 39
+  },
+  "target_evaluations": {
+    "control:baseline": 50,
+    "injected:baseline": 50,
+    "control:fault": 40,
+    "injected:fault": 40,
+    "control:recovery": 39,
+    "injected:recovery": 39
+  }
+}

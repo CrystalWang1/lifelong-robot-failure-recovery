@@ -1,0 +1,225 @@
+{
+  "experiment": "step49a_camera_comparison_pilot",
+  "cohort_id": "c36f3e6f632a4c6c895fc1f3f3be6fca",
+  "plan_sha256": "92b8ac00e1057eb02be9e066cd8fc382644a82055d312d01a0056515647179eb",
+  "complete_and_verified": true,
+  "planned_trials": 6,
+  "arms": {
+    "fixed": {
+      "planned": 3,
+      "attempted": 3,
+      "verified": 3,
+      "not_verified_or_incomplete": 0,
+      "metrics_verified_trials_only": {
+        "detection_latency_sec": {
+          "mean": 5.2886216306656015,
+          "min": 4.361138303998932,
+          "max": 6.555409395998121
+        },
+        "recovery_verification_latency_sec": {
+          "mean": 4.128669333333333,
+          "min": 4.087336,
+          "max": 4.169504
+        },
+        "end_to_end_sec": {
+          "mean": 11.570796,
+          "min": 10.623406,
+          "max": 12.827543
+        },
+        "selection_to_memory_retrieval_sec": null
+      }
+    },
+    "memory": {
+      "planned": 3,
+      "attempted": 3,
+      "verified": 3,
+      "not_verified_or_incomplete": 0,
+      "metrics_verified_trials_only": {
+        "detection_latency_sec": {
+          "mean": 5.0871394769989156,
+          "min": 4.754373552999789,
+          "max": 5.558797684997882
+        },
+        "recovery_verification_latency_sec": {
+          "mean": 5.2981956666666665,
+          "min": 4.426563,
+          "max": 6.105289
+        },
+        "end_to_end_sec": {
+          "mean": 12.576732,
+          "min": 11.482814000000001,
+          "max": 13.887878
+        },
+        "selection_to_memory_retrieval_sec": {
+          "mean": 0.0015078250009773104,
+          "min": 0.0009911460023239727,
+          "max": 0.002446659999732148
+        }
+      }
+    }
+  },
+  "paired_differences": [
+    {
+      "pair": 1,
+      "memory_minus_fixed_end_to_end_sec": 1.7360980000000001,
+      "memory_minus_fixed_verification_sec": 1.2753990000000002
+    },
+    {
+      "pair": 2,
+      "memory_minus_fixed_end_to_end_sec": 0.22137500000000188,
+      "memory_minus_fixed_verification_sec": 0.2570589999999999
+    },
+    {
+      "pair": 3,
+      "memory_minus_fixed_end_to_end_sec": 1.0603350000000002,
+      "memory_minus_fixed_verification_sec": 1.976121
+    }
+  ],
+  "trials": [
+    {
+      "slot": 1,
+      "pair": 1,
+      "arm": "fixed",
+      "status": "verified",
+      "run": "step46_trial_20261222T221819Z_52a18c24",
+      "experience_id": "7b324c973e6b47e3a226c904b4fe2d18",
+      "session_id": "0f14c585c1834758a3a16e65314299a6",
+      "live_event_ids": {
+        "F02:camera": "b2f7fe3180a942f698118bfb404db7af",
+        "F02:camera_jpeg": "a78a2542cd5c449591a376b1f41f3039"
+      },
+      "evidence_hashes": {
+        "verified_experience.json": "e70ad1f6ee8619294457f04eb576c5ab7ad5df9a560755b685aaca59cbd7a5be",
+        "summary.json": "3aa7920bc2be26f8bbc69bd20f1d999b1d75b765507567631400a90c0696e2b7",
+        "events.jsonl": "74cdbe645c87823e45d115bdd1d42727db05dc72be6e36970694b9dbe6d24e2c"
+      },
+      "detection_latency_sec": 4.361138303998932,
+      "recovery_verification_latency_sec": 4.087336,
+      "end_to_end_sec": 10.623406,
+      "selection_to_memory_retrieval_sec": null,
+      "memory_match_experience_id": null,
+      "fallback_attempted": false
+    },
+    {
+      "slot": 2,
+      "pair": 1,
+      "arm": "memory",
+      "status": "verified",
+      "run": "step46_trial_20261222T221845Z_d7584749",
+      "experience_id": "a13cd366c58c49198fadd87cca2b11f2",
+      "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+      "live_event_ids": {
+        "F02:camera": "eed9b189c57a46db9ccd8c0355d63972",
+        "F02:camera_jpeg": "52d1a5df1b2c41b4b41d44e141cefdec"
+      },
+      "evidence_hashes": {
+        "verified_experience.json": "b7b7b0600d20da2a6c37b08163942793b92b86f69d2056806ee8bad13b3c0e85",
+        "summary.json": "d815f9481ed217ee72a4cbd6c58ef8e7870ca425b415e76af7d9c323f763df45",
+        "events.jsonl": "d31289f49cfe3b3acf92735cafebdb9447e5f238dd2bcc166fdb12d8555061fd"
+      },
+      "detection_latency_sec": 4.754373552999789,
+      "recovery_verification_latency_sec": 5.362735,
+      "end_to_end_sec": 12.359504,
+      "selection_to_memory_retrieval_sec": 0.0010856690008758108,
+      "memory_match_experience_id": "1a97de4091b24495b35388829fc9d553",
+      "fallback_attempted": false
+    },
+    {
+      "slot": 3,
+      "pair": 2,
+      "arm": "memory",
+      "status": "verified",
+      "run": "step46_trial_20261222T221913Z_bf267fa8",
+      "experience_id": "d6f7c19d36da48a594387f6afe7efc2b",
+      "session_id": "59c77a7e323748b6ae179e433386e7d3",
+      "live_event_ids": {
+        "F02:camera": "65cdd70910214df48da530249c195aec",
+        "F02:camera_jpeg": "feeed18159994c16a88fe0764b1a672f"
+      },
+      "evidence_hashes": {
+        "verified_experience.json": "b3158ee2bd35489a8fa9bd2c149700fb6293e5ca8152e802678059c318960738",
+        "summary.json": "da110fe30e53ed67f284a453e1e370edae36a4052c24eb8817ffcdb6d3a94527",
+        "events.jsonl": "21ff422bbf26e89310c4699facddf3a1822d701da4a8b8376cdf7224435a2f11"
+      },
+      "detection_latency_sec": 4.948247192999076,
+      "recovery_verification_latency_sec": 4.426563,
+      "end_to_end_sec": 11.482814000000001,
+      "selection_to_memory_retrieval_sec": 0.0009911460023239727,
+      "memory_match_experience_id": "1a97de4091b24495b35388829fc9d553",
+      "fallback_attempted": false
+    },
+    {
+      "slot": 4,
+      "pair": 2,
+      "arm": "fixed",
+      "status": "verified",
+      "run": "step46_trial_20261222T221940Z_43a4a987",
+      "experience_id": "c8ffa677ada843b89c15f6e482d05118",
+      "session_id": "77ce88efe3af40918c5259c3ea047f84",
+      "live_event_ids": {
+        "F02:camera": "ccfff70c6ca648669f99ce353b1ebf88",
+        "F02:camera_jpeg": "6bc9fecb257242f2b80a1f661bebac15"
+      },
+      "evidence_hashes": {
+        "verified_experience.json": "3f74fac01e1aed6c1bbc4cfb52c2e09eb7e96d735d9bf0a0402e03436d717d4e",
+        "summary.json": "0231c72faba1ce24f8f7695ba32f40050b8d6efd6284d3febc50684b5f97dbf2",
+        "events.jsonl": "83c4026912515c4a8f4605c32626814d9cf32e2f310dd5cd366ab6927660634d"
+      },
+      "detection_latency_sec": 4.949317191999751,
+      "recovery_verification_latency_sec": 4.169504,
+      "end_to_end_sec": 11.261439,
+      "selection_to_memory_retrieval_sec": null,
+      "memory_match_experience_id": null,
+      "fallback_attempted": false
+    },
+    {
+      "slot": 5,
+      "pair": 3,
+      "arm": "fixed",
+      "status": "verified",
+      "run": "step46_trial_20261222T222007Z_c658b744",
+      "experience_id": "4c866a0cd11e414b8aececfa6fb222e8",
+      "session_id": "0b8c928e40ef4716aa359e4d035e11d7",
+      "live_event_ids": {
+        "F02:camera": "54e0896227f64406a5f52366a9c3e0d8",
+        "F02:camera_jpeg": "1714051adb364e20a464ea49110413de"
+      },
+      "evidence_hashes": {
+        "verified_experience.json": "68333e188b6d38034c758a05a05f3f90a98d50c41884613b6ecdb08fdb00326e",
+        "summary.json": "635c38a39c3680164e04f17ca5eb140cab24425348a29dd7ff9bd00137756f51",
+        "events.jsonl": "24e1ac55e8d0f42b56a53b8854e4744a9b4e6dc54a9df19c44183c73fd720361"
+      },
+      "detection_latency_sec": 6.555409395998121,
+      "recovery_verification_latency_sec": 4.129168,
+      "end_to_end_sec": 12.827543,
+      "selection_to_memory_retrieval_sec": null,
+      "memory_match_experience_id": null,
+      "fallback_attempted": false
+    },
+    {
+      "slot": 6,
+      "pair": 3,
+      "arm": "memory",
+      "status": "verified",
+      "run": "step46_trial_20261222T222035Z_57ad4030",
+      "experience_id": "a5c754e213384ba481ad454a57a5ae92",
+      "session_id": "1cbef861d66847309db6277d0a52ffca",
+      "live_event_ids": {
+        "F02:camera": "d5ba8fc235de4ad2834d576cc4a9626d",
+        "F02:camera_jpeg": "6706cb4ff63c42f4b170540056d2cb3a"
+      },
+      "evidence_hashes": {
+        "verified_experience.json": "2836dd117cc369d6c3937e694e18bff6401927b4f85f9de9fda5fc281aa2d386",
+        "summary.json": "74ebc15e7f39db396f6ed68f7045da12096609974156427dfd5760b1cb3f2f68",
+        "events.jsonl": "4b534866c1409d96c30f3a2f28d9a6692ffb61f3b97aed8a40eb0ff18e4d21ee"
+      },
+      "detection_latency_sec": 5.558797684997882,
+      "recovery_verification_latency_sec": 6.105289,
+      "end_to_end_sec": 13.887878,
+      "selection_to_memory_retrieval_sec": 0.002446659999732148,
+      "memory_match_experience_id": "1a97de4091b24495b35388829fc9d553",
+      "fallback_attempted": false
+    }
+  ],
+  "interpretation": "Descriptive paired pilot; same recovery action in both arms; no learning or superiority claim."
+}

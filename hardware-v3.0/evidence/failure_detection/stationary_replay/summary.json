@@ -1,0 +1,321 @@
+{
+  "session_id": "2bf7d7cda5624c8b8aeb65119d0931f7",
+  "mode": "replay",
+  "stationary_declared": true,
+  "stationary_eligible": true,
+  "active_events": [
+    {
+      "rule": "F08:heading_divergence",
+      "event_id": "9b2a6de0c3f0434a8f0d8587a1818419",
+      "opened_sec": 85.480114,
+      "condition_since_sec": 82.353907
+    },
+    {
+      "rule": "F06:heading_drift",
+      "event_id": "98a80a0a7db440f19bc1becc30c54036",
+      "opened_sec": 63.569444,
+      "condition_since_sec": 60.470819
+    },
+    {
+      "rule": "F09:imu_not_steady",
+      "event_id": "f877b72c9634425eaf1d798cc81d01a4",
+      "opened_sec": 10.434658,
+      "condition_since_sec": 0.0
+    },
+    {
+      "rule": "F11:acceleration_bias",
+      "event_id": "40adf80dfa864affa39a25df1cd1ce33",
+      "opened_sec": 5.219976,
+      "condition_since_sec": 0.0
+    }
+  ],
+  "rule_coverage": {
+    "F01:lidar": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:lidar": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:lidar": {
+      "evaluated": 115,
+      "unknown": 5,
+      "trigger_samples": 0
+    },
+    "F01:camera": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:camera": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:camera": {
+      "evaluated": 115,
+      "unknown": 5,
+      "trigger_samples": 0
+    },
+    "F01:odometry": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:odometry": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:odometry": {
+      "evaluated": 115,
+      "unknown": 5,
+      "trigger_samples": 0
+    },
+    "F01:odometry_raw": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:odometry_raw": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:odometry_raw": {
+      "evaluated": 115,
+      "unknown": 5,
+      "trigger_samples": 0
+    },
+    "F01:imu_raw": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:imu_raw": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:imu_raw": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F01:imu_corrected": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:imu_corrected": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:imu_corrected": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F01:imu_filtered": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:imu_filtered": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:imu_filtered": {
+      "evaluated": 115,
+      "unknown": 5,
+      "trigger_samples": 0
+    },
+    "F01:imu_steady_state": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:imu_steady_state": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:imu_steady_state": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F01:battery": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:battery": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F03:battery": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F01:camera_jpeg": {
+      "evaluated": 0,
+      "unknown": 120,
+      "trigger_samples": 0
+    },
+    "F02:camera_jpeg": {
+      "evaluated": 115,
+      "unknown": 5,
+      "trigger_samples": 0
+    },
+    "F03:camera_jpeg": {
+      "evaluated": 115,
+      "unknown": 5,
+      "trigger_samples": 0
+    },
+    "F04:jpeg_errors": {
+      "evaluated": 119,
+      "unknown": 1,
+      "trigger_samples": 0
+    },
+    "F05:lidar_validity": {
+      "evaluated": 120,
+      "unknown": 0,
+      "trigger_samples": 0
+    },
+    "F07:heading_jump": {
+      "evaluated": 119,
+      "unknown": 1,
+      "trigger_samples": 0
+    },
+    "F08:heading_divergence": {
+      "evaluated": 120,
+      "unknown": 0,
+      "trigger_samples": 41
+    },
+    "F06:heading_drift": {
+      "evaluated": 62,
+      "unknown": 58,
+      "trigger_samples": 62
+    },
+    "F09:imu_not_steady": {
+      "evaluated": 120,
+      "unknown": 0,
+      "trigger_samples": 120
+    },
+    "F10:cpu_percent": {
+      "evaluated": 120,
+      "unknown": 0,
+      "trigger_samples": 0
+    },
+    "F10:memory_percent": {
+      "evaluated": 120,
+      "unknown": 0,
+      "trigger_samples": 0
+    },
+    "F11:acceleration_bias": {
+      "evaluated": 120,
+      "unknown": 0,
+      "trigger_samples": 120
+    }
+  },
+  "automatic_recovery": false,
+  "input_csv": "evidence\\hardware_setup\\dashboard_load_performance.csv",
+  "samples": 120,
+  "duration_sec": 124.014177,
+  "event_counts": {
+    "opened:F11:acceleration_bias": 1,
+    "opened:F09:imu_not_steady": 1,
+    "opened:F06:heading_drift": 1,
+    "opened:F08:heading_divergence": 1
+  },
+  "config": {
+    "poll_hz": 5,
+    "startup_grace_sec": 5,
+    "max_sample_gap_sec": 3,
+    "clear_sec": 2,
+    "connection_failures": 3,
+    "missing_sec": 3,
+    "stale_sec": 2,
+    "rate_sec": 5,
+    "rate_recovery_ratio": 1.05,
+    "sensors": {
+      "lidar": {
+        "min_hz": 8,
+        "max_age": 0.5
+      },
+      "camera": {
+        "min_hz": 8,
+        "max_age": 1
+      },
+      "odometry": {
+        "min_hz": 25,
+        "max_age": 0.5
+      },
+      "odometry_raw": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_raw": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_corrected": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_filtered": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_steady_state": {
+        "min_hz": 40,
+        "max_age": 1
+      },
+      "battery": {
+        "min_hz": 0.5,
+        "max_age": 10
+      },
+      "camera_jpeg": {
+        "min_hz": 5,
+        "max_age": 1
+      }
+    },
+    "lidar_valid_min_pct": 80,
+    "lidar_valid_recover_pct": 85,
+    "lidar_valid_sec": 3,
+    "heading_window_sec": 60,
+    "heading_drift_deg_per_min": 1,
+    "heading_drift_recover_deg_per_min": 0.7,
+    "heading_drift_persistence_sec": 3,
+    "heading_jump_deg": 15,
+    "heading_divergence_deg": 5,
+    "heading_divergence_recover_deg": 3,
+    "heading_divergence_sec": 3,
+    "imu_not_steady_sec": 10,
+    "gravity_m_s2": 9.80665,
+    "acceleration_error_m_s2": 0.2,
+    "acceleration_recover_m_s2": 0.15,
+    "acceleration_persistence_sec": 5,
+    "cpu_limit_pct": 85,
+    "memory_limit_pct": 80,
+    "resource_recovery_margin_pct": 5,
+    "resource_persistence_sec": 10,
+    "stationary_linear_max_m_s": 0.01,
+    "stationary_angular_max_rad_s": 0.02
+  },
+  "limitations": [
+    "CSV does not establish individual stream status or freshness except JPEG age.",
+    "Missing columns remain unknown; aggregate Receiving does not imply per-stream freshness.",
+    "No connection failures can be inferred from a successful-sample CSV.",
+    "Stationarity in replay is operator-declared; raw velocities are not recorded.",
+    "Events are based on recorded sample cadence, not the original ROS message cadence."
+  ]
+}

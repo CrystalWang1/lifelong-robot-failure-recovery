@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "experiment": "step49a_camera_comparison_pilot",
+  "cohort_id": "c36f3e6f632a4c6c895fc1f3f3be6fca",
+  "created_utc": "2026-12-22T22:18:03.364618+00:00",
+  "manifest_sha256": "dde618616522891e3cd73c8d78d83c3fa4802bf4029ac0fa899bdbeb106eca6e",
+  "source_experience_id": "1a97de4091b24495b35388829fc9d553",
+  "source_session": "dfb376f7746d415886820397c0459980",
+  "planned_trials": 6,
+  "assignments": [
+    {
+      "slot": 1,
+      "pair": 1,
+      "arm": "fixed"
+    },
+    {
+      "slot": 2,
+      "pair": 1,
+      "arm": "memory"
+    },
+    {
+      "slot": 3,
+      "pair": 2,
+      "arm": "memory"
+    },
+    {
+      "slot": 4,
+      "pair": 2,
+      "arm": "fixed"
+    },
+    {
+      "slot": 5,
+      "pair": 3,
+      "arm": "fixed"
+    },
+    {
+      "slot": 6,
+      "pair": 3,
+      "arm": "memory"
+    }
+  ],
+  "motion_commands": false,
+  "autonomous_execution": false,
+  "memory_updates": false,
+  "provenance": {
+    "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+    "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a",
+    "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+    "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+    "coordinator_sha256": "081c6d01b0cc11d833953d04799312e322135e4d1d718276d586cc701cc90217",
+    "retrieval_sha256": "b79aa992c13b196c4653ba72dcbf93606e4c13e71070db2088ecc02c62a01278",
+    "wrapper_sha256": "ae59fb6669a5ca7341e44891f26b1cf9673dc8b2a2d80a77f30b32796fd16788",
+    "repository_sha256": "45d6d7031be2cb72dd20a7278ce356eb153ce02699cf36230bfeb1b3b77cd659"
+  }
+}

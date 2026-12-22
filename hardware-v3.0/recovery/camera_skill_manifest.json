@@ -1,0 +1,15 @@
+{
+  "skill_id": "REACQUIRE_CAMERA",
+  "version": "0.1.0",
+  "description": "Resume RGB camera capture and independently verify RGB and JPEG observation recovery.",
+  "candidate_failure_rules": ["F02:camera", "F02:camera_jpeg"],
+  "preconditions": ["operator-confirmed stationary and secured robot", "observation-only schema 2", "both camera streams stale with counters not advancing for at least 2 seconds"],
+  "action": {"ros_service": "/set_capture", "type": "std_srvs/srv/SetBool", "request": {"data": true}},
+  "postconditions": ["both streams receiving and age at most 1 second", "both frame counters advance and healthy condition persists at least 2 seconds", "no additional JPEG encoding errors during verification", "fresh JPEG HTTP response with valid start/end markers"],
+  "manual_pilot_status": "one supervised camera interruption and restoration verified via detector open/resolved events",
+  "software_status": "standalone implementation; hardware validation pending",
+  "eligible_for_autonomous_execution": false,
+  "eligible_for_learning_memory": false,
+  "motion_allowed": false,
+  "note": "Response success flag alone is not sufficient. The trial-only pause command is not part of the recovery skill."
+}

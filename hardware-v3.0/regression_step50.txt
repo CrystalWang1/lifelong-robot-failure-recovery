@@ -1,0 +1,22 @@
+test_angular_limit (test_motion_supervisor.SafetyTests.test_angular_limit) ... ok
+test_authorization (test_motion_supervisor.SafetyTests.test_authorization) ... ok
+test_clock (test_motion_supervisor.SafetyTests.test_clock) ... ok
+test_expiry (test_motion_supervisor.SafetyTests.test_expiry) ... ok
+test_health_stale (test_motion_supervisor.SafetyTests.test_health_stale) ... ok
+test_heartbeat (test_motion_supervisor.SafetyTests.test_heartbeat) ... ok
+test_invalid (test_motion_supervisor.SafetyTests.test_invalid) ... ok
+test_linear_limit (test_motion_supervisor.SafetyTests.test_linear_limit) ... ok
+test_no_physical (test_motion_supervisor.SafetyTests.test_no_physical) ... ok
+test_reset_unsafe (test_motion_supervisor.SafetyTests.test_reset_unsafe) ... ok
+test_restart (test_motion_supervisor.SafetyTests.test_restart) ... ok
+test_startup (test_motion_supervisor.SafetyTests.test_startup) ... ok
+test_stop_reset (test_motion_supervisor.SafetyTests.test_stop_reset) ... ok
+test_unknown (test_motion_supervisor.SafetyTests.test_unknown) ... ok
+test_unknown_health (test_motion_supervisor.SafetyTests.test_unknown_health) ... ok
+test_unsafe_health (test_motion_supervisor.SafetyTests.test_unsafe_health) ... ok
+test_valid (test_motion_supervisor.SafetyTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.003s
+
+OK

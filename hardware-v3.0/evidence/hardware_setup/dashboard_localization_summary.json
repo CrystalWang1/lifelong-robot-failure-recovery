@@ -1,0 +1,15 @@
+{
+    "Experiment":  "Dashboard load without RF2O",
+    "Samples":  120,
+    "DurationSec":  124.0141778,
+    "InitialYaw":  44.498528901025836,
+    "FinalYaw":  52.09438506829569,
+    "NetYawChangeDeg":  7.5958561672698544,
+    "HeadingDriftDegPerMin":  3.67499408633092,
+    "MaximumHeadingJumpDeg":  0.10516012420194,
+    "CumulativeHeadingChangeDeg":  7.5958561672698544,
+    "PositionDriftM":  0,
+    "MeanGyroZ":  0.00067858764927800378,
+    "RF2OEnabled":  false,
+    "StationaryExperiment":  true
+}

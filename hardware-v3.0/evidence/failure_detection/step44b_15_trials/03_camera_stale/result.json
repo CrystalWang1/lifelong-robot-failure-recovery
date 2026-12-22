@@ -1,0 +1,38 @@
+{
+  "trial_id": "03_camera_stale",
+  "scenario": "camera_stale",
+  "target_rule": "F02:camera",
+  "expected_open": true,
+  "result": "pass",
+  "inconclusive_reasons": [],
+  "first_fault_sec": 10.03100000001723,
+  "first_recovery_sec": 18.14000000001397,
+  "effective_fault_sec": 8.10899999999674,
+  "detected_sec": 12.047,
+  "resolved_sec": 20.203,
+  "detection_latency_sec": 2.015999999982771,
+  "resolution_latency_sec": 2.0629999999860296,
+  "injected_target_opens": 1,
+  "injected_target_resolutions": 1,
+  "control_target_opens": 0,
+  "control_other_opened_rules": [],
+  "injected_other_opened_rules": [],
+  "additional_non_target_rules": [],
+  "real_request_failures": 0,
+  "duplicate_uptime_samples": 0,
+  "sample_gaps": 0,
+  "adapter_restarts": 0,
+  "phase_samples": {
+    "baseline": 50,
+    "fault": 40,
+    "recovery": 39
+  },
+  "target_evaluations": {
+    "control:baseline": 25,
+    "injected:baseline": 25,
+    "control:fault": 40,
+    "injected:fault": 40,
+    "control:recovery": 39,
+    "injected:recovery": 39
+  }
+}

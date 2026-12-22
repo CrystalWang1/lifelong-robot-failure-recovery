@@ -1,0 +1,38 @@
+{
+  "trial_id": "02_lidar_quality",
+  "scenario": "lidar_quality",
+  "target_rule": "F05:lidar_validity",
+  "expected_open": true,
+  "result": "pass",
+  "inconclusive_reasons": [],
+  "first_fault_sec": 10.094000000040978,
+  "first_recovery_sec": 18.04700000002049,
+  "effective_fault_sec": 7.952999999979511,
+  "detected_sec": 13.188,
+  "resolved_sec": 20.094,
+  "detection_latency_sec": 3.0939999999590224,
+  "resolution_latency_sec": 2.046999999979512,
+  "injected_target_opens": 1,
+  "injected_target_resolutions": 1,
+  "control_target_opens": 0,
+  "control_other_opened_rules": [],
+  "injected_other_opened_rules": [],
+  "additional_non_target_rules": [],
+  "real_request_failures": 0,
+  "duplicate_uptime_samples": 0,
+  "sample_gaps": 0,
+  "adapter_restarts": 0,
+  "phase_samples": {
+    "baseline": 50,
+    "fault": 39,
+    "recovery": 40
+  },
+  "target_evaluations": {
+    "control:baseline": 50,
+    "injected:baseline": 50,
+    "control:fault": 39,
+    "injected:fault": 39,
+    "control:recovery": 40,
+    "injected:recovery": 40
+  }
+}

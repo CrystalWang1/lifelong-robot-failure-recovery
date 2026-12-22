@@ -1,0 +1,15 @@
+{
+  "registry_version": 1,
+  "skills": [
+    {
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "required_active_rules": ["F02:camera", "F02:camera_jpeg"],
+      "execution_scope": "operator_authorized_controlled_trial_only",
+      "reported_prior_supervised_verified_trials": 4,
+      "motion_allowed": false,
+      "autonomous_execution": false,
+      "experience_requires_independent_detector_resolution": true
+    }
+  ]
+}

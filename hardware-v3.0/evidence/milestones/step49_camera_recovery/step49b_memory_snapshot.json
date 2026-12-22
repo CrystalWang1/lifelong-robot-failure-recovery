@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "kind": "step48_active_memory_snapshot",
+  "exported_utc": "2026-12-22T22:32:52.509067+00:00",
+  "capacity": 100,
+  "scope": "operator_authorized_controlled_trial_only",
+  "autonomous_execution": false,
+  "online_model_updates": false,
+  "audit": {
+    "verified": true,
+    "historical_imports_audited": 7,
+    "active_records": 7,
+    "errors": [],
+    "scope": "local consistency and byte integrity, not authenticated hardware provenance"
+  },
+  "entries": [
+    {
+      "sequence": 1,
+      "experience_id": "1a97de4091b24495b35388829fc9d553",
+      "source_run": "step46_trial_20261222T214841Z_a3db2424",
+      "source_session": "dfb376f7746d415886820397c0459980",
+      "evidence_hashes": {
+        "events.jsonl": "65e46eee23f8ac896bb7ef71c7ebad459e3ef35af1a45ebcddd87618c910893a",
+        "summary.json": "4d77918b87a561fdec3fc18a19a05e18871cdf36372976b2a9a06fc877e999a2",
+        "verified_experience.json": "5e2ddae11627ad39e6d2814f31e3751dff25d7a99133024e40e3053d0029ae03"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 3.243814
+    },
+    {
+      "sequence": 2,
+      "experience_id": "7b324c973e6b47e3a226c904b4fe2d18",
+      "source_run": "step46_trial_20261222T221819Z_52a18c24",
+      "source_session": "0f14c585c1834758a3a16e65314299a6",
+      "evidence_hashes": {
+        "events.jsonl": "74cdbe645c87823e45d115bdd1d42727db05dc72be6e36970694b9dbe6d24e2c",
+        "summary.json": "3aa7920bc2be26f8bbc69bd20f1d999b1d75b765507567631400a90c0696e2b7",
+        "verified_experience.json": "e70ad1f6ee8619294457f04eb576c5ab7ad5df9a560755b685aaca59cbd7a5be"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 4.087336
+    },
+    {
+      "sequence": 3,
+      "experience_id": "a13cd366c58c49198fadd87cca2b11f2",
+      "source_run": "step46_trial_20261222T221845Z_d7584749",
+      "source_session": "c1bfcf3cc39e4d07954ba93d7f193285",
+      "evidence_hashes": {
+        "events.jsonl": "d31289f49cfe3b3acf92735cafebdb9447e5f238dd2bcc166fdb12d8555061fd",
+        "summary.json": "d815f9481ed217ee72a4cbd6c58ef8e7870ca425b415e76af7d9c323f763df45",
+        "verified_experience.json": "b7b7b0600d20da2a6c37b08163942793b92b86f69d2056806ee8bad13b3c0e85"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 5.362735
+    },
+    {
+      "sequence": 4,
+      "experience_id": "d6f7c19d36da48a594387f6afe7efc2b",
+      "source_run": "step46_trial_20261222T221913Z_bf267fa8",
+      "source_session": "59c77a7e323748b6ae179e433386e7d3",
+      "evidence_hashes": {
+        "events.jsonl": "21ff422bbf26e89310c4699facddf3a1822d701da4a8b8376cdf7224435a2f11",
+        "summary.json": "da110fe30e53ed67f284a453e1e370edae36a4052c24eb8817ffcdb6d3a94527",
+        "verified_experience.json": "b3158ee2bd35489a8fa9bd2c149700fb6293e5ca8152e802678059c318960738"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 4.426563
+    },
+    {
+      "sequence": 5,
+      "experience_id": "c8ffa677ada843b89c15f6e482d05118",
+      "source_run": "step46_trial_20261222T221940Z_43a4a987",
+      "source_session": "77ce88efe3af40918c5259c3ea047f84",
+      "evidence_hashes": {
+        "events.jsonl": "83c4026912515c4a8f4605c32626814d9cf32e2f310dd5cd366ab6927660634d",
+        "summary.json": "0231c72faba1ce24f8f7695ba32f40050b8d6efd6284d3febc50684b5f97dbf2",
+        "verified_experience.json": "3f74fac01e1aed6c1bbc4cfb52c2e09eb7e96d735d9bf0a0402e03436d717d4e"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 4.169504
+    },
+    {
+      "sequence": 6,
+      "experience_id": "4c866a0cd11e414b8aececfa6fb222e8",
+      "source_run": "step46_trial_20261222T222007Z_c658b744",
+      "source_session": "0b8c928e40ef4716aa359e4d035e11d7",
+      "evidence_hashes": {
+        "events.jsonl": "24e1ac55e8d0f42b56a53b8854e4744a9b4e6dc54a9df19c44183c73fd720361",
+        "summary.json": "635c38a39c3680164e04f17ca5eb140cab24425348a29dd7ff9bd00137756f51",
+        "verified_experience.json": "68333e188b6d38034c758a05a05f3f90a98d50c41884613b6ecdb08fdb00326e"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 4.129168
+    },
+    {
+      "sequence": 7,
+      "experience_id": "a5c754e213384ba481ad454a57a5ae92",
+      "source_run": "step46_trial_20261222T222035Z_57ad4030",
+      "source_session": "1cbef861d66847309db6277d0a52ffca",
+      "evidence_hashes": {
+        "events.jsonl": "4b534866c1409d96c30f3a2f28d9a6692ffb61f3b97aed8a40eb0ff18e4d21ee",
+        "summary.json": "74ebc15e7f39db396f6ed68f7045da12096609974156427dfd5760b1cb3f2f68",
+        "verified_experience.json": "2836dd117cc369d6c3937e694e18bff6401927b4f85f9de9fda5fc281aa2d386"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 6.105289
+    }
+  ]
+}

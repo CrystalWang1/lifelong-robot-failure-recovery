@@ -1,0 +1,292 @@
+{
+  "protocol": "step44a_live_telemetry_copy_injection",
+  "live_robot_source": true,
+  "physical_fault_injected": false,
+  "motion_interface": false,
+  "automatic_recovery": false,
+  "stationary_localization_checks": false,
+  "planned_trials": 5,
+  "completed_trials": 5,
+  "aborted": false,
+  "counts": {
+    "pass": 5
+  },
+  "evaluable_positive_trials": 4,
+  "positive_full_lifecycle_passes": 4,
+  "evaluable_negative_trials": 1,
+  "negative_trials_without_target_warning": 1,
+  "config": {
+    "poll_hz": 5,
+    "startup_grace_sec": 5,
+    "max_sample_gap_sec": 3,
+    "clear_sec": 2,
+    "connection_failures": 3,
+    "missing_sec": 3,
+    "stale_sec": 2,
+    "rate_sec": 5,
+    "rate_recovery_ratio": 1.05,
+    "sensors": {
+      "lidar": {
+        "min_hz": 8,
+        "max_age": 0.5
+      },
+      "camera": {
+        "min_hz": 8,
+        "max_age": 1
+      },
+      "odometry": {
+        "min_hz": 25,
+        "max_age": 0.5
+      },
+      "odometry_raw": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_raw": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_corrected": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_filtered": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_steady_state": {
+        "min_hz": 40,
+        "max_age": 1
+      },
+      "battery": {
+        "min_hz": 0.5,
+        "max_age": 10
+      },
+      "camera_jpeg": {
+        "min_hz": 5,
+        "max_age": 1
+      }
+    },
+    "lidar_valid_min_pct": 80,
+    "lidar_valid_recover_pct": 85,
+    "lidar_valid_sec": 3,
+    "heading_window_sec": 60,
+    "heading_drift_deg_per_min": 1,
+    "heading_drift_recover_deg_per_min": 0.7,
+    "heading_drift_persistence_sec": 3,
+    "heading_jump_deg": 15,
+    "heading_divergence_deg": 5,
+    "heading_divergence_recover_deg": 3,
+    "heading_divergence_sec": 3,
+    "imu_not_steady_sec": 10,
+    "gravity_m_s2": 9.80665,
+    "acceleration_error_m_s2": 0.2,
+    "acceleration_recover_m_s2": 0.15,
+    "acceleration_persistence_sec": 5,
+    "cpu_limit_pct": 85,
+    "memory_limit_pct": 80,
+    "resource_recovery_margin_pct": 5,
+    "resource_persistence_sec": 10,
+    "stationary_linear_max_m_s": 0.01,
+    "stationary_angular_max_rad_s": 0.02
+  },
+  "trials": [
+    {
+      "trial_id": "01_camera_missing",
+      "scenario": "camera_missing",
+      "target_rule": "F01:camera",
+      "expected_open": true,
+      "result": "pass",
+      "inconclusive_reasons": [],
+      "first_fault_sec": 10.125,
+      "first_recovery_sec": 18.18700000003446,
+      "effective_fault_sec": 8.062000000034459,
+      "detected_sec": 13.203,
+      "resolved_sec": 20.281,
+      "detection_latency_sec": 3.0779999999999994,
+      "resolution_latency_sec": 2.09399999996554,
+      "injected_target_opens": 1,
+      "injected_target_resolutions": 1,
+      "control_target_opens": 0,
+      "control_other_opened_rules": [],
+      "injected_other_opened_rules": [],
+      "additional_non_target_rules": [],
+      "real_request_failures": 0,
+      "duplicate_uptime_samples": 0,
+      "sample_gaps": 0,
+      "adapter_restarts": 0,
+      "phase_samples": {
+        "baseline": 49,
+        "fault": 39,
+        "recovery": 38
+      },
+      "target_evaluations": {
+        "control:baseline": 24,
+        "injected:baseline": 24,
+        "control:fault": 39,
+        "injected:fault": 39,
+        "control:recovery": 38,
+        "injected:recovery": 38
+      }
+    },
+    {
+      "trial_id": "01_camera_stale",
+      "scenario": "camera_stale",
+      "target_rule": "F02:camera",
+      "expected_open": true,
+      "result": "pass",
+      "inconclusive_reasons": [],
+      "first_fault_sec": 10.14100000000326,
+      "first_recovery_sec": 18.0,
+      "effective_fault_sec": 7.85899999999674,
+      "detected_sec": 12.203,
+      "resolved_sec": 20.11,
+      "detection_latency_sec": 2.0619999999967398,
+      "resolution_latency_sec": 2.1099999999999994,
+      "injected_target_opens": 1,
+      "injected_target_resolutions": 1,
+      "control_target_opens": 0,
+      "control_other_opened_rules": [],
+      "injected_other_opened_rules": [],
+      "additional_non_target_rules": [],
+      "real_request_failures": 0,
+      "duplicate_uptime_samples": 0,
+      "sample_gaps": 0,
+      "adapter_restarts": 0,
+      "phase_samples": {
+        "baseline": 49,
+        "fault": 38,
+        "recovery": 39
+      },
+      "target_evaluations": {
+        "control:baseline": 25,
+        "injected:baseline": 25,
+        "control:fault": 38,
+        "injected:fault": 38,
+        "control:recovery": 39,
+        "injected:recovery": 39
+      }
+    },
+    {
+      "trial_id": "01_lidar_quality",
+      "scenario": "lidar_quality",
+      "target_rule": "F05:lidar_validity",
+      "expected_open": true,
+      "result": "pass",
+      "inconclusive_reasons": [],
+      "first_fault_sec": 10.186999999976251,
+      "first_recovery_sec": 18.07799999997951,
+      "effective_fault_sec": 7.89100000000326,
+      "detected_sec": 13.281,
+      "resolved_sec": 20.187,
+      "detection_latency_sec": 3.0940000000237493,
+      "resolution_latency_sec": 2.1090000000204903,
+      "injected_target_opens": 1,
+      "injected_target_resolutions": 1,
+      "control_target_opens": 0,
+      "control_other_opened_rules": [],
+      "injected_other_opened_rules": [],
+      "additional_non_target_rules": [],
+      "real_request_failures": 0,
+      "duplicate_uptime_samples": 0,
+      "sample_gaps": 0,
+      "adapter_restarts": 0,
+      "phase_samples": {
+        "baseline": 49,
+        "fault": 38,
+        "recovery": 38
+      },
+      "target_evaluations": {
+        "control:baseline": 49,
+        "injected:baseline": 49,
+        "control:fault": 38,
+        "injected:fault": 38,
+        "control:recovery": 38,
+        "injected:recovery": 38
+      }
+    },
+    {
+      "trial_id": "01_connection_mask",
+      "scenario": "connection_mask",
+      "target_rule": "F12:connection",
+      "expected_open": true,
+      "result": "pass",
+      "inconclusive_reasons": [],
+      "first_fault_sec": 10.079000000027008,
+      "first_recovery_sec": 18.04700000002049,
+      "effective_fault_sec": 7.967999999993481,
+      "detected_sec": 10.516,
+      "resolved_sec": 20.141,
+      "detection_latency_sec": 0.43699999997299166,
+      "resolution_latency_sec": 2.093999999979509,
+      "injected_target_opens": 1,
+      "injected_target_resolutions": 1,
+      "control_target_opens": 0,
+      "control_other_opened_rules": [],
+      "injected_other_opened_rules": [],
+      "additional_non_target_rules": [],
+      "real_request_failures": 0,
+      "duplicate_uptime_samples": 0,
+      "sample_gaps": 0,
+      "adapter_restarts": 0,
+      "phase_samples": {
+        "baseline": 49,
+        "fault": 38,
+        "recovery": 39
+      },
+      "target_evaluations": {
+        "control:baseline": 49,
+        "injected:baseline": 49,
+        "control:fault": 38,
+        "injected:fault": 38,
+        "control:recovery": 39,
+        "injected:recovery": 39
+      }
+    },
+    {
+      "trial_id": "01_brief_camera_stale",
+      "scenario": "brief_camera_stale",
+      "target_rule": "F02:camera",
+      "expected_open": false,
+      "result": "pass",
+      "inconclusive_reasons": [],
+      "first_fault_sec": 10.15600000001723,
+      "first_recovery_sec": 10.812000000034459,
+      "effective_fault_sec": 0.6560000000172295,
+      "detected_sec": null,
+      "resolved_sec": null,
+      "detection_latency_sec": null,
+      "resolution_latency_sec": null,
+      "injected_target_opens": 0,
+      "injected_target_resolutions": 0,
+      "control_target_opens": 0,
+      "control_other_opened_rules": [],
+      "injected_other_opened_rules": [],
+      "additional_non_target_rules": [],
+      "real_request_failures": 0,
+      "duplicate_uptime_samples": 0,
+      "sample_gaps": 0,
+      "adapter_restarts": 0,
+      "phase_samples": {
+        "baseline": 49,
+        "fault": 3,
+        "recovery": 39
+      },
+      "target_evaluations": {
+        "control:baseline": 24,
+        "injected:baseline": 24,
+        "control:fault": 3,
+        "injected:fault": 3,
+        "control:recovery": 39,
+        "injected:recovery": 39
+      }
+    }
+  ],
+  "limitations": [
+    "Faults are injected only into local copies of live telemetry, not physical sensors.",
+    "Resolution means restored unmodified input satisfied the detector's clear rule, not autonomous physical repair.",
+    "Connection mask tests response withholding locally, not actual Wi-Fi outage.",
+    "LiDAR injection changes valid_percent summary metric, not raw scan points.",
+    "Pilot sample size is not a population accuracy estimate; inconclusive trials are retained."
+  ]
+}

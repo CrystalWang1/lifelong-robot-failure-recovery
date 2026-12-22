@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ML-CARP V3.0</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101722;color:#e2e8f0;font:15px system-ui,sans-serif}main{max-width:1300px;margin:auto;padding:24px}h1{margin:0;font-size:26px}h2{font-size:16px;margin:0 0 12px}p{margin:8px 0;color:#aab9cb}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}.panel{background:#1b2636;border:1px solid #334155;border-radius:12px;padding:16px}.view{width:100%;aspect-ratio:4/3;background:#0b111a;object-fit:contain;border-radius:6px}canvas{display:block}.warn{color:#fbbf24}.good{color:#4ade80}.bad{color:#f87171}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:left;padding:8px;border-bottom:1px solid #334155}meter{width:100%;height:18px}strong{font-size:22px}small{color:#aab9cb}button{background:#334155;color:white;border:0;padding:8px 12px;border-radius:6px}@media(max-width:700px){.grid{grid-template-columns:1fr}main{padding:12px}td,th{padding:5px;font-size:12px}}
+
+.failure-panel{margin-top:20px}.failure-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.failure-head h2{margin-bottom:4px}.failure-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}.failure-metric{border:1px solid #334155;background:#111c2a;border-radius:8px;padding:12px;min-width:0}.failure-metric strong{display:block;font-size:23px;margin-top:4px;overflow-wrap:anywhere}.failure-label{font-size:12px;color:#aab9cb}.failure-table{overflow-x:auto;margin:12px 0 6px}.failure-table td,.failure-table th{vertical-align:top}.failure-table td:first-child{min-width:145px}.failure-table th{white-space:nowrap;color:#aab9cb;font-weight:600;font-size:12px}.failure-table code{font-size:12px;color:#aab9cb}.failure-empty{color:#aab9cb;text-align:center;padding:16px}.failure-history{max-height:310px;overflow:auto}.failure-history thead{position:sticky;top:0;background:#1b2636}.failure-subtitle{font-size:14px;margin:19px 0 4px}.failure-evidence{max-width:440px;overflow-wrap:anywhere}.failure-status{padding:6px 10px;border-radius:6px;border:1px solid #334155;font-size:13px;background:#101722}.failure-note{font-size:12px;color:#aab9cb;margin-top:12px}.failure-panel .warn{color:#fbbf24}@media(max-width:700px){.failure-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.failure-table td{font-size:12px}}
+
+</style><main><h1>ML-CARP V3.0 · MentorPi M1</h1><p>Research console · Observation only · No motion interface</p><p id="connection" class="warn">Connecting…</p><p class="warn">Localization unvalidated — known heading drift. Not for autonomous navigation.</p>
+<section class="panel failure-panel" aria-labelledby="failureTitle">
+  <div class="failure-head">
+    <div><h2 id="failureTitle">Physical failure detection</h2><p id="failureSession">Waiting for local detector</p></div>
+    <span id="failureStatus" class="failure-status warn" role="status">Connecting…</span>
+  </div>
+  <div class="failure-metrics">
+    <div class="failure-metric"><span class="failure-label">Active warnings</span><strong id="failureActive">—</strong></div>
+    <div class="failure-metric"><span class="failure-label">Events opened</span><strong id="failureOpened">—</strong></div>
+    <div class="failure-metric"><span class="failure-label">Successful requests</span><strong id="failureRequests">—</strong></div>
+    <div class="failure-metric"><span class="failure-label">Stationary checks</span><strong id="failureStationary" style="font-size:18px">—</strong></div>
+  </div>
+  <p id="failureContext">No current detector data.</p>
+  <div class="failure-table"><table>
+    <thead><tr><th>Active condition</th><th>Severity</th><th>Open for</th><th>Evidence at detection</th></tr></thead>
+    <tbody id="failureRows"><tr><td colspan="4" class="failure-empty">Waiting for detector</td></tr></tbody>
+  </table></div>
+  <h3 class="failure-subtitle">Event history</h3>
+  <div class="failure-table failure-history"><table>
+    <thead><tr><th>Run time</th><th>Condition</th><th>Transition</th><th>Evidence</th></tr></thead>
+    <tbody id="failureHistory"><tr><td colspan="4" class="failure-empty">No event data received</td></tr></tbody>
+  </table></div>
+  <p class="failure-note">Diagnostic warnings, not verified root causes. No automatic recovery or robot motion commands. Full event evidence is retained in the local session log; the table shows up to 100 recent transitions.</p>
+</section>
+<div class="grid"><section class="panel"><h2>Live RGB camera</h2><img id="camera" class="view" alt="Camera unavailable"><p id="cameraInfo">Waiting for image</p></section><section class="panel"><h2>LiDAR scan · sensor frame</h2><canvas id="lidar" class="view" width="640" height="480"></canvas><label>Plot radius <select id="scale"><option>2</option><option selected>5</option><option>10</option></select> m</label><p id="lidarInfo">Waiting for scan</p></section><section class="panel"><h2>Localization diagnostics</h2><canvas id="heading" width="640" height="220" style="width:100%;background:#0b111a;border-radius:6px"></canvas><p id="pose"></p><p id="imu"></p><p id="steady" class="warn"></p></section><section class="panel"><h2>Robot resources</h2><p id="cpuText">CPU —</p><meter id="cpu" min="0" max="100" value="0"></meter><p id="memText">Memory —</p><meter id="mem" min="0" max="100" value="0"></meter><p>Battery raw reading (unit unverified)</p><strong id="battery">—</strong><p id="uptime"></p></section></div><section class="panel"><h2>Sensor health</h2><table><thead><tr><th>Sensor</th><th>Status</th><th>Hz</th><th>Age (ms)</th><th>Messages</th></tr></thead><tbody id="rows"></tbody></table><p id="jpeg"></p><small>Age is measured since robot adapter reception, not end-to-end latency. Receiving does not establish measurement accuracy.</small></section></main><script>
+const $=id=>document.getElementById(id), fmt=(v,n=2)=>Number.isFinite(v)?v.toFixed(n):'—';
+let latest=null, lastSeq=null, lastNew=0, imageURL=null;
+function clearCanvas(id){const c=$(id),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);return [c,g]}
+function drawLidar(s){const [c,g]=clearCanvas('lidar'),x=c.width/2,y=c.height/2,R=Number($('scale').value),k=210/R;g.strokeStyle='#334155';g.fillStyle='#94a3b8';g.font='14px system-ui';for(let i=1;i<=5;i++){g.beginPath();g.arc(x,y,42*i,0,Math.PI*2);g.stroke();g.fillText(fmt(R*i/5,1)+'m',x+5,y-42*i+14)}g.beginPath();g.moveTo(x,20);g.lineTo(x,460);g.moveTo(100,y);g.lineTo(540,y);g.stroke();g.fillText('+X sensor',x+8,20);g.fillText('+Y',90,y-8);if(s?.status!=='receiving')return;const d=s.data;g.fillStyle='#4ade80';(d.ranges||[]).forEach((r,i)=>{if(!Number.isFinite(r)||r>R)return;const a=d.angle_min+i*d.angle_increment;g.fillRect(x-r*Math.sin(a)*k,y-r*Math.cos(a)*k,3,3)});g.fillStyle='#60a5fa';g.fillRect(x-5,y-5,10,10)}
+function drawHeading(s){const [c,g]=clearCanvas('heading'),x=320,y=105;g.strokeStyle='#64748b';g.beginPath();g.arc(x,y,75,0,Math.PI*2);g.stroke();g.fillStyle='#94a3b8';g.font='15px system-ui';g.fillText('0° odom reference',x-60,20);if(s?.status!=='receiving'||!Number.isFinite(s.data.yaw_deg))return;const a=s.data.yaw_deg*Math.PI/180;g.strokeStyle='#fbbf24';g.lineWidth=5;g.beginPath();g.moveTo(x,y);g.lineTo(x-65*Math.sin(a),y-65*Math.cos(a));g.stroke();g.lineWidth=1;g.fillStyle='#fbbf24';g.fillText(fmt(s.data.yaw_deg,1)+'° relative yaw',x-65,205)}
+function render(t){latest=t;const s=t.sensors||{},d=s.odometry?.data||{},l=s.lidar?.data||{},im=s.imu_filtered?.data||{};const fresh=(name)=>s[name]?.status==='receiving';$('connection').textContent='Connected · '+t.version;$('connection').className='good';$('rows').replaceChildren();for(const [name,v] of Object.entries(s)){const tr=document.createElement('tr');for(const val of [name,v.status,fmt(v.rate_hz,2),fmt(Number.isFinite(v.age_sec)?v.age_sec*1000:null,0),v.message_count]){const td=document.createElement('td');td.textContent=val;tr.append(td)}tr.children[1].className=v.status==='receiving'?'good':'bad';$('rows').append(tr)}drawLidar(s.lidar);drawHeading(s.odometry);$('lidarInfo').textContent=fresh('lidar')?`${l.valid_count}/${l.positions} valid · nearest ${fmt(l.minimum_m)} m`:'Scan unavailable';$('pose').textContent=fresh('odometry')?`X ${fmt(d.position_m?.[0],3)} m · Y ${fmt(d.position_m?.[1],3)} m · raw yaw ${fresh('odometry_raw')?fmt(s.odometry_raw.data.yaw_deg,2):'—'}°`:'Odometry unavailable';$('imu').textContent=fresh('imu_filtered')?`Gyro Z ${fmt(im.angular_velocity?.[2],6)} rad/s · acceleration ${fmt(im.acceleration_magnitude,3)} m/s²`:'IMU unavailable';$('steady').textContent=fresh('imu_steady_state')?'Filter steady state: '+String(s.imu_steady_state.data.steady):'Steady-state data unavailable';for(const [id,key] of [['cpu','cpu_percent'],['mem','memory_percent']]){const v=t.system?.[key];$(id).value=Number.isFinite(v)?v:0;$(id+'Text').textContent=(id==='cpu'?'CPU':'Memory')+' '+fmt(v,1)+'%'}$('battery').textContent=fresh('battery')?s.battery.data.raw_value:'—';$('uptime').textContent='Adapter uptime: '+fmt(t.uptime_sec,0)+' s';$('jpeg').textContent=`JPEG encoder: ${t.camera_jpeg?.status} · ${fmt(t.camera_jpeg?.rate_hz)} FPS · errors ${t.camera_jpeg?.error_count}`}
+function disconnected(){latest=null;$('connection').textContent='Telemetry disconnected';$('connection').className='bad';$('rows').replaceChildren();drawLidar(null);drawHeading(null);for(const id of ['pose','imu','steady','lidarInfo','jpeg','uptime','cpuText','memText','battery'])$(id).textContent='Unavailable';$('cpu').value=0;$('mem').value=0}
+async function telemetry(){const start=performance.now();try{const r=await fetch('/telemetry',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();const t=await r.json();if(t.schema_version!==2||t.motion_interface!==false)throw Error();render(t)}catch{disconnected()}finally{setTimeout(telemetry,Math.max(0,200-(performance.now()-start)))}}
+function hideCamera(){ $('camera').removeAttribute('src');if(imageURL)URL.revokeObjectURL(imageURL);imageURL=null;$('cameraInfo').textContent='Camera unavailable or stale';$('cameraInfo').className='bad'}
+async function camera(){const start=performance.now();try{const r=await fetch('/camera.jpg',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();const seq=r.headers.get('X-Frame-Sequence'),age=Number(r.headers.get('X-Frame-Age-Sec'));if(!seq||!r.headers.has('X-Frame-Age-Sec')||!Number.isFinite(age)||age>1)throw Error();const b=await r.blob();if(seq!==lastSeq){lastSeq=seq;lastNew=performance.now()}if(performance.now()-lastNew>1000)throw Error();const u=URL.createObjectURL(b);$('camera').src=u;if(imageURL)URL.revokeObjectURL(imageURL);imageURL=u;$('cameraInfo').textContent=`Frame ${seq} · adapter age ${fmt(age*1000,0)} ms`;$('cameraInfo').className='good'}catch{hideCamera()}finally{setTimeout(camera,Math.max(0,200-(performance.now()-start)))}}
+
+const failureNames = {
+  F01:'Missing sensor data',F02:'Stale sensor data',F03:'Reduced sensor rate',F04:'JPEG encoding error',
+  F05:'Poor LiDAR scan validity',F06:'Stationary heading drift',F07:'Stationary heading jump',
+  F08:'Filtered/raw heading divergence',F09:'IMU not steady',F10:'Resource overload',
+  F11:'Stationary acceleration deviation',F12:'Telemetry connection failure'
+};
+function failureName(rule){const parts=String(rule||'Unknown').split(':');return parts[0]+' · '+(failureNames[parts[0]]||parts[0])+(['F01','F02','F03','F10'].includes(parts[0])?' · '+(parts[1]||''):'')}
+function evidenceText(e){
+  e=e||{};const a=[];
+  if(Number.isFinite(e.signed_deg_per_min))a.push('Drift '+fmt(e.signed_deg_per_min,2)+'°/min');
+  if(Number.isFinite(e.relative_difference_deg))a.push('Relative difference '+fmt(e.relative_difference_deg,2)+'°');
+  if(Number.isFinite(e.delta_deg))a.push('Heading jump '+fmt(e.delta_deg,2)+'°');
+  if(Number.isFinite(e.acceleration_m_s2))a.push('Acceleration '+fmt(e.acceleration_m_s2,3)+' m/s²');
+  if(typeof e.steady==='boolean')a.push('Filter steady: '+String(e.steady));
+  if(Number.isFinite(e.value))a.push('Rule value '+fmt(e.value,3));
+  if(Number.isFinite(e.trigger_threshold))a.push('Trigger '+fmt(e.trigger_threshold,3));
+  if(Number.isFinite(e.recovery_threshold))a.push('Recovery '+fmt(e.recovery_threshold,3));
+  if(Number.isFinite(e.age_sec))a.push('Age '+fmt(e.age_sec,3)+' s');
+  if(Number.isFinite(e.max_age_sec))a.push('Age limit '+fmt(e.max_age_sec,3)+' s');
+  if(Number.isFinite(e.error_count))a.push('Error count '+e.error_count);
+  if(Number.isFinite(e.consecutive_failures))a.push('Consecutive failures '+e.consecutive_failures);
+  if(typeof e.status==='string')a.push('Status '+e.status);
+  if(typeof e.error==='string')a.push(e.error.slice(0,200));
+  return a.length?a.join(' · '):'—'
+}
+function failureRow(body,vals,classes={}){
+  const tr=document.createElement('tr');
+  vals.forEach((val,i)=>{const td=document.createElement('td');td.textContent=val;if(classes[i])td.className=classes[i];tr.append(td)});
+  $(body).append(tr);
+}
+function failureEmpty(body,message){$(body).replaceChildren();const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=4;td.className='failure-empty';td.textContent=message;tr.append(td);$(body).append(tr)}
+function failureUnavailable(message){
+  $('failureStatus').textContent=message;$('failureStatus').className='failure-status bad';
+  for(const id of ['failureActive','failureOpened','failureRequests','failureStationary'])$(id).textContent='—';
+  $('failureActive').className='';$('failureSession').textContent='Local failure service unavailable';
+  $('failureContext').textContent='Current failure status is unknown. Start or check the local failure service.';
+  failureEmpty('failureRows','Active warnings unavailable — not a pass');
+  failureEmpty('failureHistory','Current event history unavailable');
+}
+function renderFailures(f){
+  if(f.api_version!==1||f.mode!=='observation_only'||f.motion_interface!==false||f.automatic_recovery!==false||
+     !Array.isArray(f.active_events)||!Array.isArray(f.history))throw Error('Unexpected failure schema');
+  if(f.monitor_state!=='running'){
+    failureUnavailable('Waiting for first sample');return;
+  }
+  if(!Number.isFinite(f.snapshot_age_sec)||f.snapshot_age_sec>4){
+    failureUnavailable('Detector snapshot stale');return;
+  }
+  const connected=f.telemetry_connected===true;
+  $('failureStatus').textContent=connected?'Monitoring live':'Robot telemetry unavailable';
+  $('failureStatus').className='failure-status '+(connected?'good':'bad');
+  $('failureSession').textContent='Session '+String(f.session_id).slice(0,8)+' · '+fmt(f.duration_sec,1)+' s elapsed';
+  $('failureActive').textContent=String(f.active_events.length);
+  $('failureActive').className=f.active_events.length?'warn':'';
+  const opened=Object.entries(f.event_counts||{}).reduce((sum,[k,v])=>sum+(k.startsWith('opened:')&&Number.isFinite(v)?v:0),0);
+  $('failureOpened').textContent=String(opened);
+  $('failureRequests').textContent=String(f.successful_requests)+'/'+String(f.samples);
+  $('failureStationary').textContent=f.stationary_eligible?'Eligible':f.stationary_declared?'Not eligible':'Disabled';
+  const covered=Object.values(f.rule_coverage||{}),evaluated=covered.filter(r=>r.evaluated>0).length;
+  $('failureContext').textContent=(connected?'Latest telemetry request succeeded.':'Displayed warnings are last known; other sensor evidence may be unavailable.')+
+    ' · '+evaluated+'/'+covered.length+' rule instances evaluated at least once · data age '+fmt(f.snapshot_age_sec,2)+' s.'+
+    (f.stationary_eligible?' Stationary checks enabled.':' Stationary-only checks may be unavailable.');
+  $('failureRows').replaceChildren();
+  for(const e of f.active_events)failureRow('failureRows',[failureName(e.rule),String(e.severity||'warning'),fmt(e.duration_sec,1)+' s',evidenceText(e.opening_evidence)],{1:'warn',3:'failure-evidence'});
+  if(!f.active_events.length)failureEmpty('failureRows',connected?'No currently opened warnings. Unevaluated conditions are not passes.':'No recorded active warnings; current sensor condition unknown.');
+  $('failureHistory').replaceChildren();
+  for(const e of f.history)failureRow('failureHistory',[fmt(e.time_sec,1)+' s',failureName(e.rule),String(e.phase),evidenceText(e.evidence)+(e.reason?' · '+e.reason:'')],{2:e.phase==='opened'?'warn':e.phase==='resolved'?'good':'bad',3:'failure-evidence'});
+  if(!f.history.length)failureEmpty('failureHistory','No transitions recorded in this session');
+}
+async function pollFailures(){
+  try{
+    const r=await fetch('/failures',{cache:'no-store',signal:AbortSignal.timeout(2500)});
+    if(!r.ok)throw Error('Failure service unavailable');
+    renderFailures(await r.json());
+  }catch{failureUnavailable('Detector disconnected')}
+  finally{setTimeout(pollFailures,1000)}
+}
+pollFailures();
+
+$('scale').onchange=()=>drawLidar(latest?.sensors?.lidar);telemetry();camera();
+</script></html>

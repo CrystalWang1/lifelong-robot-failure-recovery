@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "step48_active_memory_snapshot",
+  "exported_utc": "2026-12-22T22:07:09.515358+00:00",
+  "capacity": 100,
+  "scope": "operator_authorized_controlled_trial_only",
+  "autonomous_execution": false,
+  "online_model_updates": false,
+  "audit": {
+    "verified": true,
+    "historical_imports_audited": 1,
+    "active_records": 1,
+    "errors": [],
+    "scope": "local consistency and byte integrity, not authenticated hardware provenance"
+  },
+  "entries": [
+    {
+      "sequence": 1,
+      "experience_id": "1a97de4091b24495b35388829fc9d553",
+      "source_run": "step46_trial_20261222T214841Z_a3db2424",
+      "source_session": "dfb376f7746d415886820397c0459980",
+      "evidence_hashes": {
+        "events.jsonl": "65e46eee23f8ac896bb7ef71c7ebad459e3ef35af1a45ebcddd87618c910893a",
+        "summary.json": "4d77918b87a561fdec3fc18a19a05e18871cdf36372976b2a9a06fc877e999a2",
+        "verified_experience.json": "5e2ddae11627ad39e6d2814f31e3751dff25d7a99133024e40e3053d0029ae03"
+      },
+      "provenance": {
+        "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+        "registry_sha256": "01f323c1ae69c6b8c3a47b23869dad9c0051793ce72db4c234fd538dd46aa946",
+        "skill_sha256": "b2a40626dc132ac04f1f0814b3e125fcb1f2496ec3a195a3f428078e13e596d0",
+        "thresholds_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a"
+      },
+      "failure_signature": "F02:camera+F02:camera_jpeg",
+      "rules": [
+        "F02:camera",
+        "F02:camera_jpeg"
+      ],
+      "skill_id": "REACQUIRE_CAMERA",
+      "skill_version": "0.1.0",
+      "prior_verification_latency_sec": 3.243814
+    }
+  ]
+}

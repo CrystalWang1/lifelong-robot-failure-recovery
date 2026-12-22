@@ -1,0 +1,123 @@
+{
+  "experience_id": "a13cd366c58c49198fadd87cca2b11f2",
+  "schema_version": 1,
+  "record_type": "verified_supervised_controlled_camera_recovery",
+  "eligible_for_autonomous_execution": false,
+  "online_learning_performed": false,
+  "operator_supervised": true,
+  "source_run": "step46_trial_20261222T221845Z_d7584749",
+  "skill_id": "REACQUIRE_CAMERA",
+  "skill_version": "0.1.0",
+  "selection": {
+    "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+    "event_ids": {
+      "F02:camera": "eed9b189c57a46db9ccd8c0355d63972",
+      "F02:camera_jpeg": "52d1a5df1b2c41b4b41d44e141cefdec"
+    },
+    "selected_at_sec": 11.950915330999123,
+    "fault_request_sec": 7.060442
+  },
+  "skill_result": {
+    "skill_id": "REACQUIRE_CAMERA",
+    "skill_version": "0.1.0",
+    "mode": "recover",
+    "operator_supervised": true,
+    "motion_commands": false,
+    "autonomous_selection": false,
+    "status": "verified",
+    "precondition_verified": true,
+    "verification_passed": true,
+    "command_sent": true,
+    "fallback_attempted": false,
+    "precondition": {
+      "verified": true,
+      "reason": "stale_window_verified",
+      "last": {
+        "uptime": 8429.07,
+        "camera_status": "stale",
+        "camera_age": 5.363,
+        "camera_count": 119311,
+        "camera_rate": 0.0,
+        "jpeg_status": "stale",
+        "jpeg_age": 5.363,
+        "jpeg_count": 68617,
+        "jpeg_rate": 0.0,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.0352210860000923
+    },
+    "precondition_verified_sec": 13.992704,
+    "resume_request_sec": 13.993018,
+    "resume_response_sec": 17.055926,
+    "resume_response": {
+      "operation": "resume_capture",
+      "returncode": 0,
+      "service_response_observed": true,
+      "reported_success_flag": false,
+      "expected_message": "Start Capturing",
+      "output": "waiting for service to become available...\nrequester: making request: std_srvs.srv.SetBool_Request(data=True)\n\nresponse:\nstd_srvs.srv.SetBool_Response(success=False, message='Start Capturing')\n\n\n",
+      "duration_sec": 3.062236830999609
+    },
+    "verification": {
+      "verified": true,
+      "reason": "healthy_window_verified",
+      "last": {
+        "uptime": 8434.43,
+        "camera_status": "receiving",
+        "camera_age": 0.037,
+        "camera_count": 119338,
+        "camera_rate": 10.892,
+        "jpeg_status": "receiving",
+        "jpeg_age": 0.037,
+        "jpeg_count": 68633,
+        "jpeg_rate": 6.52,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.0355573359993286
+    },
+    "verified_sec": 19.355753,
+    "verification_latency_sec": 5.362735
+  },
+  "detector_resolutions": [
+    {
+      "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+      "event_id": "eed9b189c57a46db9ccd8c0355d63972",
+      "code": "F02",
+      "rule": "F02:camera",
+      "phase": "resolved",
+      "time_sec": 19.219803,
+      "opened_sec": 11.81481555299979,
+      "duration_sec": 7.404988,
+      "severity": "warning",
+      "evidence": {
+        "age_sec": 0.036,
+        "max_age_sec": 1,
+        "status": "receiving"
+      },
+      "mode": "live_observation",
+      "automatic_recovery": false
+    },
+    {
+      "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+      "event_id": "52d1a5df1b2c41b4b41d44e141cefdec",
+      "code": "F02",
+      "rule": "F02:camera_jpeg",
+      "phase": "resolved",
+      "time_sec": 19.419946,
+      "opened_sec": 11.81481555299979,
+      "duration_sec": 7.60513,
+      "severity": "warning",
+      "evidence": {
+        "age_sec": 0.104,
+        "max_age_sec": 1,
+        "status": "receiving"
+      },
+      "mode": "live_observation",
+      "automatic_recovery": false
+    }
+  ],
+  "evidence_files": [
+    "events.jsonl",
+    "summary.json"
+  ]
+}

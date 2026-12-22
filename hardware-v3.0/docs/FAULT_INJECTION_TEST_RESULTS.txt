@@ -1,0 +1,47 @@
+test_connection_failure_and_recovery (test_failure_dashboard.FailureDashboardTests.test_connection_failure_and_recovery) ... ok
+test_dashboard_service_unavailable (test_failure_dashboard.FailureDashboardTests.test_dashboard_service_unavailable) ... ok
+test_live_open_and_resolve_evidence (test_failure_dashboard.FailureDashboardTests.test_live_open_and_resolve_evidence) ... ok
+test_service_and_dashboard_http (test_failure_dashboard.FailureDashboardTests.test_service_and_dashboard_http) ... ok
+test_snapshot_isolation (test_failure_dashboard.FailureDashboardTests.test_snapshot_isolation) ... ok
+test_waiting_and_age (test_failure_dashboard.FailureDashboardTests.test_waiting_and_age) ... ok
+test_connection (test_failure_detector.Tests.test_connection) ... ok
+test_drift_and_divergence (test_failure_detector.Tests.test_drift_and_divergence) ... ok
+test_duplicate_adapter_sample (test_failure_detector.Tests.test_duplicate_adapter_sample) ... ok
+test_gap_breaks_persistence (test_failure_detector.Tests.test_gap_breaks_persistence) ... ok
+test_http_schema (test_failure_detector.Tests.test_http_schema) ... ok
+test_jpeg_counter (test_failure_detector.Tests.test_jpeg_counter) ... ok
+test_jump (test_failure_detector.Tests.test_jump) ... ok
+test_lidar_quality (test_failure_detector.Tests.test_lidar_quality) ... ok
+test_missing (test_failure_detector.Tests.test_missing) ... ok
+test_missing_velocity_unknown (test_failure_detector.Tests.test_missing_velocity_unknown) ... ok
+test_nominal_stationary (test_failure_detector.Tests.test_nominal_stationary) ... ok
+test_rate_persistence_and_hysteresis (test_failure_detector.Tests.test_rate_persistence_and_hysteresis) ... ok
+test_replay_csv_and_logger (test_failure_detector.Tests.test_replay_csv_and_logger) ... OPENED      F11:acceleration_bias          t=5.00s
+OPENED      F09:imu_not_steady             t=10.00s
+OPENED      F06:heading_drift              t=63.00s
+OPENED      F08:heading_divergence         t=84.00s
+ok
+test_replay_unknown_rule_coverage (test_failure_detector.Tests.test_replay_unknown_rule_coverage) ... ok
+test_resources (test_failure_detector.Tests.test_resources) ... ok
+test_restart_interrupts (test_failure_detector.Tests.test_restart_interrupts) ... ok
+test_stale (test_failure_detector.Tests.test_stale) ... ok
+test_stationary_gate (test_failure_detector.Tests.test_stationary_gate) ... ok
+test_steady_and_acceleration (test_failure_detector.Tests.test_steady_and_acceleration) ... ok
+test_timestamp_order (test_failure_detector.Tests.test_timestamp_order) ... ok
+test_unknown_does_not_resolve (test_failure_detector.Tests.test_unknown_does_not_resolve) ... ok
+test_wrap (test_failure_detector.Tests.test_wrap) ... ok
+test_all_positive_lifecycles (test_fault_injection.InjectionTests.test_all_positive_lifecycles) ... ok
+test_control_target_fault_inconclusive (test_fault_injection.InjectionTests.test_control_target_fault_inconclusive) ... ok
+test_duplicate_uptime_inconclusive (test_fault_injection.InjectionTests.test_duplicate_uptime_inconclusive) ... ok
+test_full_cli_writes_report (test_fault_injection.InjectionTests.test_full_cli_writes_report) ... ok
+test_missing_phase_inconclusive (test_fault_injection.InjectionTests.test_missing_phase_inconclusive) ... ok
+test_negative_control (test_fault_injection.InjectionTests.test_negative_control) ... ok
+test_non_target_events_reported (test_fault_injection.InjectionTests.test_non_target_events_reported) ... ok
+test_real_connection_failure_inconclusive (test_fault_injection.InjectionTests.test_real_connection_failure_inconclusive) ... ok
+test_source_immutability (test_fault_injection.InjectionTests.test_source_immutability) ... ok
+test_summary_excludes_inconclusive_denominator (test_fault_injection.InjectionTests.test_summary_excludes_inconclusive_denominator) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 2.527s
+
+OK

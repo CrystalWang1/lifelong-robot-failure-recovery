@@ -1,0 +1,501 @@
+{
+  "status": "verified",
+  "coordinator_version": "0.1.0",
+  "skill_id": "REACQUIRE_CAMERA",
+  "skill_version": "0.1.0",
+  "operator_supervised": true,
+  "controlled_camera_interruption": true,
+  "motion_commands": false,
+  "autonomous_execution": false,
+  "stationary_localization_checks": false,
+  "operator_authorized": true,
+  "experience_eligible": true,
+  "fallback_attempted": false,
+  "pause_attempted": true,
+  "probe": {
+    "skill_id": "REACQUIRE_CAMERA",
+    "skill_version": "0.1.0",
+    "mode": "probe",
+    "operator_supervised": true,
+    "motion_commands": false,
+    "autonomous_selection": false,
+    "status": "healthy",
+    "precondition_verified": false,
+    "verification_passed": false,
+    "command_sent": false,
+    "fallback_attempted": false,
+    "probe": {
+      "verified": true,
+      "reason": "healthy_window_verified",
+      "last": {
+        "uptime": 8417.13,
+        "camera_status": "receiving",
+        "camera_age": 0.009,
+        "camera_count": 119230,
+        "camera_rate": 16.948,
+        "jpeg_status": "receiving",
+        "jpeg_age": 0.098,
+        "jpeg_count": 68561,
+        "jpeg_rate": 8.941,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.0335474940002314
+    }
+  },
+  "pause_response": {
+    "operation": "pause_capture",
+    "returncode": 0,
+    "service_response_observed": true,
+    "reported_success_flag": false,
+    "expected_message": "Stop Capturing",
+    "output": "waiting for service to become available...\nrequester: making request: std_srvs.srv.SetBool_Request(data=False)\n\nresponse:\nstd_srvs.srv.SetBool_Response(success=False, message='Stop Capturing')\n\n\n",
+    "duration_sec": 1.8807773690023168
+  },
+  "selection": {
+    "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+    "event_ids": {
+      "F02:camera": "eed9b189c57a46db9ccd8c0355d63972",
+      "F02:camera_jpeg": "52d1a5df1b2c41b4b41d44e141cefdec"
+    },
+    "selected_at_sec": 11.950915330999123,
+    "fault_request_sec": 7.060442
+  },
+  "skill": {
+    "skill_id": "REACQUIRE_CAMERA",
+    "skill_version": "0.1.0",
+    "mode": "recover",
+    "operator_supervised": true,
+    "motion_commands": false,
+    "autonomous_selection": false,
+    "status": "verified",
+    "precondition_verified": true,
+    "verification_passed": true,
+    "command_sent": true,
+    "fallback_attempted": false,
+    "precondition": {
+      "verified": true,
+      "reason": "stale_window_verified",
+      "last": {
+        "uptime": 8429.07,
+        "camera_status": "stale",
+        "camera_age": 5.363,
+        "camera_count": 119311,
+        "camera_rate": 0.0,
+        "jpeg_status": "stale",
+        "jpeg_age": 5.363,
+        "jpeg_count": 68617,
+        "jpeg_rate": 0.0,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.0352210860000923
+    },
+    "precondition_verified_sec": 13.992704,
+    "resume_request_sec": 13.993018,
+    "resume_response_sec": 17.055926,
+    "resume_response": {
+      "operation": "resume_capture",
+      "returncode": 0,
+      "service_response_observed": true,
+      "reported_success_flag": false,
+      "expected_message": "Start Capturing",
+      "output": "waiting for service to become available...\nrequester: making request: std_srvs.srv.SetBool_Request(data=True)\n\nresponse:\nstd_srvs.srv.SetBool_Response(success=False, message='Start Capturing')\n\n\n",
+      "duration_sec": 3.062236830999609
+    },
+    "verification": {
+      "verified": true,
+      "reason": "healthy_window_verified",
+      "last": {
+        "uptime": 8434.43,
+        "camera_status": "receiving",
+        "camera_age": 0.037,
+        "camera_count": 119338,
+        "camera_rate": 10.892,
+        "jpeg_status": "receiving",
+        "jpeg_age": 0.037,
+        "jpeg_count": 68633,
+        "jpeg_rate": 6.52,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.0355573359993286
+    },
+    "verified_sec": 19.355753,
+    "verification_latency_sec": 5.362735
+  },
+  "detector_resolutions": [
+    {
+      "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+      "event_id": "eed9b189c57a46db9ccd8c0355d63972",
+      "code": "F02",
+      "rule": "F02:camera",
+      "phase": "resolved",
+      "time_sec": 19.219803,
+      "opened_sec": 11.81481555299979,
+      "duration_sec": 7.404988,
+      "severity": "warning",
+      "evidence": {
+        "age_sec": 0.036,
+        "max_age_sec": 1,
+        "status": "receiving"
+      },
+      "mode": "live_observation",
+      "automatic_recovery": false
+    },
+    {
+      "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+      "event_id": "52d1a5df1b2c41b4b41d44e141cefdec",
+      "code": "F02",
+      "rule": "F02:camera_jpeg",
+      "phase": "resolved",
+      "time_sec": 19.419946,
+      "opened_sec": 11.81481555299979,
+      "duration_sec": 7.60513,
+      "severity": "warning",
+      "evidence": {
+        "age_sec": 0.104,
+        "max_age_sec": 1,
+        "status": "receiving"
+      },
+      "mode": "live_observation",
+      "automatic_recovery": false
+    }
+  ],
+  "detector_final": {
+    "report": {
+      "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+      "mode": "live_observation",
+      "stationary_declared": false,
+      "stationary_eligible": false,
+      "active_events": [],
+      "rule_coverage": {
+        "F12:connection": {
+          "evaluated": 98,
+          "unknown": 0,
+          "trigger_samples": 0
+        },
+        "F01:lidar": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:lidar": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:lidar": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:camera": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:camera": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 36
+        },
+        "F03:camera": {
+          "evaluated": 37,
+          "unknown": 61,
+          "trigger_samples": 1
+        },
+        "F01:odometry": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:odometry": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:odometry": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:odometry_raw": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:odometry_raw": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:odometry_raw": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:imu_raw": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:imu_raw": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:imu_raw": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:imu_corrected": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:imu_corrected": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:imu_corrected": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:imu_filtered": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:imu_filtered": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:imu_filtered": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:imu_steady_state": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:imu_steady_state": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:imu_steady_state": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:battery": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:battery": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F03:battery": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F01:camera_jpeg": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 0
+        },
+        "F02:camera_jpeg": {
+          "evaluated": 73,
+          "unknown": 25,
+          "trigger_samples": 37
+        },
+        "F03:camera_jpeg": {
+          "evaluated": 36,
+          "unknown": 62,
+          "trigger_samples": 0
+        },
+        "F04:jpeg_errors": {
+          "evaluated": 97,
+          "unknown": 1,
+          "trigger_samples": 0
+        },
+        "F05:lidar_validity": {
+          "evaluated": 98,
+          "unknown": 0,
+          "trigger_samples": 0
+        },
+        "F06:heading_drift": {
+          "evaluated": 0,
+          "unknown": 98,
+          "trigger_samples": 0
+        },
+        "F07:heading_jump": {
+          "evaluated": 0,
+          "unknown": 98,
+          "trigger_samples": 0
+        },
+        "F08:heading_divergence": {
+          "evaluated": 0,
+          "unknown": 98,
+          "trigger_samples": 0
+        },
+        "F09:imu_not_steady": {
+          "evaluated": 0,
+          "unknown": 98,
+          "trigger_samples": 0
+        },
+        "F10:cpu_percent": {
+          "evaluated": 98,
+          "unknown": 0,
+          "trigger_samples": 0
+        },
+        "F10:memory_percent": {
+          "evaluated": 98,
+          "unknown": 0,
+          "trigger_samples": 0
+        },
+        "F11:acceleration_bias": {
+          "evaluated": 0,
+          "unknown": 98,
+          "trigger_samples": 0
+        }
+      },
+      "automatic_recovery": false
+    },
+    "events": [
+      {
+        "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+        "event_id": "eed9b189c57a46db9ccd8c0355d63972",
+        "code": "F02",
+        "rule": "F02:camera",
+        "phase": "opened",
+        "time_sec": 11.814816,
+        "opened_sec": 11.81481555299979,
+        "duration_sec": 0,
+        "severity": "warning",
+        "evidence": {
+          "age_sec": 3.185,
+          "max_age_sec": 1,
+          "status": "stale",
+          "condition_since_sec": 9.813205217000359
+        },
+        "mode": "live_observation",
+        "automatic_recovery": false
+      },
+      {
+        "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+        "event_id": "52d1a5df1b2c41b4b41d44e141cefdec",
+        "code": "F02",
+        "rule": "F02:camera_jpeg",
+        "phase": "opened",
+        "time_sec": 11.814816,
+        "opened_sec": 11.81481555299979,
+        "duration_sec": 0,
+        "severity": "warning",
+        "evidence": {
+          "age_sec": 3.185,
+          "max_age_sec": 1,
+          "status": "stale",
+          "condition_since_sec": 9.813205217000359
+        },
+        "mode": "live_observation",
+        "automatic_recovery": false
+      },
+      {
+        "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+        "event_id": "eed9b189c57a46db9ccd8c0355d63972",
+        "code": "F02",
+        "rule": "F02:camera",
+        "phase": "resolved",
+        "time_sec": 19.219803,
+        "opened_sec": 11.81481555299979,
+        "duration_sec": 7.404988,
+        "severity": "warning",
+        "evidence": {
+          "age_sec": 0.036,
+          "max_age_sec": 1,
+          "status": "receiving"
+        },
+        "mode": "live_observation",
+        "automatic_recovery": false
+      },
+      {
+        "session_id": "c1bfcf3cc39e4d07954ba93d7f193285",
+        "event_id": "52d1a5df1b2c41b4b41d44e141cefdec",
+        "code": "F02",
+        "rule": "F02:camera_jpeg",
+        "phase": "resolved",
+        "time_sec": 19.419946,
+        "opened_sec": 11.81481555299979,
+        "duration_sec": 7.60513,
+        "severity": "warning",
+        "evidence": {
+          "age_sec": 0.104,
+          "max_age_sec": 1,
+          "status": "receiving"
+        },
+        "mode": "live_observation",
+        "automatic_recovery": false
+      }
+    ],
+    "errors": [],
+    "fatal": null,
+    "sample": {
+      "uptime": 8434.5,
+      "camera_status": "receiving",
+      "camera_age": 0.06,
+      "camera_count": 119339,
+      "camera_rate": 11.104,
+      "jpeg_status": "receiving",
+      "jpeg_age": 0.104,
+      "jpeg_count": 68633,
+      "jpeg_rate": 6.52,
+      "jpeg_errors": 0
+    },
+    "samples": 98,
+    "successful": 98,
+    "age": 0.13757265499953064,
+    "elapsed": 19.557518809000612
+  },
+  "comparison_assignment": {
+    "slot": 2,
+    "pair": 1,
+    "arm": "memory",
+    "cohort_id": "c36f3e6f632a4c6c895fc1f3f3be6fca",
+    "plan_sha256": "92b8ac00e1057eb02be9e066cd8fc382644a82055d312d01a0056515647179eb",
+    "manifest_sha256": "dde618616522891e3cd73c8d78d83c3fa4802bf4029ac0fa899bdbeb106eca6e",
+    "memory_updates": false
+  },
+  "memory_match": {
+    "experience_id": "1a97de4091b24495b35388829fc9d553",
+    "source_run": "step46_trial_20261222T214841Z_a3db2424",
+    "source_session": "dfb376f7746d415886820397c0459980",
+    "skill_id": "REACQUIRE_CAMERA",
+    "skill_version": "0.1.0",
+    "prior_verification_latency_sec": 3.243814,
+    "matched_rules": [
+      "F02:camera",
+      "F02:camera_jpeg"
+    ],
+    "match_type": "exact_fault_signature_and_pinned_provenance",
+    "eligible_candidate_count": 1,
+    "ranking": "latest_active_admission",
+    "live_session": "c1bfcf3cc39e4d07954ba93d7f193285",
+    "live_event_ids": {
+      "F02:camera": "eed9b189c57a46db9ccd8c0355d63972",
+      "F02:camera_jpeg": "52d1a5df1b2c41b4b41d44e141cefdec"
+    },
+    "manifest_sha256": "dde618616522891e3cd73c8d78d83c3fa4802bf4029ac0fa899bdbeb106eca6e",
+    "autonomous_execution": false,
+    "retrieved_at_sec": 11.952001
+  },
+  "admitted_to_memory": false
+}

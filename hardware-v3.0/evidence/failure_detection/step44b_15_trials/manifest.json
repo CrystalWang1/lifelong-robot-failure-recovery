@@ -1,0 +1,89 @@
+{
+  "protocol": "step44a_live_telemetry_copy_injection",
+  "url": "http://192.168.68.103:8082/telemetry",
+  "repeats": 3,
+  "scenarios": [
+    "camera_missing",
+    "camera_stale",
+    "lidar_quality",
+    "connection_mask",
+    "brief_camera_stale"
+  ],
+  "config_sha256": "90084bbbea22e428bd26a2be6e105614ee03d2b030aa5a57516783fc530e6d2a",
+  "detector_sha256": "75df2da1a9466f44126ae3956d505111b74479337335a721c8cb9f79aab3791a",
+  "config": {
+    "poll_hz": 5,
+    "startup_grace_sec": 5,
+    "max_sample_gap_sec": 3,
+    "clear_sec": 2,
+    "connection_failures": 3,
+    "missing_sec": 3,
+    "stale_sec": 2,
+    "rate_sec": 5,
+    "rate_recovery_ratio": 1.05,
+    "sensors": {
+      "lidar": {
+        "min_hz": 8,
+        "max_age": 0.5
+      },
+      "camera": {
+        "min_hz": 8,
+        "max_age": 1
+      },
+      "odometry": {
+        "min_hz": 25,
+        "max_age": 0.5
+      },
+      "odometry_raw": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_raw": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_corrected": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_filtered": {
+        "min_hz": 40,
+        "max_age": 0.5
+      },
+      "imu_steady_state": {
+        "min_hz": 40,
+        "max_age": 1
+      },
+      "battery": {
+        "min_hz": 0.5,
+        "max_age": 10
+      },
+      "camera_jpeg": {
+        "min_hz": 5,
+        "max_age": 1
+      }
+    },
+    "lidar_valid_min_pct": 80,
+    "lidar_valid_recover_pct": 85,
+    "lidar_valid_sec": 3,
+    "heading_window_sec": 60,
+    "heading_drift_deg_per_min": 1,
+    "heading_drift_recover_deg_per_min": 0.7,
+    "heading_drift_persistence_sec": 3,
+    "heading_jump_deg": 15,
+    "heading_divergence_deg": 5,
+    "heading_divergence_recover_deg": 3,
+    "heading_divergence_sec": 3,
+    "imu_not_steady_sec": 10,
+    "gravity_m_s2": 9.80665,
+    "acceleration_error_m_s2": 0.2,
+    "acceleration_recover_m_s2": 0.15,
+    "acceleration_persistence_sec": 5,
+    "cpu_limit_pct": 85,
+    "memory_limit_pct": 80,
+    "resource_recovery_margin_pct": 5,
+    "resource_persistence_sec": 10,
+    "stationary_linear_max_m_s": 0.01,
+    "stationary_angular_max_rad_s": 0.02
+  }
+}

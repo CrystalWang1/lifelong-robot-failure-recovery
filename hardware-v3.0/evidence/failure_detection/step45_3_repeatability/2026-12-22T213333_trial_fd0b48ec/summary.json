@@ -1,0 +1,89 @@
+{
+  "skill_id": "REACQUIRE_CAMERA",
+  "skill_version": "0.1.0",
+  "mode": "trial",
+  "operator_supervised": true,
+  "motion_commands": false,
+  "autonomous_selection": false,
+  "status": "verified",
+  "precondition_verified": true,
+  "verification_passed": true,
+  "command_sent": true,
+  "fallback_attempted": false,
+  "baseline": {
+    "verified": true,
+    "reason": "healthy_window_verified",
+    "last": {
+      "uptime": 5705.11,
+      "camera_status": "receiving",
+      "camera_age": 0.018,
+      "camera_count": 80805,
+      "camera_rate": 16.953,
+      "jpeg_status": "receiving",
+      "jpeg_age": 0.106,
+      "jpeg_count": 46598,
+      "jpeg_rate": 9.361,
+      "jpeg_errors": 0
+    },
+    "window_sec": 2.032316931999958
+  },
+  "pause_request_sec": 2.043671,
+  "pause_response_sec": 3.933809,
+  "pause_response": {
+    "operation": "pause_capture",
+    "returncode": 0,
+    "service_response_observed": true,
+    "reported_success_flag": false,
+    "expected_message": "Stop Capturing",
+    "output": "waiting for service to become available...\nrequester: making request: std_srvs.srv.SetBool_Request(data=False)\n\nresponse:\nstd_srvs.srv.SetBool_Response(success=False, message='Stop Capturing')\n\n\n",
+    "duration_sec": 1.890057632999742
+  },
+  "precondition": {
+    "verified": true,
+    "reason": "stale_window_verified",
+    "last": {
+      "uptime": 5710.06,
+      "camera_status": "stale",
+      "camera_age": 3.28,
+      "camera_count": 80827,
+      "camera_rate": 13.061,
+      "jpeg_status": "stale",
+      "jpeg_age": 3.28,
+      "jpeg_count": 46613,
+      "jpeg_rate": 8.118,
+      "jpeg_errors": 0
+    },
+    "window_sec": 2.0394346180000866
+  },
+  "precondition_verified_sec": 6.991069,
+  "resume_request_sec": 6.99115,
+  "resume_response_sec": 10.876848,
+  "resume_response": {
+    "operation": "resume_capture",
+    "returncode": 0,
+    "service_response_observed": true,
+    "reported_success_flag": false,
+    "expected_message": "Start Capturing",
+    "output": "waiting for service to become available...\nrequester: making request: std_srvs.srv.SetBool_Request(data=True)\n\nresponse:\nstd_srvs.srv.SetBool_Response(success=False, message='Start Capturing')\n\n\n",
+    "duration_sec": 3.885626331999447
+  },
+  "verification": {
+    "verified": true,
+    "reason": "healthy_window_verified",
+    "last": {
+      "uptime": 5716.24,
+      "camera_status": "receiving",
+      "camera_age": 0.034,
+      "camera_count": 80873,
+      "camera_rate": 19.152,
+      "jpeg_status": "receiving",
+      "jpeg_age": 0.126,
+      "jpeg_count": 46636,
+      "jpeg_rate": 9.55,
+      "jpeg_errors": 0
+    },
+    "window_sec": 2.0359162590011692
+  },
+  "verified_sec": 13.180758,
+  "verification_latency_sec": 6.189608
+}

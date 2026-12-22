@@ -1,0 +1,12 @@
+
+# ML-CARP hardware runtime artifacts
+runtime/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+.env
+*.sqlite
+*.sqlite3
+*.db

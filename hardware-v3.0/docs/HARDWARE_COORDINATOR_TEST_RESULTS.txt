@@ -1,0 +1,82 @@
+test_bad_jpeg_no_trial (test_camera_recovery.CameraRecoveryTests.test_bad_jpeg_no_trial) ... ok
+test_bad_jpeg_post_recovery (test_camera_recovery.CameraRecoveryTests.test_bad_jpeg_post_recovery) ... ok
+test_cached_frames_do_not_pass_baseline (test_camera_recovery.CameraRecoveryTests.test_cached_frames_do_not_pass_baseline) ... ok
+test_failed_restoration_fallback (test_camera_recovery.CameraRecoveryTests.test_failed_restoration_fallback) ... ok
+test_invalid_schema (test_camera_recovery.CameraRecoveryTests.test_invalid_schema) ... ok
+test_parse_live_telemetry (test_camera_recovery.CameraRecoveryTests.test_parse_live_telemetry) ... ok
+test_probe_read_only (test_camera_recovery.CameraRecoveryTests.test_probe_read_only) ... ok
+test_recover_healthy_refuses_action (test_camera_recovery.CameraRecoveryTests.test_recover_healthy_refuses_action) ... ok
+test_recover_only_does_not_pause (test_camera_recovery.CameraRecoveryTests.test_recover_only_does_not_pause) ... ok
+test_service_cli_fixed_and_false_flag (test_camera_recovery.CameraRecoveryTests.test_service_cli_fixed_and_false_flag) ... ok
+test_summary_written (test_camera_recovery.CameraRecoveryTests.test_summary_written) ... test: {"value": 1}
+SUMMARY: {"status": "healthy"}
+Saved: /tmp/tmplvzmld0r/2026-12-22T214103_probe_a3ab3e71/summary.json
+ok
+test_trial_complete_with_false_service_flag (test_camera_recovery.CameraRecoveryTests.test_trial_complete_with_false_service_flag) ... ok
+test_unconfirmed_resume_not_success (test_camera_recovery.CameraRecoveryTests.test_unconfirmed_resume_not_success) ... ok
+test_unconfirmed_stop_fallback (test_camera_recovery.CameraRecoveryTests.test_unconfirmed_stop_fallback) ... ok
+test_connection_failure_and_recovery (test_failure_dashboard.FailureDashboardTests.test_connection_failure_and_recovery) ... ok
+test_dashboard_service_unavailable (test_failure_dashboard.FailureDashboardTests.test_dashboard_service_unavailable) ... ok
+test_live_open_and_resolve_evidence (test_failure_dashboard.FailureDashboardTests.test_live_open_and_resolve_evidence) ... ok
+test_service_and_dashboard_http (test_failure_dashboard.FailureDashboardTests.test_service_and_dashboard_http) ... ok
+test_snapshot_isolation (test_failure_dashboard.FailureDashboardTests.test_snapshot_isolation) ... ok
+test_waiting_and_age (test_failure_dashboard.FailureDashboardTests.test_waiting_and_age) ... ok
+test_connection (test_failure_detector.Tests.test_connection) ... ok
+test_drift_and_divergence (test_failure_detector.Tests.test_drift_and_divergence) ... ok
+test_duplicate_adapter_sample (test_failure_detector.Tests.test_duplicate_adapter_sample) ... ok
+test_gap_breaks_persistence (test_failure_detector.Tests.test_gap_breaks_persistence) ... ok
+test_http_schema (test_failure_detector.Tests.test_http_schema) ... ok
+test_jpeg_counter (test_failure_detector.Tests.test_jpeg_counter) ... ok
+test_jump (test_failure_detector.Tests.test_jump) ... ok
+test_lidar_quality (test_failure_detector.Tests.test_lidar_quality) ... ok
+test_missing (test_failure_detector.Tests.test_missing) ... ok
+test_missing_velocity_unknown (test_failure_detector.Tests.test_missing_velocity_unknown) ... ok
+test_nominal_stationary (test_failure_detector.Tests.test_nominal_stationary) ... ok
+test_rate_persistence_and_hysteresis (test_failure_detector.Tests.test_rate_persistence_and_hysteresis) ... ok
+test_replay_csv_and_logger (test_failure_detector.Tests.test_replay_csv_and_logger) ... OPENED      F11:acceleration_bias          t=5.00s
+OPENED      F09:imu_not_steady             t=10.00s
+OPENED      F06:heading_drift              t=63.00s
+OPENED      F08:heading_divergence         t=84.00s
+ok
+test_replay_unknown_rule_coverage (test_failure_detector.Tests.test_replay_unknown_rule_coverage) ... ok
+test_resources (test_failure_detector.Tests.test_resources) ... ok
+test_restart_interrupts (test_failure_detector.Tests.test_restart_interrupts) ... ok
+test_stale (test_failure_detector.Tests.test_stale) ... ok
+test_stationary_gate (test_failure_detector.Tests.test_stationary_gate) ... ok
+test_steady_and_acceleration (test_failure_detector.Tests.test_steady_and_acceleration) ... ok
+test_timestamp_order (test_failure_detector.Tests.test_timestamp_order) ... ok
+test_unknown_does_not_resolve (test_failure_detector.Tests.test_unknown_does_not_resolve) ... ok
+test_wrap (test_failure_detector.Tests.test_wrap) ... ok
+test_all_positive_lifecycles (test_fault_injection.InjectionTests.test_all_positive_lifecycles) ... ok
+test_control_target_fault_inconclusive (test_fault_injection.InjectionTests.test_control_target_fault_inconclusive) ... ok
+test_duplicate_uptime_inconclusive (test_fault_injection.InjectionTests.test_duplicate_uptime_inconclusive) ... ok
+test_full_cli_writes_report (test_fault_injection.InjectionTests.test_full_cli_writes_report) ... ok
+test_missing_phase_inconclusive (test_fault_injection.InjectionTests.test_missing_phase_inconclusive) ... ok
+test_negative_control (test_fault_injection.InjectionTests.test_negative_control) ... ok
+test_non_target_events_reported (test_fault_injection.InjectionTests.test_non_target_events_reported) ... ok
+test_real_connection_failure_inconclusive (test_fault_injection.InjectionTests.test_real_connection_failure_inconclusive) ... ok
+test_source_immutability (test_fault_injection.InjectionTests.test_source_immutability) ... ok
+test_summary_excludes_inconclusive_denominator (test_fault_injection.InjectionTests.test_summary_excludes_inconclusive_denominator) ... ok
+test_baseline (test_hardware_coordinator.CoordinatorTests.test_baseline) ... ok
+test_complete_trial (test_hardware_coordinator.CoordinatorTests.test_complete_trial) ... ok
+test_detector_resolution_required (test_hardware_coordinator.CoordinatorTests.test_detector_resolution_required) ... ok
+test_failed_skill_restored_no_experience (test_hardware_coordinator.CoordinatorTests.test_failed_skill_restored_no_experience) ... ok
+test_guard (test_hardware_coordinator.CoordinatorTests.test_guard) ... ok
+test_no_authorization (test_hardware_coordinator.CoordinatorTests.test_no_authorization) ... ok
+test_real_detector_and_real_skill_together (test_hardware_coordinator.CoordinatorTests.test_real_detector_and_real_skill_together) ... ok
+test_registry (test_hardware_coordinator.CoordinatorTests.test_registry) ... ok
+test_resolution_exact_ids (test_hardware_coordinator.CoordinatorTests.test_resolution_exact_ids) ... ok
+test_resolution_interrupted (test_hardware_coordinator.CoordinatorTests.test_resolution_interrupted) ... ok
+test_resolution_requires_all_and_freshness (test_hardware_coordinator.CoordinatorTests.test_resolution_requires_all_and_freshness) ... ok
+test_selection_exact_pair (test_hardware_coordinator.CoordinatorTests.test_selection_exact_pair) ... ok
+test_selection_rejects_discontinuity (test_hardware_coordinator.CoordinatorTests.test_selection_rejects_discontinuity) ... ok
+test_selection_rejects_prior_warning (test_hardware_coordinator.CoordinatorTests.test_selection_rejects_prior_warning) ... ok
+test_selection_rejects_reopened_warning (test_hardware_coordinator.CoordinatorTests.test_selection_rejects_reopened_warning) ... ok
+test_selection_rejects_unrelated (test_hardware_coordinator.CoordinatorTests.test_selection_rejects_unrelated) ... ok
+test_uncertain_skill_response_no_experience (test_hardware_coordinator.CoordinatorTests.test_uncertain_skill_response_no_experience) ... ok
+test_unconfirmed_pause_restored_no_experience (test_hardware_coordinator.CoordinatorTests.test_unconfirmed_pause_restored_no_experience) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 2.448s
+
+OK

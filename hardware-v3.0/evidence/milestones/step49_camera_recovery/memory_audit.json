@@ -1,0 +1,7 @@
+﻿{
+  "verified": true,
+  "historical_imports_audited": 7,
+  "active_records": 7,
+  "errors": [],
+  "scope": "local consistency and byte integrity, not authenticated hardware provenance"
+}

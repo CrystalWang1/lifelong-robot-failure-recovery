@@ -1,0 +1,365 @@
+﻿{
+    "api_version":  1,
+    "session_id":  "7449a03781bb44f5945a06b50db06c88",
+    "mode":  "observation_only",
+    "motion_interface":  false,
+    "automatic_recovery":  false,
+    "monitor_state":  "running",
+    "stationary_declared":  true,
+    "stationary_eligible":  true,
+    "samples":  902,
+    "successful_requests":  902,
+    "duration_sec":  184.75,
+    "telemetry_connected":  true,
+    "last_error":  null,
+    "active_events":  [
+                          {
+                              "rule":  "F08:heading_divergence",
+                              "event_id":  "c938ce788d7a49a78bf59c437a3ffb5e",
+                              "opened_sec":  79.35899999999674,
+                              "condition_since_sec":  76.26500000001397,
+                              "severity":  "warning",
+                              "opening_evidence":  {
+                                                       "value":  5.174994205042623,
+                                                       "trigger_threshold":  5,
+                                                       "recovery_threshold":  3,
+                                                       "relative_difference_deg":  5.174994205042623,
+                                                       "condition_since_sec":  76.26500000001397
+                                                   },
+                              "duration_sec":  105.39100000000326
+                          },
+                          {
+                              "rule":  "F06:heading_drift",
+                              "event_id":  "997d1dfa5f2c48fd9420198ce8d46b6c",
+                              "opened_sec":  63.125,
+                              "condition_since_sec":  60.09299999999348,
+                              "severity":  "warning",
+                              "opening_evidence":  {
+                                                       "value":  3.9537894589304243,
+                                                       "trigger_threshold":  1,
+                                                       "recovery_threshold":  0.7,
+                                                       "signed_deg_per_min":  3.9537894589304243,
+                                                       "window_sec":  60.03200000000652,
+                                                       "condition_since_sec":  60.09299999999348
+                                                   },
+                              "duration_sec":  121.625
+                          },
+                          {
+                              "rule":  "F09:imu_not_steady",
+                              "event_id":  "376323de26084fb0b17922c3b5b9f3da",
+                              "opened_sec":  10.26500000001397,
+                              "condition_since_sec":  0.09299999999348074,
+                              "severity":  "warning",
+                              "opening_evidence":  {
+                                                       "steady":  false,
+                                                       "condition_since_sec":  0.09299999999348074
+                                                   },
+                              "duration_sec":  174.48499999998603
+                          },
+                          {
+                              "rule":  "F11:acceleration_bias",
+                              "event_id":  "628e297b133d448ca40c1387b3b3a03f",
+                              "opened_sec":  5.187000000034459,
+                              "condition_since_sec":  0.09299999999348074,
+                              "severity":  "warning",
+                              "opening_evidence":  {
+                                                       "value":  0.3547422146198169,
+                                                       "trigger_threshold":  0.2,
+                                                       "recovery_threshold":  0.15,
+                                                       "acceleration_m_s2":  9.451907785380183,
+                                                       "condition_since_sec":  0.09299999999348074
+                                                   },
+                              "duration_sec":  179.56299999996554
+                          }
+                      ],
+    "history":  [
+                    {
+                        "session_id":  "7449a03781bb44f5945a06b50db06c88",
+                        "event_id":  "c938ce788d7a49a78bf59c437a3ffb5e",
+                        "code":  "F08",
+                        "rule":  "F08:heading_divergence",
+                        "phase":  "opened",
+                        "time_sec":  79.359,
+                        "opened_sec":  79.35899999999674,
+                        "duration_sec":  0,
+                        "severity":  "warning",
+                        "evidence":  {
+                                         "value":  5.174994205042623,
+                                         "trigger_threshold":  5,
+                                         "recovery_threshold":  3,
+                                         "relative_difference_deg":  5.174994205042623,
+                                         "condition_since_sec":  76.26500000001397
+                                     },
+                        "mode":  "live_observation",
+                        "automatic_recovery":  false
+                    },
+                    {
+                        "session_id":  "7449a03781bb44f5945a06b50db06c88",
+                        "event_id":  "997d1dfa5f2c48fd9420198ce8d46b6c",
+                        "code":  "F06",
+                        "rule":  "F06:heading_drift",
+                        "phase":  "opened",
+                        "time_sec":  63.125,
+                        "opened_sec":  63.125,
+                        "duration_sec":  0,
+                        "severity":  "warning",
+                        "evidence":  {
+                                         "value":  3.9537894589304243,
+                                         "trigger_threshold":  1,
+                                         "recovery_threshold":  0.7,
+                                         "signed_deg_per_min":  3.9537894589304243,
+                                         "window_sec":  60.03200000000652,
+                                         "condition_since_sec":  60.09299999999348
+                                     },
+                        "mode":  "live_observation",
+                        "automatic_recovery":  false
+                    },
+                    {
+                        "session_id":  "7449a03781bb44f5945a06b50db06c88",
+                        "event_id":  "376323de26084fb0b17922c3b5b9f3da",
+                        "code":  "F09",
+                        "rule":  "F09:imu_not_steady",
+                        "phase":  "opened",
+                        "time_sec":  10.265,
+                        "opened_sec":  10.26500000001397,
+                        "duration_sec":  0,
+                        "severity":  "warning",
+                        "evidence":  {
+                                         "steady":  false,
+                                         "condition_since_sec":  0.09299999999348074
+                                     },
+                        "mode":  "live_observation",
+                        "automatic_recovery":  false
+                    },
+                    {
+                        "session_id":  "7449a03781bb44f5945a06b50db06c88",
+                        "event_id":  "628e297b133d448ca40c1387b3b3a03f",
+                        "code":  "F11",
+                        "rule":  "F11:acceleration_bias",
+                        "phase":  "opened",
+                        "time_sec":  5.187,
+                        "opened_sec":  5.187000000034459,
+                        "duration_sec":  0,
+                        "severity":  "warning",
+                        "evidence":  {
+                                         "value":  0.3547422146198169,
+                                         "trigger_threshold":  0.2,
+                                         "recovery_threshold":  0.15,
+                                         "acceleration_m_s2":  9.451907785380183,
+                                         "condition_since_sec":  0.09299999999348074
+                                     },
+                        "mode":  "live_observation",
+                        "automatic_recovery":  false
+                    }
+                ],
+    "event_counts":  {
+                         "opened:F11:acceleration_bias":  1,
+                         "opened:F09:imu_not_steady":  1,
+                         "opened:F06:heading_drift":  1,
+                         "opened:F08:heading_divergence":  1
+                     },
+    "rule_coverage":  {
+                          "F12:connection":  {
+                                                 "evaluated":  902,
+                                                 "unknown":  0,
+                                                 "trigger_samples":  0
+                                             },
+                          "F01:lidar":  {
+                                            "evaluated":  877,
+                                            "unknown":  25,
+                                            "trigger_samples":  0
+                                        },
+                          "F02:lidar":  {
+                                            "evaluated":  877,
+                                            "unknown":  25,
+                                            "trigger_samples":  0
+                                        },
+                          "F03:lidar":  {
+                                            "evaluated":  877,
+                                            "unknown":  25,
+                                            "trigger_samples":  0
+                                        },
+                          "F01:camera":  {
+                                             "evaluated":  877,
+                                             "unknown":  25,
+                                             "trigger_samples":  0
+                                         },
+                          "F02:camera":  {
+                                             "evaluated":  877,
+                                             "unknown":  25,
+                                             "trigger_samples":  0
+                                         },
+                          "F03:camera":  {
+                                             "evaluated":  877,
+                                             "unknown":  25,
+                                             "trigger_samples":  60
+                                         },
+                          "F01:odometry":  {
+                                               "evaluated":  877,
+                                               "unknown":  25,
+                                               "trigger_samples":  0
+                                           },
+                          "F02:odometry":  {
+                                               "evaluated":  877,
+                                               "unknown":  25,
+                                               "trigger_samples":  0
+                                           },
+                          "F03:odometry":  {
+                                               "evaluated":  877,
+                                               "unknown":  25,
+                                               "trigger_samples":  0
+                                           },
+                          "F01:odometry_raw":  {
+                                                   "evaluated":  877,
+                                                   "unknown":  25,
+                                                   "trigger_samples":  0
+                                               },
+                          "F02:odometry_raw":  {
+                                                   "evaluated":  877,
+                                                   "unknown":  25,
+                                                   "trigger_samples":  0
+                                               },
+                          "F03:odometry_raw":  {
+                                                   "evaluated":  877,
+                                                   "unknown":  25,
+                                                   "trigger_samples":  0
+                                               },
+                          "F01:imu_raw":  {
+                                              "evaluated":  877,
+                                              "unknown":  25,
+                                              "trigger_samples":  0
+                                          },
+                          "F02:imu_raw":  {
+                                              "evaluated":  877,
+                                              "unknown":  25,
+                                              "trigger_samples":  0
+                                          },
+                          "F03:imu_raw":  {
+                                              "evaluated":  877,
+                                              "unknown":  25,
+                                              "trigger_samples":  0
+                                          },
+                          "F01:imu_corrected":  {
+                                                    "evaluated":  877,
+                                                    "unknown":  25,
+                                                    "trigger_samples":  0
+                                                },
+                          "F02:imu_corrected":  {
+                                                    "evaluated":  877,
+                                                    "unknown":  25,
+                                                    "trigger_samples":  0
+                                                },
+                          "F03:imu_corrected":  {
+                                                    "evaluated":  877,
+                                                    "unknown":  25,
+                                                    "trigger_samples":  0
+                                                },
+                          "F01:imu_filtered":  {
+                                                   "evaluated":  877,
+                                                   "unknown":  25,
+                                                   "trigger_samples":  0
+                                               },
+                          "F02:imu_filtered":  {
+                                                   "evaluated":  877,
+                                                   "unknown":  25,
+                                                   "trigger_samples":  0
+                                               },
+                          "F03:imu_filtered":  {
+                                                   "evaluated":  877,
+                                                   "unknown":  25,
+                                                   "trigger_samples":  0
+                                               },
+                          "F01:imu_steady_state":  {
+                                                       "evaluated":  877,
+                                                       "unknown":  25,
+                                                       "trigger_samples":  0
+                                                   },
+                          "F02:imu_steady_state":  {
+                                                       "evaluated":  877,
+                                                       "unknown":  25,
+                                                       "trigger_samples":  0
+                                                   },
+                          "F03:imu_steady_state":  {
+                                                       "evaluated":  877,
+                                                       "unknown":  25,
+                                                       "trigger_samples":  0
+                                                   },
+                          "F01:battery":  {
+                                              "evaluated":  877,
+                                              "unknown":  25,
+                                              "trigger_samples":  0
+                                          },
+                          "F02:battery":  {
+                                              "evaluated":  877,
+                                              "unknown":  25,
+                                              "trigger_samples":  0
+                                          },
+                          "F03:battery":  {
+                                              "evaluated":  877,
+                                              "unknown":  25,
+                                              "trigger_samples":  0
+                                          },
+                          "F01:camera_jpeg":  {
+                                                  "evaluated":  877,
+                                                  "unknown":  25,
+                                                  "trigger_samples":  0
+                                              },
+                          "F02:camera_jpeg":  {
+                                                  "evaluated":  877,
+                                                  "unknown":  25,
+                                                  "trigger_samples":  1
+                                              },
+                          "F03:camera_jpeg":  {
+                                                  "evaluated":  876,
+                                                  "unknown":  26,
+                                                  "trigger_samples":  33
+                                              },
+                          "F04:jpeg_errors":  {
+                                                  "evaluated":  901,
+                                                  "unknown":  1,
+                                                  "trigger_samples":  0
+                                              },
+                          "F05:lidar_validity":  {
+                                                     "evaluated":  902,
+                                                     "unknown":  0,
+                                                     "trigger_samples":  0
+                                                 },
+                          "F07:heading_jump":  {
+                                                   "evaluated":  901,
+                                                   "unknown":  1,
+                                                   "trigger_samples":  0
+                                               },
+                          "F08:heading_divergence":  {
+                                                         "evaluated":  902,
+                                                         "unknown":  0,
+                                                         "trigger_samples":  531
+                                                     },
+                          "F06:heading_drift":  {
+                                                    "evaluated":  610,
+                                                    "unknown":  292,
+                                                    "trigger_samples":  610
+                                                },
+                          "F09:imu_not_steady":  {
+                                                     "evaluated":  902,
+                                                     "unknown":  0,
+                                                     "trigger_samples":  902
+                                                 },
+                          "F10:cpu_percent":  {
+                                                  "evaluated":  902,
+                                                  "unknown":  0,
+                                                  "trigger_samples":  0
+                                              },
+                          "F10:memory_percent":  {
+                                                     "evaluated":  902,
+                                                     "unknown":  0,
+                                                     "trigger_samples":  0
+                                                 },
+                          "F11:acceleration_bias":  {
+                                                        "evaluated":  902,
+                                                        "unknown":  0,
+                                                        "trigger_samples":  902
+                                                    }
+                      },
+    "snapshot_age_sec":  0.1720000000204891,
+    "last_success_age_sec":  0.1720000000204891
+}
