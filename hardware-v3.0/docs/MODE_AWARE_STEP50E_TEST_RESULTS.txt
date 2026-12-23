@@ -1,0 +1,36 @@
+test_bad_gid (test_mode_aware_policy.Tests.test_bad_gid) ... ok
+test_bad_type (test_mode_aware_policy.Tests.test_bad_type) ... ok
+test_config_locked (test_mode_aware_policy.Tests.test_config_locked) ... ok
+test_config_missing_route (test_mode_aware_policy.Tests.test_config_missing_route) ... ok
+test_duplicate (test_mode_aware_policy.Tests.test_duplicate) ... ok
+test_duplicate_gid (test_mode_aware_policy.Tests.test_duplicate_gid) ... ok
+test_epoch_change (test_mode_aware_policy.Tests.test_epoch_change) ... ok
+test_expected_native_graph (test_mode_aware_policy.Tests.test_expected_native_graph) ... ok
+test_flags (test_mode_aware_policy.Tests.test_flags) ... ok
+test_gap (test_mode_aware_policy.Tests.test_gap) ... ok
+test_invalid_activity (test_mode_aware_policy.Tests.test_invalid_activity) ... ok
+test_missing (test_mode_aware_policy.Tests.test_missing) ... ok
+test_motor_empty (test_mode_aware_policy.Tests.test_motor_empty) ... ok
+test_motor_nonzero (test_mode_aware_policy.Tests.test_motor_nonzero) ... ok
+test_motor_only (test_mode_aware_policy.Tests.test_motor_only) ... ok
+test_multiple_velocity_routes (test_mode_aware_policy.Tests.test_multiple_velocity_routes) ... ok
+test_nan (test_mode_aware_policy.Tests.test_nan) ... ok
+test_native_absent_not_idle (test_mode_aware_policy.Tests.test_native_absent_not_idle) ... ok
+test_native_capability_not_recovery (test_mode_aware_policy.Tests.test_native_capability_not_recovery) ... ok
+test_nonzero_unknown_source (test_mode_aware_policy.Tests.test_nonzero_unknown_source) ... ok
+test_receipt_expiry (test_mode_aware_policy.Tests.test_receipt_expiry) ... ok
+test_receiver (test_mode_aware_policy.Tests.test_receiver) ... ok
+test_replay_and_tamper (test_mode_aware_policy.Tests.test_replay_and_tamper) ... ok
+test_silent_not_idle (test_mode_aware_policy.Tests.test_silent_not_idle) ... ok
+test_startup (test_mode_aware_policy.Tests.test_startup) ... ok
+test_twist_zero (test_mode_aware_policy.Tests.test_twist_zero) ... ok
+test_unexpected (test_mode_aware_policy.Tests.test_unexpected) ... ok
+test_unknown (test_mode_aware_policy.Tests.test_unknown) ... ok
+test_velocity_and_motor_not_automatically_conflict (test_mode_aware_policy.Tests.test_velocity_and_motor_not_automatically_conflict) ... ok
+test_zero_does_not_erase_recent_nonzero (test_mode_aware_policy.Tests.test_zero_does_not_erase_recent_nonzero) ... ok
+test_zero_not_idle (test_mode_aware_policy.Tests.test_zero_not_idle) ... ok
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.019s
+
+OK

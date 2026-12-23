@@ -1,0 +1,25 @@
+{
+  "verified": true,
+  "samples": 60,
+  "stable_samples": 53,
+  "stable_graph_observed": true,
+  "mode_counts": {
+    "UNKNOWN_OR_CONFLICTING_CONTROL": 7,
+    "NATIVE_MODE_UNKNOWN": 53
+  },
+  "receipt_counts": {},
+  "startup_or_graph_errors": 0,
+  "scope": "local consistency replay; not authenticated hardware evidence",
+  "sha256": {
+    "observations.jsonl": "42504acc27d4a748b678958820931cd87a54fcb67cfb90202d1c3bc04f9e4d5d",
+    "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "summary.json": "36755af9f7a2fc12b925085a9e12b090b2791595fdea2192b31740ea8d52ace4"
+  },
+  "observation_only": true,
+  "intervention_authorized": false,
+  "recovery_eligibility_review": false,
+  "physical_motion_enabled": false,
+  "motion_commands": false,
+  "autonomous_execution": false,
+  "motion_ready": false
+}

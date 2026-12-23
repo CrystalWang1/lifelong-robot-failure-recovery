@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "default_profile": "mentorpi_m1",
+  "profiles": {
+    "mentorpi_m1": {
+      "stable_seconds": 5.0,
+      "stable_samples": 5,
+      "max_graph_gap_sec": 2.0,
+      "activity_window_sec": 1.0,
+      "topics": {
+        "/cmd_vel": {"type": "geometry_msgs/msg/Twist", "required": [], "optional": [], "receiver": "/odom_publisher"},
+        "/app/cmd_vel": {"type": "geometry_msgs/msg/Twist", "required": [], "optional": [], "receiver": "/odom_publisher"},
+        "/controller/cmd_vel": {"type": "geometry_msgs/msg/Twist", "required": ["/lidar_app", "/line_following", "/object_tracking", "/hand_gesture", "/joystick_control"], "optional": [], "receiver": "/odom_publisher"},
+        "/ros_robot_controller/set_motor": {"type": "ros_robot_controller_msgs/msg/MotorsState", "required": ["/odom_publisher", "/hand_gesture"], "optional": [], "receiver": "/ros_robot_controller"}
+      },
+      "joystick_input": "direct_pygame_device_not_attributable",
+      "application_state": "control_services_not_task_state",
+      "execution_enabled": false
+    }
+  }
+}
