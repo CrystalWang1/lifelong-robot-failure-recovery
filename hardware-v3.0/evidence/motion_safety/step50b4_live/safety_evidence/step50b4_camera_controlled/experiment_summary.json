@@ -1,0 +1,118 @@
+{
+  "monitor_start_unix": 1797988212.7494953,
+  "monitor_launch_monotonic": 27448.958216376,
+  "trial_start_unix": 1797988227.775171,
+  "trial_end_unix": 1797988240.4755147,
+  "monitor_exit_code": 0,
+  "recovery_evidence_directory": "safety_evidence/step50b4_camera_controlled/recovery/2026-12-23T011008_controlled_camera_1ef4ace9",
+  "trial_result": {
+    "skill_id": "REACQUIRE_CAMERA",
+    "skill_version": "0.1.0",
+    "mode": "trial",
+    "operator_supervised": true,
+    "motion_commands": false,
+    "autonomous_selection": false,
+    "status": "verified",
+    "precondition_verified": true,
+    "verification_passed": true,
+    "command_sent": true,
+    "fallback_attempted": false,
+    "baseline": {
+      "verified": true,
+      "reason": "healthy_window_verified",
+      "last": {
+        "uptime": 18719.04,
+        "camera_status": "receiving",
+        "camera_age": 0.038,
+        "camera_count": 265196,
+        "camera_rate": 18.965,
+        "jpeg_status": "receiving",
+        "jpeg_age": 0.082,
+        "jpeg_count": 152491,
+        "jpeg_rate": 9.775,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.034161833998951
+    },
+    "pause_request_sec": 21.134921,
+    "pause_response_sec": 24.739839,
+    "pause_response": {
+      "operation": "pause_capture",
+      "returncode": 0,
+      "service_response_observed": true,
+      "reported_success_flag": false,
+      "expected_message": "Stop Capturing",
+      "output": "waiting for service to become available...\nrequester: making request: std_srvs.srv.SetBool_Request(data=False)\n\nresponse:\nstd_srvs.srv.SetBool_Response(success=False, message='Stop Capturing')\n\n\n",
+      "duration_sec": 3.6047626359977585
+    },
+    "precondition": {
+      "verified": true,
+      "reason": "stale_window_verified",
+      "last": {
+        "uptime": 18725.45,
+        "camera_status": "stale",
+        "camera_age": 3.132,
+        "camera_count": 265231,
+        "camera_rate": 9.676,
+        "jpeg_status": "stale",
+        "jpeg_age": 3.132,
+        "jpeg_count": 152518,
+        "jpeg_rate": 6.792,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.0313140809994366
+    },
+    "precondition_verified_sec": 27.547628,
+    "resume_request_sec": 27.548162,
+    "resume_response_sec": 29.48866,
+    "resume_response": {
+      "operation": "resume_capture",
+      "returncode": 0,
+      "service_response_observed": true,
+      "reported_success_flag": false,
+      "expected_message": "Start Capturing",
+      "output": "waiting for service to become available...\nrequester: making request: std_srvs.srv.SetBool_Request(data=True)\n\nresponse:\nstd_srvs.srv.SetBool_Response(success=False, message='Start Capturing')\n\n\n",
+      "duration_sec": 1.9403396689995134
+    },
+    "verification": {
+      "verified": true,
+      "reason": "healthy_window_verified",
+      "last": {
+        "uptime": 18729.69,
+        "camera_status": "receiving",
+        "camera_age": 0.128,
+        "camera_count": 265250,
+        "camera_rate": 7.977,
+        "jpeg_status": "receiving",
+        "jpeg_age": 0.128,
+        "jpeg_count": 152531,
+        "jpeg_rate": 5.2,
+        "jpeg_errors": 0
+      },
+      "window_sec": 2.040663272000529
+    },
+    "verified_sec": 31.793817,
+    "verification_latency_sec": 4.245655
+  },
+  "additional_restoration_check": {
+    "verified": true,
+    "reason": "healthy_window_verified",
+    "last": {
+      "uptime": 18731.74,
+      "camera_status": "receiving",
+      "camera_age": 0.055,
+      "camera_count": 265276,
+      "camera_rate": 10.045,
+      "jpeg_status": "receiving",
+      "jpeg_age": 0.187,
+      "jpeg_count": 152545,
+      "jpeg_rate": 6.17,
+      "jpeg_errors": 0
+    },
+    "window_sec": 2.035054816999036
+  },
+  "final_jpeg_verified": true,
+  "experiment_error": null,
+  "motion_commands": false,
+  "memory_updates": false
+}

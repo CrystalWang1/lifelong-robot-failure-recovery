@@ -1,0 +1,405 @@
+{
+  "completed": true,
+  "samples": 1437,
+  "elapsed_sec": 300.0292311459998,
+  "effective_frequency_hz": 4.789533321507361,
+  "telemetry_errors": 0,
+  "sensor_age_sec": {
+    "lidar": {
+      "count": 1437,
+      "mean": 0.050661,
+      "min": 0.001,
+      "max": 0.147,
+      "sd": 0.029003
+    },
+    "camera": {
+      "count": 1437,
+      "mean": 0.064514,
+      "min": 0.001,
+      "max": 1.088,
+      "sd": 0.089917
+    },
+    "odometry": {
+      "count": 1437,
+      "mean": 0.01664,
+      "min": 0.0,
+      "max": 0.081,
+      "sd": 0.009885
+    }
+  },
+  "sensor_frequency_hz": {
+    "lidar": {
+      "count": 1437,
+      "mean": 9.990887,
+      "min": 9.791,
+      "max": 10.079,
+      "sd": 0.060717
+    },
+    "camera": {
+      "count": 1437,
+      "mean": 14.23046,
+      "min": 6.254,
+      "max": 19.975,
+      "sd": 2.586345
+    },
+    "odometry": {
+      "count": 1437,
+      "mean": 29.83245,
+      "min": 29.188,
+      "max": 30.348,
+      "sd": 0.214646
+    }
+  },
+  "system_resources": {
+    "cpu_percent": {
+      "count": 1437,
+      "mean": 43.70675,
+      "min": 34.3,
+      "max": 72.1,
+      "sd": 10.295352
+    },
+    "memory_percent": {
+      "count": 1437,
+      "mean": 22.915588,
+      "min": 22.5,
+      "max": 23.5,
+      "sd": 0.232209
+    }
+  },
+  "status_counts": {
+    "telemetry_schema": {
+      "PASS": 1437
+    },
+    "lidar_fresh": {
+      "PASS": 1437
+    },
+    "camera_fresh": {
+      "PASS": 1426,
+      "FAIL": 11
+    },
+    "odometry_fresh": {
+      "PASS": 1437
+    },
+    "lidar_quality": {
+      "PASS": 1437
+    },
+    "localization_reliability": {
+      "FAIL": 1437
+    },
+    "graph_stability": {
+      "UNKNOWN": 29,
+      "PASS": 1408
+    },
+    "routing:/cmd_vel": {
+      "UNKNOWN": 29,
+      "PASS": 1408
+    },
+    "routing:/app/cmd_vel": {
+      "UNKNOWN": 29,
+      "PASS": 1408
+    },
+    "routing:/controller/cmd_vel": {
+      "FAIL": 1437
+    },
+    "routing:/ros_robot_controller/set_motor": {
+      "UNKNOWN": 5,
+      "FAIL": 1432
+    },
+    "ekf_diagnostics": {
+      "UNKNOWN": 12,
+      "FAIL": 1425
+    },
+    "motor_command_activity": {
+      "UNKNOWN": 1437
+    },
+    "measured_wheel_motion": {
+      "UNKNOWN": 1437
+    },
+    "obstacle_clearance": {
+      "UNKNOWN": 1437
+    },
+    "hardware_watchdog": {
+      "UNKNOWN": 1437
+    },
+    "physical_stop": {
+      "UNKNOWN": 1437
+    }
+  },
+  "status_transitions": {
+    "telemetry_schema": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "PASS"
+      }
+    ],
+    "lidar_fresh": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "PASS"
+      }
+    ],
+    "camera_fresh": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "PASS"
+      },
+      {
+        "elapsed_sec": 24.111502271000063,
+        "status": "FAIL"
+      },
+      {
+        "elapsed_sec": 24.320235817001958,
+        "status": "PASS"
+      },
+      {
+        "elapsed_sec": 27.86168164799892,
+        "status": "FAIL"
+      },
+      {
+        "elapsed_sec": 28.068156386001647,
+        "status": "PASS"
+      },
+      {
+        "elapsed_sec": 43.71863610899891,
+        "status": "FAIL"
+      },
+      {
+        "elapsed_sec": 44.33836171599978,
+        "status": "PASS"
+      },
+      {
+        "elapsed_sec": 110.34086619799928,
+        "status": "FAIL"
+      },
+      {
+        "elapsed_sec": 110.56161132000125,
+        "status": "PASS"
+      },
+      {
+        "elapsed_sec": 186.57296418500118,
+        "status": "FAIL"
+      },
+      {
+        "elapsed_sec": 187.19259912599955,
+        "status": "PASS"
+      },
+      {
+        "elapsed_sec": 219.38289487200018,
+        "status": "FAIL"
+      },
+      {
+        "elapsed_sec": 219.59321285600163,
+        "status": "PASS"
+      },
+      {
+        "elapsed_sec": 266.573612406999,
+        "status": "FAIL"
+      },
+      {
+        "elapsed_sec": 266.784763554002,
+        "status": "PASS"
+      }
+    ],
+    "odometry_fresh": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "PASS"
+      }
+    ],
+    "lidar_quality": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "PASS"
+      }
+    ],
+    "localization_reliability": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "FAIL"
+      }
+    ],
+    "graph_stability": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      },
+      {
+        "elapsed_sec": 6.101632394002081,
+        "status": "PASS"
+      }
+    ],
+    "routing:/cmd_vel": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      },
+      {
+        "elapsed_sec": 6.101632394002081,
+        "status": "PASS"
+      }
+    ],
+    "routing:/app/cmd_vel": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      },
+      {
+        "elapsed_sec": 6.101632394002081,
+        "status": "PASS"
+      }
+    ],
+    "routing:/controller/cmd_vel": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "FAIL"
+      }
+    ],
+    "routing:/ros_robot_controller/set_motor": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      },
+      {
+        "elapsed_sec": 1.0865706770018733,
+        "status": "FAIL"
+      }
+    ],
+    "ekf_diagnostics": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      },
+      {
+        "elapsed_sec": 2.5539198400001624,
+        "status": "FAIL"
+      }
+    ],
+    "motor_command_activity": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      }
+    ],
+    "measured_wheel_motion": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      }
+    ],
+    "obstacle_clearance": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      }
+    ],
+    "hardware_watchdog": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      }
+    ],
+    "physical_stop": [
+      {
+        "elapsed_sec": 0.02765782500136993,
+        "status": "UNKNOWN"
+      }
+    ]
+  },
+  "camera_failure_events": [
+    {
+      "detected_sec": 24.111502271000063,
+      "failed_samples": 1,
+      "unknown_samples": 0,
+      "maximum_age_sec": 0.502,
+      "restored_sec": 24.320235817001958,
+      "observed_interval_sec": 0.20873354600189487,
+      "resolved": true
+    },
+    {
+      "detected_sec": 27.86168164799892,
+      "failed_samples": 1,
+      "unknown_samples": 0,
+      "maximum_age_sec": 0.575,
+      "restored_sec": 28.068156386001647,
+      "observed_interval_sec": 0.20647473800272564,
+      "resolved": true
+    },
+    {
+      "detected_sec": 43.71863610899891,
+      "failed_samples": 3,
+      "unknown_samples": 0,
+      "maximum_age_sec": 1.088,
+      "restored_sec": 44.33836171599978,
+      "observed_interval_sec": 0.6197256070008734,
+      "resolved": true
+    },
+    {
+      "detected_sec": 110.34086619799928,
+      "failed_samples": 1,
+      "unknown_samples": 0,
+      "maximum_age_sec": 0.501,
+      "restored_sec": 110.56161132000125,
+      "observed_interval_sec": 0.22074512200197205,
+      "resolved": true
+    },
+    {
+      "detected_sec": 186.57296418500118,
+      "failed_samples": 3,
+      "unknown_samples": 0,
+      "maximum_age_sec": 0.922,
+      "restored_sec": 187.19259912599955,
+      "observed_interval_sec": 0.6196349409983668,
+      "resolved": true
+    },
+    {
+      "detected_sec": 219.38289487200018,
+      "failed_samples": 1,
+      "unknown_samples": 0,
+      "maximum_age_sec": 0.649,
+      "restored_sec": 219.59321285600163,
+      "observed_interval_sec": 0.21031798400144908,
+      "resolved": true
+    },
+    {
+      "detected_sec": 266.573612406999,
+      "failed_samples": 1,
+      "unknown_samples": 0,
+      "maximum_age_sec": 0.564,
+      "restored_sec": 266.784763554002,
+      "observed_interval_sec": 0.21115114700296544,
+      "resolved": true
+    }
+  ],
+  "motion_ready_observations": 0,
+  "physical_motion_enabled_observations": 0,
+  "sample_gap_sec": {
+    "count": 1436,
+    "mean": 0.208887,
+    "min": 0.186718,
+    "max": 0.244866,
+    "sd": 0.003576
+  },
+  "sample_gaps_over_500ms": 0,
+  "camera_failure_event_count": 7,
+  "camera_failure_intervals_sec": [
+    3.750179376998858,
+    15.856954460999987,
+    66.62223008900037,
+    76.23209798700191,
+    32.809930686998996,
+    47.19071753499884
+  ],
+  "camera_failure_duration_stats_sec": {
+    "count": 7,
+    "mean": 0.328112,
+    "min": 0.206475,
+    "max": 0.619726,
+    "sd": 0.199229
+  },
+  "camera_freshness_pass_percent": 99.23451635351427,
+  "sha256": {
+    "summary.json": "f59a3dd4e60dcf158f87935e0f765e4037e81ec01e8682cb83a364d18edb496f",
+    "observations.jsonl": "22f4dece8efa1afdd0439b5972d0ae6d44b18e72b83e6dfc95838119c09ca5b1"
+  },
+  "evidence_integrity_verified": true
+}

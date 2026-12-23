@@ -1,0 +1,15 @@
+test_all_trials (test_motion_safety_dry_run.TrialTests.test_all_trials) ... ok
+test_latched (test_motion_safety_dry_run.TrialTests.test_latched) ... ok
+test_clock (test_motion_supervisor_v2.ExtendedTests.test_clock) ... ok
+test_config (test_motion_supervisor_v2.ExtendedTests.test_config) ... ok
+test_config_nan (test_motion_supervisor_v2.ExtendedTests.test_config_nan) ... ok
+test_duplicate (test_motion_supervisor_v2.ExtendedTests.test_duplicate) ... ok
+test_independent_health (test_motion_supervisor_v2.ExtendedTests.test_independent_health) ... ok
+test_reset (test_motion_supervisor_v2.ExtendedTests.test_reset) ... ok
+test_unknown (test_motion_supervisor_v2.ExtendedTests.test_unknown) ... ok
+test_unknown_health (test_motion_supervisor_v2.ExtendedTests.test_unknown_health) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.014s
+
+OK

@@ -1,0 +1,54 @@
+{
+  "verified": true,
+  "samples": 431,
+  "telemetry_errors": 0,
+  "frequency_hz": 4.787616613021247,
+  "camera_status_counts": {
+    "PASS": 407,
+    "FAIL": 24
+  },
+  "camera_failure_events": [
+    {
+      "detected_sec": 20.72503129100005,
+      "failed_samples": 21,
+      "restored_sec": 25.12456344900056,
+      "observed_interval_sec": 4.399532158000511
+    },
+    {
+      "detected_sec": 38.90794371100128,
+      "failed_samples": 1,
+      "restored_sec": 39.118213318000926,
+      "observed_interval_sec": 0.21026960699964548
+    },
+    {
+      "detected_sec": 79.45354609400238,
+      "failed_samples": 1,
+      "restored_sec": 79.6637101769993,
+      "observed_interval_sec": 0.21016408299692557
+    },
+    {
+      "detected_sec": 82.80252519799978,
+      "failed_samples": 1,
+      "restored_sec": 83.01013511600104,
+      "observed_interval_sec": 0.2076099180012534
+    }
+  ],
+  "controlled_episode_candidate": {
+    "detected_sec": 20.72503129100005,
+    "failed_samples": 21,
+    "restored_sec": 25.12456344900056,
+    "observed_interval_sec": 4.399532158000511
+  },
+  "recovery_verification_latency_sec": 4.245655,
+  "fallback_attempted": false,
+  "final_jpeg_verified": true,
+  "motion_ready_observations": 0,
+  "physical_motion_enabled_observations": 0,
+  "sha256": {
+    "experiment_summary.json": "09268e94a6dd51ed25bd1ccb1fc8853627b77cf369bf6bdf9c2ab706d960654b",
+    "monitor/observations.jsonl": "34c15e50f041c8e4adc7e17a80643e0f6a23b9cd483c404d1fff73d1e1d4a52b",
+    "monitor/summary.json": "20ff17a2c8fd338cd8d01200023d231bc8cab192af4964d37935764cd4e233e5",
+    "recovery/2026-12-23T011008_controlled_camera_1ef4ace9/events.jsonl": "37f0691fcdc53beb005c81e43c12572a57bf7b25bd2f27346a88e685faa944da",
+    "recovery/2026-12-23T011008_controlled_camera_1ef4ace9/summary.json": "7e01f9f5d79334eb3f2a6abb4d8abe1536ce6b7eaddd6acad53acffc17e337d4"
+  }
+}

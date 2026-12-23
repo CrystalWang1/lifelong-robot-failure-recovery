@@ -1,0 +1,27 @@
+{
+  "planned_trials": 3,
+  "executed_trials": 3,
+  "results": [
+    {
+      "trial": 1,
+      "started_unix": 1797988705.4333143,
+      "ended_unix": 1797988735.91322,
+      "exit_code": 0,
+      "output": "safety_evidence/step50b4_restart_validation/trial_01"
+    },
+    {
+      "trial": 2,
+      "started_unix": 1797988740.9185493,
+      "ended_unix": 1797988771.5812187,
+      "exit_code": 0,
+      "output": "safety_evidence/step50b4_restart_validation/trial_02"
+    },
+    {
+      "trial": 3,
+      "started_unix": 1797988776.5873225,
+      "ended_unix": 1797988807.2506151,
+      "exit_code": 0,
+      "output": "safety_evidence/step50b4_restart_validation/trial_03"
+    }
+  ]
+}

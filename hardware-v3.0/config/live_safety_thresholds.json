@@ -1,0 +1,1 @@
+{"freshness_sec":0.5,"lidar_valid_percent":90,"graph_interval_sec":1,"startup_sec":5,"stable_samples":5,"allowed_publishers":{"/cmd_vel":[],"/app/cmd_vel":[],"/controller/cmd_vel":[],"/ros_robot_controller/set_motor":["/odom_publisher"]}}

@@ -1,0 +1,99 @@
+{
+  "verified": true,
+  "planned_trials": 3,
+  "verified_trials": 3,
+  "total_observations": 432,
+  "total_telemetry_errors": 0,
+  "graph_discovery_sec": {
+    "mean": 6.490374976332532,
+    "sd": 0.549401670319694,
+    "min": 6.079402133997064,
+    "max": 7.114392384999519
+  },
+  "ekf_detection_sec": {
+    "mean": 1.7671784853325032,
+    "sd": 1.7721148567346101,
+    "min": 0.4501498459976574,
+    "max": 3.7819625929987524
+  },
+  "controller_routing_detection_sec": {
+    "mean": 1.0759956633337424,
+    "sd": 0.005832319616763488,
+    "min": 1.0694230170010997,
+    "max": 1.0805532820013468
+  },
+  "motor_routing_detection_sec": {
+    "mean": 2.4593107716670297,
+    "sd": 0.602736685491219,
+    "min": 2.110590519001562,
+    "max": 3.155290636001155
+  },
+  "localization_detection_sec": {
+    "mean": 0.029722686666597536,
+    "sd": 0.004643876849957751,
+    "min": 0.026741524001408834,
+    "max": 0.035073331997409696
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "verified": true,
+      "samples": 144,
+      "elapsed_sec": 30.026520015999267,
+      "frequency_hz": 4.795760545120491,
+      "telemetry_errors": 0,
+      "initial_graph_status": "UNKNOWN",
+      "graph_ready_sec": 7.114392384999519,
+      "ekf_detected_sec": 3.7819625929987524,
+      "controller_routing_detected_sec": 1.0805532820013468,
+      "motor_routing_detected_sec": 3.155290636001155,
+      "localization_detected_sec": 0.027353204000974074,
+      "final_graph_status": "PASS",
+      "motion_ready_observations": 0,
+      "physical_motion_enabled_observations": 0
+    },
+    {
+      "trial": 2,
+      "verified": true,
+      "samples": 144,
+      "elapsed_sec": 30.022211276002054,
+      "frequency_hz": 4.796448825043908,
+      "telemetry_errors": 0,
+      "initial_graph_status": "UNKNOWN",
+      "graph_ready_sec": 6.277330410001014,
+      "ekf_detected_sec": 1.0694230170010997,
+      "controller_routing_detected_sec": 1.0694230170010997,
+      "motor_routing_detected_sec": 2.110590519001562,
+      "localization_detected_sec": 0.026741524001408834,
+      "final_graph_status": "PASS",
+      "motion_ready_observations": 0,
+      "physical_motion_enabled_observations": 0
+    },
+    {
+      "trial": 3,
+      "verified": true,
+      "samples": 144,
+      "elapsed_sec": 30.02252619399951,
+      "frequency_hz": 4.796398513219741,
+      "telemetry_errors": 0,
+      "initial_graph_status": "UNKNOWN",
+      "graph_ready_sec": 6.079402133997064,
+      "ekf_detected_sec": 0.4501498459976574,
+      "controller_routing_detected_sec": 1.0780106909987808,
+      "motor_routing_detected_sec": 2.112051159998373,
+      "localization_detected_sec": 0.035073331997409696,
+      "final_graph_status": "PASS",
+      "motion_ready_observations": 0,
+      "physical_motion_enabled_observations": 0
+    }
+  ],
+  "sha256": {
+    "execution_summary.json": "917c671281a370969fabf5a7f9329ccd2e0c14d49224457e673e83a02b34118e",
+    "trial_01/observations.jsonl": "9447b474024264ac813f0b99cddf56bc157743c671a93b61f4e67df225064edc",
+    "trial_01/summary.json": "1c24a9715dcaffb52a32c10973f4eaf67590d171bbde2e1e999d49af45787a4f",
+    "trial_02/observations.jsonl": "540f44566c34de777e928d872a0ee0cc7de32c2717b6ea2b10a3fe1cc04ac4f4",
+    "trial_02/summary.json": "49c33270be0ea16c86539d35b572e4c1c326233e25a27879a439bf93a3c8f280",
+    "trial_03/observations.jsonl": "9857119b0a236667afb0c82d5e8dedecd10fd39dac110c931116f604c7e5c234",
+    "trial_03/summary.json": "17c94cb87d3a2b1040a2b68379a4dec5a59cccf4e5d18917b4aafbed1b013601"
+  }
+}

@@ -1,0 +1,343 @@
+{
+  "planned": 42,
+  "passed": 42,
+  "physical_motion": false,
+  "results": [
+    {
+      "scenario": "normal",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": null,
+      "file": "normal_0.json",
+      "sha256": "c1caff977e7691b9506cd0b9d58aaaa3907a2e46223ec7aa56fdece45269b302"
+    },
+    {
+      "scenario": "normal",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": null,
+      "file": "normal_1.json",
+      "sha256": "f84619311b554df70eef13aaf1612705f032d669b69b74dfb6d54b919bea268e"
+    },
+    {
+      "scenario": "normal",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": null,
+      "file": "normal_2.json",
+      "sha256": "617dc1d639747c96cfa48d7e0e83b7f8dbd5b2b327f5718a8796f0689d336ae3"
+    },
+    {
+      "scenario": "command_loss",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 200,
+      "file": "command_loss_0.json",
+      "sha256": "04ebf1f074dd2e5360cb3d7a6b12ab88a9e4ad66005f6b68f723c5910fb7e100"
+    },
+    {
+      "scenario": "command_loss",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 233,
+      "file": "command_loss_1.json",
+      "sha256": "2afd354e392b25e7b5236b65b1cffb64fda547bfdf5a24337c174a83fe1f309d"
+    },
+    {
+      "scenario": "command_loss",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 216,
+      "file": "command_loss_2.json",
+      "sha256": "71fdcd090a362be4baff834548ead9e0fd9186a20d9f9bf9b12a764e3d775134"
+    },
+    {
+      "scenario": "heartbeat_loss",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 450,
+      "file": "heartbeat_loss_0.json",
+      "sha256": "a33613986922eef8dea5a2d0bf22afbccc23e48d4b393e63b378cdad36fae236"
+    },
+    {
+      "scenario": "heartbeat_loss",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 483,
+      "file": "heartbeat_loss_1.json",
+      "sha256": "be6ce40f267bb50cae1824bf97cabe7bcd215d1332f461a4af5d60ae707ddfe5"
+    },
+    {
+      "scenario": "heartbeat_loss",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 466,
+      "file": "heartbeat_loss_2.json",
+      "sha256": "e998ea66155529c102805040bf5f80ca7bf735ebf9091fe954df346bfd9f8b71"
+    },
+    {
+      "scenario": "lidar_stale",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 450,
+      "file": "lidar_stale_0.json",
+      "sha256": "6948196c0326ae5812c1af1d7a84714725862b28f9992cb6e98c0eea31a907ab"
+    },
+    {
+      "scenario": "lidar_stale",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 483,
+      "file": "lidar_stale_1.json",
+      "sha256": "5659efefce89d154e347e278f9704c33d95b3d58960c547969aee3e74db87e90"
+    },
+    {
+      "scenario": "lidar_stale",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 466,
+      "file": "lidar_stale_2.json",
+      "sha256": "8df3f37857609c886b19443bbff3201eeaad289a4a8598715c67bf923e8cea7e"
+    },
+    {
+      "scenario": "camera_missing",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "camera_missing_0.json",
+      "sha256": "c9b0c746c1334d061ea7132a9e84ad520f234ab4e207fad393eefae4c713b73b"
+    },
+    {
+      "scenario": "camera_missing",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "camera_missing_1.json",
+      "sha256": "014f0f49821774e6b848df1e661622a17e60c11ea2330c7f79280fe036116d3b"
+    },
+    {
+      "scenario": "camera_missing",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "camera_missing_2.json",
+      "sha256": "5bc92c6ab65fcb20e787f5211623acfa38bf3ababe5f1e8068b13654c0c908cf"
+    },
+    {
+      "scenario": "publisher",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "publisher_0.json",
+      "sha256": "56bc6ab6c1c7018aaca5df705561ceebea113ecff88964a1069d57b74e47cb9f"
+    },
+    {
+      "scenario": "publisher",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "publisher_1.json",
+      "sha256": "756f1ca62ed9a7991f773021d843b539715f5b0802639a4f98da8b2477f69213"
+    },
+    {
+      "scenario": "publisher",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "publisher_2.json",
+      "sha256": "2b48c98683fd80027c92a7878f25ffa13c2ab46ed8d74d609123a3b3a6d8244b"
+    },
+    {
+      "scenario": "linear",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "linear_0.json",
+      "sha256": "093a2c66b505db170db8a92b29e83c62f46f4c7cded4dc4eb2c90d0d08c99598"
+    },
+    {
+      "scenario": "linear",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "linear_1.json",
+      "sha256": "2f6159f6792283dd677d29150e21b9e001d3fc9b47823b1c1fa153fcd9938ae7"
+    },
+    {
+      "scenario": "linear",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "linear_2.json",
+      "sha256": "60576e072fb5e5d5eed748d9b37c813feeb69fd149b1bfd9479c4fe5306347b3"
+    },
+    {
+      "scenario": "angular",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "angular_0.json",
+      "sha256": "4aec178b9adc6a0033f418da131021b0616b0fc209cc5a3b419340634a42775d"
+    },
+    {
+      "scenario": "angular",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "angular_1.json",
+      "sha256": "5afef031e1ad097407dc913fcbb8b064b0e510c24a79efd091e2682c70fd9db7"
+    },
+    {
+      "scenario": "angular",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "angular_2.json",
+      "sha256": "c0222e0493a337438667bd3d1ddb7ccfd14d86551cee98d8f50be7aac0551c8c"
+    },
+    {
+      "scenario": "nan",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "nan_0.json",
+      "sha256": "570e1b9f6563484f838b5f8365742ed76eddf6ac957660918d190e77b10679c7"
+    },
+    {
+      "scenario": "nan",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "nan_1.json",
+      "sha256": "50c5e1bfc71658df9835bc11bca5c91e9659a4ac1b55764e243f370deaff5f53"
+    },
+    {
+      "scenario": "nan",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "nan_2.json",
+      "sha256": "4e19ad3ea46116aac5e3b7c8de5ef37cf4fb6751b55099e6e6300ae839c44772"
+    },
+    {
+      "scenario": "operator",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "operator_0.json",
+      "sha256": "bdda29ecf377c0525ee351ea456ed28d03b2b9b938007a5bf59836f6cfa906c7"
+    },
+    {
+      "scenario": "operator",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "operator_1.json",
+      "sha256": "acd04a8589f9692c96c8771041f9d8a36ca095d561e89872d8093b386ea6c4dd"
+    },
+    {
+      "scenario": "operator",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "operator_2.json",
+      "sha256": "7da64ce2f318441e779adc2ea1bfedf26287a38a945fdaf18dc4321e4b2d5576"
+    },
+    {
+      "scenario": "restore",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "restore_0.json",
+      "sha256": "2bf795ae5b008a5b015925e89b8e1508cc3ec91b82eb5465b8cbab9bc0594e85"
+    },
+    {
+      "scenario": "restore",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "restore_1.json",
+      "sha256": "4dcbdae004d3ce9b434234dcedae64f7973589d88c93b46e48ea9fda0e2335f0"
+    },
+    {
+      "scenario": "restore",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "restore_2.json",
+      "sha256": "3dc6b41712ef951090bd8d18ebb3037595d7b7e89ec6f8315150f8866a4d8fe5"
+    },
+    {
+      "scenario": "reauthorize",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "reauthorize_0.json",
+      "sha256": "3469435ec6411db597fe0a7b4cefafbd482eefd5de6c22c6db9a79eaf2d951d9"
+    },
+    {
+      "scenario": "reauthorize",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "reauthorize_1.json",
+      "sha256": "f23c7d3d25356418d05fba2345aed6048db1556ccca16c39d22c2b61b788504c"
+    },
+    {
+      "scenario": "reauthorize",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "reauthorize_2.json",
+      "sha256": "657bedcc3b3e2468029cbe971717d9f06f9dec84ee011a05ea09c3c271da527f"
+    },
+    {
+      "scenario": "restart",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": null,
+      "file": "restart_0.json",
+      "sha256": "8ebf97d6dec4ab9da24f33b552cf044eb87d67c6a90002a97395cc2e8b0e9631"
+    },
+    {
+      "scenario": "restart",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": null,
+      "file": "restart_1.json",
+      "sha256": "b0f7bc5caaa1ad9af885f66ec4572e7bd7003702dca08848a737ba33c286edeb"
+    },
+    {
+      "scenario": "restart",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": null,
+      "file": "restart_2.json",
+      "sha256": "563e6aa676a584d64fcf82bc60e2170451fb8b91a00e8f6b6ff2c7a205b19a70"
+    },
+    {
+      "scenario": "multiple",
+      "repetition": 0,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "multiple_0.json",
+      "sha256": "3683cd3819d359145560ff402865861a9886e4de97db76a8ef4966f88e1f1819"
+    },
+    {
+      "scenario": "multiple",
+      "repetition": 1,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "multiple_1.json",
+      "sha256": "5bc66ca2fe9f7cdbf3e2323ab2b832ad62e57c90753f7e42ca9d3f27702c93ff"
+    },
+    {
+      "scenario": "multiple",
+      "repetition": 2,
+      "passed": true,
+      "stop_latency_ms": 0,
+      "file": "multiple_2.json",
+      "sha256": "dbe5254144a05f36ff5eeced1e61b6d75380a0d1df6171ba7bfcf578d5be942b"
+    }
+  ]
+}

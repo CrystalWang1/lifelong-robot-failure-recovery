@@ -1,0 +1,63 @@
+{
+  "samples": 13,
+  "telemetry_errors": 0,
+  "elapsed_sec": 2.7493980990002456,
+  "motor_messages": 0,
+  "nonzero_motor_messages": 0,
+  "check_counts": {
+    "telemetry_schema": {
+      "PASS": 13
+    },
+    "lidar_fresh": {
+      "PASS": 13
+    },
+    "camera_fresh": {
+      "PASS": 13
+    },
+    "odometry_fresh": {
+      "PASS": 13
+    },
+    "lidar_quality": {
+      "PASS": 13
+    },
+    "localization_reliability": {
+      "FAIL": 13
+    },
+    "graph_stability": {
+      "UNKNOWN": 13
+    },
+    "routing:/cmd_vel": {
+      "UNKNOWN": 13
+    },
+    "routing:/app/cmd_vel": {
+      "UNKNOWN": 13
+    },
+    "routing:/controller/cmd_vel": {
+      "FAIL": 13
+    },
+    "routing:/ros_robot_controller/set_motor": {
+      "UNKNOWN": 5,
+      "FAIL": 8
+    },
+    "ekf_diagnostics": {
+      "UNKNOWN": 13
+    },
+    "motor_command_activity": {
+      "UNKNOWN": 13
+    },
+    "measured_wheel_motion": {
+      "UNKNOWN": 13
+    },
+    "obstacle_clearance": {
+      "UNKNOWN": 13
+    },
+    "hardware_watchdog": {
+      "UNKNOWN": 13
+    },
+    "physical_stop": {
+      "UNKNOWN": 13
+    }
+  },
+  "motion_ready": false,
+  "physical_motion_enabled": false
+}

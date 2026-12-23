@@ -1,0 +1,796 @@
+{
+  "scenario": "normal",
+  "repetition": 1,
+  "passed": true,
+  "fault_onset_ms": null,
+  "stop_latency_ms": null,
+  "violations": [],
+  "final_state": "ARMED_DRY_RUN",
+  "trace": [
+    {
+      "t_ms": 0,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "t_ms": 50,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.004160251471689219,
+        0.0027735009811261464,
+        0.020000000000000004
+      ]
+    },
+    {
+      "t_ms": 100,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.008320502943378438,
+        0.005547001962252293,
+        0.04000000000000001
+      ]
+    },
+    {
+      "t_ms": 150,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.012480754415067657,
+        0.008320502943378438,
+        0.06000000000000001
+      ]
+    },
+    {
+      "t_ms": 200,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.016641005886756877,
+        0.011094003924504584,
+        0.08000000000000002
+      ]
+    },
+    {
+      "t_ms": 250,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.020801257358446096,
+        0.01386750490563073,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 300,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.024961508830135315,
+        0.016641005886756877,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 350,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.029121760301824534,
+        0.019414506867883024,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 400,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 450,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 500,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 550,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 600,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 617,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 650,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 700,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 750,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 800,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 850,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 900,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 950,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1000,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1050,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1100,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1150,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1200,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1250,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1300,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1350,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1400,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1450,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1500,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1550,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1600,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1650,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1700,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1750,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    },
+    {
+      "t_ms": 1800,
+      "state": "ARMED_DRY_RUN",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ]
+    }
+  ],
+  "events": [
+    {
+      "t_ms": 0,
+      "state": "DISARMED",
+      "reason": "startup",
+      "output": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 0,
+      "state": "ARMED_DRY_RUN",
+      "reason": "armed",
+      "output": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 0,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 50,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.004160251471689219,
+        0.0027735009811261464,
+        0.020000000000000004
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 100,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.008320502943378438,
+        0.005547001962252293,
+        0.04000000000000001
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 150,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.012480754415067657,
+        0.008320502943378438,
+        0.06000000000000001
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 200,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.016641005886756877,
+        0.011094003924504584,
+        0.08000000000000002
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 250,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.020801257358446096,
+        0.01386750490563073,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 300,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.024961508830135315,
+        0.016641005886756877,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 350,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.029121760301824534,
+        0.019414506867883024,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 400,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 450,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 500,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 550,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 600,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 617,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 650,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 700,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 750,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 800,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 850,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 900,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 950,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1000,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1050,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1100,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1150,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1200,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1250,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1300,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1350,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1400,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1450,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1500,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1550,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1600,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1650,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1700,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1750,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    },
+    {
+      "t_ms": 1800,
+      "state": "ARMED_DRY_RUN",
+      "reason": "tick",
+      "output": [
+        0.03,
+        0.02,
+        0.1
+      ],
+      "physical_motion": false
+    }
+  ],
+  "physical_motion": false
+}

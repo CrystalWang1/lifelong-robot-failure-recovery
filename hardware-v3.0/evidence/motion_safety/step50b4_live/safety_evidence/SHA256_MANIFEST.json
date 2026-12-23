@@ -1,0 +1,111 @@
+{
+  "milestone": "50B.4",
+  "file_count": 26,
+  "total_bytes": 21675838,
+  "files": {
+    "step50b4_camera_controlled/audit.json": {
+      "sha256": "f77d6b6af4384694387250b1a02f6ac9d1c85ea22c2ac585e51847eb599aea1d",
+      "size_bytes": 1871
+    },
+    "step50b4_camera_controlled/experiment_summary.json": {
+      "sha256": "09268e94a6dd51ed25bd1ccb1fc8853627b77cf369bf6bdf9c2ab706d960654b",
+      "size_bytes": 3844
+    },
+    "step50b4_camera_controlled/monitor/observations.jsonl": {
+      "sha256": "34c15e50f041c8e4adc7e17a80643e0f6a23b9cd483c404d1fff73d1e1d4a52b",
+      "size_bytes": 3059665
+    },
+    "step50b4_camera_controlled/monitor/summary.json": {
+      "sha256": "20ff17a2c8fd338cd8d01200023d231bc8cab192af4964d37935764cd4e233e5",
+      "size_bytes": 1367
+    },
+    "step50b4_camera_controlled/recovery/2026-12-23T011008_controlled_camera_1ef4ace9/events.jsonl": {
+      "sha256": "37f0691fcdc53beb005c81e43c12572a57bf7b25bd2f27346a88e685faa944da",
+      "size_bytes": 22516
+    },
+    "step50b4_camera_controlled/recovery/2026-12-23T011008_controlled_camera_1ef4ace9/summary.json": {
+      "sha256": "7e01f9f5d79334eb3f2a6abb4d8abe1536ce6b7eaddd6acad53acffc17e337d4",
+      "size_bytes": 2758
+    },
+    "step50b4_pilot/observations.jsonl": {
+      "sha256": "9383c4aa493801564858a4f59e83b62e5341e1ae0b6c48e7ee87f43cc69115d7",
+      "size_bytes": 67178
+    },
+    "step50b4_pilot/summary.json": {
+      "sha256": "a572578f6c0ee3a750f5492dbcbd52507a40622a99f982d819b597d7ddc40a0f",
+      "size_bytes": 1159
+    },
+    "step50b4_pilot_retry1/observations.jsonl": {
+      "sha256": "4ada52135870e34f1803462f0b7841d2872236c7f015f319d34b3fef9662df45",
+      "size_bytes": 90799
+    },
+    "step50b4_pilot_retry1/summary.json": {
+      "sha256": "b009c1cdfd9a2d0c70dae3539fa635216e227af768ef8c63e7f4696c2e59531c",
+      "size_bytes": 1157
+    },
+    "step50b4_pilot_retry2/observations.jsonl": {
+      "sha256": "f03315efcc80b75dc57cde26f53494f2ef8c04f4ff2b8ad408f4218d706ec107",
+      "size_bytes": 1023352
+    },
+    "step50b4_pilot_retry2/summary.json": {
+      "sha256": "28bb579ed94728b74125c7921009755a3bf89f104ea682c7881355d3fae17df5",
+      "size_bytes": 1311
+    },
+    "step50b4_restart_validation/audit.json": {
+      "sha256": "516786d7ba317b8ce925a2a2026772e4435769d440f240fd8ff8dd5e5b98c974",
+      "size_bytes": 3508
+    },
+    "step50b4_restart_validation/execution_summary.json": {
+      "sha256": "917c671281a370969fabf5a7f9329ccd2e0c14d49224457e673e83a02b34118e",
+      "size_bytes": 684
+    },
+    "step50b4_restart_validation/trial_01/observations.jsonl": {
+      "sha256": "9447b474024264ac813f0b99cddf56bc157743c671a93b61f4e67df225064edc",
+      "size_bytes": 1018223
+    },
+    "step50b4_restart_validation/trial_01/summary.json": {
+      "sha256": "1c24a9715dcaffb52a32c10973f4eaf67590d171bbde2e1e999d49af45787a4f",
+      "size_bytes": 1353
+    },
+    "step50b4_restart_validation/trial_02/observations.jsonl": {
+      "sha256": "540f44566c34de777e928d872a0ee0cc7de32c2717b6ea2b10a3fe1cc04ac4f4",
+      "size_bytes": 1021666
+    },
+    "step50b4_restart_validation/trial_02/summary.json": {
+      "sha256": "49c33270be0ea16c86539d35b572e4c1c326233e25a27879a439bf93a3c8f280",
+      "size_bytes": 1369
+    },
+    "step50b4_restart_validation/trial_03/observations.jsonl": {
+      "sha256": "9857119b0a236667afb0c82d5e8dedecd10fd39dac110c931116f604c7e5c234",
+      "size_bytes": 1022037
+    },
+    "step50b4_restart_validation/trial_03/summary.json": {
+      "sha256": "17c94cb87d3a2b1040a2b68379a4dec5a59cccf4e5d18917b4aafbed1b013601",
+      "size_bytes": 1368
+    },
+    "step50b4_stationary_120s/analysis.json": {
+      "sha256": "f17fc84b27e76829ac78cde60844f123bbbb80ba81ee522a1b3879ff5b8b9f03",
+      "size_bytes": 6486
+    },
+    "step50b4_stationary_120s/observations.jsonl": {
+      "sha256": "69492b099385658c8b7f4f3d35efb5c6332b9285649bdc941d8fbde84209d10c",
+      "size_bytes": 4091425
+    },
+    "step50b4_stationary_120s/summary.json": {
+      "sha256": "3f728403cdb1ac2f6da7e30ab99e94e670cdebc50bc0a156583ca420e6a96d63",
+      "size_bytes": 1328
+    },
+    "step50b4_stationary_300s/analysis.json": {
+      "sha256": "8c85e0ae524f063fa767f684e199c724ac2c7cf93b6a45d0771bab064bf6a82d",
+      "size_bytes": 8809
+    },
+    "step50b4_stationary_300s/observations.jsonl": {
+      "sha256": "22f4dece8efa1afdd0439b5972d0ae6d44b18e72b83e6dfc95838119c09ca5b1",
+      "size_bytes": 10219237
+    },
+    "step50b4_stationary_300s/summary.json": {
+      "sha256": "f59a3dd4e60dcf158f87935e0f765e4037e81ec01e8682cb83a364d18edb496f",
+      "size_bytes": 1368
+    }
+  }
+}
