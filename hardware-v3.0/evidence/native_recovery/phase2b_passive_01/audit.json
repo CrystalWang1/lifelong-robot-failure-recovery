@@ -1,0 +1,47 @@
+{
+  "verified": true,
+  "passed_checks": 26,
+  "total_checks": 26,
+  "checks": {
+    "observations_hash": true,
+    "summary_hash": true,
+    "completed": true,
+    "duration": true,
+    "sample_count": true,
+    "zero_graph_errors": true,
+    "zero_callback_errors": true,
+    "no_termination_error": true,
+    "correct_profile": true,
+    "state_distribution": true,
+    "initial_unknown": true,
+    "final_inactive": true,
+    "monotonic_time": true,
+    "inactive_requires_healthy_stable_graph": true,
+    "required_nodes_unique": true,
+    "both_actions_absent_when_inactive": true,
+    "five_native_applications": true,
+    "application_task_status_unknown": true,
+    "native_failure_confirmed_disabled": true,
+    "native_recovery_confirmed_disabled": true,
+    "recovery_eligibility_review_disabled": true,
+    "intervention_authorized_disabled": true,
+    "physical_motion_enabled_disabled": true,
+    "motion_commands_disabled": true,
+    "autonomous_execution_disabled": true,
+    "observation_only": true
+  },
+  "navigation_states": {
+    "NATIVE_UNKNOWN": 9,
+    "NATIVE_INACTIVE": 51
+  },
+  "first_healthy_sec": 3.002853370999219,
+  "first_inactive_sec": 9.00916304099519,
+  "graph_epochs": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "last_observation_sec": 59.070578197999566
+}

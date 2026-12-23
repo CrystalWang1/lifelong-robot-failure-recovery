@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "requested_duration_sec": 60.0,
+  "elapsed_sec": 60.017047582994564,
+  "samples": 60,
+  "graph_errors": 0,
+  "callback_errors": 0,
+  "termination_error": null,
+  "navigation_status_counts": {
+    "NATIVE_UNKNOWN": 9,
+    "NATIVE_INACTIVE": 51
+  },
+  "profile": "mentorpi_m1",
+  "config_sha256": "5357eb5ca0f26526bb690c3e8a27cfc2bd8808ab9b2498da9bef67f0755e7843",
+  "observation_only": true,
+  "intervention_authorized": false,
+  "physical_motion_enabled": false,
+  "motion_commands": false,
+  "autonomous_execution": false
+}

@@ -1,0 +1,11 @@
+{
+  "completed": true,
+  "samples": 60,
+  "graph_errors": 0,
+  "state_counts": {
+    "NATIVE_UNKNOWN": 5,
+    "NATIVE_INACTIVE": 55
+  },
+  "intervention_authorized": false,
+  "physical_motion_enabled": false
+}

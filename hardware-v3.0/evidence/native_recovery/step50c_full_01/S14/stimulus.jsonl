@@ -1,0 +1,13 @@
+{"event": "isolation_verified", "monotonic_sec": 37503.452880682, "environment": {"ROS_DOMAIN_ID": "73", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}}
+{"event": "observer_started", "monotonic_sec": 37503.581773749, "pid": 2216860, "duration": 36}
+{"event": "stable_observed", "monotonic_sec": 37510.336464191}
+{"event": "goal_request", "monotonic_sec": 37510.439683371, "label": "a", "action": "/mlcarp_s50c/navigate_to_pose"}
+{"event": "wire_status", "monotonic_sec": 37510.443549226, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["2b147c41313b49e691b92c6dd0872c1a", 2]]}
+{"event": "goal_accepted", "monotonic_sec": 37510.540541497, "label": "a", "action": "/mlcarp_s50c/navigate_to_pose", "goal_id": "2b147c41313b49e691b92c6dd0872c1a"}
+{"event": "executing_observed", "monotonic_sec": 37511.145754179}
+{"event": "terminal_request", "monotonic_sec": 37511.145827493, "label": "a", "kind": "abort"}
+{"event": "wire_status", "monotonic_sec": 37511.204208857, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["2b147c41313b49e691b92c6dd0872c1a", 6]]}
+{"event": "terminal_done", "monotonic_sec": 37511.247152393, "label": "a", "status": 6}
+{"event": "restart_begin", "monotonic_sec": 37511.548355265}
+{"event": "restart_created", "monotonic_sec": 37511.654934953}
+{"event": "observer_completed", "monotonic_sec": 37540.408387097, "returncode": 0}

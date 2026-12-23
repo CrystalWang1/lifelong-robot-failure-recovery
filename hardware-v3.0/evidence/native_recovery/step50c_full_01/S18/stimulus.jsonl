@@ -1,0 +1,27 @@
+{"event": "isolation_verified", "monotonic_sec": 37663.909888806, "environment": {"ROS_DOMAIN_ID": "73", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}}
+{"event": "observer_started", "monotonic_sec": 37663.998658392, "pid": 2226245, "duration": 36}
+{"event": "stable_observed", "monotonic_sec": 37669.543542008}
+{"event": "goal_request", "monotonic_sec": 37669.648145351, "label": "a", "action": "/mlcarp_s50c/navigate_to_pose"}
+{"event": "wire_status", "monotonic_sec": 37669.652975792, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 2]]}
+{"event": "goal_accepted", "monotonic_sec": 37669.753232134, "label": "a", "action": "/mlcarp_s50c/navigate_to_pose", "goal_id": "b4912e48873741e3a20416c9a09ff59e"}
+{"event": "executing_observed", "monotonic_sec": 37670.463219631}
+{"event": "terminal_request", "monotonic_sec": 37670.4632835, "label": "a", "kind": "success"}
+{"event": "wire_status", "monotonic_sec": 37670.557213989, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "terminal_done", "monotonic_sec": 37670.563791637, "label": "a", "status": 4}
+{"event": "status_republished", "monotonic_sec": 37671.471045606, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37671.472168079, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "status_republished", "monotonic_sec": 37672.173936627, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37672.175397263, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "status_republished", "monotonic_sec": 37672.878262562, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37672.879409201, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "status_republished", "monotonic_sec": 37673.58203028, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37673.584840164, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "status_republished", "monotonic_sec": 37674.289508598, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37674.290971789, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "status_republished", "monotonic_sec": 37674.993751424, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37674.995984017, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "status_republished", "monotonic_sec": 37675.697898308, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37675.700572008, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "status_republished", "monotonic_sec": 37676.401572956, "label": "a"}
+{"event": "wire_status", "monotonic_sec": 37676.403501162, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["b4912e48873741e3a20416c9a09ff59e", 4]]}
+{"event": "observer_completed", "monotonic_sec": 37700.728463145, "returncode": 0}

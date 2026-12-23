@@ -1,0 +1,20 @@
+{
+  "completed": true,
+  "requested_duration_sec": 27.0,
+  "elapsed_sec": 27.00656200600497,
+  "samples": 27,
+  "graph_errors": 0,
+  "callback_errors": 0,
+  "termination_error": null,
+  "navigation_status_counts": {
+    "NATIVE_UNKNOWN": 7,
+    "NATIVE_EXECUTING": 20
+  },
+  "profile": "synthetic_73",
+  "config_sha256": "21a13f66e25fa5093f30a3981fecfc079e499074b3b2e61f5a205050ce814c6e",
+  "observation_only": true,
+  "intervention_authorized": false,
+  "physical_motion_enabled": false,
+  "motion_commands": false,
+  "autonomous_execution": false
+}

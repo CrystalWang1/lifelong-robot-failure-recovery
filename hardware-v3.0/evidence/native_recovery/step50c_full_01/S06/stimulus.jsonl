@@ -1,0 +1,10 @@
+{"event": "isolation_verified", "monotonic_sec": 37218.347146657, "environment": {"ROS_DOMAIN_ID": "73", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}}
+{"event": "observer_started", "monotonic_sec": 37218.45613189, "pid": 2199942, "duration": 27}
+{"event": "stable_observed", "monotonic_sec": 37226.011608035}
+{"event": "goal_request", "monotonic_sec": 37226.116235015, "label": "a", "action": "/mlcarp_s50c/navigate_to_pose"}
+{"event": "wire_status", "monotonic_sec": 37226.120934712, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["08642c358fb940448f39296bcc9cd9e5", 2]]}
+{"event": "goal_accepted", "monotonic_sec": 37226.217268733, "label": "a", "action": "/mlcarp_s50c/navigate_to_pose", "goal_id": "08642c358fb940448f39296bcc9cd9e5"}
+{"event": "executing_observed", "monotonic_sec": 37226.923037996}
+{"event": "bt_begin", "monotonic_sec": 37226.923099088}
+{"event": "bt_end", "monotonic_sec": 37229.341737413}
+{"event": "observer_completed", "monotonic_sec": 37246.134688169, "returncode": 0}

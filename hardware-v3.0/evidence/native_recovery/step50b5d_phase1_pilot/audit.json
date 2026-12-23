@@ -1,0 +1,26 @@
+{
+  "verified": true,
+  "checks": {
+    "completed": true,
+    "sample_count": true,
+    "state_counts_match": true,
+    "zero_graph_errors": true,
+    "all_graphs_valid": true,
+    "initial_unknown": true,
+    "final_inactive": true,
+    "no_native_failure": true,
+    "no_intervention": true,
+    "no_motion": true,
+    "observation_only": true,
+    "application_status_unknown": true,
+    "no_recovery_review": true,
+    "monotonic_time": true
+  },
+  "samples": 60,
+  "state_counts": {
+    "NATIVE_UNKNOWN": 5,
+    "NATIVE_INACTIVE": 55
+  },
+  "first_inactive_sec": 5.010695757999201,
+  "last_observation_sec": 59.13584481699945
+}

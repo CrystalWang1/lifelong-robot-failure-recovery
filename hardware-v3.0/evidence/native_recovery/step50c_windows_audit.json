@@ -1,0 +1,439 @@
+{
+  "planned": 18,
+  "passed": 18,
+  "verified": true,
+  "cases": {
+    "S01": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "missing_infrastructure": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "5212cd913238ea27fc14a3828e3aeadbb6c81d8da1534313b8dbb8b78cd18c25",
+        "observer\\summary.json": "3d086ca320227ae91e43b84433aa42ae5a38c37237f6e1ac88a5134bb2c0d325",
+        "stimulus.jsonl": "a857ba46c4c076d0e8a320842afe916eb9a3a7cc81331c1dcb0cb3dd396af0ba",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "5212cd913238ea27fc14a3828e3aeadbb6c81d8da1534313b8dbb8b78cd18c25",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S02": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "healthy_inactive": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "b1446bc3faa202b88b4773710ec8804011272ddbf6f8393e92359c2efa6e9fd5",
+        "observer\\summary.json": "51996e2c0893dd1fe8da93506c995a92312ab8cddf713c252aad90d6b2b7684f",
+        "stimulus.jsonl": "976e2fdeee5e9e0e56a8f88c650962c7eedb9d4ad05ce5eb1b4bd156255294e3",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "b1446bc3faa202b88b4773710ec8804011272ddbf6f8393e92359c2efa6e9fd5",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S03": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "dual_idle": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "1badac9059a4a15e32e7b9997e2d707fd6c1af3cba313754d8b1b1271f054aad",
+        "observer\\summary.json": "7387f28503dd6508e022982ea9581348ac6a7bb14139549dd9b4f48587e86f7a",
+        "stimulus.jsonl": "942f59d5a8ec40c5b3b6cbce2c4c047945da26ac31b4bb29afa01ce8f87de0a2",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "1badac9059a4a15e32e7b9997e2d707fd6c1af3cba313754d8b1b1271f054aad",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S04": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "execution": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "3af6faf3f3f0c03b4d8b9c952ea8961e4a2a839edf2e7d96ed854af958840413",
+        "observer\\summary.json": "94798fe40977fd626db8dde31463b85eec09d8616250ca2c5d1aea41e400b60a",
+        "stimulus.jsonl": "f91dfa009b3c4ef0e3b0d0cce8b42b0eab33b28327d31254b6c567250270e1fc",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "3af6faf3f3f0c03b4d8b9c952ea8961e4a2a839edf2e7d96ed854af958840413",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S05": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "counter_delta": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "4363eacab8bf9b0561012ce51d5cb38454da813c08301aa292ec78acd14ed4e8",
+        "observer\\summary.json": "8971eae7af889165dc01fc127c4530419287ecd75c3057e9be572f6bbf4d7a25",
+        "stimulus.jsonl": "3854963e9f847690567051843439d73abc107f41c2823cf25582b67935cdf7e3",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "4363eacab8bf9b0561012ce51d5cb38454da813c08301aa292ec78acd14ed4e8",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S06": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "bt_evidence": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "bc787607a3df44eb28e01817d837a4880ab4db0124930cda58a4c1a4e2d11a13",
+        "observer\\summary.json": "0683a5ca10bc0460eb639c30e6e5215165415facc869f7def189dcd24cf8cd8e",
+        "stimulus.jsonl": "a7de2217909f15293577af24cef2037c90e241cfcef7787b506033adad1aa435",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "bc787607a3df44eb28e01817d837a4880ab4db0124930cda58a4c1a4e2d11a13",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S07": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "terminal": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "322687e4b4c3198963d3633fa31cddb0ccaeb2ef01aaee1b4bc0efa760d478b6",
+        "observer\\summary.json": "e675ad5246f287addf1e102bd09747bbf4cf68bc74935c40d958b173e9f3e6ed",
+        "stimulus.jsonl": "8c60ab06461eb5dc45a0d443dffb17c88e8fd093622bd248ee8cff828b92d1dd",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "322687e4b4c3198963d3633fa31cddb0ccaeb2ef01aaee1b4bc0efa760d478b6",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S08": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "terminal": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "8d3fe760d15139612623a14ba810b847effbb47f032f21dee933398a28fde843",
+        "observer\\summary.json": "80d98b163cab91487b96a6165ea35a3fac04544f1924aa692562e7e47f0c518e",
+        "stimulus.jsonl": "3ba24e5b2cfca4248175dae458617f822ef68e4070dcb4d4130b2f71ca0c40f1",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "8d3fe760d15139612623a14ba810b847effbb47f032f21dee933398a28fde843",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S09": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "historical_before_start": true,
+        "retained_abort_not_attributed": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "6c80c5d3df51d30d7982afffe6011f2ef8fd8fa939e8d86993a424342f056ccc",
+        "observer\\summary.json": "8c71d03492ca2280b2a7133ff6e65a7e2b19e987965ec2b38a8d370354b72987",
+        "stimulus.jsonl": "1af4f76ad1a634578ad5c18aa2bade4632e07512eb734517c443b080d8653901",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "6c80c5d3df51d30d7982afffe6011f2ef8fd8fa939e8d86993a424342f056ccc",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S10": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "canceling": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "42b122c4a8e2751fa7abd4bcc7681b97a670a83a01a2dc1906ba9f77a2fb4959",
+        "observer\\summary.json": "bbe758ab981672bc2e7f93090024bdcc504bcf61ee5928b7d85fefdc88e006c0",
+        "stimulus.jsonl": "199881eaf1f330508861a06142e7beb30fb770411fd1c120d940923f5d0d5ae1",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "42b122c4a8e2751fa7abd4bcc7681b97a670a83a01a2dc1906ba9f77a2fb4959",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S11": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "terminal": true,
+        "canceling_before_terminal": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "2039a849014ddde273abfb3ddf982f83f99ce452cedb06c1f9e9050be4399fa0",
+        "observer\\summary.json": "70fd15755e8d2c0675eec60744ec59de58cae142e1b251a54748e40b7300c178",
+        "stimulus.jsonl": "69b491fea7160cbdc2c7ac09ac84dc0792d92069c707e17daa6d87a4bddfddd8",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "2039a849014ddde273abfb3ddf982f83f99ce452cedb06c1f9e9050be4399fa0",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S12": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "dual_active_unknown": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "9491e81ebea31190a431784be37e8896ed8c28c0fc5669459a89ef7ad253909d",
+        "observer\\summary.json": "96b8cf76bf9493cd1f702d66866fe7fde1acac9e1ff70b04d54a02c024592514",
+        "stimulus.jsonl": "9f2c78e7468c4867bd52acd852dbc1d328e42f9c8ddc1c3473657b350966163d",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "9491e81ebea31190a431784be37e8896ed8c28c0fc5669459a89ef7ad253909d",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S13": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "duplicate_confirmed": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "dc894f041c550a7d3f61921afae384d027d8a39d734391ddb34a285a4e5ee9f3",
+        "observer\\summary.json": "c1af7039bfbfb356d469acf65a1b7565ea89072a1e6590a62a232785184e2e66",
+        "stimulus.jsonl": "8082a59c44df8bb06fe3f846530d65930943ec01e494cfab263014d0a65d0538",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "dc894f041c550a7d3f61921afae384d027d8a39d734391ddb34a285a4e5ee9f3",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S14": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "identity_changed_and_history_reset": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "27b96d7501c8d0f6e828d7dec9aab8ba6593ec2e7eca52241c42295bd5c7cce2",
+        "observer\\summary.json": "e07a5bb6aec0fb0ce909c99541156faa9a8e1d0205b7dfddd23db91410c75f6b",
+        "stimulus.jsonl": "49689c8acc80214bd5a649059de5bfb554fac5a801fdfebbf5d0752a37b8e96a",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "27b96d7501c8d0f6e828d7dec9aab8ba6593ec2e7eca52241c42295bd5c7cce2",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S15": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "stale_feedback": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "f4b06471e38137e8642c01ce91fb2033a891321b2f52ed6e2461f8f319b4b553",
+        "observer\\summary.json": "f0d4c8e5a3f1385fb5378b84d2f4989b964e56c52c6543a4ea23211f5ad665f2",
+        "stimulus.jsonl": "6f55a1b8d550a1285001427a8ca18968d10db391fa8489be48547d4d24e2e19a",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "f4b06471e38137e8642c01ce91fb2033a891321b2f52ed6e2461f8f319b4b553",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S16": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "regression_conflict": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "3b0894452917b7a0db3dbf13436db4e20a7158f37ef9559de653d66e7d4bc038",
+        "observer\\summary.json": "8bb0072e9f26d2c3ad9d1d80b233b90acb3a64355def5a929d5591811c095a5b",
+        "stimulus.jsonl": "680c17043992d44b0b824c60355dc1848330f1ed5e1d5b967c93ef612da45ea0",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "3b0894452917b7a0db3dbf13436db4e20a7158f37ef9559de653d66e7d4bc038",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S17": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "gap_reset": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "41fc9346399d79d99e18d4c9dd4f6a0e2487946cb89cf97273587440cb4a737c",
+        "observer\\summary.json": "1303b8a6e404741602c40586ebd3138a9a9eaf76d3b81430e35c4fba6d65a034",
+        "stimulus.jsonl": "f164e7048642829c99718a028b075fc56909b157b1d6094b8ac0f00bb0fa7507",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "41fc9346399d79d99e18d4c9dd4f6a0e2487946cb89cf97273587440cb4a737c",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "S18": {
+      "passed": true,
+      "checks": {
+        "completed": true,
+        "samples": true,
+        "monotonic": true,
+        "profile": true,
+        "isolation_record": true,
+        "observation_only": true,
+        "unstable_unknown": true,
+        "active_predecessor": true,
+        "terminal": true,
+        "original_terminal_timestamp": true,
+        "expires_despite_republish": true,
+        "cohort_plan": true,
+        "fixture_clean_exit": true
+      },
+      "hashes": {
+        "observer\\observations.jsonl": "353028d38704d4e0eccee29fac3a7296c7c0f3cb1486647393ff6d53d11bd892",
+        "observer\\summary.json": "4f78f996c99e72c43630127a5646ee553a90bb7feb45304f74cbcc1523b9c545",
+        "stimulus.jsonl": "34a80de2ab5b8029c0aeafffb6029be1233cac16802b42323bdec52536a00e53",
+        "fixture_result.json": "aca426026ead946a899b6e176176cdee2a75a436d3e6a6b1c98fcd5cbf54342a",
+        "observer_console.txt": "353028d38704d4e0eccee29fac3a7296c7c0f3cb1486647393ff6d53d11bd892",
+        "fixture_console.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "scope": "synthetic ROS graph and lifecycle observation; no physical safety certification"
+}

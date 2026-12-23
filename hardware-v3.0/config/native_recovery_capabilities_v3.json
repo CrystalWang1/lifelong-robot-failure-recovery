@@ -1,0 +1,22 @@
+{
+  "schema_version": 3,
+  "default_profile": "mentorpi_m1",
+  "profiles": {
+    "mentorpi_m1": {
+      "required_nodes": ["/ros_robot_controller", "/odom_publisher", "/sclidar_node"],
+      "application_nodes": ["/lidar_app", "/line_following", "/object_tracking", "/hand_gesture", "/hand_trajectory"],
+      "navigation_nodes": ["/bt_navigator", "/controller_server", "/planner_server", "/behavior_server"],
+      "actions": {
+        "/navigate_to_pose": "nav2_msgs/action/NavigateToPose",
+        "/navigate_through_poses": "nav2_msgs/action/NavigateThroughPoses"
+      },
+      "behavior_tree_topic": "/behavior_tree_log",
+      "stable_seconds": 5.0,
+      "stable_samples": 5,
+      "max_graph_gap_sec": 2.0,
+      "feedback_freshness_sec": 2.0,
+      "terminal_freshness_sec": 2.0,
+      "bt_freshness_sec": 2.0
+    }
+  }
+}

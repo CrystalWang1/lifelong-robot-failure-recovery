@@ -1,0 +1,34 @@
+{
+  "verified": true,
+  "passed_checks": 20,
+  "total_checks": 20,
+  "checks": {
+    "observations_hash_matches": true,
+    "summary_hash_matches": true,
+    "completed": true,
+    "sample_count": true,
+    "zero_graph_errors": true,
+    "expected_state_distribution": true,
+    "initial_unknown": true,
+    "final_inactive": true,
+    "monotonic_time": true,
+    "healthy_samples": true,
+    "stable_samples": true,
+    "inactive_requires_healthy_stable_absent": true,
+    "all_five_applications_discovered": true,
+    "application_task_status_unknown": true,
+    "no_native_failure_declared": true,
+    "no_intervention": true,
+    "no_motion": true,
+    "observation_only": true,
+    "no_recovery_eligibility": true,
+    "no_recovery_counter_increase": true
+  },
+  "navigation_states": {
+    "NATIVE_UNKNOWN": 8,
+    "NATIVE_INACTIVE": 52
+  },
+  "first_healthy_sec": 3.0419375880010193,
+  "first_inactive_sec": 8.077118152999901,
+  "last_observation_sec": 59.50274044099933
+}

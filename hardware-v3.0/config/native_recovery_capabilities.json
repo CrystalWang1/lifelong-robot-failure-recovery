@@ -1,0 +1,1 @@
+{"schema_version":1,"observation_only":true,"capabilities":{"nav2_recovery":{"configured":true,"active_at_inventory":false,"physical_verified":false},"application_heartbeat":{"source_confirmed":true,"runtime_armed":null},"motor_watchdog":{"verified":false,"available":null},"physical_stop":{"verified":false,"available":null}}}

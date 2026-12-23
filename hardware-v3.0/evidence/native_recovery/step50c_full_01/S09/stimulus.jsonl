@@ -1,0 +1,22 @@
+{"event": "isolation_verified", "monotonic_sec": 37325.231828148, "environment": {"ROS_DOMAIN_ID": "73", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}}
+{"event": "goal_request", "monotonic_sec": 37325.421436165, "label": "historical", "action": "/mlcarp_s50c/navigate_to_pose"}
+{"event": "wire_status", "monotonic_sec": 37325.42510341, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 2]]}
+{"event": "goal_accepted", "monotonic_sec": 37325.522563598, "label": "historical", "action": "/mlcarp_s50c/navigate_to_pose", "goal_id": "65debf7ab2d74351a58612305608ea54"}
+{"event": "terminal_request", "monotonic_sec": 37325.522646486, "label": "historical", "kind": "abort"}
+{"event": "wire_status", "monotonic_sec": 37325.576227277, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 6]]}
+{"event": "terminal_done", "monotonic_sec": 37325.62361855, "label": "historical", "status": 6}
+{"event": "historical_completed", "monotonic_sec": 37325.623761789}
+{"event": "wire_status", "monotonic_sec": 37325.625173054, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 6]]}
+{"event": "observer_started", "monotonic_sec": 37325.626542931, "pid": 2206141, "duration": 27}
+{"event": "stable_observed", "monotonic_sec": 37332.27673373}
+{"event": "status_republished", "monotonic_sec": 37332.276926932, "label": "historical"}
+{"event": "wire_status", "monotonic_sec": 37332.278350345, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 6]]}
+{"event": "status_republished", "monotonic_sec": 37332.979706854, "label": "historical"}
+{"event": "wire_status", "monotonic_sec": 37332.982124295, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 6]]}
+{"event": "status_republished", "monotonic_sec": 37333.684400149, "label": "historical"}
+{"event": "wire_status", "monotonic_sec": 37333.685607064, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 6]]}
+{"event": "status_republished", "monotonic_sec": 37334.388716374, "label": "historical"}
+{"event": "wire_status", "monotonic_sec": 37334.390659468, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 6]]}
+{"event": "status_republished", "monotonic_sec": 37335.093283617, "label": "historical"}
+{"event": "wire_status", "monotonic_sec": 37335.094894436, "action": "/mlcarp_s50c/navigate_to_pose", "entries": [["65debf7ab2d74351a58612305608ea54", 6]]}
+{"event": "observer_completed", "monotonic_sec": 37353.385209362, "returncode": 0}

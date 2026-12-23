@@ -1,0 +1,4 @@
+{"event": "isolation_verified", "monotonic_sec": 37467.846481673, "environment": {"ROS_DOMAIN_ID": "73", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}}
+{"event": "observer_started", "monotonic_sec": 37467.94361936, "pid": 2214654, "duration": 27}
+{"event": "duplicate_confirmed", "monotonic_sec": 37468.044406219, "owners": ["duplicate", "server_a"]}
+{"event": "observer_completed", "monotonic_sec": 37495.692440813, "returncode": 0}

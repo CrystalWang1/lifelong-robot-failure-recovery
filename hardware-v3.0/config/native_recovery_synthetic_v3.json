@@ -1,0 +1,30 @@
+{
+  "schema_version": 3,
+  "default_profile": "synthetic_73",
+  "profiles": {
+    "synthetic_73": {
+      "required_nodes": [
+        "/mlcarp_s50c/infra_a",
+        "/mlcarp_s50c/infra_b",
+        "/mlcarp_s50c/infra_c"
+      ],
+      "application_nodes": [],
+      "navigation_nodes": [
+        "/mlcarp_s50c/server_a",
+        "/mlcarp_s50c/server_b",
+        "/mlcarp_s50c/duplicate"
+      ],
+      "actions": {
+        "/mlcarp_s50c/navigate_to_pose": "nav2_msgs/action/NavigateToPose",
+        "/mlcarp_s50c/navigate_through_poses": "nav2_msgs/action/NavigateThroughPoses"
+      },
+      "behavior_tree_topic": "/mlcarp_s50c/behavior_tree_log",
+      "stable_seconds": 5.0,
+      "stable_samples": 5,
+      "max_graph_gap_sec": 2.0,
+      "feedback_freshness_sec": 2.0,
+      "terminal_freshness_sec": 2.0,
+      "bt_freshness_sec": 2.0
+    }
+  }
+}
