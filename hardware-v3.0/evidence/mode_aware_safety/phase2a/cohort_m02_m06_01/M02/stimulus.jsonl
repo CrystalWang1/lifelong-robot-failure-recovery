@@ -1,0 +1,11 @@
+{"event": "isolation_verified", "monotonic_sec": 2109.307730084, "environment": {"ROS_DOMAIN_ID": "74", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}, "interfaces": ["lo"], "hardware_device_check": true}
+{"event": "observer_started", "monotonic_sec": 2109.329068103}
+{"event": "stage_begin", "monotonic_sec": 2109.329134679, "stage": "initial_silence"}
+{"event": "stage_end", "monotonic_sec": 2114.471543948, "stage": "initial_silence", "sample_sec": 2114.47124909}
+{"event": "stage_begin", "monotonic_sec": 2114.47159982, "stage": "velocity_motor"}
+{"event": "publish_attempt", "monotonic_sec": 2114.472529951, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "NONZERO"}
+{"event": "publish_attempt", "monotonic_sec": 2114.473582197, "route": "/ros_robot_controller/set_motor", "owner": "/odom_publisher", "activity": "NONZERO"}
+{"event": "publish_attempt", "monotonic_sec": 2114.627704409, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "NONZERO"}
+{"event": "publish_attempt", "monotonic_sec": 2114.628795729, "route": "/ros_robot_controller/set_motor", "owner": "/odom_publisher", "activity": "NONZERO"}
+{"event": "stage_end", "monotonic_sec": 2114.733334424, "stage": "velocity_motor", "sample_sec": 2114.733026047}
+{"event": "observer_completed", "monotonic_sec": 2114.733369296}

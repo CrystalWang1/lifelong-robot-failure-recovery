@@ -1,0 +1,259 @@
+{
+  "verified": true,
+  "planned": 5,
+  "passed": 5,
+  "cases": {
+    "M02": {
+      "passed": true,
+      "checks": {
+        "ordered_stimulus": true,
+        "isolation_record": true,
+        "observer_bounds": true,
+        "stage_sequence": true,
+        "initial_silence": true,
+        "observation_only": true,
+        "velocity_motor_activity": true
+      },
+      "replay": {
+        "verified": true,
+        "samples": 22,
+        "stable_samples": 2,
+        "stable_graph_observed": true,
+        "mode_counts": {
+          "UNKNOWN_OR_CONFLICTING_CONTROL": 20,
+          "NATIVE_MODE_UNKNOWN": 1,
+          "NATIVE_COMMAND_ACTIVITY_UNATTRIBUTED": 1
+        },
+        "receipt_counts": {
+          "/controller/cmd_vel:NONZERO": 2,
+          "/ros_robot_controller/set_motor:NONZERO": 2
+        },
+        "startup_or_graph_errors": 0,
+        "scope": "local consistency replay; not authenticated hardware evidence",
+        "sha256": {
+          "observations.jsonl": "6cd479ae14a83bc6b34299e4904bd10753eb945a369d38b91d5b274d1c139087",
+          "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "summary.json": "be636d1761ed62832c5d5689c6b39792052e8225d969990011459bfb98c1564d"
+        },
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      "hashes": {
+        "synthetic_profile.json": "7de4e7948ed323a52b2bf77a9fb1e12ed925d45c6d8c9ae1246c8e6f90a12e9e",
+        "observations.jsonl": "6cd479ae14a83bc6b34299e4904bd10753eb945a369d38b91d5b274d1c139087",
+        "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "summary.json": "be636d1761ed62832c5d5689c6b39792052e8225d969990011459bfb98c1564d",
+        "stimulus.jsonl": "81c83e552bd185cea62f0e8d4970b7ce58e34c9abade1523edd0067ccc2a8ff1",
+        "fixture_result.json": "691103b2faff64b23a0c291924ff39de4efcb3d76c8018fceb5d7622e7de838b",
+        "console.txt": "273aea8ce7a264a301340719e44a18430323a3d3b916fbf09c9c3cbf9258afed"
+      }
+    },
+    "M03": {
+      "passed": true,
+      "checks": {
+        "ordered_stimulus": true,
+        "isolation_record": true,
+        "observer_bounds": true,
+        "stage_sequence": true,
+        "initial_silence": true,
+        "observation_only": true,
+        "dual_velocity": true
+      },
+      "replay": {
+        "verified": true,
+        "samples": 22,
+        "stable_samples": 2,
+        "stable_graph_observed": true,
+        "mode_counts": {
+          "UNKNOWN_OR_CONFLICTING_CONTROL": 21,
+          "NATIVE_MODE_UNKNOWN": 1
+        },
+        "receipt_counts": {
+          "/cmd_vel:NONZERO": 2,
+          "/controller/cmd_vel:NONZERO": 2
+        },
+        "startup_or_graph_errors": 0,
+        "scope": "local consistency replay; not authenticated hardware evidence",
+        "sha256": {
+          "observations.jsonl": "3ccef21ac16741981d8a1d2e98a0d17d0ff846536291c478073c80f2d6f5ecf5",
+          "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "summary.json": "2466f179badcc989eb81f8683e0ee656359e4691c64717efd050e92cc52f4f25"
+        },
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      "hashes": {
+        "synthetic_profile.json": "bbcecbf917e7f095596ac76884ec5f13bee7a47afebaa4159bbb9b3c9bfd2592",
+        "observations.jsonl": "3ccef21ac16741981d8a1d2e98a0d17d0ff846536291c478073c80f2d6f5ecf5",
+        "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "summary.json": "2466f179badcc989eb81f8683e0ee656359e4691c64717efd050e92cc52f4f25",
+        "stimulus.jsonl": "0d27d856e19084effc2366614a9c6c9d400de74b369ae87d8f84a0c9c9779b42",
+        "fixture_result.json": "691103b2faff64b23a0c291924ff39de4efcb3d76c8018fceb5d7622e7de838b",
+        "console.txt": "99d081e10ca12e61b232d347bb42fe8148ed10b30c0a1ed5adde6c838b80f8ae"
+      }
+    },
+    "M04": {
+      "passed": true,
+      "checks": {
+        "ordered_stimulus": true,
+        "isolation_record": true,
+        "observer_bounds": true,
+        "stage_sequence": true,
+        "initial_silence": true,
+        "observation_only": true,
+        "publisher_anomaly": true,
+        "publisher_removed": true,
+        "receiver_anomaly": true,
+        "receiver_removed": true
+      },
+      "replay": {
+        "verified": true,
+        "samples": 65,
+        "stable_samples": 3,
+        "stable_graph_observed": true,
+        "mode_counts": {
+          "UNKNOWN_OR_CONFLICTING_CONTROL": 62,
+          "NATIVE_MODE_UNKNOWN": 3
+        },
+        "receipt_counts": {},
+        "startup_or_graph_errors": 0,
+        "scope": "local consistency replay; not authenticated hardware evidence",
+        "sha256": {
+          "observations.jsonl": "9285ef28c06465f0a85e2931259e11981c80a5c80d349f5eac07aa7256e01bf3",
+          "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "summary.json": "40b088045d85e71428de9647a8fec5a0ff944b3c6b1af1b3b34399c7d09208a6"
+        },
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      "hashes": {
+        "synthetic_profile.json": "7de4e7948ed323a52b2bf77a9fb1e12ed925d45c6d8c9ae1246c8e6f90a12e9e",
+        "observations.jsonl": "9285ef28c06465f0a85e2931259e11981c80a5c80d349f5eac07aa7256e01bf3",
+        "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "summary.json": "40b088045d85e71428de9647a8fec5a0ff944b3c6b1af1b3b34399c7d09208a6",
+        "stimulus.jsonl": "c92d2113c963423d72063dbbacded597b9b2c5016ff7664efeb399650dcab8b4",
+        "fixture_result.json": "691103b2faff64b23a0c291924ff39de4efcb3d76c8018fceb5d7622e7de838b",
+        "console.txt": "85421bbc672669d46fc390044651f99a4f2407f0999aa0117076d49b5ff3de4f"
+      }
+    },
+    "M05": {
+      "passed": true,
+      "checks": {
+        "ordered_stimulus": true,
+        "isolation_record": true,
+        "observer_bounds": true,
+        "stage_sequence": true,
+        "initial_silence": true,
+        "observation_only": true,
+        "pre_restart_activity": true,
+        "missing": true,
+        "new_gid_epoch": true
+      },
+      "replay": {
+        "verified": true,
+        "samples": 44,
+        "stable_samples": 3,
+        "stable_graph_observed": true,
+        "mode_counts": {
+          "UNKNOWN_OR_CONFLICTING_CONTROL": 41,
+          "NATIVE_MODE_UNKNOWN": 2,
+          "NATIVE_COMMAND_ACTIVITY_UNATTRIBUTED": 1
+        },
+        "receipt_counts": {
+          "/controller/cmd_vel:NONZERO": 2
+        },
+        "startup_or_graph_errors": 0,
+        "scope": "local consistency replay; not authenticated hardware evidence",
+        "sha256": {
+          "observations.jsonl": "1c5436d03c3302843d139de4b260180a34ad8e03d96eb2d1b7b0ca9a2cdbf02d",
+          "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "summary.json": "7fba531ac84f58ef871660a2dfc537a2b9af60b8ee4094b4cd6829b5f887ebe3"
+        },
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      "hashes": {
+        "synthetic_profile.json": "7de4e7948ed323a52b2bf77a9fb1e12ed925d45c6d8c9ae1246c8e6f90a12e9e",
+        "observations.jsonl": "1c5436d03c3302843d139de4b260180a34ad8e03d96eb2d1b7b0ca9a2cdbf02d",
+        "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "summary.json": "7fba531ac84f58ef871660a2dfc537a2b9af60b8ee4094b4cd6829b5f887ebe3",
+        "stimulus.jsonl": "2cef85ab04d13ff8445f70f2e38d0cc8fdf98457501ef3eb851d3caee3df942b",
+        "fixture_result.json": "691103b2faff64b23a0c291924ff39de4efcb3d76c8018fceb5d7622e7de838b",
+        "console.txt": "7855efa0a96c06f6be7acefbacb0867c448e6de4dfa9359a3921b85b3092518b"
+      }
+    },
+    "M06": {
+      "passed": true,
+      "checks": {
+        "ordered_stimulus": true,
+        "isolation_record": true,
+        "observer_bounds": true,
+        "stage_sequence": true,
+        "initial_silence": true,
+        "observation_only": true,
+        "active": true,
+        "expiration": true,
+        "invalid": true
+      },
+      "replay": {
+        "verified": true,
+        "samples": 27,
+        "stable_samples": 7,
+        "stable_graph_observed": true,
+        "mode_counts": {
+          "UNKNOWN_OR_CONFLICTING_CONTROL": 21,
+          "NATIVE_MODE_UNKNOWN": 2,
+          "NATIVE_COMMAND_ACTIVITY_UNATTRIBUTED": 4
+        },
+        "receipt_counts": {
+          "/controller/cmd_vel:NONZERO": 2,
+          "/controller/cmd_vel:INVALID": 2
+        },
+        "startup_or_graph_errors": 0,
+        "scope": "local consistency replay; not authenticated hardware evidence",
+        "sha256": {
+          "observations.jsonl": "2871c023bf873b3c2d40ea05b0153318e7aa8bf8efe446795a40f496cebba05b",
+          "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "summary.json": "856bd8d86b529169b487fb388db862d85cecaf28f6ebcee17887fea9e2252834"
+        },
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      "hashes": {
+        "synthetic_profile.json": "7de4e7948ed323a52b2bf77a9fb1e12ed925d45c6d8c9ae1246c8e6f90a12e9e",
+        "observations.jsonl": "2871c023bf873b3c2d40ea05b0153318e7aa8bf8efe446795a40f496cebba05b",
+        "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "summary.json": "856bd8d86b529169b487fb388db862d85cecaf28f6ebcee17887fea9e2252834",
+        "stimulus.jsonl": "f0b1c78f162147dd941dd72468d5369272fab8d17c57532a7458fb715d7b9ced",
+        "fixture_result.json": "691103b2faff64b23a0c291924ff39de4efcb3d76c8018fceb5d7622e7de838b",
+        "console.txt": "bfc66e961a38fac9e4bf5f8c8752b551cddeb61c98cf46287e055ceb4091b835"
+      }
+    }
+  },
+  "scope": "synthetic ROS2 callback and graph consistency; not authenticated hardware evidence or physical safety certification"
+}

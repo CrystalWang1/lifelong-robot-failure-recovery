@@ -1,0 +1,9 @@
+{"event": "isolation_verified", "monotonic_sec": 2008.745047124, "environment": {"ROS_DOMAIN_ID": "74", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}, "interfaces": ["lo"], "hardware_device_check": true}
+{"event": "observer_started", "monotonic_sec": 2008.767661445}
+{"event": "stage_begin", "monotonic_sec": 2008.767725427, "stage": "initial_silence"}
+{"event": "stage_end", "monotonic_sec": 2013.91645034, "stage": "initial_silence", "sample_sec": 2013.916072724}
+{"event": "stage_begin", "monotonic_sec": 2013.916511638, "stage": "zero"}
+{"event": "publish_attempt", "monotonic_sec": 2013.917597599, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "ZERO"}
+{"event": "publish_attempt", "monotonic_sec": 2014.072612341, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "ZERO"}
+{"event": "stage_end", "monotonic_sec": 2014.178059688, "stage": "zero", "sample_sec": 2014.177726035}
+{"event": "observer_completed", "monotonic_sec": 2014.178093263}

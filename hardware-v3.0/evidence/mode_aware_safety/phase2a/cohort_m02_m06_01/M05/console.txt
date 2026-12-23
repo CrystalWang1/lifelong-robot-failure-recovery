@@ -1,0 +1,4 @@
+M05 initial_silence PASS
+M05 pre_restart_activity PASS
+M05 publisher_missing PASS
+M05 rediscovered PASS

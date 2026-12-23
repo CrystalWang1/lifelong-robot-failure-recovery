@@ -1,0 +1,5 @@
+M04 initial_silence PASS
+M04 publisher_anomaly PASS
+M04 publisher_removed PASS
+M04 receiver_anomaly PASS
+M04 receiver_removed PASS

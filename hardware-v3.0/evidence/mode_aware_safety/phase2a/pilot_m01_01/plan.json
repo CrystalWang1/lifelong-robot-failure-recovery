@@ -1,0 +1,16 @@
+{
+  "cases": [
+    "M01"
+  ],
+  "isolation": {
+    "environment": {
+      "ROS_DOMAIN_ID": "74",
+      "ROS_LOCALHOST_ONLY": "1",
+      "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"
+    },
+    "interfaces": [
+      "lo"
+    ],
+    "hardware_device_check": true
+  }
+}

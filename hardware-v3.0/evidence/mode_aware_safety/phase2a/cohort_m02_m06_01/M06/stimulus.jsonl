@@ -1,0 +1,15 @@
+{"event": "isolation_verified", "monotonic_sec": 2161.844126444, "environment": {"ROS_DOMAIN_ID": "74", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}, "interfaces": ["lo"], "hardware_device_check": true}
+{"event": "observer_started", "monotonic_sec": 2161.881880919}
+{"event": "stage_begin", "monotonic_sec": 2161.881957384, "stage": "initial_silence"}
+{"event": "stage_end", "monotonic_sec": 2167.023184323, "stage": "initial_silence", "sample_sec": 2167.022890131}
+{"event": "stage_begin", "monotonic_sec": 2167.023243177, "stage": "active"}
+{"event": "publish_attempt", "monotonic_sec": 2167.024052622, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "NONZERO"}
+{"event": "publish_attempt", "monotonic_sec": 2167.179698153, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "NONZERO"}
+{"event": "stage_end", "monotonic_sec": 2167.284881684, "stage": "active", "sample_sec": 2167.284563843}
+{"event": "stage_begin", "monotonic_sec": 2167.284915796, "stage": "expired"}
+{"event": "stage_end", "monotonic_sec": 2168.31542515, "stage": "expired", "sample_sec": 2168.31402043}
+{"event": "stage_begin", "monotonic_sec": 2168.315461243, "stage": "invalid"}
+{"event": "publish_attempt", "monotonic_sec": 2168.317230694, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "INVALID"}
+{"event": "publish_attempt", "monotonic_sec": 2168.472394664, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "INVALID"}
+{"event": "stage_end", "monotonic_sec": 2168.576865387, "stage": "invalid", "sample_sec": 2168.576568528}
+{"event": "observer_completed", "monotonic_sec": 2168.576899462}

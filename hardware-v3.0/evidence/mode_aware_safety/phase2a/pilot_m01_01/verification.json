@@ -1,0 +1,56 @@
+{
+  "verified": true,
+  "planned": 1,
+  "passed": 1,
+  "cases": {
+    "M01": {
+      "passed": true,
+      "checks": {
+        "ordered_stimulus": true,
+        "isolation_record": true,
+        "observer_bounds": true,
+        "stage_sequence": true,
+        "initial_silence": true,
+        "observation_only": true,
+        "zero_not_idle": true
+      },
+      "replay": {
+        "verified": true,
+        "samples": 22,
+        "stable_samples": 2,
+        "stable_graph_observed": true,
+        "mode_counts": {
+          "UNKNOWN_OR_CONFLICTING_CONTROL": 20,
+          "NATIVE_MODE_UNKNOWN": 2
+        },
+        "receipt_counts": {
+          "/controller/cmd_vel:ZERO": 2
+        },
+        "startup_or_graph_errors": 0,
+        "scope": "local consistency replay; not authenticated hardware evidence",
+        "sha256": {
+          "observations.jsonl": "6bc54b31a3d2f4320957bb2ed43a7ce1cc1eb824e122c63380f6003b0baa1204",
+          "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "summary.json": "112f1527bdaef9d51968da74f8ecb870c82a8bf1415706762bf7030b2745e215"
+        },
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      "hashes": {
+        "synthetic_profile.json": "7de4e7948ed323a52b2bf77a9fb1e12ed925d45c6d8c9ae1246c8e6f90a12e9e",
+        "observations.jsonl": "6bc54b31a3d2f4320957bb2ed43a7ce1cc1eb824e122c63380f6003b0baa1204",
+        "tail_receipts.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "summary.json": "112f1527bdaef9d51968da74f8ecb870c82a8bf1415706762bf7030b2745e215",
+        "stimulus.jsonl": "60dcc3ffba36b6e44b5925e7be3b4188e5a95b91ee7c6b2a80928a31ed87f17a",
+        "fixture_result.json": "691103b2faff64b23a0c291924ff39de4efcb3d76c8018fceb5d7622e7de838b",
+        "console.txt": "365d7a0a39eaa070f360007fa048db32514e3d41b942031134a910e5e7c466ea"
+      }
+    }
+  },
+  "scope": "synthetic ROS2 callback and graph consistency; not authenticated hardware evidence or physical safety certification"
+}

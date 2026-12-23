@@ -1,0 +1,27 @@
+{
+  "completed": true,
+  "termination_error": null,
+  "elapsed_sec": 5.437604378999822,
+  "requested_duration_sec": 5.0,
+  "samples": 22,
+  "mode_counts": {
+    "UNKNOWN_OR_CONFLICTING_CONTROL": 21,
+    "NATIVE_MODE_UNKNOWN": 1
+  },
+  "receipt_counts": {
+    "/cmd_vel:NONZERO": 2,
+    "/controller/cmd_vel:NONZERO": 2
+  },
+  "graph_errors": 0,
+  "callback_errors": 0,
+  "native_graph_errors": 0,
+  "profile": "synthetic_74",
+  "config_sha256": "bbcecbf917e7f095596ac76884ec5f13bee7a47afebaa4159bbb9b3c9bfd2592",
+  "observation_only": true,
+  "intervention_authorized": false,
+  "recovery_eligibility_review": false,
+  "physical_motion_enabled": false,
+  "motion_commands": false,
+  "autonomous_execution": false,
+  "motion_ready": false
+}

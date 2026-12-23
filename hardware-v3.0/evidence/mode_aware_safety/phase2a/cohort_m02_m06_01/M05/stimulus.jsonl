@@ -1,0 +1,15 @@
+{"event": "isolation_verified", "monotonic_sec": 2147.218481852, "environment": {"ROS_DOMAIN_ID": "74", "ROS_LOCALHOST_ONLY": "1", "RMW_IMPLEMENTATION": "rmw_fastrtps_cpp"}, "interfaces": ["lo"], "hardware_device_check": true}
+{"event": "observer_started", "monotonic_sec": 2147.237052718}
+{"event": "stage_begin", "monotonic_sec": 2147.237113349, "stage": "initial_silence"}
+{"event": "stage_end", "monotonic_sec": 2152.382041596, "stage": "initial_silence", "sample_sec": 2152.381747774}
+{"event": "stage_begin", "monotonic_sec": 2152.382097023, "stage": "pre_restart_activity"}
+{"event": "publish_attempt", "monotonic_sec": 2152.382914265, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "NONZERO"}
+{"event": "publish_attempt", "monotonic_sec": 2152.536557494, "route": "/controller/cmd_vel", "owner": "/joystick_control", "activity": "NONZERO"}
+{"event": "stage_end", "monotonic_sec": 2152.641123166, "stage": "pre_restart_activity", "sample_sec": 2152.640817937}
+{"event": "remove_required_publisher", "monotonic_sec": 2152.641156315}
+{"event": "stage_begin", "monotonic_sec": 2152.641589677, "stage": "publisher_missing"}
+{"event": "stage_end", "monotonic_sec": 2152.898307624, "stage": "publisher_missing", "sample_sec": 2152.896471821}
+{"event": "recreate_required_publisher", "monotonic_sec": 2152.898341532}
+{"event": "stage_begin", "monotonic_sec": 2152.899489838, "stage": "rediscovered"}
+{"event": "stage_end", "monotonic_sec": 2158.279218319, "stage": "rediscovered", "sample_sec": 2158.278897348}
+{"event": "observer_completed", "monotonic_sec": 2158.27925206}
