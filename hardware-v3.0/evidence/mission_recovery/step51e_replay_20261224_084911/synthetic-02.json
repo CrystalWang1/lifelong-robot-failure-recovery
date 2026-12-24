@@ -1,0 +1,198 @@
+{
+  "kind": "synthetic_mission_trace_v1",
+  "run_id": "synthetic-02",
+  "context": {
+    "platform": "MentorPi_Mecanum",
+    "map": "mlcarp_demo_01",
+    "policy": "mission_recovery_v1",
+    "source": "synthetic"
+  },
+  "waypoints": [
+    {
+      "name": "A",
+      "x": 2.3,
+      "y": 0.0,
+      "yaw_deg": 0.0
+    },
+    {
+      "name": "B",
+      "x": 0.861,
+      "y": 0.005,
+      "yaw_deg": 180.0
+    },
+    {
+      "name": "C",
+      "x": 0.6,
+      "y": 0.0,
+      "yaw_deg": 180.0
+    },
+    {
+      "name": "D",
+      "x": 1.8,
+      "y": 0.0,
+      "yaw_deg": 0.0
+    }
+  ],
+  "events": [
+    {
+      "method": "begin",
+      "args": {
+        "goal": "synthetic-02-original",
+        "epoch": "synthetic-02-epoch",
+        "now": 0.0,
+        "stop_on_failure": true
+      }
+    },
+    {
+      "method": "feedback",
+      "args": {
+        "goal": "synthetic-02-original",
+        "epoch": "synthetic-02-epoch",
+        "index": 0,
+        "now": 1.0
+      }
+    },
+    {
+      "method": "feedback",
+      "args": {
+        "goal": "synthetic-02-original",
+        "epoch": "synthetic-02-epoch",
+        "index": 1,
+        "now": 9.0
+      }
+    },
+    {
+      "method": "feedback",
+      "args": {
+        "goal": "synthetic-02-original",
+        "epoch": "synthetic-02-epoch",
+        "index": 2,
+        "now": 26.0
+      }
+    },
+    {
+      "method": "native_result",
+      "args": {
+        "goal": "synthetic-02-original",
+        "epoch": "synthetic-02-epoch",
+        "status": 6,
+        "missed": [
+          2
+        ],
+        "now": 57.06
+      }
+    },
+    {
+      "method": "observe_route",
+      "args": {
+        "now": 58.0,
+        "epoch": "synthetic-02-epoch",
+        "sample_id": "synthetic-02-58.0",
+        "target_index": 2,
+        "observed_at": 58.0,
+        "planner_status": "SUCCEEDED",
+        "endpoint_error": 0.141,
+        "goal_clearance": 0.145,
+        "path_clearance": 0.145,
+        "localization_consistent": true,
+        "maps_fresh": true,
+        "scan_fresh": true,
+        "native_idle": true
+      }
+    },
+    {
+      "method": "observe_route",
+      "args": {
+        "now": 59.0,
+        "epoch": "synthetic-02-epoch",
+        "sample_id": "synthetic-02-59.0",
+        "target_index": 2,
+        "observed_at": 59.0,
+        "planner_status": "SUCCEEDED",
+        "endpoint_error": 0.141,
+        "goal_clearance": 0.145,
+        "path_clearance": 0.145,
+        "localization_consistent": true,
+        "maps_fresh": true,
+        "scan_fresh": true,
+        "native_idle": true
+      }
+    },
+    {
+      "method": "observe_route",
+      "args": {
+        "now": 60.0,
+        "epoch": "synthetic-02-epoch",
+        "sample_id": "synthetic-02-60.0",
+        "target_index": 2,
+        "observed_at": 60.0,
+        "planner_status": "SUCCEEDED",
+        "endpoint_error": 0.0,
+        "goal_clearance": 0.35,
+        "path_clearance": 0.3,
+        "localization_consistent": true,
+        "maps_fresh": true,
+        "scan_fresh": true,
+        "native_idle": true
+      }
+    },
+    {
+      "method": "observe_route",
+      "args": {
+        "now": 61.0,
+        "epoch": "synthetic-02-epoch",
+        "sample_id": "synthetic-02-61.0",
+        "target_index": 2,
+        "observed_at": 61.0,
+        "planner_status": "SUCCEEDED",
+        "endpoint_error": 0.0,
+        "goal_clearance": 0.35,
+        "path_clearance": 0.3,
+        "localization_consistent": true,
+        "maps_fresh": true,
+        "scan_fresh": true,
+        "native_idle": true
+      }
+    },
+    {
+      "method": "observe_route",
+      "args": {
+        "now": 62.0,
+        "epoch": "synthetic-02-epoch",
+        "sample_id": "synthetic-02-62.0",
+        "target_index": 2,
+        "observed_at": 62.0,
+        "planner_status": "SUCCEEDED",
+        "endpoint_error": 0.0,
+        "goal_clearance": 0.35,
+        "path_clearance": 0.3,
+        "localization_consistent": true,
+        "maps_fresh": true,
+        "scan_fresh": true,
+        "native_idle": true
+      }
+    },
+    {
+      "method": "simulated_resume",
+      "args": {
+        "goal": "synthetic-02-resume",
+        "epoch": "synthetic-02-epoch",
+        "now": 62.1
+      }
+    },
+    {
+      "method": "simulated_result",
+      "args": {
+        "goal": "synthetic-02-resume",
+        "epoch": "synthetic-02-epoch",
+        "status": 4,
+        "missed": [],
+        "now": 77.0,
+        "independently_verified_indices": [
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

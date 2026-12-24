@@ -1,0 +1,1173 @@
+{
+  "kind": "synthetic_comparison_not_hardware_evidence",
+  "native_reported_N06": {
+    "elapsed_sec": 57.06,
+    "status": "ABORTED",
+    "missed_waypoints": [
+      2
+    ],
+    "source": "user terminal transcript; goal UUID and full action journal unavailable",
+    "physical_recovery_verified": false
+  },
+  "first_synthetic": {
+    "final": {
+      "mission_id": "synthetic-01",
+      "source": "synthetic",
+      "state": "SIMULATED_MISSION_COMPLETE",
+      "reason": "synthetic suffix result and independent verification matched",
+      "native_completed_prefix": [
+        "A",
+        "B"
+      ],
+      "failed_index": 2,
+      "recovery_suffix": [
+        {
+          "name": "C",
+          "x": 0.6,
+          "y": 0.0,
+          "yaw_deg": 180.0
+        },
+        {
+          "name": "D",
+          "x": 1.8,
+          "y": 0.0,
+          "yaw_deg": 0.0
+        }
+      ],
+      "remaining_waypoints": [],
+      "simulated_completed_suffix": [
+        "C",
+        "D"
+      ],
+      "skill": "WAIT_VERIFY_RESUME",
+      "skill_version": "0.1.0",
+      "failure_signature": "NAV_F02:blocked_waypoint",
+      "ready_for_operator_review": false,
+      "synthetic_verified": true,
+      "physical_recovery_verified": false,
+      "physical_memory_eligible": false,
+      "observation_only": true,
+      "intervention_authorized": false,
+      "recovery_eligibility_review": false,
+      "physical_motion_enabled": false,
+      "motion_commands": false,
+      "autonomous_execution": false,
+      "motion_ready": false
+    },
+    "trace_sha256": "21324477788218512bb9da948e83b278e47d473df80f82fcd38fbe710ff2f9cd",
+    "decisions": [
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "ASSESS_DESTINATION",
+        "reason": "native mission aborted; assess exact failed target",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "exact target or path fails conservative accessibility criteria",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "exact target or path fails conservative accessibility criteria",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "waiting for sustained accessible observations",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "waiting for sustained accessible observations",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "RESUME_FOR_REVIEW",
+        "reason": "sustained accessibility; submit remaining suffix only after separate authorization",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": true,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "SIMULATED_RESUME_EXECUTING",
+        "reason": "synthetic native suffix submitted",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-01",
+        "source": "synthetic",
+        "state": "SIMULATED_MISSION_COMPLETE",
+        "reason": "synthetic suffix result and independent verification matched",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [
+          "C",
+          "D"
+        ],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": true,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      }
+    ]
+  },
+  "empty_memory_match": null,
+  "admission": {
+    "run_id": "synthetic-01",
+    "trace_sha256": "21324477788218512bb9da948e83b278e47d473df80f82fcd38fbe710ff2f9cd",
+    "synthetic_only": true
+  },
+  "second_synthetic": {
+    "final": {
+      "mission_id": "synthetic-02",
+      "source": "synthetic",
+      "state": "SIMULATED_MISSION_COMPLETE",
+      "reason": "synthetic suffix result and independent verification matched",
+      "native_completed_prefix": [
+        "A",
+        "B"
+      ],
+      "failed_index": 2,
+      "recovery_suffix": [
+        {
+          "name": "C",
+          "x": 0.6,
+          "y": 0.0,
+          "yaw_deg": 180.0
+        },
+        {
+          "name": "D",
+          "x": 1.8,
+          "y": 0.0,
+          "yaw_deg": 0.0
+        }
+      ],
+      "remaining_waypoints": [],
+      "simulated_completed_suffix": [
+        "C",
+        "D"
+      ],
+      "skill": "WAIT_VERIFY_RESUME",
+      "skill_version": "0.1.0",
+      "failure_signature": "NAV_F02:blocked_waypoint",
+      "ready_for_operator_review": false,
+      "synthetic_verified": true,
+      "physical_recovery_verified": false,
+      "physical_memory_eligible": false,
+      "observation_only": true,
+      "intervention_authorized": false,
+      "recovery_eligibility_review": false,
+      "physical_motion_enabled": false,
+      "motion_commands": false,
+      "autonomous_execution": false,
+      "motion_ready": false
+    },
+    "trace_sha256": "0fdfb791612ea0ca5e6d4b57fae6430585c4e2c0c38515ee5b176b3370bcf140",
+    "decisions": [
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "NATIVE_EXECUTING",
+        "reason": "native execution has priority",
+        "native_completed_prefix": [],
+        "failed_index": null,
+        "recovery_suffix": [],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "ASSESS_DESTINATION",
+        "reason": "native mission aborted; assess exact failed target",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": null,
+        "skill_version": "0.1.0",
+        "failure_signature": null,
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "exact target or path fails conservative accessibility criteria",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "exact target or path fails conservative accessibility criteria",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "waiting for sustained accessible observations",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "WAITING_FOR_CLEARANCE",
+        "reason": "waiting for sustained accessible observations",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "RESUME_FOR_REVIEW",
+        "reason": "sustained accessibility; submit remaining suffix only after separate authorization",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": true,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "SIMULATED_RESUME_EXECUTING",
+        "reason": "synthetic native suffix submitted",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "simulated_completed_suffix": [],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": false,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      },
+      {
+        "mission_id": "synthetic-02",
+        "source": "synthetic",
+        "state": "SIMULATED_MISSION_COMPLETE",
+        "reason": "synthetic suffix result and independent verification matched",
+        "native_completed_prefix": [
+          "A",
+          "B"
+        ],
+        "failed_index": 2,
+        "recovery_suffix": [
+          {
+            "name": "C",
+            "x": 0.6,
+            "y": 0.0,
+            "yaw_deg": 180.0
+          },
+          {
+            "name": "D",
+            "x": 1.8,
+            "y": 0.0,
+            "yaw_deg": 0.0
+          }
+        ],
+        "remaining_waypoints": [],
+        "simulated_completed_suffix": [
+          "C",
+          "D"
+        ],
+        "skill": "WAIT_VERIFY_RESUME",
+        "skill_version": "0.1.0",
+        "failure_signature": "NAV_F02:blocked_waypoint",
+        "ready_for_operator_review": false,
+        "synthetic_verified": true,
+        "physical_recovery_verified": false,
+        "physical_memory_eligible": false,
+        "observation_only": true,
+        "intervention_authorized": false,
+        "recovery_eligibility_review": false,
+        "physical_motion_enabled": false,
+        "motion_commands": false,
+        "autonomous_execution": false,
+        "motion_ready": false
+      }
+    ]
+  },
+  "advisory_memory_match": {
+    "source_run": "synthetic-01",
+    "trace_sha256": "21324477788218512bb9da948e83b278e47d473df80f82fcd38fbe710ff2f9cd",
+    "recommended_skill": "WAIT_VERIFY_RESUME",
+    "skill_version": "0.1.0",
+    "match_count": 1,
+    "match_type": "exact_synthetic_context_and_fault_signature",
+    "requires_fresh_verification": true,
+    "intervention_authorized": false,
+    "synthetic_only": true
+  },
+  "physical_motion_enabled": false,
+  "hardware_claim": false
+}
